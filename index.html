@@ -165,7 +165,9 @@ function route(){
   lobby.hidden=true;stage.hidden=false;document.body.style.overflow='hidden';
   const frame=document.createElement('iframe');
   frame.title=game[1];frame.allow='fullscreen; autoplay';
-  frame.src=game[3]==='lisek'?'../lisek-cafe/':game[3]+'.html?v='+(game[3]==='town'?'map500-94a901a06e':'1212d')+'#'+game[0];
+  const townGame=game[3]==='town';
+  const player=townGame&&location.protocol!=='file:'?'town-media/game':game[3];
+  frame.src=game[3]==='lisek'?'../lisek-cafe/':player+'.html?v='+(townGame?'map500-c1ece4bf8e':'1212d')+'#'+game[0];
   const msg=document.createElement('span');msg.textContent='Opening '+game[1]+'…';frame.style.opacity='0';
   frame.onload=()=>{msg.remove();frame.style.opacity='1';frame.focus()};
   slot.replaceChildren(msg,frame)
