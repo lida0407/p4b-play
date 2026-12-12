@@ -522,6 +522,112 @@ dialog:has(.stageBook) .circle{background:#fffaf0;color:#145849}
 }
 @media(prefers-reduced-motion:reduce){.journey:has(.voicing) .guideMouth{animation:none}}
 
+/* A clock and the fox share the same landscape on small screens. */
+.huntMenu .mapTabs button:last-child:nth-child(5){grid-column:span 2}
+.huntMenu .mapTabs button:last-child:nth-child(5) b{display:inline;margin-left:4px}
+.journey.timing{width:min(94%,1060px)}
+.timeBoard{display:grid;grid-template-columns:1fr clamp(325px,34%,378px);align-items:center;
+ background:#fffdf3;border-radius:26px;box-shadow:0 5px 0 #d8b27f,0 12px 25px #69471920;border:4px solid #fffdf6}
+.timeShow{position:relative;overflow:hidden;border-radius:22px;aspect-ratio:1.75;
+ background:linear-gradient(#75cfd2 0%,#d1eee2 61%,#fdf2b9 88%)}
+.timeShow .timeSky,.timeStory .timeShine{position:absolute;inset:0;width:100%;height:100%}
+.timeStory{width:46%;position:absolute;left:1%;bottom:6%}
+.timeStory.framed{width:38%;bottom:18%;left:4%;transform:rotate(-4deg);border:4px solid #fffcdf;
+ border-radius:17%;box-shadow:0 4px 0 #7b654271,0 6px 15px #32543b36;background:#fffcdf}
+.framed svg{border-radius:15%}
+.timeStory .timeShine{overflow:visible}
+#timeDial{display:block;width:55%;position:absolute;right:1.25%;top:50%;transform:translateY(-50%);
+ filter:drop-shadow(0 4px 1px #23492a42);font:normal 21px Baloo,Nunito,sans-serif;fill:#154e41;
+ touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+#timeDial.turning{cursor:grabbing}
+.onTime #timeDial{pointer-events:none}
+#clockControls{display:flex;flex-direction:column;padding:17px clamp(13px,1.4vw,25px) 20px;gap:20px;min-width:0}
+.timeNumbers,.timeHalf{display:grid;grid-template-columns:1fr 16px 1fr;align-items:end;justify-items:stretch}
+.timeNumbers i,.timeNumbers b,.timeWon{font:normal clamp(32px,3vw,42px)/1 Baloo,Nunito,sans-serif;letter-spacing:-.03em}
+.timeNumbers i{text-align:center;color:#82522e;line-height:46px}
+.timeUnit{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;text-align:center;color:#125849;row-gap:6px}
+.timeUnit span{grid-column:span 3;font-weight:900;font-size:16px}
+.timeUnit:last-child{color:#ac3b14}
+.timeUnit button{height:44px;font-size:27px;font-weight:800;border-radius:50%;background:#e2f2e7;border:1px solid #bfdbc8;line-height:1}
+.timeUnit:last-child button{background:#ffead6;border-color:#f7d1b4}
+.timeHalf{grid-template-columns:1fr 1fr;gap:5px}
+.timeHalf button{min-height:44px;border-radius:23px;background:#fff2d6;color:#644321;border:1px solid #e8cfaa}
+.timeHalf [aria-pressed=true]{background:#23594f;color:#fffbed;border-color:#23594f}
+.timeHalf small{color:inherit;font-weight:800;font-size:13px;margin-left:5px}
+.timeWon{color:#145849;display:flex;align-items:center;justify-content:center;gap:10px;font-size:42px}
+.timeWon .i{width:35px;height:35px}
+#clockControls .huntStart{min-height:46px;font-size:18px}
+#clockControls .huntStart .i{width:21px;height:21px}
+.dayAlbum{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:12px auto;text-align:center;color:#154e41;font-weight:900;font-size:14px}
+.dayAlbum svg{background:#bce9de;border-radius:14%;margin-bottom:3px}
+@media(hover:hover){
+ #clockControls button:hover{filter:brightness(.93)}
+}
+@media(max-width:850px){
+ .timeBoard{grid-template-columns:1fr 305px}
+ #clockControls{gap:12px;padding:12px 10px 15px}
+ .timeUnit{grid-template-columns:42px 1fr 42px}
+}
+@media(max-width:740px){
+ .journey:not(.withMotion) #earMode{grid-column:span 2}
+ .journey.withMotion #earMode{grid-column:auto}
+ .journey.timing{width:min(94%,538px)}
+ .timeBoard{grid-template-columns:1fr;border-radius:21px}
+ .timeShow{border-radius:17px}
+ #timeDial{width:56%;right:.8%}
+ #clockControls{padding:10px 15px 16px;gap:12px}
+ .timeUnit{grid-template-columns:44px 1fr 44px;row-gap:2px}
+ .timeUnit span{font-size:14px}
+ .timeNumbers{grid-template-columns:1fr 25px 1fr}
+ .timeNumbers i,.timeNumbers b{font-size:35px}
+ .timeHalf{gap:12px}
+ .timing .tripFoot{margin-top:13px}
+}
+@media(max-width:375px){
+ #clockControls{padding-inline:7px;gap:10px}
+ .timeNumbers{grid-template-columns:1fr 12px 1fr}
+ .timeNumbers i,.timeNumbers b{font-size:30px}
+ .timeUnit{grid-template-columns:40px 1fr 40px}
+ .dayAlbum{font-size:12px}
+}
+@media(max-width:740px) and (max-height:680px){
+ .timing .tripRoute{padding:3px 0}
+ .timing .tripAudio{margin:6px 0}
+ .timing .tripHelp{margin:3px 0 6px;min-height:42px}
+ .timing .tripPrompt{padding-top:7px}
+ .timing .tripPrompt h1{font-size:23px}
+ #clockControls{gap:7px;padding-block:5px 10px}
+ .timeUnit span{font-size:13px}
+ .timing .tripAudio button,.timing .tripHelp button,.timeHalf button{min-height:40px}
+ .timeShow{max-height:210px}
+ #timeDial{max-width:210px;right:3%}
+ .timeStory{max-width:178px}
+ .timeStory.framed{max-width:147px}
+}
+
+.timeShow .moonlight,.timeShow[data-sky=night] .daylight{display:none}
+.timeShow[data-sky=night] .moonlight{display:inline}
+.timeShow[data-sky=dusk]{background:linear-gradient(#eaa69f,#ffd99c 54%,#fff5b4)}
+.timeShow[data-sky=night]{background:linear-gradient(#293968,#69689e 58%,#b5b3cf)}
+.timeShow[data-sky=night] .hills{filter:brightness(.65) saturate(.8)}
+@media(max-width:740px) and (max-height:610px){
+ #clockControls:has(.timeHalf){display:grid;grid-template-columns:1fr 1fr;align-items:center}
+ .timeNumbers{grid-column:span 2}
+ .timeHalf{gap:4px}
+ .timeHalf small{display:none}
+ #clockControls .huntStart{min-height:40px;padding-block:6px}
+}
+@media(max-width:740px) and (max-height:560px){
+ .timing .tripPrompt h1{font-size:21px}
+ .timing .tripHelp,.timing .tripAudio{margin:2px 0}
+ .timing .tripHelp{margin-bottom:5px}
+ .timing .tripAudio button{padding-block:3px}
+ .timing .tripHelp button{min-height:35px;padding:4px 10px}
+ .timing .tripRoute button{min-height:38px}
+ .timing .tripHelp{min-height:38px}
+ .timing .tripRoute{padding-block:2px}
+}
+
 </style><script>const ART={"allotment":"allotment.webp?v=0c7674b198","bakery":"bakery.webp?v=2bfcdbae9c","balcony":"balcony.webp?v=4dab8f4317","bathroom":"bathroom.webp?v=ab47000534","beach":"beach.webp?v=2a5ee44ab5","bedroom":"bedroom.webp?v=bed0e5d039","cat":"cat.webp?v=5ec7d52017","christmas-market":"christmas-market.webp?v=474cfae2b8","cinema":"cinema.webp?v=8d68a18267","coffee":"coffee.webp?v=e61ffa567c","cover":"cover.webp?v=23d799bc2f","fox":"fox.webp?v=52f65adf74","kitchen":"kitchen.webp?v=2b357ce224","library":"library.webp?v=1c8dfb6272","living-room":"living-room.webp?v=a781b6285c","market":"market.webp?v=219afb70e1","mountain-hut":"mountain-hut.webp?v=428c0e2074","park":"park.webp?v=0031f3f1c7","playground":"playground.webp?v=1c7ad5eac2","restaurant":"restaurant.webp?v=f16a7f87f9","squirrel":"squirrel.webp?v=7836df604c","town":"town.webp?v=9b552ff58d","train":"train.webp?v=4208810629","tram":"tram.webp?v=d285b6dcfe","work-desk":"work-desk.webp?v=dbbfeeb06d"}</script></head><body>
 <header></header><main id="app"></main><dialog id="modal"></dialog><div id="announce" class="sr" role="status"></div>
 <script>const rooms=[{"slug":"bedroom","target":4,"hint":"A tiny paw just pulled a wooden door shut.","lines":[["Kot jest w szafie.","The cat is in the wardrobe."],["Śpię do ósmej.","I sleep until eight."],["Wstaję rano.","I get up in the morning."]],"why":"When w tells us where someone is, the noun often changes. Szafa becomes w szafie, in the wardrobe.","words":[{"pl":"sypialnia","en":"bedroom","note":"A room mainly used for sleeping.","x":0,"y":0},{"pl":"łóżko","en":"bed","note":"The piece of furniture you sleep on. The first letter sounds like English w.","x":43.5,"y":64.2},{"pl":"poduszka","en":"pillow","note":"A soft support for your head in bed. It can also mean a cushion.","x":46,"y":43},{"pl":"budzik","en":"alarm clock","note":"A clock that wakes you up at a chosen time.","x":73,"y":39.8},{"pl":"szafa","en":"wardrobe","note":"A tall cupboard for hanging clothes.","x":88.4,"y":35.5},{"pl":"kapcie","en":"slippers","note":"Soft shoes worn indoors. This word is plural.","x":81.4,"y":83.5},{"pl":"sweter","en":"jumper","note":"A warm knitted top. Both a jumper and a sweater fit this word.","x":6.1,"y":59.2},{"pl":"dywan","en":"rug","note":"A floor covering. It can mean a rug or a carpet.","x":45.1,"y":88.5},{"pl":"spać","en":"to sleep","note":"The action of being asleep, whether at night or during a nap.","x":0,"y":0},{"pl":"wstawać","en":"to get up","note":"Use this for getting out of bed or standing up from a seat.","x":0,"y":0}]},{"slug":"kitchen","target":7,"hint":"I heard a purr between the chairs.","lines":[["Kot jest pod stolikiem.","The cat is under the little table."],["Gotuję obiad.","I’m cooking lunch."],["Myję kubek.","I’m washing a mug."]],"why":"Pod means under. For a fixed position, stolik becomes stolikiem. The ending belongs to the noun.","words":[{"pl":"kuchnia","en":"kitchen","note":"The room where you prepare meals. It can also mean a style of cooking.","x":0,"y":0},{"pl":"wazon","en":"vase","note":"A vase for flowers. W wazonie means in the vase.","x":49,"y":58},{"pl":"blat","en":"worktop","note":"The flat surface where you prepare food.","x":24,"y":42},{"pl":"zlew","en":"kitchen sink","note":"The basin where you wash dishes. A bathroom basin has a different name.","x":39,"y":39},{"pl":"garnek","en":"pot","note":"A deep container for cooking soup or boiling potatoes.","x":76,"y":34},{"pl":"kuchenka","en":"stove","note":"The appliance that heats your pots. Its name is related to the word for kitchen.","x":75.5,"y":52},{"pl":"lodówka","en":"fridge","note":"The appliance that keeps food cold. The ó sounds like oo in food.","x":92,"y":39},{"pl":"stolik","en":"small table","note":"The ending suggests a small table, such as a coffee table.","x":49,"y":66},{"pl":"gotować","en":"to cook","note":"This can mean preparing food in general or boiling it in water.","x":0,"y":0},{"pl":"myć","en":"to wash","note":"Use this when washing something, such as a mug or a piece of fruit.","x":0,"y":0}]},{"slug":"bathroom","target":2,"hint":"Look for a place to take a long, warm bath.","lines":[["Kot jest w wannie.","The cat is in the bathtub."],["Piorę ręczniki.","I’m washing towels."],["Suszę włosy.","I’m drying my hair."]],"why":"Myć is for washing things like hands. Prać is for laundry. The first person form of prać is piorę.","words":[{"pl":"łazienka","en":"bathroom","note":"The room with a shower or bath. The first letter sounds like English w.","x":0,"y":0},{"pl":"prysznic","en":"shower","note":"Water sprays down from above when you wash here.","x":16.8,"y":29.8},{"pl":"wanna","en":"bathtub","note":"A deep tub you fill with water. The first letter sounds like v.","x":24.1,"y":70.8},{"pl":"lustro","en":"mirror","note":"The glass that shows your reflection.","x":49.4,"y":28.9},{"pl":"umywalka","en":"washbasin","note":"The bathroom basin for washing hands or brushing teeth.","x":48.9,"y":63.5},{"pl":"ręcznik","en":"towel","note":"A cloth for drying your hands or body.","x":62.6,"y":37.2},{"pl":"pralka","en":"washing machine","note":"The appliance that washes clothes. Notice the beginning pra.","x":89.5,"y":65.8},{"pl":"mydło","en":"soap","note":"Use this with water to wash your hands.","x":89.7,"y":35.1},{"pl":"prać","en":"to do laundry","note":"This kind of washing is specifically for clothes and other fabrics.","x":0,"y":0},{"pl":"suszyć","en":"to dry","note":"You remove the water from something, such as a towel or your hair.","x":0,"y":0}]},{"slug":"living-room","target":6,"hint":"The fox and squirrel left a spot between them.","lines":[["Kot siedzi na stole.","The cat is sitting on the table."],["Siedzę na kanapie.","I’m sitting on the sofa."],["Rozmawiam z lisem.","I’m talking to the fox."]],"why":"Siedzę means I sit. Siedzi means he, she or it sits. The ending tells you who is doing it.","words":[{"pl":"salon","en":"living room","note":"The shared room where people relax together. In town this word can also mean a salon.","x":0,"y":0},{"pl":"kanapa","en":"sofa","note":"A wide soft seat with room for friends to sit together.","x":6,"y":55},{"pl":"telewizor","en":"television set","note":"The physical screen in the living room, as opposed to a TV programme.","x":26.8,"y":38.9},{"pl":"obraz","en":"painting","note":"A painting or picture. Here it is the framed artwork hanging on the wall.","x":17.9,"y":15.1},{"pl":"kaloryfer","en":"radiator","note":"A heater on the wall, often found below a window.","x":54.4,"y":53.2},{"pl":"lis","en":"fox","note":"An animal with a pointed nose and a bushy tail. Meet your orange explorer.","x":19,"y":71},{"pl":"kot","en":"cat","note":"The everyday word for a cat. Notice the short, clear o.","x":48,"y":69},{"pl":"wiewiórka","en":"squirrel","note":"The tree climbing animal with the curled tail. Polish w sounds like v in both places.","x":89,"y":71},{"pl":"siedzieć","en":"to sit","note":"This describes being seated on a chair or a sofa.","x":0,"y":0},{"pl":"rozmawiać","en":"to talk","note":"Use this for having a conversation with another person.","x":0,"y":0}]},{"slug":"balcony","target":5,"hint":"A tail brushed against the plant pot.","lines":[["Kot jest za doniczką.","The cat is behind the flowerpot."],["Podlewam kwiaty.","I’m watering the flowers."],["Wieszam pranie.","I’m hanging up the washing."]],"why":"Za means behind here. For a fixed position, the final a in doniczka changes to ą.","words":[{"pl":"balkon","en":"balcony","note":"A small outdoor space attached to a flat above ground level.","x":0,"y":0},{"pl":"koszulka","en":"T shirt","note":"A light top you might wear on a summer day.","x":40.8,"y":12.5},{"pl":"skarpetki","en":"socks","note":"A pair of these keeps your feet warm. This is a plural form.","x":52.5,"y":11.3},{"pl":"blok","en":"block of flats","note":"A large residential building with many homes inside.","x":16.2,"y":19.1},{"pl":"balustrada","en":"railing","note":"The protective barrier around the edge of a balcony.","x":45,"y":45.1},{"pl":"doniczka","en":"flowerpot","note":"The container filled with soil for a plant.","x":7.1,"y":64.9},{"pl":"konewka","en":"watering can","note":"A container with a handle and a long spout for watering plants.","x":10.2,"y":81.2},{"pl":"wycieraczka","en":"doormat","note":"Here it is the mat for wiping your shoes. In a car the word can mean a wiper.","x":91.2,"y":83.7},{"pl":"podlewać","en":"to water","note":"Use this for giving water to plants.","x":0,"y":0},{"pl":"wieszać","en":"to hang up","note":"You do this when putting clothes on a line to dry.","x":0,"y":0}]},{"slug":"allotment","target":4,"hint":"Something is rustling beneath the apples.","lines":[["Kot jest pod jabłonią.","The cat is under the apple tree."],["Sadzę kwiaty.","I’m planting flowers."],["Kopię dół.","I’m digging a hole."]],"why":"Jabłoń is the tree. Jabłko is the fruit. The ending in pod jabłonią helps describe a location.","words":[{"pl":"działka","en":"garden plot","note":"A small piece of land where families often grow vegetables and relax.","x":0,"y":0},{"pl":"altanka","en":"garden hut","note":"A little building on a garden plot where you can sit or store tools.","x":31.3,"y":28.9},{"pl":"słonecznik","en":"sunflower","note":"A tall plant with a big yellow flower and edible seeds.","x":7.8,"y":41.1},{"pl":"furtka","en":"garden gate","note":"A small gate for people to walk through.","x":56.4,"y":36.2},{"pl":"jabłoń","en":"apple tree","note":"The whole tree. Its fruit has a different word.","x":78.7,"y":17.8},{"pl":"kapusta","en":"cabbage","note":"A leafy vegetable that forms a round head. It is often used in Polish cooking.","x":22.3,"y":67.2},{"pl":"łopata","en":"spade","note":"A long handled tool for digging or moving soil.","x":72.8,"y":73.9},{"pl":"krasnal","en":"gnome","note":"A little fairy tale figure. This one is a garden ornament.","x":88,"y":73.7},{"pl":"sadzić","en":"to plant","note":"Use this when putting a seedling into the soil so it can grow.","x":0,"y":0},{"pl":"kopać","en":"to dig","note":"In the garden this means making a hole in the soil. With a ball it can mean to kick.","x":0,"y":0}]},{"slug":"park","target":6,"hint":"Two wheels, one bell and a pair of ears.","lines":[["Kot jest obok roweru.","The cat is next to the bicycle."],["Spaceruję po parku.","I’m walking in the park."],["Karmię kaczki.","I’m feeding the ducks."]],"why":"Obok means next to. It takes a form called the genitive, so rower becomes roweru.","words":[{"pl":"park","en":"park","note":"A green place in town for taking a walk. This word looks just like English.","x":0,"y":0},{"pl":"kaczka","en":"duck","note":"Look for the little bird floating on the water. A duckling is a baby duck.","x":84.2,"y":57},{"pl":"staw","en":"pond","note":"A small body of still water. This is where the ducks live.","x":68.2,"y":57.8},{"pl":"fontanna","en":"fountain","note":"Water sprays up from the middle. Notice the double n in the Polish word.","x":52.3,"y":43},{"pl":"pałac","en":"palace","note":"A grand home, often built for royalty. Polish ł sounds like English w.","x":42.2,"y":24.1},{"pl":"latarnia","en":"street lamp","note":"By the path it means a street lamp. Beside the sea it can mean a lighthouse.","x":7,"y":39.5},{"pl":"rower","en":"bicycle","note":"The word for a bike you pedal. Polish w sounds like English v.","x":75.9,"y":78},{"pl":"liść","en":"leaf","note":"One leaf from a tree. The final ś and ć are both soft sounds.","x":92.5,"y":92.4},{"pl":"spacerować","en":"to take a walk","note":"Use this for walking for pleasure, as you might do after lunch.","x":0,"y":0},{"pl":"karmić","en":"to feed","note":"This is what you do when you give food to an animal.","x":0,"y":0}]},{"slug":"playground","target":4,"hint":"Someone has left paw prints in the sand.","lines":[["Kot jest w piaskownicy.","The cat is in the sandpit."],["Gram w piłkę.","I’m playing ball."],["Biegam z kolegą.","I run with a friend."]],"why":"In gram w piłkę, the words gram w introduce a game or sport. Piłka becomes piłkę.","words":[{"pl":"plac zabaw","en":"playground","note":"These two words together name an outdoor place where children play.","x":0,"y":0},{"pl":"zjeżdżalnia","en":"slide","note":"You climb up and slide down. It is a long word for a very quick ride.","x":40.5,"y":47.5},{"pl":"huśtawka","en":"swing","note":"A seat that travels back and forth on chains or ropes.","x":63.2,"y":41},{"pl":"drabinki","en":"climbing frame","note":"A set of bars you climb on. The Polish word is plural.","x":87.2,"y":45},{"pl":"piaskownica","en":"sandpit","note":"A box or area filled with sand for playing.","x":72.2,"y":86.2},{"pl":"wiaderko","en":"little bucket","note":"The small kind of bucket you fill to build a sandcastle.","x":70.8,"y":71.2},{"pl":"piłka","en":"ball","note":"A round object for throwing, catching or kicking.","x":43,"y":81.8},{"pl":"słońce","en":"sun","note":"The bright star that gives us daylight. The letter ń is a soft n.","x":60.8,"y":7},{"pl":"grać","en":"to play a game","note":"Use this for a sport, a game or playing an instrument.","x":0,"y":0},{"pl":"biegać","en":"to run","note":"Use this for running around or going running as an activity.","x":0,"y":0}]},{"slug":"bakery","target":5,"hint":"The baker heard a sneeze behind the counter.","lines":[["Kot jest za ladą.","The cat is behind the counter."],["Piekę chleb.","I’m baking bread."],["Kupuję bułki.","I’m buying bread rolls."]],"why":"Bułka is one bread roll. Bułki can mean several. Polish has no separate words for a or the.","words":[{"pl":"piekarnia","en":"bakery","note":"A shop where people bake and sell fresh bread and rolls.","x":0,"y":0},{"pl":"chleb","en":"bread","note":"Use this for bread in general or a loaf. The final b sounds like p.","x":29.5,"y":9},{"pl":"bułka","en":"bread roll","note":"A small round bread for one person, often used to make a sandwich.","x":23.5,"y":49},{"pl":"pączek","en":"doughnut","note":"A round Polish doughnut, often filled with jam. The ą sounds like on here.","x":23.5,"y":62},{"pl":"kwiaty","en":"flowers","note":"This form means more than one flower. Look for the bright bunch by the window.","x":8,"y":28},{"pl":"lada","en":"counter","note":"The long surface between the baker and the customer.","x":62,"y":69},{"pl":"półka","en":"shelf","note":"One flat board that holds things. The ó sounds like oo in food.","x":29,"y":32.5},{"pl":"kasa","en":"cash register","note":"Przy kasie means at the checkout.","x":89,"y":58},{"pl":"piec","en":"to bake","note":"Use this for cooking bread or cake in an oven. Here it is an action.","x":0,"y":0},{"pl":"kupować","en":"to buy","note":"You give money and take an item home. This form is useful for regular shopping.","x":0,"y":0}]},{"slug":"market","target":6,"hint":"There’s a purr coming from the woven handles.","lines":[["Kot jest w koszyku.","The cat is in the basket."],["Ważę jabłka.","I’m weighing apples."],["Wybieram ogórki.","I’m choosing cucumbers."]],"why":"Koszyk means basket. W koszyku means in the basket. Many nouns ending in k take u here.","words":[{"pl":"targ","en":"market","note":"An open market with individual stalls where you can buy fresh produce.","x":0,"y":0},{"pl":"jabłko","en":"apple","note":"One apple. In everyday speech the middle of this word often sounds like pko.","x":50.2,"y":67.2},{"pl":"pomidor","en":"tomato","note":"The red fruit you might put in a salad or on a sandwich.","x":15.2,"y":67.2},{"pl":"ogórek","en":"cucumber","note":"This means cucumber. It can also refer to a pickle when the context is clear.","x":67.4,"y":68},{"pl":"ziemniak","en":"potato","note":"One potato. In some parts of Poland you will also hear regional names for it.","x":32.8,"y":67.5},{"pl":"marchewka","en":"carrot","note":"A familiar everyday word for one carrot. Look for the orange roots.","x":84.5,"y":66},{"pl":"koszyk","en":"basket","note":"A small basket, including the one you carry in a shop.","x":50.5,"y":46},{"pl":"waga","en":"scales","note":"The tool that tells you how heavy something is. It also means weight.","x":19,"y":41},{"pl":"ważyć","en":"to weigh","note":"Use this when you put vegetables on the scales to see how heavy they are.","x":0,"y":0},{"pl":"wybierać","en":"to choose","note":"When you pick one apple from a whole box, this is the action.","x":0,"y":0}]},{"slug":"coffee","target":7,"hint":"That leafy plant just meowed.","lines":[["Kot jest za rośliną.","The cat is behind the plant."],["Piję kawę.","I’m drinking coffee."],["Zamawiam ciasto.","I’m ordering cake."]],"why":"Kawa becomes kawę in piję kawę because it is the thing being drunk. Ciasto keeps its usual form.","words":[{"pl":"kawiarnia","en":"café","note":"A place to sit and have coffee, tea or cake. The first part sounds like coffee in Polish.","x":0,"y":0},{"pl":"kawa","en":"coffee","note":"The drink. Listen in your head for a v sound where you see w.","x":20.5,"y":72.2},{"pl":"mleko","en":"milk","note":"The white drink that goes into coffee or cereal.","x":30,"y":66.8},{"pl":"rogalik","en":"croissant","note":"A small crescent shaped pastry. It can be plain or have a sweet filling.","x":28.5,"y":75.5},{"pl":"ciasto","en":"cake","note":"Here it means cake. In the kitchen it can also mean dough or batter.","x":48.5,"y":44.8},{"pl":"filiżanka","en":"cup","note":"A small cup for coffee or tea, often served on a saucer.","x":91.5,"y":33},{"pl":"ekspres","en":"coffee machine","note":"At a café this is the machine that brews coffee. The same word can mean an express train.","x":72,"y":45.5},{"pl":"roślina","en":"plant","note":"A living plant, like the one growing in a pot here.","x":28.5,"y":41},{"pl":"pić","en":"to drink","note":"An action. You can do this with water, coffee or milk.","x":0,"y":0},{"pl":"zamawiać","en":"to order","note":"Use this for asking a waiter to bring food or a drink.","x":0,"y":0}]},{"slug":"library","target":6,"hint":"Find the softest seat in the room.","lines":[["Kot jest na fotelu.","The cat is on the armchair."],["Czytam książkę.","I’m reading a book."],["Szukam kota.","I’m looking for the cat."]],"why":"Szukać means to look for. The thing you seek takes the genitive form, so kot becomes kota.","words":[{"pl":"biblioteka","en":"library","note":"A place to borrow books and bring them back later.","x":0,"y":0},{"pl":"książka","en":"book","note":"One book. The two letters ks at the start are followed by a soft sound.","x":49.5,"y":65.5},{"pl":"globus","en":"globe","note":"A round model of the Earth. Turn it to see different countries.","x":49.8,"y":31.8},{"pl":"regał","en":"bookcase","note":"A whole unit with shelves for books and other things.","x":33.5,"y":26},{"pl":"drabina","en":"ladder","note":"You climb this to reach a high shelf. It has steps called rungs.","x":69.8,"y":37.2},{"pl":"pieczątka","en":"stamp","note":"The tool you press onto paper to leave an ink mark.","x":90,"y":40},{"pl":"fotel","en":"armchair","note":"A comfortable seat for one person, usually with arms.","x":12,"y":72.8},{"pl":"lampka","en":"small lamp","note":"A little light for a desk or bedside table. The ending can suggest small size.","x":59,"y":52},{"pl":"czytać","en":"to read","note":"Use this for reading a book, a sign or even a message on a phone.","x":0,"y":0},{"pl":"szukać","en":"to look for","note":"You are still trying to find something, such as a missing book.","x":0,"y":0}]},{"slug":"work-desk","target":2,"hint":"A fluffy tail is blocking the screen.","lines":[["Kot jest za monitorem.","The cat is behind the monitor."],["Piszę wiadomość.","I’m writing a message."],["Dzwonię do mamy.","I’m calling Mum."]],"why":"Dzwonić do means to call someone. Mama becomes mamy after do. You can learn do mamy as one chunk.","words":[{"pl":"biuro","en":"office","note":"A place where people work. The similar word for the desk is a little longer.","x":0,"y":0},{"pl":"biurko","en":"desk","note":"A table for working or studying, often with drawers.","x":57.5,"y":77},{"pl":"monitor","en":"monitor","note":"The screen on the desk that shows what the computer is doing.","x":51.8,"y":41.5},{"pl":"klawiatura","en":"keyboard","note":"The set of keys you press to type letters and numbers.","x":47.8,"y":59.6},{"pl":"myszka","en":"mouse","note":"A computer mouse here. The same word also means a little animal.","x":60.1,"y":59.8},{"pl":"telefon","en":"phone","note":"Use this for a mobile phone or a landline.","x":33,"y":52.5},{"pl":"kalendarz","en":"calendar","note":"A chart of days and months to help you plan a meeting.","x":73.6,"y":20.8},{"pl":"drukarka","en":"printer","note":"A machine that puts words and pictures onto paper.","x":91.1,"y":30.5},{"pl":"pisać","en":"to write","note":"Use this for writing with a pen or typing a message.","x":0,"y":0},{"pl":"dzwonić","en":"to call","note":"Use this for making a phone call. It can also mean to ring.","x":0,"y":0}]},{"slug":"restaurant","target":3,"hint":"The curtains are moving, but the window is shut.","lines":[["Kot jest za zasłoną.","The cat is behind the curtain."],["Jem pierogi.","I’m eating dumplings."],["Płacę kartą.","I’m paying by card."]],"why":"Kartą means by card. The ending ą shows what you use to pay. Gotówką means in cash.","words":[{"pl":"restauracja","en":"restaurant","note":"A place to sit down and order a meal.","x":0,"y":0},{"pl":"krzesło","en":"chair","note":"A seat for one person at a table. It usually has a back.","x":46,"y":75},{"pl":"talerz","en":"plate","note":"A flat dish for serving food. Polish rz at the end sounds like sh.","x":70,"y":12},{"pl":"zasłona","en":"curtain","note":"A fabric panel you draw across a window for shade or privacy.","x":22,"y":40},{"pl":"pierogi","en":"dumplings","note":"Polish filled dumplings. The word already means more than one.","x":37,"y":49},{"pl":"woda","en":"water","note":"The everyday name for water, including the water you drink.","x":53,"y":44},{"pl":"rachunek","en":"bill","note":"At a restaurant this is the list of what you ordered and how much to pay.","x":60,"y":57},{"pl":"stół","en":"table","note":"A full sized table for meals. Stolik is a smaller table.","x":41,"y":63},{"pl":"jeść","en":"to eat","note":"The action of having food, whether a snack or a whole dinner.","x":0,"y":0},{"pl":"płacić","en":"to pay","note":"Use this when handing over money or using a card to cover a bill.","x":0,"y":0}]},{"slug":"cinema","target":7,"hint":"Check the seat with the best view.","lines":[["Kot jest na miejscu.","The cat is in its seat."],["Oglądam film.","I’m watching a film."],["Śmieję się.","I’m laughing."]],"why":"Keep się with śmiać. Together they mean to laugh. You will also see się in many other everyday verbs.","words":[{"pl":"kino","en":"cinema","note":"The place you go to watch a film on a big screen.","x":0,"y":0},{"pl":"ekran","en":"screen","note":"The flat surface where the film appears.","x":24.8,"y":33.8},{"pl":"kurtyna","en":"stage curtain","note":"The large curtain across a stage or cinema screen.","x":46,"y":35.8},{"pl":"projektor","en":"projector","note":"The machine that shines the film onto the screen.","x":72.5,"y":26.8},{"pl":"popcorn","en":"popcorn","note":"A cinema snack with the same spelling as in English.","x":37.5,"y":74},{"pl":"napój","en":"drink","note":"A noun for a beverage. This means the drink itself.","x":64.1,"y":67.5},{"pl":"schody","en":"stairs","note":"Steps between different heights. This word is plural.","x":88.2,"y":66.5},{"pl":"miejsce","en":"place or seat","note":"In a cinema this usually means your place to sit, often with a number.","x":21.8,"y":74.5},{"pl":"oglądać","en":"to watch","note":"Use this for watching a film or looking at a series of pictures.","x":0,"y":0},{"pl":"śmiać się","en":"to laugh","note":"Keep the little word się with the verb. Together they describe laughing.","x":0,"y":0}]},{"slug":"tram","target":2,"hint":"Find a seat by the window.","lines":[["Kot jest na siedzeniu.","The cat is on the seat."],["Jadę tramwajem.","I’m going by tram."],["Wysiadam tutaj.","I’m getting off here."]],"why":"Jadę means I am travelling by vehicle. Idę means I am going on foot. Tramwajem tells you how.","words":[{"pl":"tramwaj","en":"tram","note":"An electric vehicle that runs on rails along city streets.","x":0,"y":0},{"pl":"biletomat","en":"ticket machine","note":"A machine that sells tickets. The first five letters mean ticket.","x":82,"y":42},{"pl":"siedzenie","en":"seat","note":"The part of a vehicle where one passenger can sit.","x":55,"y":72},{"pl":"poręcz","en":"handrail","note":"A solid rail for keeping your balance while standing.","x":34,"y":50},{"pl":"uchwyt","en":"handle","note":"Here it is the hanging grip you can hold when the tram moves.","x":58,"y":8},{"pl":"drzewo","en":"tree","note":"One tree. Look through the window for green branches.","x":44,"y":28},{"pl":"budynek","en":"building","note":"A general word for a structure like a block of flats or an office.","x":70,"y":22},{"pl":"podłoga","en":"floor","note":"The surface you stand on. Na podłodze means on the floor.","x":24,"y":77},{"pl":"jechać","en":"to go by vehicle","note":"Use this for a particular trip by tram, bike, car or train.","x":0,"y":0},{"pl":"wysiadać","en":"to get off","note":"Use this for leaving a tram or getting out of a car at your stop.","x":0,"y":0}]},{"slug":"train","target":2,"hint":"I heard a purr beneath the bench.","lines":[["Kot jest pod ławką.","The cat is under the bench."],["Czekam na pociąg.","I’m waiting for the train."],["Podróżuję z kotem.","I’m travelling with the cat."]],"why":"Use czekam na when you wait for something. Polish uses na here where English uses for.","words":[{"pl":"peron","en":"platform","note":"The part of the station where you wait beside the train.","x":0,"y":0},{"pl":"pociąg","en":"train","note":"A vehicle with carriages that travels between stations on rails.","x":67,"y":45},{"pl":"ławka","en":"bench","note":"A long seat shared by several people, often outdoors.","x":68,"y":75},{"pl":"zegar","en":"clock","note":"A clock on a wall or tower. This one tells you when to board.","x":80,"y":20},{"pl":"tory","en":"tracks","note":"The rails the train follows. This is a plural word.","x":8,"y":62},{"pl":"tablica","en":"board","note":"Here it is an information board. In a classroom it can be a blackboard.","x":62,"y":32},{"pl":"drzwi","en":"door","note":"Polish treats this as plural even when you mean one door.","x":83,"y":50},{"pl":"lampa","en":"lamp","note":"A light fitting, such as the tall one on the platform.","x":42,"y":13},{"pl":"czekać","en":"to wait","note":"Use this for the time you spend before a train or friend arrives.","x":0,"y":0},{"pl":"podróżować","en":"to travel","note":"A general word for making journeys, near or far.","x":0,"y":0}]},{"slug":"beach","target":4,"hint":"Who is enjoying the shade on the sand?","lines":[["Kot jest pod parasolem.","The cat is under the umbrella."],["Pływam w morzu.","I swim in the sea."],["Zbieram muszle.","I’m collecting seashells."]],"why":"Morze means sea. In the phrase w morzu, the last e changes to u. One shell is muszla.","words":[{"pl":"plaża","en":"beach","note":"The sandy or rocky shore beside the sea or a lake.","x":0,"y":0},{"pl":"morze","en":"sea","note":"A large area of salt water. The letters rz make one sound, like the s in pleasure.","x":61,"y":49.2},{"pl":"muszla","en":"seashell","note":"A hard shell left behind by a sea creature.","x":74.1,"y":86},{"pl":"piasek","en":"sand","note":"All those tiny grains under your feet. Use this word for the material.","x":53.9,"y":93.8},{"pl":"parasol","en":"umbrella","note":"It can shelter you from rain or, here, from the sun.","x":33.5,"y":41.8},{"pl":"żaglówka","en":"sailboat","note":"A boat moved by the wind blowing into a sail.","x":87.1,"y":27.5},{"pl":"molo","en":"pier","note":"A walkway that stretches out over the water.","x":58.3,"y":36.3},{"pl":"parawan","en":"windbreak","note":"A fabric screen that shelters a spot on a windy Polish beach.","x":15.2,"y":66.5},{"pl":"pływać","en":"to swim","note":"Use this for swimming as an activity. It can also describe sailing around.","x":0,"y":0},{"pl":"zbierać","en":"to collect","note":"You do this when you pick up several shells or gather leaves.","x":0,"y":0}]},{"slug":"mountain-hut","target":2,"hint":"My hiking bag feels unusually heavy.","lines":[["Kot jest w plecaku.","The cat is in the backpack."],["Idę w góry.","I’m going to the mountains."],["Odpoczywam w górach.","I’m resting in the mountains."]],"why":"W góry describes movement towards the mountains. W górach tells you where you already are.","words":[{"pl":"schronisko","en":"mountain hut","note":"A place where hikers can rest or stay overnight. In other settings it can mean a shelter.","x":0,"y":0},{"pl":"góry","en":"mountains","note":"A group of mountains. This is the plural form.","x":63,"y":14.4},{"pl":"plecak","en":"backpack","note":"A bag carried on your back for a hike or a school day.","x":48,"y":79.2},{"pl":"buty","en":"shoes","note":"This plural word covers footwear including the hiking boots here.","x":27.1,"y":86.4},{"pl":"herbata","en":"tea","note":"A warm drink made by steeping leaves. In Poland it is often served with lemon.","x":65.3,"y":47},{"pl":"komin","en":"chimney","note":"The part of the roof that lets smoke escape.","x":23.4,"y":18.1},{"pl":"drogowskaz","en":"signpost","note":"A sign that points the way to a place, often showing several directions.","x":88.8,"y":41.5},{"pl":"kijki","en":"walking poles","note":"Here these are the two poles that help a hiker balance.","x":70.3,"y":82.6},{"pl":"iść","en":"to go on foot","note":"Use this when you are walking somewhere on a particular trip.","x":0,"y":0},{"pl":"odpoczywać","en":"to rest","note":"Take a break and get your energy back after a long walk.","x":0,"y":0}]},{"slug":"christmas-market","target":6,"hint":"A present with whiskers is hiding under the tree.","lines":[["Kot jest pod choinką.","The cat is under the Christmas tree."],["Daję ci prezent.","I’m giving you a present."],["Świętujemy razem.","We’re celebrating together."]],"why":"In daję ci prezent, ci means to you. The ending my in świętujemy means we are celebrating.","words":[{"pl":"jarmark","en":"festive market","note":"A fair with stalls selling seasonal food, crafts and gifts.","x":0,"y":0},{"pl":"gwiazda","en":"star","note":"A star in the sky or the shape on top of a Christmas tree.","x":34,"y":11.5},{"pl":"piernik","en":"gingerbread","note":"A sweet spiced cake or biscuit. Toruń is famous for it.","x":18.8,"y":41.2},{"pl":"bombka","en":"bauble","note":"A round ornament hung on a Christmas tree.","x":39.2,"y":41.5},{"pl":"wieniec","en":"wreath","note":"A ring of greenery or flowers used as a decoration.","x":55,"y":43.5},{"pl":"zabawka","en":"toy","note":"Something to play with, such as a little wooden train.","x":47.5,"y":65.5},{"pl":"choinka","en":"Christmas tree","note":"An evergreen tree decorated for Christmas.","x":89.2,"y":31},{"pl":"śnieg","en":"snow","note":"Frozen white flakes that fall in winter. The last g sounds like k.","x":95.9,"y":79.5},{"pl":"dawać","en":"to give","note":"Use this when offering or handing something to another person.","x":0,"y":0},{"pl":"świętować","en":"to celebrate","note":"You do this together on a holiday or another special occasion.","x":0,"y":0}]}];
@@ -952,7 +1058,7 @@ function journal(v='seen'){view=v;dialog('My words','<div class="filters"><butto
 function revisit(k){play(Math.floor(k/20),k%20);lesson()}
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll('ł','l');
 function filterWords(q){$('#results').innerHTML=words.map((w,i)=>((view==='all'||S.seen.includes(w.pl))&&norm(w.pl+' '+w.en).includes(norm(q)))?'<details ontoggle="if(this.open){learn(words['+i+']);save();bar()}"><summary>'+w.pl+' · '+w.en+'</summary><p>'+w.note+'</p></details>':'').join('')||'<p>'+(q?'Try another spelling. You can leave out Polish accent marks.':'Tap objects or open Words & sentences while playing. Your discoveries will appear here.')+'</p>'}
-function help(){dialog('How to play','<p>Choose a friend to play, or start a <b>Map hunt</b>. Tap a pin, clock, meaning or animated action that matches the Polish clue. Listen and Slow play two Polish recordings. Auto reads each new clue. Use Hint for the translation. Solve eight clues to unlock the next picture, or pick a word hunt or <b>Action Hunt</b> under Stages. In Action Hunt, watch the fox and listen for the verb. After you solve a clue, tap any scene to hear its sentence. Choose <b>Description Hunt</b> to match pictures, practise endings and dress the fox. Every completed stage opens a dictionary. Tap the book beside a completed stage to review it later. Open Words to review all 500. In <b>Town hunt</b>, each of the 12 landmarks earns a card.</p>'+['Look for Mela’s ears. Tap the glowing dots to learn about objects. Use the clue button whenever you like.','Tap the highlighted foods to make the recipe. Explore any other ingredient for its meaning. Then serve your guest.','Fill the basket from the shelf. Two pictures of the same item mean two taps. Choose card or cash at checkout.'].map((t,i)=>'<h3>'+games[i]+'</h3><p>'+t+'</p>').join('')+'<p>Open <b>Words & sentences</b> for all the Polish in an activity. Each first completion earns one star and a phrase card. Open <b>My cards</b> to practise. Choose <b>Try again later</b> to put a card at the end of the practice queue. You can revisit activities in any order. Your stars stay with you when you replay.</p><button class="primary" onclick="modal.close()">Got it</button>')}
+function help(){dialog('How to play','<p>Choose a friend to play, or start a <b>Map hunt</b>. Tap a pin, clock, meaning or animated action that matches the Polish clue. Listen and Slow play two Polish recordings. Auto reads each new clue. Use Hint for the translation. Solve eight clues to unlock the next picture, or pick a word hunt or <b>Action Hunt</b> under Stages. In Action Hunt, watch the fox and listen for the verb. After you solve a clue, tap any scene to hear its sentence. Choose <b>Description Hunt</b> to match pictures, practise endings and dress the fox. In <b>Time Hunt</b>, drag the hands or use the hour and minute buttons, then tap Check. Choose AM or PM for 24-hour times. Every completed stage opens a dictionary. Tap the book beside a completed stage to review it later. Open Words to review all 500. In <b>Town hunt</b>, each of the 12 landmarks earns a card.</p>'+['Look for Mela’s ears. Tap the glowing dots to learn about objects. Use the clue button whenever you like.','Tap the highlighted foods to make the recipe. Explore any other ingredient for its meaning. Then serve your guest.','Fill the basket from the shelf. Two pictures of the same item mean two taps. Choose card or cash at checkout.'].map((t,i)=>'<h3>'+games[i]+'</h3><p>'+t+'</p>').join('')+'<p>Open <b>Words & sentences</b> for all the Polish in an activity. Each first completion earns one star and a phrase card. Open <b>My cards</b> to practise. Choose <b>Try again later</b> to put a card at the end of the practice queue. You can revisit activities in any order. Your stars stay with you when you replay.</p><button class="primary" onclick="modal.close()">Got it</button>')}
 
 
 </script><script type="text/plain" id="font-licenses">﻿Copyright 2019 The Baloo 2 Project Authors (https://github.com/EkType/Baloo2)
@@ -1591,6 +1697,93 @@ function makeDescriptionStages() {
   ];
 }
 
+// The first four rounds teach the hour forms in pairs. "Wpół do" and
+// "za kwadrans" name the hour ahead, including across twelve.
+const hourNames = ['dwunasta','pierwsza','druga','trzecia','czwarta','piąta','szósta','siódma','ósma','dziewiąta','dziesiąta','jedenasta'];
+const hourAt = ['dwunastej','pierwszej','drugiej','trzeciej','czwartej','piątej','szóstej','siódmej','ósmej','dziewiątej','dziesiątej','jedenastej'];
+
+function simpleHours(minute, hours) {
+  return hours.map(hour=>{
+    const current=hour%12, next=(current+1)%12, to=next||12;
+    const names=['twelve','one','two','three','four','five','six','seven','eight','nine','ten','eleven'];
+    const base=hourNames[current], after=hourAt[current], ahead=hourAt[next];
+    const [phrase,english,why] = {
+      0:[base,`${names[current]} o’clock`,`Jest ${base} states the time. To say “at ${hour}”, use o ${after}.`],
+      15:[`kwadrans po ${after}`,`quarter past ${names[current]}`,`Kwadrans is 15 minutes. Po means past, so ${base} becomes po ${after}.`],
+      30:[`wpół do ${ahead}`,`half past ${names[current]}`,`Wpół do ${ahead} means halfway to ${to}. Go back 30 minutes from ${to} o’clock.`],
+      45:[`za kwadrans ${hourNames[next]}`,`quarter to ${names[next]}`,`Za kwadrans means in 15 minutes. It will be ${hourNames[next]} (${to} o’clock) then.`]
+    }[minute];
+    return [hour*100+minute,`Jest ${phrase}.`,`It’s ${english}.`,why];
+  });
+}
+function makeTimeStages(){
+  const lessons=[
+    ['Pełne godziny','Full hours',12,simpleHours(0,[7,3,1,9,5,12])],
+    ['Wpół do','Half past',12,simpleHours(30,[7,2,10,6,11,12])],
+    ['Kwadrans po','Quarter past',12,simpleHours(15,[7,1,4,8,12,10])],
+    ['Za kwadrans','Quarter to',12,simpleHours(45,[7,2,6,10,11,12])],
+    ['Minuty','Minutes',12,[
+      [905,'Jest pięć po dziewiątej.','It’s five past nine.','Pięć po means five minutes after the hour. Dziewiątej gives the starting hour.'],
+      [410,'Jest dziesięć po czwartej.','It’s ten past four.','Dziesięć is ten. Po czwartej means after four.'],
+      [820,'Jest dwadzieścia po ósmej.','It’s twenty past eight.','Dwadzieścia means twenty. Count forward from eight.'],
+      [655,'Jest za pięć siódma.','It’s five to seven.','Za pięć means in five minutes. Subtract five minutes from seven.'],
+      [1050,'Jest za dziesięć jedenasta.','It’s ten to eleven.','Za dziesięć gives the time left until eleven. The minute hand points to 10.'],
+      [1240,'Jest za dwadzieścia pierwsza.','It’s twenty to one.','Za dwadzieścia means in twenty minutes. Here pierwsza is the next hour.']
+    ]],
+    ['Pory dnia','Morning and evening',24,[
+      [700,'Jest siódma rano.','It’s seven in the morning.','Rano means in the morning. Use the first half of the day.'],
+      [1900,'Jest siódma wieczorem.','It’s seven in the evening.','Wieczorem means in the evening. Add 12 to seven for the 24-hour clock.'],
+      [1430,'Jest wpół do trzeciej po południu.','It’s half past two in the afternoon.','Wpół do trzeciej is halfway to three. Po południu puts it after noon.'],
+      [100,'Jest pierwsza w nocy.','It’s one at night.','W nocy means at night. One at night is already after midnight.'],
+      [1200,'Jest południe.','It’s noon.','Południe is midday, the beginning of the second half of the day.'],
+      [0,'Jest północ.','It’s midnight.','Północ is midnight. A new day starts at 00:00.']
+    ]],
+    ['Czas urzędowy','The 24-hour clock',24,[
+      [1300,'Jest trzynasta.','It’s 13:00.','Trzynasta is the thirteenth hour, one in the afternoon.'],
+      [1530,'Jest piętnasta trzydzieści.','It’s 15:30.','Say the hour first, then the minutes. Piętnasta is 3 pm and trzydzieści is thirty.'],
+      [1615,'Jest szesnasta piętnaście.','It’s 16:15.','Szesnasta is four in the afternoon. Piętnaście means fifteen minutes.'],
+      [1845,'Jest osiemnasta czterdzieści pięć.','It’s 18:45.','Czterdzieści pięć is forty-five. Another way to say this is za kwadrans siódma wieczorem.'],
+      [2120,'Jest dwudziesta pierwsza dwadzieścia.','It’s 21:20.','Dwudziesta pierwsza gives the hour, 21. The last word, dwadzieścia, gives the minutes.'],
+      [2350,'Jest dwudziesta trzecia pięćdziesiąt.','It’s 23:50.','Dwudziesta trzecia means 11 pm. Pięćdziesiąt is fifty, ten minutes before midnight.']
+    ]],
+    ['Mój poranek','Morning routine',12,[
+      [700,'Wstaję o siódmej.','I get up at seven.','Jest siódma tells the time. After o (at), siódma changes to siódmej. Wstaję comes from wstawać.','wake'],
+      [715,'Myję włosy kwadrans po siódmej.','I wash my hair at quarter past seven.','Myję comes from myć, to wash. Kwadrans po siódmej adds fifteen minutes to seven.','hair wash'],
+      [730,'Czeszę włosy o wpół do ósmej.','I comb my hair at half past seven.','Czeszę comes from czesać. O wpół do ósmej means at the halfway point to eight.','hair comb'],
+      [800,'Jem śniadanie o ósmej.','I eat breakfast at eight.','Jem is the “I” form of jeść. O ósmej tells you when breakfast happens.','bread eat'],
+      [810,'Piję kawę dziesięć po ósmej.','I drink coffee at ten past eight.','Piję means I drink. Kawa becomes kawę as the object of the verb.','coffee drink'],
+      [830,'Jadę tramwajem o wpół do dziewiątej.','I take the tram at half past eight.','Jadę means I travel by vehicle. Tramwajem means by tram. Dziewiątej names the hour ahead.','tram ride']
+    ]],
+    ['Na dworcu','Catch the train',12,[
+      [815,'Jadę na dworzec kwadrans po ósmej.','I go to the station at quarter past eight.','Na dworzec gives the destination. Po ósmej counts forward from eight.','tram ride'],
+      [830,'Kupuję bilet o wpół do dziewiątej.','I buy a ticket at half past eight.','Kupuję bilet means I buy a ticket. Wpół do dziewiątej is thirty minutes before nine.','ticket'],
+      [845,'Za kwadrans dziewiąta.','It’s quarter to nine.','You can leave out jest. There are fifteen minutes until dziewiąta, nine o’clock.','ticket'],
+      [855,'Jest za pięć dziewiąta. Wsiadam do pociągu.','I board the train at five to nine.','Wsiadam means I get on. After do, pociąg changes to pociągu. Five minutes remain until nine.','train board'],
+      [900,'Pociąg odjeżdża o dziewiątej.','The train leaves at nine.','Odjeżdża means departs. At nine is o dziewiątej, while nine o’clock is dziewiąta.','train ride'],
+      [1030,'Wysiadam o wpół do jedenastej.','I get off at half past ten.','Wysiadam is the opposite of wsiadam. Wpół do jedenastej is halfway to eleven.','train exit']
+    ]],
+    ['Dzień z liskiem','A day with the fox',24,[
+      [630,'Budzę się o wpół do siódmej rano.','I wake up at half past six in the morning.','Budzę się means I wake up. Rano tells you this is the morning, halfway to seven.','wake'],
+      [745,'Jest za kwadrans ósma rano. Jem śniadanie.','I eat breakfast at quarter to eight in the morning.','Za kwadrans ósma counts back fifteen minutes from eight. Śniadanie means breakfast.','bread eat'],
+      [910,'Jadę pociągiem o dziewiątej dziesięć.','I take the train at 09:10.','O dziewiątej gives the hour. Dziesięć adds ten minutes. Pociągiem means by train.','train ride'],
+      [1315,'Jem obiad o trzynastej piętnaście.','I eat lunch at 13:15.','O trzynastej is at one in the afternoon. Add piętnaście for a quarter past.','soup eat'],
+      [1730,'Spaceruję o wpół do szóstej po południu.','I take a walk at half past five in the afternoon.','Spaceruję comes from spacerować, to take a walk. Halfway to six in the afternoon is 17:30.','woods walk'],
+      [2200,'Idę spać o dwudziestej drugiej.','I go to bed at 22:00.','Idę spać means I go to bed. After o, both parts change from dwudziesta druga to dwudziestej drugiej.','sofa sleep']
+    ]]
+  ];
+  return lessons.map(([pl,title,cycle,rows],i)=>({
+    art:'town', pack:'time-'+(1+Math.floor(i/2)), time:true, picture:false, pl,title,cycle,
+    clues:rows.map(([hhmm,pl,en,why,scene])=>({
+      mode:'setTime',kind:'Time Hunt',word:false,pl,en,why,scene,spoken:[pl],
+      answer:(Math.floor(hhmm/100)%cycle)*60+hhmm%100
+    }))
+  }));
+}
+function timeLabel(value, cycle) {
+  const hour=Math.floor(value/60);
+  return (cycle===12?hour||12:String(hour).padStart(2,'0'))+':'+String(value%60).padStart(2,'0');
+}
+
 // The first 12 indices and the order of the eight clues are part of the v1 save.
 const pictureCount = dayTrip.length;
 function pinClues(targets) {
@@ -1641,6 +1834,10 @@ const descriptionStart = stages.length;
 const descriptionStages = makeDescriptionStages();
 stages.push(...descriptionStages);
 const dressingRoom = stages.length - 1;
+const timeStart=stages.length;
+const timeStages=makeTimeStages();
+stages.push(...timeStages);
+const foxDay = stages.length-1;
 const clueSpeech = c => c.spoken || [c.pl];
 const clueCount = stages.reduce((sum, s) => sum + s.clues.length, 0);
 
@@ -1659,7 +1856,7 @@ function loadTrip(previous) {
   // A finished 12-picture save used to point at the beach on the last clock.
   if (previous?.counts?.length === 12 && at === 11 && limit === 12) at = 12;
   const size=previous?.counts?.length;
-  if ([actionStart,descriptionStart].includes(size) && at===size-1 &&
+  if ([actionStart,descriptionStart,timeStart].includes(size) && at===size-1 &&
       counts.slice(0,size).every((n,i)=>n===stages[i].clues.length)) at=size;
   return {at, counts};
 }
@@ -1682,9 +1879,10 @@ stages.forEach(({clues}, i) => {
 function followingStage(i) {
   if (stages[i].picture && i + 1 < pictureCount) return i + 1;
   // Finish all unplayed topics in this hunt, even after jumping to the last one.
-  if(stages[i].action||stages[i].description){
-    const from=stages[i].action?actionStart:descriptionStart;
-    const count=(stages[i].action?descriptionStart:stages.length)-from;
+  if(i>=actionStart){
+    const [from,end]=stages[i].action ? [actionStart,descriptionStart] :
+      stages[i].description ? [descriptionStart,timeStart] : [timeStart,stages.length];
+    const count=end-from;
     for(let d=1;d<=count;d++){
       const n=from+(i-from+d)%count;
       if(!completed(n))return n;
@@ -2482,6 +2680,202 @@ function motionButton(i, position, mark, state) {
       <span class="sceneLetter">${state || letter}</span></span>${caption}</button>`;
 }
 
+const timeIcon='<svg class="i" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 6v6l4 2"/></svg>';
+function startTimes(){
+  const next=stages[trip.at]?.time&&!completed(trip.at)?trip.at:stages.findIndex((s,i)=>s.time&&!completed(i));
+  startStages(next<0?timeStart:next);
+}
+let clockValue;
+function resetDial(){
+  // Continue a routine from the time of its last event, also after a reload.
+  const prior=stages[stage].clues[stepNo-1];
+  clockValue=prior?.answer ?? (stage===timeStart?600:610);
+  if(clockValue===clue.answer) clockValue=(clockValue+60)%(stages[stage].cycle*60);
+}
+function timeFeedback(){
+  const goal=timeLabel(clue.answer,stages[stage].cycle);
+  if(solved) return `<b>Brawo! ${goal}</b> · ${clue.en}`;
+  if(translated) return (selected<0?'':'<b>Try again.</b> ')+`${clue.en} <b>${goal}</b>`;
+  if(selected!==-1){
+    const sameHour=Math.floor(selected/60)===Math.floor(clue.answer/60);
+    const sameMinutes=selected%60===clue.answer%60;
+    const hint=selected%720===clue.answer%720?'Check AM and PM.':
+      sameHour?'The hour is right. Move the long hand.':
+      sameMinutes?'The minutes are right. Check the hour.':'Check both hands.';
+    return '<b>Try again.</b> '+hint;
+  }
+  return 'Drag the hands or use + and −.';
+}
+function timeFace(){
+  const {many,dot,line,at}=pictureKit;
+  const ticks=many(60,i=>at(0,0,i%5 ? line('M0 -99v3','#a9906d',1.45) :
+      line('M0 -99v7','#225745',3),1,i*6));
+  const digits=many(12,i=>{
+    const a=i*Math.PI/6;
+    return `<text x="${81*Math.sin(a)}" y="${7-81*Math.cos(a)}">${i||12}</text>`;
+  });
+  const hand=(id,length,angle,col,width)=>`<g id="${id}Hand" transform="rotate(${angle})">
+    ${line('M0 10V-'+length,'#fff8df',width+2)+line('M0 10V-'+length,col,width)}
+    ${dot(0,-length,10,col,'#fff8df',1.4)+dot(0,-length,4,'#ffecab')}</g>`;
+  return `<svg id="timeDial" viewBox="-120 -120 240 240" aria-hidden="true" stroke-linecap="round" text-anchor="middle">
+    ${dot(0,2,117,'#174439')+dot(0,-1,116,'#348c76','#133f35',2.5)+dot(0,0,110,'#ffcc6c','#1d5749',2.5)}
+    ${dot(0,0,103,'#fffbeb','#ba7c37',2)+ticks+digits+dot(0,0,59,'#fff4d6')}
+    ${hand('hour',40,clockValue%720/2,'#125849',11)+hand('minute',61,clockValue%60*6,'#cf4d21',6)}
+    ${dot(0,0,10,'#ffc952','#734029',2.4)+dot(-2,-2,3,'#fffadd')}</svg>`;
+}
+// All challenges use five-minute marks. Keep the two units independent,
+// so setting :55 from :00 does not silently undo an hour the learner set.
+function setDial(value){
+  if(solved || clue.mode!=='setTime' || !Number.isInteger(value) ||
+     value<0 || value>=stages[stage].cycle*60 || value%5!==0 || value===clockValue) return;
+  clockValue=value;
+  if(selected!==-1){
+    selected=-1;
+    $('#tripNote').innerHTML=timeFeedback();
+  }
+  $('#hourHand').setAttribute('transform','rotate('+(value%720/2)+')');
+  $('#minuteHand').setAttribute('transform','rotate('+(value%60*6)+')');
+  if(clue.scene==='wake'){
+    $('.timeStory .alarmHour').setAttribute('transform','rotate('+(value%720/2)+')');
+    $('.timeStory .alarmMinute').setAttribute('transform','rotate('+(value%60*6)+')');
+  }
+  const label=timeLabel(value,stages[stage].cycle);
+  const [h,m]=label.split(':');
+  $('#timeHour').textContent=h;
+  $('#timeMinute').textContent=m;
+  $('#clockReading').textContent=label;
+  if(stages[stage].cycle===24){
+    $('.timeShow').setAttribute('data-sky',clockSky());
+    $('#timeAM').setAttribute('aria-pressed',String(value<720));
+    $('#timePM').setAttribute('aria-pressed',String(value>=720));
+  }
+}
+function nudgeTime(step){
+  const v=clockValue;
+  if(Math.abs(step)===60){
+    const period=stages[stage].cycle*60;
+    setDial((v+step+period)%period);
+  } else setDial(v-v%60+(v%60+step+60)%60);
+}
+function bindDial(){
+  const dial=$('#timeDial');
+  let drag=null;
+  dial.onpointerdown=e=>{
+    if(!e.isPrimary || e.button!==0) return;
+    const r=dial.getBoundingClientRect();
+    const x=(e.clientX-r.left)*240/r.width-120,y=(e.clientY-r.top)*240/r.height-120;
+    const radius=Math.hypot(x,y);
+    if(radius<13 || radius>119) return;
+    // The short hand's handle remains draggable even when the hands overlap.
+    const angle=(clockValue%720)*Math.PI/360;
+    const hour=radius<51 || (radius<58 && Math.hypot(x-40*Math.sin(angle),y+40*Math.cos(angle))<16);
+    drag={id:e.pointerId,x:e.clientX,y:e.clientY,hour};
+    dial.setPointerCapture(e.pointerId);
+    dial.classList.add('turning');
+    e.preventDefault();
+  };
+  dial.onpointermove=e=>{
+    if(!drag||drag.id!==e.pointerId) return;
+    if(!drag.moved && Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<3) return;
+    drag.moved=true;
+    const r=dial.getBoundingClientRect(), x=e.clientX-r.left-r.width/2, y=e.clientY-r.top-r.height/2;
+    if(Math.hypot(x,y)<r.width*.08) return;
+    const tick=(12+Math.round(Math.atan2(x,-y)*6/Math.PI))%12;
+    const v=clockValue;
+    setDial(drag.hour ? v-v%720+tick*60+v%60 : v-v%60+tick*5);
+  };
+  dial.onlostpointercapture=()=>{drag=null;dial.classList.remove('turning')};
+  $('#clockControls').onkeydown=e=>{
+    const delta={ArrowLeft:-60,ArrowRight:60,ArrowUp:5,ArrowDown:-5}[e.key];
+    if(delta && !e.altKey&&!e.ctrlKey&&!e.metaKey){
+      e.preventDefault();
+      nudgeTime(delta);
+    }
+  };
+}
+function clockControls(next){
+  const label=timeLabel(clockValue,stages[stage].cycle);
+  const unit=(name,n,digits)=>`<div class="timeUnit">
+    <span>${name==='Hour'?'Hour':'Minutes'}</span>
+    <button aria-label="Subtract ${n===60?'one hour':'five minutes'}" onclick="nudgeTime(-${n})">−</button>
+    <b id="time${name}">${digits}</b>
+    <button aria-label="Add ${n===60?'one hour':'five minutes'}" onclick="nudgeTime(${n})">+</button></div>`;
+  const period=stages[stage].cycle===24?`<div class="timeHalf">
+    <button id="timeAM" aria-pressed="${clockValue<720}" onclick="setDial(clockValue%720)">AM <small>00–11</small></button>
+    <button id="timePM" aria-pressed="${clockValue>=720}" onclick="setDial(clockValue%720+720)">PM <small>12–23</small></button></div>`:'';
+  const [h,m]=label.split(':');
+  return `<div id="clockControls" role="group" aria-label="Set time. Left and right change hours, up and down change minutes.">
+    ${solved ? `<div class="timeWon">${icon('ok')} ${label}</div>${next}` :
+    `<output class="sr" id="clockReading" aria-live="polite">${label}</output>
+    <div class="timeNumbers">${unit('Hour',60,h)}<i>:</i>${unit('Minute',5,m)}</div>${period}
+    <button id="checkTime" class="huntStart" onclick="answerTrip(clockValue)">${icon('ok')} Check</button>`}
+  </div>`;
+}
+
+function clockSky(){
+  if(stages[stage].cycle!==24) return 'day';
+  const h=clockValue/60;
+  return h<5 || h>=20?'night':h<8 || h>=17?'dusk':'day';
+}
+function clockLandscape(){
+  const {at,dot,line,shape,flower,many,drift,oval}=pictureKit;
+  const cloud=oval(0,0,35,8,'#fff9e0','none')+dot(0,-10,16,'#fff9e0')+dot(-17,-6,9,'#fff9e0')+dot(17,-6,10,'#fff9e0');
+  const tree=shape('M-3 5v-37h6V5','#916341')+shape('M0 -72 L-15 -44 H-9 L-20 -27 H-14 L-25 -9 H25 L14 -27 H20 L9 -44 H15Z','#489070')+
+    shape('M0 -72 L-15 -44 H-9 L-20 -27 H-14 L-25 -9 H0Z','#72ac74');
+  return `<svg class="motionArt timeSky" viewBox="0 0 440 250" preserveAspectRatio="none" aria-hidden="true" stroke-linecap="round">
+    <g class="daylight">${at(47,45,dot(0,0,22,'#ffde72','#fff3b6',3)+many(10,i=>at(0,0,line('M0 -28v-6','#fff5ba',3.7),1,i*36)))}
+    ${drift(9,0,7,at(106,45,cloud,.76)+at(374,68,cloud)+at(199,29,cloud,.6)+at(9,82,cloud))}</g>
+    <g class="moonlight">${shape('M53 19A24 24 0 1 0 72 56A26 26 0 0 1 53 19','#fff1ad')}
+      ${many(15,i=>at(13+(i*73)%420,13+(i*41)%98,shape('M0 -5L1 -1L4 0L1 1L0 5L-1 1L-4 0L-1 -1Z','#fff2bc'),.65+i%3*.25))}
+    </g><g class="hills">
+    ${shape('M0 148Q85 79 207 140T440 105V250H0Z','#8fc59f')}
+    ${shape('M0 167Q140 140 244 166T440 141V250H0Z','#65a28b')}
+    ${at(26,179,tree,1.33)+at(51,178,tree,.93)+at(182,178,tree,.75)+at(421,162,tree,1.18)}
+    ${shape('M0 184Q85 165 228 198T440 177V250H0Z','#bddc7d')}
+    ${shape('M0 209Q155 245 306 210T440 202V250H0Z','#8ec066')}
+    ${many(17,i=>at(6+(i*79)%440,214+(i*13)%37,line('M-3 0l-2 -4M1 0l2 -6','#5a9c5e',2)))}
+    ${[[22,229],[39,235],[184,233],[418,223],[431,236]].map(([x,y],i)=>at(x,y,flower(i%2?'#ffcd4c':'#fff9da',i%2 ? .2 : .31))).join('')}
+  </g></svg>`;
+}
+function clockFox(item,happy,value){
+  const {ink,gold,cream,teal,orange,at,shade,p,line,box,oval,dot,both,face,mitten,tail,tilt,drift,many}=pictureKit;
+  const ticket=box(-53,38,106,52,6,'#ffedab')+line('M16 40v48M-39 53h38M-39 63h25M-39 74h32','#ae5931',3)
+    +many(4,i=>line(`M${24+i*6} 50v27`,teal,i%2?2:4));
+  const alarm=both(at(27,39,p('M-16 0Q0 -29 16 0Z',gold)+line('M0 0v9'),1,34))+
+    dot(0,66,33,'#f46b48',ink)+dot(0,66,24,cream,ink)+at(0,66,
+      `<g class="alarmHour" transform="rotate(${value%720/2})">${line('M0 0V-10',teal,5)}</g>
+       <g class="alarmMinute" transform="rotate(${value%60*6})">${line('M0 0V-17','#cf4d21',4)}</g>`)+dot(0,66,3,ink);
+  const arms=item==='ticket'||item==='wake'?
+    (item==='ticket'?at(0,1,ticket,1,-7):tilt(-8,.45,alarm,0,66))+both(at(item==='wake'?34:49,70,mitten)):
+    at(-38,72,mitten)+tilt(happy?33:15,happy ? .8 : 2,
+      line('M36 64Q65 68 76 31',ink,22)+line('M36 64Q65 68 76 31',orange,16)+at(76,31,mitten),44,59);
+  const body=tilt(9,2.4,tail,-30,49)+both(oval(22,99,19,10,'#84422c'))+
+    p('M-44 91 Q-47 47 -22 18 H22 Q47 47 44 91 Q0 104 -44 91Z',teal)
+    +p('M-32 31Q0 45 30 31L23 43L35 59L13 52L7 45Q-12 49 -32 41Z',gold)
+    +tilt(happy?-11:5,2.6,face(happy?'happy':'speaking'),0,33)+arms;
+  return `<svg class="motionArt" viewBox="0 0 240 232" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">
+    ${shade(122,217,72)+at(129,109, happy?drift(0,-23,1.1,body):body)}
+  </svg>`;
+}
+function timeScene(c,id,happy){
+  const [item,move]=(c.scene||'').split(' ');
+  return move?illustrateAction(item,move,id):clockFox(item,happy,id==='story'?clockValue:c.answer);
+}
+function timeBoard(next){
+  const {sparkle}=pictureKit;
+  const framed=clue.scene?.includes(' ');
+  const shine=solved?`<svg class="motionArt timeShine" viewBox="0 0 240 232" aria-hidden="true">
+    ${sparkle(40,56,1.6)+sparkle(189,25,1.35)+sparkle(214,49)+sparkle(21,83)}</svg>`:'';
+  return `<div class="timeBoard${solved?' onTime':''}">
+    <div class="timeShow" data-sky="${clockSky()}">${clockLandscape()}
+      <div class="timeStory${framed?' framed':''}">${timeScene(clue,'story',solved)}${shine}</div>
+      ${timeFace()}
+    </div>${clockControls(next)}</div>`;
+}
+function dayAlbum(lesson){
+  return `<div class="dayAlbum">${lesson.clues.map((c,i)=>`<div>${timeScene(c,'album'+i,false)}${timeLabel(c.answer,lesson.cycle)}</div>`).join('')}</div>`;
+}
+
 // These labels apply to the meanings used by Map Hunt (e.g. złoty is currency).
 // Keep the lists explicit. Guessing gender from spelling would mislabel words
 // such as tata, wiadomość and noc.
@@ -2636,6 +3030,7 @@ const knownAdjectives=new Set(descriptionStages.flatMap(s=>s.clues.flatMap(c=>c.
 const polishTag=s=>`<b lang="pl">${s}</b>`;
 function dictionaryNote(c,s,j) {
   if(c.word) return wordNote(c.pl);
+  if(c.mode==='setTime') return `<b>${timeLabel(c.answer,s.cycle)}</b> · ${c.why}`;
   if(c.mode==='clock'){
     const tip=c.pl.includes('wpół do')?'Wpół do counts halfway to the next hour.':
       c.pl.includes('kwadrans po')?'Kwadrans po means a quarter past.':
@@ -2686,7 +3081,7 @@ function dictionaryRow(c,j,explanation,example) {
     ${explanation?' <p>'+explanation+'</p>':''}${extra}</div>`;
 }
 function stageTab(index) {
-  return stages[index].description?'descriptions':stages[index].action?'actions':!stages[index].picture;
+  return stages[index].time?'time':stages[index].description?'descriptions':stages[index].action?'actions':!stages[index].picture;
 }
 function stageDictionary(index,win=false) {
   const lesson=stages[index];
@@ -2696,7 +3091,7 @@ function stageDictionary(index,win=false) {
   const last=lesson.clues.length-1;
   const rows=lesson.clues.map((c,j)=>dictionaryRow(c,j,dictionaryNote(c,lesson,j)));
   const tab=stageTab(index);
-  const artwork=index===dressingRoom?
+  const artwork=index===foxDay ? dayAlbum(lesson) : index===dressingRoom?
     `<div class="outfitShelf">${[2,5,8,11].map(k=>descriptionArt.fitting(outfitAt(k,0),false)).join('')}</div>`:'';
   const actions=win?
     `<button type="button" class="dictNext" onclick="modal.close();nextTrip()">${nextLabel()}${icon('arrow')}</button>`:
@@ -2870,7 +3265,7 @@ function spacedPins(targets, answer) {
 
 // The dashboard downloads only the visible illustration and its Polish audio.
 // The portable build has all recordings in memory from the start.
-const voicePacks = {"bedroom":"bedroom.json?v=c6e57a4f9c","bathroom":"bathroom.json?v=0a83e48697","kitchen":"kitchen.json?v=245dc1934e","tram":"tram.json?v=d7b38dd639","town":"town.json?v=b452f134f9","market":"market.json?v=596a9a4fc5","bakery":"bakery.json?v=47332ff9d7","coffee":"coffee.json?v=fa61b43493","library":"library.json?v=1ecf0164d3","park":"park.json?v=bdd196e967","playground":"playground.json?v=f51532bf8c","beach":"beach.json?v=0b9b43ebed","train":"train.json?v=74b6dc06c7","restaurant":"restaurant.json?v=d619cb3f6f","cinema":"cinema.json?v=a071eb594a","living-room":"living-room.json?v=bb9357b2c3","balcony":"balcony.json?v=580f799e2e","allotment":"allotment.json?v=e9da08164e","work-desk":"work-desk.json?v=9e1700ea23","mountain-hut":"mountain-hut.json?v=ba9f390cf5","christmas-market":"christmas-market.json?v=b8d20f2bd0","actions-1":"actions-1.json?v=be497297fe","actions-2":"actions-2.json?v=c77411e28f","actions-3":"actions-3.json?v=0f3d81af01","actions-4":"actions-4.json?v=28bcbb5b24","actions-5":"actions-5.json?v=f4b6310205","descriptions-1":"descriptions-1.json?v=cba8e8412f","descriptions-2":"descriptions-2.json?v=701953e80a","descriptions-3":"descriptions-3.json?v=8bd79cbb5f","descriptions-4":"descriptions-4.json?v=1d1a8c7709","descriptions-5":"descriptions-5.json?v=d7399094a0","descriptions-6":"descriptions-6.json?v=75864b2d17","classic":"classic.json?v=b1f6b6852e"};
+const voicePacks = {"bedroom":"bedroom.json?v=c6e57a4f9c","bathroom":"bathroom.json?v=0a83e48697","kitchen":"kitchen.json?v=245dc1934e","tram":"tram.json?v=d7b38dd639","town":"town.json?v=b452f134f9","market":"market.json?v=596a9a4fc5","bakery":"bakery.json?v=47332ff9d7","coffee":"coffee.json?v=fa61b43493","library":"library.json?v=1ecf0164d3","park":"park.json?v=bdd196e967","playground":"playground.json?v=f51532bf8c","beach":"beach.json?v=0b9b43ebed","train":"train.json?v=74b6dc06c7","restaurant":"restaurant.json?v=d619cb3f6f","cinema":"cinema.json?v=a071eb594a","living-room":"living-room.json?v=bb9357b2c3","balcony":"balcony.json?v=580f799e2e","allotment":"allotment.json?v=e9da08164e","work-desk":"work-desk.json?v=9e1700ea23","mountain-hut":"mountain-hut.json?v=ba9f390cf5","christmas-market":"christmas-market.json?v=b8d20f2bd0","actions-1":"actions-1.json?v=be497297fe","actions-2":"actions-2.json?v=c77411e28f","actions-3":"actions-3.json?v=0f3d81af01","actions-4":"actions-4.json?v=28bcbb5b24","actions-5":"actions-5.json?v=f4b6310205","descriptions-1":"descriptions-1.json?v=cba8e8412f","descriptions-2":"descriptions-2.json?v=701953e80a","descriptions-3":"descriptions-3.json?v=8bd79cbb5f","descriptions-4":"descriptions-4.json?v=1d1a8c7709","descriptions-5":"descriptions-5.json?v=d7399094a0","descriptions-6":"descriptions-6.json?v=75864b2d17","time-1":"time-1.json?v=5b3d71f741","time-2":"time-2.json?v=2d428e36c4","time-3":"time-3.json?v=b9c98db74e","time-4":"time-4.json?v=2705543601","time-5":"time-5.json?v=f88f8bab1f","classic":"classic.json?v=b1f6b6852e"};
 const packByWord = new Map();
 for (const {art, pack, clues} of stages) {
   for (const pl of clues.flatMap(clueSpeech)) if (!packByWord.has(pl)) packByWord.set(pl,pack || art);
@@ -2921,11 +3316,16 @@ function tripClue() {
   translated = solved = false;
   clue = stages[stage].clues[stepNo];
   const {answer, targets, mode} = clue;
-  const others = mode === 'clock' ? [answer-15, answer+15, answer+30, answer-60]
-    : targets.map((_,i) => i).filter(i => i !== answer);
-  const layouts = mode === 'pin' ? spacedPins(targets, answer) : [];
-  const group = layouts.length ? shuffle(layouts)[0] : [answer, ...shuffle(others).slice(0,2)];
-  choices = shuffle(group);
+  if (mode === 'setTime') {
+    choices = [];
+    resetDial();
+  } else {
+    const others = mode === 'clock' ? [answer-15, answer+15, answer+30, answer-60]
+      : targets.map((_,i) => i).filter(i => i !== answer);
+    const layouts = mode === 'pin' ? spacedPins(targets, answer) : [];
+    const group = layouts.length ? shuffle(layouts)[0] : [answer, ...shuffle(others).slice(0,2)];
+    choices = shuffle(group);
+  }
   tripScreen();
   window.scrollTo(0,0);
   if (autoOn || listenFirst) listenTrip();
@@ -2960,7 +3360,7 @@ function tripPoint(e) {
   else $('#tripNote').textContent = 'Try one of the three numbered pins.';
 }
 function answerTrip(i) {
-  if (solved || !choices.includes(i)) return;
+  if (solved || (clue.mode==='setTime' ? i!==clockValue : !choices.includes(i))) return;
   selected = i;
   if (i === clue.answer) {
     solved = true;
@@ -2975,7 +3375,7 @@ function answerTrip(i) {
   }
   tripScreen();
   $('#announce').textContent = $('#tripNote').textContent;
-  $(solved ? '#tripNext' : '.journey .miss')?.focus?.({preventScroll:true});
+  $(solved ? '#tripNext' : clue.mode==='setTime' ? '#checkTime' : '.journey .miss')?.focus?.({preventScroll:true});
   if(solved && stepNo+1===stages[stage].clues.length) stageDictionary(stage,true);
   else if(solved && stages[stage].description) listenTrip();
 }
@@ -2988,6 +3388,15 @@ function nextTrip() {
     return;
   }
   const next = followingStage(stage);
+  if (next >= 0 && stages[stage].time && !stages[next].time) {
+    stopLine();
+    dialog('Time Hunt complete!', `<div class="tripEnd">
+      <h3>Brawo! You kept the fox on time all day.</h3>
+      <p>You solved ${timeStages.reduce((sum,s)=>sum+s.clues.length,0)} clock clues. Tap the book beside a stage to practise its times again.</p>
+      <button class="primary" onclick="pickStage('time')">Review times</button>
+      <button class="soft" onclick="startStages(${next})">Continue Map Hunt</button></div>`);
+    return;
+  }
   if (next >= 0 && stages[stage].description && !stages[next].description) {
     stopLine();
     dialog('Description Hunt complete!', `<div class="tripEnd">
@@ -3020,13 +3429,16 @@ function nextLabel() {
   if (stepNo+1 < stages[stage].clues.length) return 'Next clue';
   const next = followingStage(stage);
   if (next < 0 || (stages[stage].action && !stages[next].action) ||
-      (stages[stage].description && !stages[next].description)) return 'Finish';
+      (stages[stage].description && !stages[next].description) ||
+      (stages[stage].time && !stages[next].time)) return 'Finish';
+  if (stages[next].time) return 'Next stage';
   if (stages[next].description) return next===dressingRoom?'Dressing room':'Next description';
   if (stages[next].action) return 'Next action hunt';
   return stages[next].picture ? 'Next picture' : 'Next word hunt';
 }
 
 function clueFeedback() {
+  if (clue.mode==='setTime') return timeFeedback();
   if (stages[stage].description) return lookFeedback();
   if (clue.mode === 'motion') return motionFeedback();
   if (solved) return `<b>Brawo!</b> ${clue.en}`;
@@ -3080,8 +3492,8 @@ function choiceButton(i, position) {
 
 function tripScreen() {
   cancelCarry?.();
-  const {art,pl,title,picture,clues,action:isMotion,description} = stages[stage];
-  const animated=isMotion||description;
+  const {art,pl,title,picture,clues,action:isMotion,description,time} = stages[stage];
+  const animated=isMotion||description||time;
   const buttons = choices.map(choiceButton).join('');
   const meaning = clue.mode === 'meaning';
   const meter = clues.map((_,i) => `<i class="${i<stepNo || (i===stepNo && solved) ? 'done' : i===stepNo?'current':''}"></i>`).join('');
@@ -3092,11 +3504,11 @@ function tripScreen() {
     : `<button class="pill" aria-pressed="${translated}" onclick="translated=!translated;tripScreen()">${translated?'Hide hint':'Hint'}</button>`;
   const options = clue.mode === 'clock' ? `<div class="clockRow">${buttons}</div>`
     : meaning ? `<div class="meaningRow">${buttons}</div>` : buttons;
-  const scene = description ? descriptionBoard(buttons) : isMotion ? `<div class="motionRow">${buttons}</div>` :
+  const scene = time ? timeBoard(action) : description ? descriptionBoard(buttons) : isMotion ? `<div class="motionRow">${buttons}</div>` :
     `<div class="panorama ${meaning?'meaningBoard':''}" onclick="tripPoint(event)">
       ${pic(art,'townArt')}${options}
     </div>`;
-  app.innerHTML = `<section class="atlas journey${animated?' withMotion':''}${description?' describing':''}">
+  app.innerHTML = `<section class="atlas journey${animated?' withMotion':''}${description?' describing':''}${time?' timing':''}">
     <div class="tripRoute">
       <button class="pill" onclick="pickStage()">${icon('grid')}Stages</button>
       <div><b lang="pl">${pl}</b> <span>${clue.mode==='dress'?'Dressing room':title}</span></div>
@@ -3112,19 +3524,21 @@ function tripScreen() {
         <button aria-pressed="${autoOn}" onclick="tripAuto()">Auto ${autoOn?'on':'off'}</button>
       </div>
     </div>
-    <div class="tripHelp"><div role="status" id="tripNote">${clueFeedback()}</div>${action}</div>
+    <div class="tripHelp"><div role="status" id="tripNote">${clueFeedback()}</div>${time && solved ? "" : action}</div>
     ${scene}
     <div class="tripFoot">
       ${animated ? motionToggle() : ''}
       <button onclick="pickStage(${picture})">${icon('grid')} ${picture?'Word hunts':'Picture hunts'}</button>
-      ${isMotion||description ? '<button onclick="pickStage(true)">'+icon('grid')+' Word hunts</button>' : ''}
+      ${animated ? '<button onclick="pickStage(true)">'+icon('grid')+' Word hunts</button>' : ''}
       ${isMotion?'':'<button class="actionJump" onclick="startActions()">'+actionIcon+' Action Hunt</button>'}
       ${description?'':'<button class="descriptionJump" onclick="startDescriptions()">'+descriptionIcon+' Description Hunt</button>'}
+      ${time?'':'<button class="timeJump" onclick="startTimes()">'+timeIcon+' Time Hunt</button>'}
       <button id="earMode" aria-pressed="${listenFirst}" onclick="toggleListenFirst()" title="Hide Polish until you answer or use Hint"><i></i> Listen first</button>
       <span>${saved?tripSize()+' of '+stages.length+' stages complete':'Progress cannot be saved'}</span>
       <button onclick="startHunt()">Town hunt</button><button onclick="home()">${icon('home')}Town</button>
     </div>
   </section>`;
+  if (time && !solved) bindDial();
   if (animated && stillActions) syncMotion();
   // Preserve the speaking indicator when a hint or an answer refreshes the screen.
   if (nowSpeaking?.el?.id) {
@@ -3139,7 +3553,7 @@ function stageLink(i, thumbnail) {
   const locked = !available(i);
   const label = locked ? 'Locked' : completed(i) ? 'Replay' : i === stage ? 'Playing' : trip.counts[i] ? 'Resume' : 'Start';
   const button=`<button ${locked?'disabled':''} ${stage===i?'aria-current="step"':''} onclick="startStages(${i})">
-    ${thumbnail?menuPicture(art):stages[i].description?descriptionIcon:stages[i].action?actionIcon:''}<span><b>${i+1}. ${title}</b><small>${label}${locked||completed(i)?'':' · '+trip.counts[i]+'/'+clues.length}</small></span>
+    ${thumbnail?menuPicture(art):stages[i].time?timeIcon:stages[i].description?descriptionIcon:stages[i].action?actionIcon:''}<span><b>${i+1}. ${title}</b><small>${label}${locked||completed(i)?'':' · '+trip.counts[i]+'/'+clues.length}</small></span>
     ${completed(i)?icon('ok'):locked?'':icon('arrow')}</button>`;
   if(!completed(i)) return button;
   return `<div class="wonStage">${button}<button class="openBook" aria-label="Stage ${i+1} dictionary" title="Stage dictionary" onclick="stageDictionary(${i})">${icon('book')}</button></div>`;
@@ -3150,7 +3564,8 @@ function pickStage(tab = stageTab(stage)) {
     [false, 'Pictures', 0, pictureCount, 'Finish eight clues to open the next picture. Replay any completed picture.'],
     [true, 'Word hunts', pictureCount, actionStart, 'Choose any topic. Find extra objects and match Polish words to their meanings.'],
     ['actions', 'Action Hunt', actionStart, descriptionStart, 'Match the Polish sentence to the fox’s action. Tap any scene after a correct answer to hear it.'],
-    ['descriptions', 'Description Hunt', descriptionStart, stages.length, 'Match pictures, choose adjective endings and dress the fox. Start any stage.']
+    ['descriptions', 'Description Hunt', descriptionStart, timeStart, 'Match pictures, choose adjective endings and dress the fox. Start any stage.'],
+    ['time', 'Time Hunt', timeStart, stages.length, 'Listen and set the clock. Drag either hand or use the buttons. Finish a day with the fox in stage 98.']
   ];
   const tabs = `<div class="mapTabs">${topics.map(([id,label,first,end])=>{
     const done = stages.slice(first,end).filter((_,i)=>completed(first+i)).length;
@@ -3207,4 +3622,4 @@ function filterMapWords(onlyFound = $('#wordFound').getAttribute('aria-pressed')
   $('#mapResults').innerHTML = rows ? rows + more : `<p>${empty}</p>`;
 }
 
-save();</script><script>switch(location.hash.slice(1)){case "map": startStages();break;case "actions": startActions();break;case "descriptions": startDescriptions();break;case "dress": startStages(dressingRoom);break;case "cat": visitFriend(0);break;case "recipes": visitFriend(1);break;case "shop": visitFriend(2);break;default:home();}</script></body></html>
+save();</script><script>switch(location.hash.slice(1)){case "map": startStages();break;case "actions": startActions();break;case "descriptions": startDescriptions();break;case "dress": startStages(dressingRoom);break;case "time": startTimes();break;case "day": startStages(foxDay);break;case "cat": visitFriend(0);break;case "recipes": visitFriend(1);break;case "shop": visitFriend(2);break;default:home();}</script></body></html>

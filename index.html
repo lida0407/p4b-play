@@ -121,7 +121,7 @@ const games=[
  ['lisek','Lisek Café',2,'lisek','Listen to five orders and serve the fox.','bakery','lisek','Tap the speaker to hear Lisek. Choose what he ordered, then move to the next customer request. If he asks for two, tap the item twice.'],
  ['cottage','Little Cottage',1,'friends','Take friends on outings and decorate.','living','fox','Walk up to your guest or choose Plan an outing. Follow the marker, collect three memories and return home with a gift. Tap furniture to move it or change its colour.'],
  ['tram','Grammar Tram',3,'arcade','Fit the right word into each sentence.','arctram','','Choose a gap and a word tile for each sentence, then check your answers. Open the puzzle menu to change between A1 and A2.'],
- ['map','Map Hunt',1,'town','Find 500 Polish words across 88 stages.','town','','Listen to a Polish clue, then tap a pin, a clock or a matching meaning. Slow plays a slower recording. Use Hint for English. Solve eight clues to unlock the next picture. Open Stages to practise words, actions or descriptions. Dress the fox in stage 88. Each completed stage has a dictionary with Polish audio and English explanations. Tap Words to search and listen to all 500.'],
+ ['map','Map Hunt',1,'town','Find 500 Polish words across 98 stages.','town','','Listen to a Polish clue, then tap a pin, a clock or a matching meaning. Slow plays a slower recording. Use Hint for English. Solve eight clues to unlock the next picture. Open Stages to practise words, actions or descriptions. Dress the fox in stage 88. In Time Hunt, drag the clock hands or use the buttons to plan the fox’s day. Tap Check to try your answer. Each completed stage has a dictionary with Polish audio and English explanations. Tap Words to search and listen to all 500.'],
  ['shop','My Polish Shop',2,'town','Pack a basket and count złoty.','market','squirrel','Read the order and tap items to fill the basket. Watch the total and choose how to pay.'],
  ['crosswords','Crosswords',3,'arcade','Solve English clues with Polish words.','arcfox','','Choose a clue and type the Polish word or use the letter tiles. Plain letters work too. Use the puzzle menu to change level.'],
  ['cat','Where Is My Cat?',1,'town','Look for Mela and learn object names.','bedroom','cat','Tap dots to discover the Polish names of objects. Search for Mela’s ears. Use Show me where if you need a hint.'],
@@ -158,7 +158,7 @@ function leave(){history.replaceState(null,'',location.pathname+location.search)
 function route(){
  if(tips.open)tips.close();
  const routeId=location.hash.slice(1);
- const game=games.find(g=>g[0]===(['actions','descriptions','dress'].includes(routeId)?'map':routeId));
+ const game=games.find(g=>g[0]===(['actions','descriptions','dress','time','day'].includes(routeId)?'map':routeId));
  if(game){
   if(!active)lastY=window.scrollY;
   active=game;
@@ -169,7 +169,7 @@ function route(){
   const townGame=game[3]==='town';
   const player=townGame&&location.protocol!=='file:'?'town-media/game':game[3];
   if(game[3]==='friends')frame.src='friends.html?v=lantern-ace08690c2#'+(game[0]==='lantern'?'intro':game[0]);
-  else frame.src=game[3]==='lisek'?'../lisek-cafe/':player+'.html?v='+(townGame?'map500-876e86e440':'1212d')+'#'+routeId;
+  else frame.src=game[3]==='lisek'?'../lisek-cafe/':player+'.html?v='+(townGame?'map500-c9ab82df73':'1212d')+'#'+routeId;
   const msg=document.createElement('span');msg.textContent='Opening '+game[1]+'…';frame.style.opacity='0';
   frame.onload=()=>{msg.remove();frame.style.opacity='1';frame.focus()};
   slot.replaceChildren(msg,frame)
