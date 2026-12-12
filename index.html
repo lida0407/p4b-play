@@ -168,7 +168,7 @@ function route(){
   const townGame=game[3]==='town';
   const player=townGame&&location.protocol!=='file:'?'town-media/game':game[3];
   if(game[3]==='friends')frame.src='friends.html?v=lantern-f397a289db#'+(game[0]==='lantern'?'intro':game[0]);
-  else frame.src=game[3]==='lisek'?'../lisek-cafe/':player+'.html?v='+(townGame?'map500-c1ece4bf8e':'1212d')+'#'+game[0];
+  else frame.src=game[3]==='lisek'?'../lisek-cafe/':player+'.html?v='+(townGame?'map500-039108f16b':'1212d')+'#'+game[0];
   const msg=document.createElement('span');msg.textContent='Opening '+game[1]+'…';frame.style.opacity='0';
   frame.onload=()=>{msg.remove();frame.style.opacity='1';frame.focus()};
   slot.replaceChildren(msg,frame)

@@ -169,7 +169,7 @@ body:has(.journey) header{display:none}
 .tripAudio button:first-child,.tripAudio button[aria-pressed=true]{background:#17594c;color:#fffdf6;border-color:#17594c}
 .tripAudio svg,.wordPlay svg{width:20px;height:20px;flex-shrink:0}
 .tripAudio button.voicing,.mapEntry button.voicing{background:#ffdb78;color:#462916}
-.classicAudio{justify-content:flex-start;flex-wrap:wrap;margin:0 0 14px}
+.townAudio{justify-content:flex-start;flex-wrap:wrap;margin:0 0 14px}
 .tripHelp{margin:4px 0 13px;min-height:50px;line-height:1.3}
 .tripHelp button{flex:none;min-height:44px}.tripHelp b{color:#176552}
 .tripFoot{margin:14px 0 0;padding-bottom:8px;font-size:.92rem;color:#6b492d;flex-wrap:wrap;column-gap:18px}
@@ -269,7 +269,7 @@ body:has(.journey) header{display:none}
  .journey .tripPrompt .eyebrow{font-size:11px;letter-spacing:.9px}
  .tripRoute b{font-size:15px}
  .tripHelp .huntStart{padding:10px 13px}
- .tripAudio button{flex:1;font-size:15px}.classicAudio button{flex:none}
+ .tripAudio button{flex:1;font-size:15px}.townAudio button{flex:none}
  dialog:has(.huntMenu,.wordBook) .dbody{padding-inline:13px}
  .pictureList img,.topicRow img{width:78px}.topicRow{grid-template-columns:78px auto;gap:8px}
  .mapTabs button{font-size:13px}.pictureList button,.topicRow button,.wordPlay{font-size:15px;gap:8px}
@@ -546,9 +546,9 @@ function showHunt(){
     `<div>${pair(w.phrase,w.meaning)}</div><button class="huntStart advance" onclick="advanceHunt()">${turn+1===route.length?'Finish':'Next word'}${icon('arrow')}</button>`:
     `<div>${guess<0?'Tap the object or its marker.':'<b lang="pl">'+landmarks[guess].pl+'</b> means '+landmarks[guess].en+'. Try again.'}</div>${hintOn?'':'<button class="soft" onclick="revealHint()">Hint</button>'}`;
   app.innerHTML=`<section class="atlas hunt">
-    <div class="mapTitle"><div><div class="eyebrow">Map hunt · ${turn+1} of ${route.length}</div><h1>${hit?'': 'Find '}<span lang="pl">${w.pl}</span>${hit||hintOn?' · '+w.en:''}</h1></div>
+    <div class="mapTitle"><div><div class="eyebrow">Town hunt · ${turn+1} of ${route.length}</div><h1>${hit?'': 'Find '}<span lang="pl">${w.pl}</span>${hit||hintOn?' · '+w.en:''}</h1></div>
     <div class="huntFeedback">${feedback}</div></div>
-    <div class="tripAudio classicAudio"><button onclick="readPL(landmarks[route[turn]][hit?'phrase':'pl'],this)">${soundIcon} Listen${hit?' to sentence':''}</button><button onclick="readPL(landmarks[route[turn]][hit?'phrase':'pl'],this,true)">Slow</button><span id="tripNote" role="status"></span></div>
+    <div class="tripAudio townAudio"><button onclick="readPL(landmarks[route[turn]][hit?'phrase':'pl'],this)">${soundIcon} Listen${hit?' to sentence':''}</button><button onclick="readPL(landmarks[route[turn]][hit?'phrase':'pl'],this,true)">Slow</button><span id="tripNote" role="status"></span></div>
     <div class="panorama" onclick="tapPainting(event)">${pic('town','townArt')}${prompts}</div>
     <div class="huntStatus">${icon('cards')}${S.found.length} of 12 map cards <button onclick="home()">Leave hunt</button></div>
   </section>`;
@@ -579,7 +579,7 @@ function advanceHunt(){
   if(!hit)return;
   if(++turn<route.length){newClue();$('.mapPin')?.focus?.({preventScroll:true});return}
   home();
-  dialog('Map complete!',`<div class="mapFinish">${pic('cover')}<h3>Świetnie! · Great job!</h3><p>You found all 12 words. Try reading the sentences on your map cards.</p><button class="primary" onclick="review(3)">Review map cards</button><button class="soft" onclick="startHunt(true)">Play again</button></div>`);
+  dialog('Town hunt complete!',`<div class="mapFinish">${pic('cover')}<h3>Świetnie! · Great job!</h3><p>You found all 12 words. Try reading the sentences on your map cards.</p><button class="primary" onclick="review(3)">Review map cards</button><button class="soft" onclick="startHunt(true)">Play again</button></div>`);
 }
 
 // Original saves give players their cards retroactively. No duplicate rewards on a replay.
@@ -590,7 +590,7 @@ function getCard(k){
   if(i===1){const m=menu[j];return {i,j,art:'coffee',label:m.pl,pl:'Poproszę '+m.buy+'.',en:'I’d like '+m.en+', please.'}}
   const l=lists[j];return {i,j,art:'market',label:l.name,pl:l.pl,en:l.en}
 }
-const decks=['Mela','Felek','Ruda','Map hunt'];
+const decks=['Mela','Felek','Ruda','Town hunt'];
 let deck=-1,queue,flipped,mastered,total;
 function album(group=-1){
   deck=group;
@@ -603,7 +603,7 @@ function album(group=-1){
   const empty=group<0||group===3;
   dialog('My cards · '+earned().length+'/72',`<div class="deckTabs">${tabs}</div>`+(ids.length?
     `<button class="primary" onclick="review(${group})">Practise ${ids.length} ${ids.length===1?'card':'cards'}</button><div class="cardList">${list}</div>`:
-    `<div class="emptyDeck">${pic(empty?'cat':animal[group])}<p>Find a word on the map or finish an activity to collect a card.</p><button class="primary" onclick="${empty?'startHunt()':'play('+group+')'}">${empty?'Start map hunt':games[group]}</button></div>`));
+    `<div class="emptyDeck">${pic(empty?'cat':animal[group])}<p>Find a landmark in Town hunt or finish an activity to collect a card.</p><button class="primary" onclick="${empty?'startHunt()':'play('+group+')'}">${empty?'Town hunt':games[group]}</button></div>`));
 }
 function openCard(k,practice=false,back=false){
   const c=getCard(k),w=landmarks[c.j];
@@ -713,7 +713,7 @@ function journal(v='seen'){view=v;dialog('My words','<div class="filters"><butto
 function revisit(k){play(Math.floor(k/20),k%20);lesson()}
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll('ł','l');
 function filterWords(q){$('#results').innerHTML=words.map((w,i)=>((view==='all'||S.seen.includes(w.pl))&&norm(w.pl+' '+w.en).includes(norm(q)))?'<details ontoggle="if(this.open){learn(words['+i+']);save();bar()}"><summary>'+w.pl+' · '+w.en+'</summary><p>'+w.note+'</p></details>':'').join('')||'<p>'+(q?'Try another spelling. You can leave out Polish accent marks.':'Tap objects or open Words & sentences while playing. Your discoveries will appear here.')+'</p>'}
-function help(){dialog('How to play','<p>Choose a friend to play, or start a <b>Map hunt</b>. Tap a pin, a clock or a meaning that matches the Polish clue. Listen and Slow play two Polish recordings. Auto reads each new clue. Use Hint for the translation. Solve eight clues to unlock the next picture, or pick a word hunt at any time under Stages. Open Words to review all 500. Classic town hunt still earns map cards.</p>'+['Look for Mela’s ears. Tap the glowing dots to learn about objects. Use the clue button whenever you like.','Tap the highlighted foods to make the recipe. Explore any other ingredient for its meaning. Then serve your guest.','Fill the basket from the shelf. Two pictures of the same item mean two taps. Choose card or cash at checkout.'].map((t,i)=>'<h3>'+games[i]+'</h3><p>'+t+'</p>').join('')+'<p>Open <b>Words & sentences</b> for all the Polish in an activity. Each first completion earns one star and a phrase card. Open <b>My cards</b> to practise. Choose <b>Try again later</b> to put a card at the end of the practice queue. You can revisit activities in any order. Your stars stay with you when you replay.</p><button class="primary" onclick="modal.close()">Got it</button>')}
+function help(){dialog('How to play','<p>Choose a friend to play, or start a <b>Map hunt</b>. Tap a pin, a clock or a meaning that matches the Polish clue. Listen and Slow play two Polish recordings. Auto reads each new clue. Use Hint for the translation. Solve eight clues to unlock the next picture, or pick a word hunt at any time under Stages. Open Words to review all 500. In <b>Town hunt</b>, each of the 12 landmarks earns a card.</p>'+['Look for Mela’s ears. Tap the glowing dots to learn about objects. Use the clue button whenever you like.','Tap the highlighted foods to make the recipe. Explore any other ingredient for its meaning. Then serve your guest.','Fill the basket from the shelf. Two pictures of the same item mean two taps. Choose card or cash at checkout.'].map((t,i)=>'<h3>'+games[i]+'</h3><p>'+t+'</p>').join('')+'<p>Open <b>Words & sentences</b> for all the Polish in an activity. Each first completion earns one star and a phrase card. Open <b>My cards</b> to practise. Choose <b>Try again later</b> to put a card at the end of the practice queue. You can revisit activities in any order. Your stars stay with you when you replay.</p><button class="primary" onclick="modal.close()">Got it</button>')}
 
 
 </script><script type="text/plain" id="font-licenses">﻿Copyright 2019 The Baloo 2 Project Authors (https://github.com/EkType/Baloo2)
@@ -1493,7 +1493,7 @@ function tripScreen() {
       <button onclick="pickStage(${picture})">${icon('grid')} ${picture?'Word hunts':'Picture hunts'}</button>
       <button id="earMode" aria-pressed="${listenFirst}" onclick="toggleListenFirst()" title="Hide Polish until you answer or use Hint"><i></i> Listen first</button>
       <span>${saved?tripSize()+' of '+stages.length+' stages complete':'Progress cannot be saved'}</span>
-      <button onclick="startHunt()">Classic town hunt</button><button onclick="home()">${icon('home')}Town</button>
+      <button onclick="startHunt()">Town hunt</button><button onclick="home()">${icon('home')}Town</button>
     </div>
   </section>`;
   // Preserve the speaking indicator when a hint or an answer refreshes the screen.
@@ -1530,7 +1530,7 @@ function pickStage(wordTab = !stages[stage].picture) {
   dialog(`Stages · ${tripSize()}/${stages.length}`, `<div class="huntMenu">
     ${tabs}<p>${lead}</p>${jump}
     <div class="${wordTab?'topicList':'pictureList'}">${list}</div>
-    <button class="soft" onclick="startHunt()">Classic town hunt</button></div>`);
+    <button class="soft" onclick="startHunt()">Town hunt</button></div>`);
 }
 
 function openMapWords() {
