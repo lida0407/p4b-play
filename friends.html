@@ -2684,6 +2684,7 @@ function world(out=false){
  '<p class="advice">Walk to the gold marker. Follow the dots across bridges. Press G for a guided walk, then E to enter.</p>'+btn('helpWalk()','Controls & tips','chip')));
  enterField('world',p,sites,n=>{if(n!==i)return goTo(sites[i]);if(out){o.mode='inside';outing()}else mission()},n=>{
   let here=n===i;
+  const label=document.querySelector('.wayName'); if(label)label.style.visibility=here?'hidden':'visible';
   setAction(here,here?'Enter '+words[i*10].en:'Guide me',here?'You’ve arrived · '+words[i*10].pl:'Walk to '+words[i*10].pl+' · '+words[i*10].en)
  },i);save()
 }
