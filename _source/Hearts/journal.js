@@ -36,6 +36,8 @@ function settings(){
 function help(){
   modal('A year in Warsaw',`<h3>One round, one day</h3>
     <p>Pick any character. Tap a building to walk in, or use the arrow keys and Enter. The game decides who you meet. Monday to Friday you have one activity. On Saturday and Sunday, finish your first activity and tap Afternoon for a second. Choose work, a visit or a seasonal event. You can have one date per day.</p>
+    <h3>Backpack</h3><p>Tap the backpack or press B. Order items anywhere for 1 zł delivery, or buy at the local shop for the shelf price. Keep a map for one free delivery per day. Use a book before answering a visit question, or drink water before your first work task.</p>
+    <p>Once per day, choose Use with and pick someone you’ve met. Read the clue first. This spends one item and changes their hearts by +1 or −1. You can still give your visitor a gift. Neither action takes an activity slot.</p>
     <h3>Four seasons</h3><p>Each season lasts 13 weeks. Open the event card on the map for two free outings per season. Go solo, as friends or on a date with someone you’re already seeing. Your answers shape the photo. The extra challenge and all eight events are optional.</p>
     <h3>After dark</h3><p>Choose Evening and open Activities to try a Polish phrase at home. Order cards, a TV, a record player or a pack of beer. Tea and stargazing are free. Use the phone first to invite a friend.</p>
     <p>Chapters and neighbour visits earn two hearts. At eight hearts someone you know well might ask to sleep on the sofa. You can say no. After a shared evening, choose One more talk and listen for what your guest needs. Your reply adds or costs two hearts. Chapters and dating commitments stay intact.</p>
@@ -56,7 +58,7 @@ function ownProfile(){
   ${wardrobeSeason(game)}
   <small>Your map outfit changes here. The gym, pool and ballroom have their own dress codes. Story close-ups use the three portrait outfits.</small>
   <h3>Keepsakes</h3><p>${game.discoveries.length?game.discoveries.join(' · '):'Complete someone’s story to collect a keepsake.'}</p>
-  <div class="actions">${button('calendar','Goals','calendar','soft')}${button('inventory','Bag','gift','soft')}${button('album','Memories','heart','soft')}</div>`);
+  <div class="actions">${button('calendar','Goals','calendar','soft')}${button('inventory','Backpack','pack','soft')}${button('album','Memories','heart','soft')}</div>`);
 }
 function relationships(){
   const group=(list,pal)=>'<div class="stack">'+Object.entries(list).map(([id,f])=>

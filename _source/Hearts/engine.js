@@ -172,7 +172,7 @@ function drill(g){
 }
 function tryDaily(g,i){
   const v=g.visit;
-  if(g.stage!=='visit'||v.done||v.wrong.includes(i))return false;
+  if(g.stage!=='visit'||v.done||v.bookHint===i||v.wrong.includes(i))return false;
   const {answer,list}=drill(g), t=learn(g,COACH,v.line);
   if(list[i]!==answer){v.wrong.push(i);recallRecord(g,t,false,false,v.key);return false}
   recallRecord(g,t,true,v.usedHint||v.wrong.length,v.key);
@@ -189,16 +189,32 @@ function tryDaily(g,i){
 }
 function buy(g,item){
   const product=GOODS[item];
-  if(!product||g.stage!=='visit'||product[4]!==g.visit.key||g.coins<product[3]||(item==='rings'&&g.bag.rings))return false;
-  g.coins-=product[3];g.bag[item]=(g.bag[item]||0)+1;
+  if(!product||g.stage!=='visit'||product[4]!==g.visit.key)return false;
+  return purchaseGoods(g,item,product[3]);
+}
+function purchaseGoods(g,item,price){
+  if(!Object.hasOwn(GOODS,item)||!Number.isFinite(price)||price<GOODS[item][3]||
+    g.coins<price||(item==='rings'&&g.bag?.rings))return false;
+  const product=GOODS[item];
+  g.bag??={};
+  g.coins-=price;g.bag[item]=(g.bag[item]||0)+1;
   learn(g,COACH,product[1]+'|'+product[0]);
   return true;
 }
+function takeGood(g,item){
+  if(!Object.hasOwn(GOODS,item)||item==='rings'||!(g.bag?.[item]>0))return false;
+  g.bag[item]--;
+  if(!g.bag[item]&&g.flat?.display?.key==='gift-'+item)g.flat.display=null;
+  return true;
+}
+function canGive(g,id){
+  const v=g.visit;
+  return ['visit','result','local'].includes(g.stage)&&(g.stage!=='local'||g.scene.step===1)&&v?.done&&!v.gifted&&v.id===id;
+}
 function give(g,id,item){
   const v=g.visit;
-  if(!['visit','result','local'].includes(g.stage)||(g.stage==='local'&&g.scene.step!==1)||!v?.done||v.gifted||v.id!==id||item==='rings'||!g.bag[item])return false;
-  v.gifted=item;g.bag[item]--;
-  if(!g.bag[item]&&g.flat?.display?.key==='gift-'+item)g.flat.display=null;
+  if(!canGive(g,id)||!takeGood(g,item))return false;
+  v.gifted=item;
   const f=g.friends[id],c=CITIZENS[id];
   learn(g,g.me,EXTRA.lines[8]);
   if(f){

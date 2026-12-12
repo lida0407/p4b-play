@@ -58,7 +58,7 @@ function town(g){
       <div class="dayStamp">${kicker('Week '+roundName(g)+(dailySlots(g)===2?(g.morning?' · PM 2/2':' · AM 1/2'):' of 52'))}<h1>${prefs.plMap?words('Warszawa'):'Warsaw'}</h1>
         <p class="forecast"><strong>${words(polish,polish+'|'+name,COACH)}</strong> · ${weather(g)}</p>
       </div>
-      <div class="purse">${button('inventory',g.coins+' zł','gift','soft')}${button('calendar','Goals','calendar','soft')}</div>
+      <div class="purse">${button('inventory',g.coins+' zł','pack','soft')}${button('calendar','Goals','calendar','soft')}</div>
       ${seasonEntry(g)}
       <div class="mapInfo">
         <div class="routeArt"><img data-art="${walkArt(g.me,playerWearFor(g))}" alt="">${f?'<img data-art="'+walkArt(g.partner,seasonalWear(g))+'" alt="">':''}</div>
@@ -150,7 +150,7 @@ function dailyExercise(g){
   const retry=v.wrong.length?`<div class="try">Try again. ${reverse?sentence(COACH,v.line):gap?en(v.line):'Tap a word for help.'}</div>`:'';
   return `<div class="lessonTop"><b>${question}</b><small>${icon('book')} ${reverse||gap?'Tap a word · Arrow to answer':'Tap a Polish word'}</small></div>
     <div class="lineHead"><div lang="${reverse||listen?'en':'pl'}">${prompt}</div><span class="audio">${speakBtn(COACH,v.line)}${speakBtn(COACH,v.line,true)}</span></div>
-    <div class="multi">${d.list.map((a,i)=>choiceWithWords('daily',i,a,reverse||gap,v.wrong.includes(i),COACH)).join('')}</div>${retry}`;
+    <div class="multi">${d.list.map((a,i)=>v.bookHint===i?'':choiceWithWords('daily',i,a,reverse||gap,v.wrong.includes(i),COACH)).join('')}</div>${v.bookHint!=null?'<small>'+icon('book')+' One option ruled out with your book.</small>':''}${retry}`;
 }
 function choiceWithWords(act,i,line,polish,wrong,id){
   if(polish)return polishOption(act,i,line,id,wrong);
@@ -220,7 +220,7 @@ function visitView(g){
 const endLabel=g=>g.day===YEAR_END?'Finish year':'End day';
 const itemsHere=key=>Object.keys(GOODS).filter(k=>GOODS[k][4]===key);
 function product(item,action,id){
-  const [name,polish,iconName,cost,venue]=GOODS[item],line=polish+'|'+name,qty=game.bag[item]||0;
+  const [name,polish,iconName,cost,venue]=GOODS[item],line=polish+'|'+name,qty=game.bag?.[item]||0;
   return `<div class="catalog">${icon(iconName)}<span><b>${name}${qty?' × '+qty:''}</b><small>${sentence(COACH,line)}</small>
     ${action==='buy'?'':'<small>'+PLACES[venue][0]+'</small>'}</span>${speakBtn(COACH,line)}
     ${action?button(action,action==='give'?'Give':cost+' zł',null,'soft','data-item="'+item+'" data-id="'+(id||'')+'" '+(action==='buy'&&(cost>game.coins||item==='rings'&&qty)?'disabled':'')):''}</div>`;
@@ -231,25 +231,17 @@ function shop(last='',night=''){
     ${nightProducts(game,nightStore(v.key))}
     ${itemsHere(v.key).map(item=>product(item,'buy')).join('')}
     ${v.key==='shop'?'<small>Wedding bands add a detail to the final scene. You can exchange vows without buying them.</small>':''}
-    <div class="actions">${button('inventory','Your bag','gift','soft')}${button('close','Back','arrow','primary slim')}</div>`);
-}
-function inventory(){
-  const g=game,list=Object.keys(g.bag).filter(k=>g.bag[k]);
-  modal('Your bag · '+g.coins+' zł',`<p>Daily Polish earns 6 zł. A story or outing earns 4 zł more. Give a present after each lesson. A solo shift pays 12–22 ${words('zł')}.</p>${g.stage==='town'?button('work-board','Find solo work','briefcase','soft'):''}<p>Buy gifts during a visit.</p>
-    ${list.length?list.map(k=>product(k)).join(''):'<p>Your bag is empty. Visit a shop to buy a gift.</p>'}
-    ${nightInventory(g)}
-    <details><summary>Where to buy gifts</summary>${Object.keys(GOODS).map(k=>product(k)).join('')}</details>
-    <div class="actions">${g.stage==='visit'&&(itemsHere(g.visit.key).length||nightStore(g.visit.key).length)?button('shop','Shop','gift','soft'):''}${button('close','Back')}</div>`);
+    <div class="actions">${button('inventory','Your bag','pack','soft')}${button('close','Back','arrow','primary slim')}</div>`);
 }
 function giftAction(g){
   if(g.visit.gifted)return '';
   return button('gift','Gift','gift','soft','data-id="'+g.visit.id+'"');
 }
 function giftPicker(id){
-  const g=game,c=CITIZENS[id],items=Object.keys(g.bag).filter(k=>g.bag[k]&&k!=='rings');
+  const g=game,c=CITIZENS[id],items=Object.keys(GOODS).filter(k=>g.bag?.[k]&&k!=='rings');
   modal('A gift for '+c.name,`<p>${c.bio}</p>
     ${items.length?items.map(k=>product(k,'give',id)).join(''):'<p>There are no gifts in your bag. Buy one in town first.</p>'}
-    ${g.stage==='visit'&&(itemsHere(g.visit.key).length||nightStore(g.visit.key).length)?button('shop','Shop here','gift','soft'):button('inventory','Find a shop','gift','soft')}`);
+    ${g.stage==='visit'&&(itemsHere(g.visit.key).length||nightStore(g.visit.key).length)?button('shop','Shop here','gift','soft'):button('bag-view','Browse shops','pack','soft',bagTab('shop'))}`);
 }
 function giftReceived(id){
   const c=CITIZENS[id],fav=game.visit.gifted===(c.gift||c.favourite);

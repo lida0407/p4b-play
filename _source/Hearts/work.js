@@ -116,7 +116,7 @@ function nextDuty(g){
   const s=g.shift;
   if(g.stage!=='work'||!s?.done||s.wage)return false;
   if(s.task===3){
-    s.wage=PAY_GRADES[s.level].pay+s.report.filter(t=>t.clean).length;
+    s.wage=PAY_GRADES[s.level].pay+s.report.filter(t=>t.clean).length*(s.water?3:1);
     g.coins+=s.wage;
     delete s.learning;delete s.usedHint;
   }else{

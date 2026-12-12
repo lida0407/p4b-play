@@ -50,7 +50,7 @@ function meter(f){
 }
 function topbar(g){
   return `<header>${g?`<button class="profileTop" data-do="me" aria-label="Your profile and outfits">${avatar(g.me,outfitPose(g.wear,0))}<span><b>${CAST[g.me].name}</b><small>Day ${g.day}<span class="weekDay"> · ${DAY[weekday(g)]}</span><span class="shortDay"> · ${DAY[weekday(g)].slice(0,3)}</span></small></span>${icon('coat')}</button>`:signature()}
-    <nav>${phoneButton(g)}${g?`<button class="navBtn" data-do="relationships" aria-label="Relationships">${icon('people')}<span>Friends</span></button>
+    <nav>${phoneButton(g)}${g?`${round('inventory','Backpack (B)','pack')}<button class="navBtn" data-do="relationships" aria-label="Relationships">${icon('people')}<span>Friends</span></button>
     <button class="navBtn" data-do="journal" aria-label="Polish phrasebook">${icon('book')}<span>Polish</span></button>`:(album.length||yearbooks.length)?button('album','<span>Memories</span>','heart','navBtn','aria-label="Memories"'):''}
     ${round('mute',prefs.muted?'Sound on':'Mute sound',prefs.muted?'muted':'sound')}${round('settings','Settings','gear')}</nav></header>`;
 }

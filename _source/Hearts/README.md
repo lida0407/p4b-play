@@ -31,6 +31,16 @@ Each round lasts **one day**. You have **52 weeks, or 364 days**. Monday through
 - Pani Zofia, Iga, Franek, Bolek, Ewa and Tadek are friends only. Their first four completed visits tell their stories and earn keepsakes. Visit again or bring a gift to grow the friendship.
 - The six main characters have separate portrait, full-length and miniature map artwork. The gym, pool and winter garden have special outfits. In Settings you can choose miniature figures for visits as well. Neighbours always use the miniature style.
 
+## Backpack
+
+Open the backpack beside the phone or press **B** during play. Every character keeps a separate bag. Choose **Shop** to order from a Warsaw store for its shelf price plus 1 zł delivery. You pay only the shelf price when visiting that store. **At home** shows groceries and evening supplies. You can still browse your belongings after the year ends.
+
+- **Use with…** lets you choose someone you’ve met, even if they’re across town. Read their clue, listen to the Polish phrase and confirm. One item is consumed and the person gains or loses one heart. Try a map with Ola or seeds with Maja. This is available once per day, including weekends. You keep both your normal visit gift and your activity slots.
+- **Book** rules out one incorrect option per day. Use it before answering a visit quiz. The book stays in your bag.
+- **City map** covers the first delivery each day while you carry it.
+- **Water bottle** gives another 2 zł for each first-try task in a shift. Drink one before the first task.
+- **Wedding bands** stay in your bag for the finale.
+
 ## The Warsaw map and seasonal outings
 
 The Wisła divides the map. Find the Royal Castle above Śródmieście, Łazienki near the southern edge, and Praga and the stadium on the other bank. Three bridges join the two sides. Walking follows the drawn streets. **Settings → Weather and motion** turns the animated trail and weather on or off. On a small screen use **Overview** for the whole river and **Explore** to return to the street view. **Places** also gives you a list, Polish names and pronunciation.
@@ -128,7 +138,7 @@ On the map, tap **Work** to see four jobs. Make drinks at the café, pack baked 
 3. Fill a two-item order in either order.
 4. Listen for the total in Polish and choose the matching amount in złoty.
 
-Use **Help** to see the translation. Each task you get right on your first try earns an extra 1 zł. You can retry for free. Base pay starts at 12 zł, rises to 15 zł after three shifts at that workplace and reaches 18 zł after eight. Regular pay including first-try bonuses is **12–22 zł a day**. A special order can bring the maximum to **25 zł**.
+Use **Help** to see the translation. Each task you get right on your first try earns an extra 1 zł. You can retry for free. Base pay starts at 12 zł, rises to 15 zł after three shifts at that workplace and reaches 18 zł after eight. Regular pay including first-try bonuses is **12–22 zł a day**. A special order brings this to **25 zł**. With the optional water bonus, a perfect shift with a special order pays up to **33 zł** before the cost of the bottle.
 
 Tap **Collect pay** once to see your receipt, then choose **Evening** or **End day**. Your progress saves during the shift and after payment. The calendar records each shift and its earnings. The Work screen tracks your total wages and progress at each job.
 
@@ -238,6 +248,7 @@ For browser tests, make Playwright available to Node and install its Chromium bu
 ```sh
 node tests/media.cjs
 node tests/save-migration.cjs
+node tests/backpack.cjs
 node tests/lively-ui.cjs
 node tests/lively-ui.cjs --webkit
 node tests/work-ui.cjs

@@ -44,7 +44,7 @@ function taskView(g){
   let feedback='';
   if(s.done){
     const labels=s.task===3?'':t.targets.map(i=>sentence(COACH,labelLine(job,i))+' · '+job.stock[i][2]).join(' &nbsp; / &nbsp; ');
-    feedback=`<div class="shiftFeedback"><div><strong>${icon('check')} ${wrong?'Got it!':'First try · +1 zł'}</strong><small>${s.learning?s.learning+' · ':''}${labels||en(t.line)}</small></div>
+    feedback=`<div class="shiftFeedback"><div><strong>${icon('check')} ${wrong?'Got it!':'First try · +'+(s.water?3:1)+' zł'}</strong><small>${s.learning?s.learning+' · ':''}${labels||en(t.line)}</small></div>
       ${button('next-task',action,s.task===3?'briefcase':'arrow','primary slim')}</div>`;
   }else{
     const msg=wrong?'Try again. Tap an underlined word for help.':s.task===2?s.correct.length?'One more item to go.':'Pick both items in any order.':s.task===1?'Tap a word for help. Use the arrow to choose its label.':s.task===3?'Choose the amount for the till.':'Pick the item in the order.';
@@ -63,13 +63,13 @@ function taskView(g){
   ${feedback}`;
 }
 function paySlip(g){
-  const s=g.shift,r=jobStats(g,s.key),grade=PAY_GRADES[s.level],extra=s.special?.paid||0,bonus=s.wage-grade.pay-extra;
+  const s=g.shift,r=jobStats(g,s.key),grade=PAY_GRADES[s.level],extra=s.special?.paid||0,bonus=s.report.filter(t=>t.clean).length;
   const progress=r.next?r.next.after===s.number?'Promotion! Your next shift here pays a base wage of '+r.next.pay+' zł.':(r.next.after-s.number)+' more shift'+(r.next.after-s.number===1?'':'s')+' here until your next raise.':'You’ve reached the top pay grade here.';
   return `<div class="payHeading">${kicker('Shift complete')}<h1>+${s.wage} zł</h1>
-    <p>${grade.pay} zł base pay &nbsp;·&nbsp; ${bonus} zł first-try bonus${extra?' · '+extra+' zł special order':''}</p></div>
+    <p>${grade.pay} zł base pay &nbsp;·&nbsp; ${bonus} zł first-try bonus${s.water?' · '+(bonus*2)+' zł water bonus':''}${extra?' · '+extra+' zł special order':''}</p></div>
     <div class="payLines">${s.report.map(t=>{
       const line=t.product===undefined?t.line:labelLine(JOBS[s.key],t.product);
-      return `<div><span>${sentence(COACH,line)}<small>${en(line)}</small></span>${speakBtn(COACH,line)}<b>${t.clean?'+1 zł':icon('check')}</b></div>`;
+      return `<div><span>${sentence(COACH,line)}<small>${en(line)}</small></span>${speakBtn(COACH,line)}<b>${t.clean?(s.water?'+3 zł':'+1 zł'):icon('check')}</b></div>`;
     }).join('')}</div>
     <p>${progress}</p>
     ${promoted(g)&&!extra?button('special',(s.special?'Resume':'Special order')+' · '+SPECIAL[s.key][0]+' · +3 zł','sparkle','soft specialOrder'):''}
@@ -83,7 +83,7 @@ function workView(g){
       <img class="worker" data-art="${bodyArt(g.me,j.attire)}" alt="${CAST[g.me].name} at work">
     </div>
     <section class="workPanel textbox" aria-live="polite">
-      <div class="workID"><div><strong>${j.title}</strong><small>${grade.name} &nbsp;·&nbsp; Shift ${s.number}</small></div><b>${icon('briefcase')} ${s.wage?'Paid':grade.pay+'–'+(grade.pay+4)+' zł'}</b></div>
+      <div class="workID"><div><strong>${j.title}</strong><small>${grade.name} &nbsp;·&nbsp; Shift ${s.number}</small></div><b>${icon('briefcase')} ${s.wage?'Paid':grade.pay+'–'+(grade.pay+(s.water?12:4))+' zł'}</b></div>
       ${s.wage?paySlip(g):taskView(g)}
     </section>
   </main>`;

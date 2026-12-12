@@ -1,4 +1,5 @@
 const shapes={
+  pack:'<path d="M9 5V3.5a3 2 0 0 1 6 0V5M4 19V10a8 6 0 0 1 16 0v9q0 3-3 3H7q-3 0-3-3ZM4 12h16M8 16h8v6H8zM10 8h4"/>',
   house:'<path d="M2.5 11 12 3l9.5 8M5 9.5V21h5v-6h4v6h5V9.5"/>',
   cup:'<path d="M3 9h14v4a7 7 0 0 1-14 0zm14 0h1.7a3 3 0 0 1 0 6h-2M3 21h16M8 6q-2-2 0-4m5 4q-2-2 0-4"/>',
   phone:'<rect x="5.5" y="2" width="13" height="20" rx="3"/><path d="M10 5h4m-3 14h2"/>',

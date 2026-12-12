@@ -2747,6 +2747,81 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 @media(min-aspect-ratio:19/10){.skyWords{top:12%;gap:6px}.skipDay{bottom:4%}}
 @media(max-width:500px){.skyWords{top:16%}.skyWords small{letter-spacing:.09em}}
 @media(prefers-reduced-motion:reduce){.shortChat.answered .homeLine,.stayCard,.nightMoment,.nightResult .icon,.nightScene:after{animation:none}}
+
+/* Keep six controls reachable without shrinking the touch targets. */
+#app header nav [data-do=inventory]{color:var(--gold);border-color:#f8cb8380}
+@media(min-width:1051px) and (max-width:1450px){
+  [data-view=town] header:after{left:39%}
+  #app header nav{gap:7px}
+}
+@media(max-width:1170px){[data-view=town] header:after{display:none}}
+@media(max-width:435px){
+  #app header .profileTop .shortDay{display:none}
+  #app header nav:has(.phoneLink){gap:3px}
+  #app .profileTop b{font-size:16px}
+}
+@media(max-width:399px){#app header:has(.phoneLink) .profileTop .avatar{display:none}}
+@media(min-width:390px) and (max-width:399px){#app header .profileTop .shortDay{display:inline}}
+@media(max-width:335px){
+  #app header:has(.phoneLink){padding-inline:6px;gap:3px}
+  #app header:has(.phoneLink) nav{gap:2px}
+}
+.pack{display:grid;min-width:0;gap:15px;font-size:16px}
+.pack>*{min-width:0}
+.packCoins{font:800 .98rem Nunito,sans-serif;letter-spacing:0;border-left:1px solid var(--edge);margin-left:.25em;padding-left:.75em;color:#ffe1a8;white-space:nowrap}
+.packTabs,.packActions,.packName,.packReceipt,.packPair,.packScene h3{display:flex;align-items:center;gap:10px}
+.packTabs{border-bottom:1px solid var(--edge);gap:0}
+.packTabs button{flex:1;min-height:44px;color:var(--faint);border-bottom:3px solid transparent}
+.packTabs [aria-pressed=true]{color:var(--gold);border-color:var(--gold)}
+.packEmpty{display:grid;justify-items:center;gap:8px;isolation:isolate;position:relative;text-align:center;overflow:hidden;border-radius:16px;padding:12px 18px 22px;background:#1f1b35}
+.packMarket,.packEmpty:after{position:absolute;inset:0;width:100%;height:100%;z-index:-1;object-fit:cover}
+.packEmpty:after{content:'';background:linear-gradient(180deg,#291b3311,#20193040 25%,#201930ee 55%,#201930)}
+.packWalker{height:122px;filter:drop-shadow(0 5px 6px #261427)}
+.packEmpty .primary{margin-top:8px}
+.packGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.packTile{position:relative;display:grid;justify-items:center;align-content:center;gap:3px;padding:8px 3px;border-radius:11px;background:linear-gradient(150deg,#423851,#2c2844);border:1px solid #dcbca549;font-size:14px;min-height:86px}
+.packTile b{position:absolute;top:3px;right:4px;padding:1px 5px;color:#ffdea3;background:#221b34;border-radius:8px;font-size:12px}
+.packTile small{font-weight:850;font-size:13px;color:var(--gold)}
+.packTile[aria-pressed=true],.packTile:hover{border-color:var(--gold);background:linear-gradient(150deg,#715050,#402b41);box-shadow:inset 0 0 0 1px var(--gold)}
+.packTile:is(:focus-visible,:hover)>:is(svg,img){transform:translateY(-2px)}
+.packArt,.packTile>:is(svg,img){height:48px;width:48px}
+.packArt>*{width:100%;height:100%}
+.packTile>:is(svg,img),.packArt>*{object-fit:contain;filter:drop-shadow(0 3px 2px #160f2599);transition:transform .18s ease-out;pointer-events:none}
+.packDetail,.packPantry{display:grid;gap:9px}
+.packDetail small,.pack>small{color:var(--faint)}
+.packName{gap:14px}
+.packName .packArt,.packPair .packArt{width:76px;height:76px;flex-shrink:0;background:radial-gradient(closest-side,#ffd89650,transparent)}
+.packName h3,.packScene h3{margin:0;font-size:1.45rem}
+.packName strong{font-weight:650;font-size:1.05rem}
+.packName .round{margin-left:auto;width:44px;height:44px}
+.packActions{flex-wrap:wrap;gap:8px}
+.packActions button{flex:1 1 auto;padding:10px 12px;min-height:44px;font-size:15px}
+.pack .packActions .primary,.packEmpty .primary{min-height:44px;font-size:16px}
+.packReceipt,.pack .packLast{font-weight:800;color:#a6e4cc}
+.packPair,.packScene h3{justify-content:center}
+.packPair .avatar{width:82px}
+.packScene{text-align:center;display:grid;gap:12px}
+.packScene h3 .meter{font:750 16px Nunito,sans-serif}
+.packPeople .listRow .meter{margin:0;flex-shrink:0}
+.packPeople .listRow>span:nth-child(2){min-width:0}
+.packPeople .listRow small{font-size:14px;line-height:1.36}
+@media(max-width:490px){
+  #sheet:has(.pack) .modalBody{padding:5px 14px 14px}
+  .pack{gap:12px;font-size:15px}
+  .packName .packArt,.packPair .packArt{width:58px;height:58px}
+  .packGrid{gap:5px}
+  .packName{gap:9px}
+  .packName h3{font-size:1.23rem}
+  .packTile{font-size:12px;line-height:1.12}
+  .packTile>:is(svg,img){width:40px;height:40px}
+  .packPair .avatar{width:65px}
+  .packPeople .listRow>.icon{display:none}
+}
+@media(max-width:365px){
+  .packGrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .packPeople .listRow{padding-inline:6px}
+  .packPeople .listRow .avatar{width:36px}
+}
 </style>
 </head>
 <body>
@@ -3883,7 +3958,7 @@ function nextDuty(g){
   const s=g.shift;
   if(g.stage!=='work'||!s?.done||s.wage)return false;
   if(s.task===3){
-    s.wage=PAY_GRADES[s.level].pay+s.report.filter(t=>t.clean).length;
+    s.wage=PAY_GRADES[s.level].pay+s.report.filter(t=>t.clean).length*(s.water?3:1);
     g.coins+=s.wage;
     delete s.learning;delete s.usedHint;
   }else{
@@ -4072,7 +4147,7 @@ function drill(g){
 }
 function tryDaily(g,i){
   const v=g.visit;
-  if(g.stage!=='visit'||v.done||v.wrong.includes(i))return false;
+  if(g.stage!=='visit'||v.done||v.bookHint===i||v.wrong.includes(i))return false;
   const {answer,list}=drill(g), t=learn(g,COACH,v.line);
   if(list[i]!==answer){v.wrong.push(i);recallRecord(g,t,false,false,v.key);return false}
   recallRecord(g,t,true,v.usedHint||v.wrong.length,v.key);
@@ -4089,16 +4164,32 @@ function tryDaily(g,i){
 }
 function buy(g,item){
   const product=GOODS[item];
-  if(!product||g.stage!=='visit'||product[4]!==g.visit.key||g.coins<product[3]||(item==='rings'&&g.bag.rings))return false;
-  g.coins-=product[3];g.bag[item]=(g.bag[item]||0)+1;
+  if(!product||g.stage!=='visit'||product[4]!==g.visit.key)return false;
+  return purchaseGoods(g,item,product[3]);
+}
+function purchaseGoods(g,item,price){
+  if(!Object.hasOwn(GOODS,item)||!Number.isFinite(price)||price<GOODS[item][3]||
+    g.coins<price||(item==='rings'&&g.bag?.rings))return false;
+  const product=GOODS[item];
+  g.bag??={};
+  g.coins-=price;g.bag[item]=(g.bag[item]||0)+1;
   learn(g,COACH,product[1]+'|'+product[0]);
   return true;
 }
+function takeGood(g,item){
+  if(!Object.hasOwn(GOODS,item)||item==='rings'||!(g.bag?.[item]>0))return false;
+  g.bag[item]--;
+  if(!g.bag[item]&&g.flat?.display?.key==='gift-'+item)g.flat.display=null;
+  return true;
+}
+function canGive(g,id){
+  const v=g.visit;
+  return ['visit','result','local'].includes(g.stage)&&(g.stage!=='local'||g.scene.step===1)&&v?.done&&!v.gifted&&v.id===id;
+}
 function give(g,id,item){
   const v=g.visit;
-  if(!['visit','result','local'].includes(g.stage)||(g.stage==='local'&&g.scene.step!==1)||!v?.done||v.gifted||v.id!==id||item==='rings'||!g.bag[item])return false;
-  v.gifted=item;g.bag[item]--;
-  if(!g.bag[item]&&g.flat?.display?.key==='gift-'+item)g.flat.display=null;
+  if(!canGive(g,id)||!takeGood(g,item))return false;
+  v.gifted=item;
   const f=g.friends[id],c=CITIZENS[id];
   learn(g,g.me,EXTRA.lines[8]);
   if(f){
@@ -6281,6 +6372,7 @@ function yearPicture(b,p){
 }
 
 const shapes={
+  pack:'<path d="M9 5V3.5a3 2 0 0 1 6 0V5M4 19V10a8 6 0 0 1 16 0v9q0 3-3 3H7q-3 0-3-3ZM4 12h16M8 16h8v6H8zM10 8h4"/>',
   house:'<path d="M2.5 11 12 3l9.5 8M5 9.5V21h5v-6h4v6h5V9.5"/>',
   cup:'<path d="M3 9h14v4a7 7 0 0 1-14 0zm14 0h1.7a3 3 0 0 1 0 6h-2M3 21h16M8 6q-2-2 0-4m5 4q-2-2 0-4"/>',
   phone:'<rect x="5.5" y="2" width="13" height="20" rx="3"/><path d="M10 5h4m-3 14h2"/>',
@@ -6526,7 +6618,7 @@ function meter(f){
 }
 function topbar(g){
   return `<header>${g?`<button class="profileTop" data-do="me" aria-label="Your profile and outfits">${avatar(g.me,outfitPose(g.wear,0))}<span><b>${CAST[g.me].name}</b><small>Day ${g.day}<span class="weekDay"> · ${DAY[weekday(g)]}</span><span class="shortDay"> · ${DAY[weekday(g)].slice(0,3)}</span></small></span>${icon('coat')}</button>`:signature()}
-    <nav>${phoneButton(g)}${g?`<button class="navBtn" data-do="relationships" aria-label="Relationships">${icon('people')}<span>Friends</span></button>
+    <nav>${phoneButton(g)}${g?`${round('inventory','Backpack (B)','pack')}<button class="navBtn" data-do="relationships" aria-label="Relationships">${icon('people')}<span>Friends</span></button>
     <button class="navBtn" data-do="journal" aria-label="Polish phrasebook">${icon('book')}<span>Polish</span></button>`:(album.length||yearbooks.length)?button('album','<span>Memories</span>','heart','navBtn','aria-label="Memories"'):''}
     ${round('mute',prefs.muted?'Sound on':'Mute sound',prefs.muted?'muted':'sound')}${round('settings','Settings','gear')}</nav></header>`;
 }
@@ -6813,6 +6905,8 @@ function settings(){
 function help(){
   modal('A year in Warsaw',`<h3>One round, one day</h3>
     <p>Pick any character. Tap a building to walk in, or use the arrow keys and Enter. The game decides who you meet. Monday to Friday you have one activity. On Saturday and Sunday, finish your first activity and tap Afternoon for a second. Choose work, a visit or a seasonal event. You can have one date per day.</p>
+    <h3>Backpack</h3><p>Tap the backpack or press B. Order items anywhere for 1 zł delivery, or buy at the local shop for the shelf price. Keep a map for one free delivery per day. Use a book before answering a visit question, or drink water before your first work task.</p>
+    <p>Once per day, choose Use with and pick someone you’ve met. Read the clue first. This spends one item and changes their hearts by +1 or −1. You can still give your visitor a gift. Neither action takes an activity slot.</p>
     <h3>Four seasons</h3><p>Each season lasts 13 weeks. Open the event card on the map for two free outings per season. Go solo, as friends or on a date with someone you’re already seeing. Your answers shape the photo. The extra challenge and all eight events are optional.</p>
     <h3>After dark</h3><p>Choose Evening and open Activities to try a Polish phrase at home. Order cards, a TV, a record player or a pack of beer. Tea and stargazing are free. Use the phone first to invite a friend.</p>
     <p>Chapters and neighbour visits earn two hearts. At eight hearts someone you know well might ask to sleep on the sofa. You can say no. After a shared evening, choose One more talk and listen for what your guest needs. Your reply adds or costs two hearts. Chapters and dating commitments stay intact.</p>
@@ -6833,7 +6927,7 @@ function ownProfile(){
   ${wardrobeSeason(game)}
   <small>Your map outfit changes here. The gym, pool and ballroom have their own dress codes. Story close-ups use the three portrait outfits.</small>
   <h3>Keepsakes</h3><p>${game.discoveries.length?game.discoveries.join(' · '):'Complete someone’s story to collect a keepsake.'}</p>
-  <div class="actions">${button('calendar','Goals','calendar','soft')}${button('inventory','Bag','gift','soft')}${button('album','Memories','heart','soft')}</div>`);
+  <div class="actions">${button('calendar','Goals','calendar','soft')}${button('inventory','Backpack','pack','soft')}${button('album','Memories','heart','soft')}</div>`);
 }
 function relationships(){
   const group=(list,pal)=>'<div class="stack">'+Object.entries(list).map(([id,f])=>
@@ -6999,7 +7093,7 @@ function town(g){
       <div class="dayStamp">${kicker('Week '+roundName(g)+(dailySlots(g)===2?(g.morning?' · PM 2/2':' · AM 1/2'):' of 52'))}<h1>${prefs.plMap?words('Warszawa'):'Warsaw'}</h1>
         <p class="forecast"><strong>${words(polish,polish+'|'+name,COACH)}</strong> · ${weather(g)}</p>
       </div>
-      <div class="purse">${button('inventory',g.coins+' zł','gift','soft')}${button('calendar','Goals','calendar','soft')}</div>
+      <div class="purse">${button('inventory',g.coins+' zł','pack','soft')}${button('calendar','Goals','calendar','soft')}</div>
       ${seasonEntry(g)}
       <div class="mapInfo">
         <div class="routeArt"><img data-art="${walkArt(g.me,playerWearFor(g))}" alt="">${f?'<img data-art="'+walkArt(g.partner,seasonalWear(g))+'" alt="">':''}</div>
@@ -7091,7 +7185,7 @@ function dailyExercise(g){
   const retry=v.wrong.length?`<div class="try">Try again. ${reverse?sentence(COACH,v.line):gap?en(v.line):'Tap a word for help.'}</div>`:'';
   return `<div class="lessonTop"><b>${question}</b><small>${icon('book')} ${reverse||gap?'Tap a word · Arrow to answer':'Tap a Polish word'}</small></div>
     <div class="lineHead"><div lang="${reverse||listen?'en':'pl'}">${prompt}</div><span class="audio">${speakBtn(COACH,v.line)}${speakBtn(COACH,v.line,true)}</span></div>
-    <div class="multi">${d.list.map((a,i)=>choiceWithWords('daily',i,a,reverse||gap,v.wrong.includes(i),COACH)).join('')}</div>${retry}`;
+    <div class="multi">${d.list.map((a,i)=>v.bookHint===i?'':choiceWithWords('daily',i,a,reverse||gap,v.wrong.includes(i),COACH)).join('')}</div>${v.bookHint!=null?'<small>'+icon('book')+' One option ruled out with your book.</small>':''}${retry}`;
 }
 function choiceWithWords(act,i,line,polish,wrong,id){
   if(polish)return polishOption(act,i,line,id,wrong);
@@ -7161,7 +7255,7 @@ function visitView(g){
 const endLabel=g=>g.day===YEAR_END?'Finish year':'End day';
 const itemsHere=key=>Object.keys(GOODS).filter(k=>GOODS[k][4]===key);
 function product(item,action,id){
-  const [name,polish,iconName,cost,venue]=GOODS[item],line=polish+'|'+name,qty=game.bag[item]||0;
+  const [name,polish,iconName,cost,venue]=GOODS[item],line=polish+'|'+name,qty=game.bag?.[item]||0;
   return `<div class="catalog">${icon(iconName)}<span><b>${name}${qty?' × '+qty:''}</b><small>${sentence(COACH,line)}</small>
     ${action==='buy'?'':'<small>'+PLACES[venue][0]+'</small>'}</span>${speakBtn(COACH,line)}
     ${action?button(action,action==='give'?'Give':cost+' zł',null,'soft','data-item="'+item+'" data-id="'+(id||'')+'" '+(action==='buy'&&(cost>game.coins||item==='rings'&&qty)?'disabled':'')):''}</div>`;
@@ -7172,25 +7266,17 @@ function shop(last='',night=''){
     ${nightProducts(game,nightStore(v.key))}
     ${itemsHere(v.key).map(item=>product(item,'buy')).join('')}
     ${v.key==='shop'?'<small>Wedding bands add a detail to the final scene. You can exchange vows without buying them.</small>':''}
-    <div class="actions">${button('inventory','Your bag','gift','soft')}${button('close','Back','arrow','primary slim')}</div>`);
-}
-function inventory(){
-  const g=game,list=Object.keys(g.bag).filter(k=>g.bag[k]);
-  modal('Your bag · '+g.coins+' zł',`<p>Daily Polish earns 6 zł. A story or outing earns 4 zł more. Give a present after each lesson. A solo shift pays 12–22 ${words('zł')}.</p>${g.stage==='town'?button('work-board','Find solo work','briefcase','soft'):''}<p>Buy gifts during a visit.</p>
-    ${list.length?list.map(k=>product(k)).join(''):'<p>Your bag is empty. Visit a shop to buy a gift.</p>'}
-    ${nightInventory(g)}
-    <details><summary>Where to buy gifts</summary>${Object.keys(GOODS).map(k=>product(k)).join('')}</details>
-    <div class="actions">${g.stage==='visit'&&(itemsHere(g.visit.key).length||nightStore(g.visit.key).length)?button('shop','Shop','gift','soft'):''}${button('close','Back')}</div>`);
+    <div class="actions">${button('inventory','Your bag','pack','soft')}${button('close','Back','arrow','primary slim')}</div>`);
 }
 function giftAction(g){
   if(g.visit.gifted)return '';
   return button('gift','Gift','gift','soft','data-id="'+g.visit.id+'"');
 }
 function giftPicker(id){
-  const g=game,c=CITIZENS[id],items=Object.keys(g.bag).filter(k=>g.bag[k]&&k!=='rings');
+  const g=game,c=CITIZENS[id],items=Object.keys(GOODS).filter(k=>g.bag?.[k]&&k!=='rings');
   modal('A gift for '+c.name,`<p>${c.bio}</p>
     ${items.length?items.map(k=>product(k,'give',id)).join(''):'<p>There are no gifts in your bag. Buy one in town first.</p>'}
-    ${g.stage==='visit'&&(itemsHere(g.visit.key).length||nightStore(g.visit.key).length)?button('shop','Shop here','gift','soft'):button('inventory','Find a shop','gift','soft')}`);
+    ${g.stage==='visit'&&(itemsHere(g.visit.key).length||nightStore(g.visit.key).length)?button('shop','Shop here','gift','soft'):button('bag-view','Browse shops','pack','soft',bagTab('shop'))}`);
 }
 function giftReceived(id){
   const c=CITIZENS[id],fav=game.visit.gifted===(c.gift||c.favourite);
@@ -7410,7 +7496,7 @@ function taskView(g){
   let feedback='';
   if(s.done){
     const labels=s.task===3?'':t.targets.map(i=>sentence(COACH,labelLine(job,i))+' · '+job.stock[i][2]).join(' &nbsp; / &nbsp; ');
-    feedback=`<div class="shiftFeedback"><div><strong>${icon('check')} ${wrong?'Got it!':'First try · +1 zł'}</strong><small>${s.learning?s.learning+' · ':''}${labels||en(t.line)}</small></div>
+    feedback=`<div class="shiftFeedback"><div><strong>${icon('check')} ${wrong?'Got it!':'First try · +'+(s.water?3:1)+' zł'}</strong><small>${s.learning?s.learning+' · ':''}${labels||en(t.line)}</small></div>
       ${button('next-task',action,s.task===3?'briefcase':'arrow','primary slim')}</div>`;
   }else{
     const msg=wrong?'Try again. Tap an underlined word for help.':s.task===2?s.correct.length?'One more item to go.':'Pick both items in any order.':s.task===1?'Tap a word for help. Use the arrow to choose its label.':s.task===3?'Choose the amount for the till.':'Pick the item in the order.';
@@ -7429,13 +7515,13 @@ function taskView(g){
   ${feedback}`;
 }
 function paySlip(g){
-  const s=g.shift,r=jobStats(g,s.key),grade=PAY_GRADES[s.level],extra=s.special?.paid||0,bonus=s.wage-grade.pay-extra;
+  const s=g.shift,r=jobStats(g,s.key),grade=PAY_GRADES[s.level],extra=s.special?.paid||0,bonus=s.report.filter(t=>t.clean).length;
   const progress=r.next?r.next.after===s.number?'Promotion! Your next shift here pays a base wage of '+r.next.pay+' zł.':(r.next.after-s.number)+' more shift'+(r.next.after-s.number===1?'':'s')+' here until your next raise.':'You’ve reached the top pay grade here.';
   return `<div class="payHeading">${kicker('Shift complete')}<h1>+${s.wage} zł</h1>
-    <p>${grade.pay} zł base pay &nbsp;·&nbsp; ${bonus} zł first-try bonus${extra?' · '+extra+' zł special order':''}</p></div>
+    <p>${grade.pay} zł base pay &nbsp;·&nbsp; ${bonus} zł first-try bonus${s.water?' · '+(bonus*2)+' zł water bonus':''}${extra?' · '+extra+' zł special order':''}</p></div>
     <div class="payLines">${s.report.map(t=>{
       const line=t.product===undefined?t.line:labelLine(JOBS[s.key],t.product);
-      return `<div><span>${sentence(COACH,line)}<small>${en(line)}</small></span>${speakBtn(COACH,line)}<b>${t.clean?'+1 zł':icon('check')}</b></div>`;
+      return `<div><span>${sentence(COACH,line)}<small>${en(line)}</small></span>${speakBtn(COACH,line)}<b>${t.clean?(s.water?'+3 zł':'+1 zł'):icon('check')}</b></div>`;
     }).join('')}</div>
     <p>${progress}</p>
     ${promoted(g)&&!extra?button('special',(s.special?'Resume':'Special order')+' · '+SPECIAL[s.key][0]+' · +3 zł','sparkle','soft specialOrder'):''}
@@ -7449,7 +7535,7 @@ function workView(g){
       <img class="worker" data-art="${bodyArt(g.me,j.attire)}" alt="${CAST[g.me].name} at work">
     </div>
     <section class="workPanel textbox" aria-live="polite">
-      <div class="workID"><div><strong>${j.title}</strong><small>${grade.name} &nbsp;·&nbsp; Shift ${s.number}</small></div><b>${icon('briefcase')} ${s.wage?'Paid':grade.pay+'–'+(grade.pay+4)+' zł'}</b></div>
+      <div class="workID"><div><strong>${j.title}</strong><small>${grade.name} &nbsp;·&nbsp; Shift ${s.number}</small></div><b>${icon('briefcase')} ${s.wage?'Paid':grade.pay+'–'+(grade.pay+(s.water?12:4))+' zł'}</b></div>
       ${s.wage?paySlip(g):taskView(g)}
     </section>
   </main>`;
@@ -8859,6 +8945,246 @@ function pastimeAction(act,el){
   return true;
 }
 
+// Item uses are distinct from the visitor's daily gift. Keep only the most
+// recent choice per story. The existing bond score also handles neighbours.
+const TOGETHER={
+  book:['Read a page together',CITY_LINES.library[5]],
+  bottle:['Take a water break',CITY_LINES.gym[4]],
+  map:['Plot a walk through the city',CITY_LINES.park[0]],
+  cake:['Split a slice of cake',CITY_LINES.bakery[3]],
+  tea:['Brew tea for two',CITY_LINES.cafe[3]],
+  postcard:['Write a postcard together',CITY_LINES.street[4]],
+  film:['Take a portrait',CITY_LINES.river[3]],
+  honey:['Taste honey on warm bread',CITY_LINES.bistro[4]],
+  record:['Dance to a record',CITY_LINES.hall[4]],
+  ink:['Write a line of poetry',CITY_LINES.library[2]],
+  seeds:['Start a balcony garden',CITY_LINES.park[1]],
+  goggles:['Race a length of the pool',CITY_LINES.pool[2]],
+  ribbon:['Make matching bracelets',CITY_LINES.shop[4]],
+  dinner:['Share a bistro meal',CITY_LINES.bistro[0]],
+  roses:['Arrange a bouquet',CITY_LINES.florist[1]]
+};
+const BAG_ITEMS=[...Object.keys(TOGETHER),'rings'];
+// Each person has several good matches. The clue is visible before committing.
+const BAG_TASTES={
+  alex:['film map postcard bottle goggles roses','Always looking for a new view or an excuse to get outside.',
+    'Wait, stay there. This is exactly the light I was hoping for.','I kept looking out the window. We missed the golden hour.'],
+  ola:['map postcard tea cake dinner film','Collects travel ideas and café treats between trains.',
+    'Let’s do that again in Gdańsk. I know just the spot.','I was hoping for a little trip, even if it was only for tea.'],
+  bruno:['honey cake tea dinner seeds book','Loves the bakery, quiet stories and growing ingredients.',
+    'Gran and I used to do this on Sundays. I’d nearly forgotten.','Sorry, I’m worn out from the night shift. Something quieter next time?'],
+  kasia:['record ribbon roses cake ink dinner','Likes music, poetry and little celebrations after a show.',
+    'I can hear a new waltz in my head already!','My mind went straight back to rehearsal. I needed a celebration.'],
+  leon:['ink book postcard map tea record','Writes poems on tram tickets and puts old records on after work.',
+    'That’s going in my notebook. Under today’s date.','I was hoping we’d find a quiet corner and trade a few lines.'],
+  maja:['seeds roses ribbon honey tea bottle','Grows herbs, arranges bouquets and makes her own garden tea.',
+    'Come by the courtyard tomorrow. I’ll save you a place in the sun.','I kept thinking about the seedlings waiting on my windowsill.'],
+  zofia:['postcard ink book tea cake roses','Misses handwritten letters and tea in the rose garden.',
+    'You’ve made an old postmistress feel remembered.','A few words in your own handwriting would have meant more to me.'],
+  iga:['book ink postcard seeds tea ribbon','Makes bookmarks and reads about forests over a cup of tea.',
+    'I’ll have to tell the reading circle about this.','I think I’d rather get back to my little library.'],
+  franek:['goggles bottle map film postcard dinner','Trains in the pool and takes photos on long river walks.',
+    'You know what? I’d make time for that even on training days.','I wanted to stretch my legs down by the water.'],
+  bolek:['honey seeds ribbon ink cake bottle','Builds things by hand and likes a sweet workshop break.',
+    'That hit the spot. My little tram can wait another minute.','I’m itching to get back to making things with my paws.'],
+  ewa:['film record postcard book dinner cake','Collects old films, soundtracks and stories. Loves a meal after a screening.',
+    'That felt like the last scene of a very good film.','I think we like different kinds of stories.'],
+  tadek:['ribbon roses film ink tea map','Sketches outfits, styles portraits and looks for patterns around town.',
+    'You’ve just given me an idea for the scarf!','I was hoping for a bit of colour and a new design.']
+};
+const bagOpen=g=>!['ball','ending'].includes(g.stage);
+const mapReady=g=>g.bag?.map>0&&g.mapDeliveryDay!==g.day;
+const localStock=(g,k)=>g.stage==='visit'&&g.visit?.key===GOODS[k][4];
+const orderPrice=(g,k)=>GOODS[k][3]+(localStock(g,k)||mapReady(g)?0:1);
+function orderItem(g,k){
+  if(!bagOpen(g)||!BAG_ITEMS.includes(k))return false;
+  const free=!localStock(g,k)&&mapReady(g);
+  if(!purchaseGoods(g,k,orderPrice(g,k)))return false;
+  if(free)g.mapDeliveryDay=g.day;
+  return true;
+}
+function bagContacts(g){
+  const met=new Set(loggedActivities(g).map(a=>a.id));
+  if(g.visit?.done)met.add(g.visit.id);
+  if(g.evening?.daytime)met.add(g.evening.daytime.id);
+  if(g.evening?.guest)met.add(g.evening.guest);
+  if(g.bagMoment)met.add(g.bagMoment.id);
+  return Object.keys(BAG_TASTES).filter(id=>{
+    const f=g.friends[id]||g.pals[id];
+    return id!==g.me&&f&&(met.has(id)||f.n||f.last||f.festivals||f.lastChat||f.gift);
+  });
+}
+function useTogether(g,k,id){
+  if(!bagOpen(g)||!Object.hasOwn(TOGETHER,k)||g.bagMoment?.day===g.day||
+    !bagContacts(g).includes(id)||!takeGood(g,k))return false;
+  const f=g.friends[id]||g.pals[id],delta=BAG_TASTES[id][0].split(' ').includes(k)?1:-1;
+  f.heartChange=(f.heartChange||0)+delta;
+  g.bagMoment={id,k,day:g.day,delta};
+  learn(g,COACH,TOGETHER[k][1]);
+  return true;
+}
+function canReadBook(g){
+  return g.bag?.book>0&&g.stage==='visit'&&!g.visit.done&&!g.visit.wrong.length&&g.bookDay!==g.day&&
+    drill(g).list.length>=3&&g.visit.bookHint==null;
+}
+function readBook(g){
+  if(!canReadBook(g))return false;
+  const d=drill(g);
+  g.visit.bookHint=shuffle(d.list.map((_,i)=>i),g.seed+g.day).find(i=>d.list[i]!==d.answer);
+  g.visit.usedHint=true;g.bookDay=g.day;
+  return true;
+}
+function canDrink(g){
+  return g.bag?.bottle>0&&g.stage==='work'&&!g.shift.task&&!g.shift.done&&!g.shift.wrong.length&&!g.shift.water;
+}
+function drinkWater(g){
+  if(!canDrink(g)||!takeGood(g,'bottle'))return false;
+  g.shift.water=true;return true;
+}
+
+// Illustrated tiles share the café, florist and bakery art with solo shifts.
+const BAG_ART={cake:'stock-bakery4',tea:'stock-cafe1',roses:'stock-florist0'};
+const BAG_DRAWINGS={
+  bottle:'<g transform="rotate(12 32 32)"><path fill="#d2f3ed" d="M24 10h16v6q8 6 8 11v26q0 6-7 6H23q-7 0-7-6V27q0-5 8-11z"/><path fill="#63bace" d="M17 29q9-5 15 0t15 0v24q0 5-6 5H23q-6 0-6-5z"/><rect x="22" y="4" width="20" height="9" rx="3" fill="#ec7963"/><path fill="#f3ffdc" d="M32 33q-13 16 0 17 13-1 0-17Z"/><path d="M22 30v14" stroke="#fdf1d5" stroke-width="3"/></g>',
+  book:'<g transform="rotate(-13 32 32)"><path fill="#fff0bd" d="M12 9h40v47H12z"/><path fill="#70bcab" d="M12 6h40v41H15q-6 2-3 8V8z"/><path fill="#338b83" d="M12 6h8v41h-8z"/><path fill="#ffda82" d="m36 13 3 10 9 3-9 3-3 10-3-10-9-3 9-3z"/><path fill="#ed6961" d="M25 47v14l5-4 5 4V47z"/></g>',
+  map:'<path fill="#ffdfa1" d="m4 14 18-7 20 7 18-7v43l-18 7-20-7-18 7z"/><path fill="#92c8a4" d="m5 15 16-6v15L5 36zm38 24 16-13v23l-16 6z"/><path fill="none" stroke="#54acbf" stroke-width="5" d="M6 48Q26 20 37 41"/><path d="M22 8v41M42 14v41" opacity=".4"/><path fill="#f37161" d="M41 43S16 17 41 11q23 3 0 32Z"/><circle fill="#fff4cc" cx="41" cy="22" r="5"/>',
+  postcard:'<g transform="rotate(10 32 32)"><rect x="4" y="12" width="56" height="41" rx="3" fill="#ffe5ab"/><path fill="#9ad0ce" d="M9 17h21v30H9z"/><path fill="#ee8463" d="m9 35 6-7 4 5 6-13 5 10v17H9z"/><path fill="#bda3db" d="M45 17h10v11H45z"/><path d="M35 35h19m-19 6h15"/></g>',
+  film:'<path fill="#635460" d="M26 26h34v27H26z"/><path fill="#f3bf85" d="M42 31h12v15H42z"/><rect x="14" y="5" width="16" height="9" rx="3" fill="#8d7e81"/><rect x="5" y="11" width="34" height="47" rx="6" fill="#ffbb4a"/><path fill="#e7684f" d="M6 28h32v16H6z"/><path d="M6 19h32M6 51h32"/>',
+  honey:'<rect x="10" y="17" width="44" height="40" rx="10" fill="#f1a338"/><rect x="13" y="8" width="38" height="12" rx="3" fill="#ec7661"/><path fill="#ffe894" d="M11 22h42v8q-8 9-11 0-5-3-6 10-5 8-8 0l-2-9q-7 9-15 0z"/><path d="M18 42v6h6" fill="none" stroke="#fff1bc" stroke-width="4"/>',
+  record:'<circle cx="32" cy="32" r="27" fill="#343049"/><path d="M13 32a19 19 0 0 1 19-19m19 19a19 19 0 0 1-19 19" fill="none" stroke="#a398be" stroke-width="4"/><circle cx="32" cy="32" r="12" fill="#ee7764"/><circle cx="32" cy="32" r="3" fill="#ffe9ae"/>',
+  ink:'<path fill="#97d7e1" d="M11 28h26v6l7 6v17H4V40l7-6z"/><path fill="#735cb0" d="M5 43q12-6 24 0t14 0v13H5z"/><path fill="#f6af57" d="M10 22h28v8H10z"/><path fill="#fce2a8" d="M35 44Q31 10 59 4 60 39 35 44Z"/><path d="M27 53 53 15"/>',
+  seeds:'<rect x="10" y="6" width="44" height="52" rx="4" fill="#ffd383"/><path d="M10 15h44M10 50h44M32 46V30"/><path fill="#67ab77" d="M32 40Q14 38 16 24q16 0 16 16Zm0-6q1-17 16-15-2 17-16 15Z"/>',
+  goggles:'<path d="M7 34Q8 9 32 15q21-5 25 19" fill="none" stroke="#e56c6c" stroke-width="6"/><path fill="#84d2dd" stroke-width="4" d="M30 33C30 19 4 20 4 33s23 25 26 0h4c1 24 26 13 26 0s-26-14-26 0z"/><path stroke="#fff5c3" d="m11 34 7-5m23 5 7-5"/>',
+  ribbon:'<path fill="#ec6865" d="M28 31 9 53l10-1 6 8 7-26 8 26 6-8 10 1-21-22Z"/><path fill="#ff9b94" d="M32 27C5-6 0 22 9 39l23-9 23 9C64 20 56-3 32 27Z"/><circle cx="32" cy="29" r="8" fill="#ffda85"/>',
+  dinner:'<path fill="#efb855" d="M8 42a24 24 0 0 1 48 0zM4 42h56l-6 8H10z"/><circle fill="#fff0c1" cx="32" cy="13" r="5"/><path fill="none" stroke="#fff1c8" stroke-width="4" d="M16 35q2-7 9-10"/>',
+  rings:'<g fill="none" stroke="#eba347" stroke-width="8"><circle cx="23" cy="35" r="16"/><circle cx="41" cy="35" r="16"/></g><path fill="#ffefb0" d="m41 24-11-12 5-6h12l5 6z"/><path fill="none" stroke="#fff4c4" d="M10 34q1-10 12-12m7 13q1 10 12 13"/>'
+};
+function bagArt(k){
+  if(BAG_ART[k])return `<img data-art="${BAG_ART[k]}" alt="">`;
+  return `<svg aria-hidden="true" viewBox="0 0 64 64" stroke="#623749" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">${BAG_DRAWINGS[k]}</svg>`;
+}
+const bagData=(k,id='')=>'data-item="'+k+'" data-id="'+id+'"';
+const bagTab=(id,k='')=>bagData(k,id);
+function bagBenefit(g,k){
+  switch(k){
+    case 'book':return g.bookDay===g.day?'Book hint used today. Try again tomorrow.':'Rule out a wrong answer once a day. Open your bag before answering a visit quiz.';
+    case 'map':return g.mapDeliveryDay===g.day?'Free delivery used today. It returns tomorrow.':'Keep for one free delivery per day, starting with your next order.';
+    case 'bottle':return 'Drink before task 1 at work for +2 zł per first-try task this shift.';
+    case 'rings':return 'Keep for the final dance. Wedding bands are optional for vows.';
+    default:return TOGETHER[k][0]+'. Pick someone to try it with for +1 or −1 heart.';
+  }
+}
+function bagHome(g){
+  const pantry=Object.keys(GROCERIES).filter(k=>foodCount(g,k)>0);
+  return `${nightInventory(g)}
+    <div class="packPantry"><h3>Pantry</h3><p>${pantry.map(k=>sentence(COACH,GROCERIES[k][0])+' × '+foodCount(g,k)).join(' · ')||'Bread and butter are always free.'}</p>
+    ${atHome(g)?button('menu','Kitchen','cup','soft'):''}</div>
+    ${atHome(g)?'':'<small>Shop for groceries and evening activities on the map or at home before dinner.</small>'}`;
+}
+function bagDetail(g,k,shop){
+  const [name,polish,,base,place]=GOODS[k],line=polish+'|'+name,qty=g.bag?.[k]||0;
+  let actions='',note='';
+  if(shop){
+    const price=orderPrice(g,k),owned=k==='rings'&&qty;
+    note=PLACES[place][0]+' · '+base+' zł'+(localStock(g,k)?' · In store':price>base?' + 1 zł delivery':' · Free delivery with map');
+    actions=button('bag-order',owned?'Owned':g.coins<price?'Need '+(price-g.coins)+' zł more':'Buy · '+price+' zł',null,'primary slim',bagData(k)+(owned||g.coins<price?' disabled':''));
+  }else if(bagOpen(g)&&k!=='rings'){
+    const id=g.visit?.id;
+    if(k==='book'&&canReadBook(g))actions+=button('bag-book','Use hint','book','primary slim',bagData(k));
+    if(k==='bottle'&&canDrink(g))actions+=button('bag-water','Drink','cup','primary slim',bagData(k));
+    if(g.bagMoment?.day!==g.day)actions+=button('bag-use','Use with…','people','soft',bagData(k));
+    else note='Shared an item today. Try again tomorrow.';
+    if(canGive(g,id))actions+=button('give','Gift to '+CITIZENS[id].name,'gift','soft',bagData(k,id));
+  }
+  return `<div class="packDetail">
+    <div class="packName"><div class="packArt">${bagArt(k)}</div>
+      <div><h3>${name}</h3><strong lang="pl">${sentence(COACH,line)}</strong></div>${speakBtn(COACH,line)}</div>
+    <p>${bagBenefit(g,k)}</p>
+    ${note?'<small>'+note+'</small>':''}
+    ${actions?'<div class="packActions">'+actions+'</div>':''}</div>`;
+}
+
+function inventory(tab='bag',selected='',message=''){
+  const g=game,shop=tab==='shop',active=bagOpen(g);
+  if(shop&&!active)return;
+  const owned=BAG_ITEMS.filter(k=>g.bag?.[k]>0),list=shop?BAG_ITEMS:owned;
+  const k=list.includes(selected)?selected:!shop&&canDrink(g)?'bottle':list[0];
+  const tabs=[['bag','My bag'],...(active?[['shop','Shop']]:[]),['home','At home']];
+  let content='';
+  if(tab==='home')content=bagHome(g);
+  else if(!k)content=`<div class="packEmpty">
+      <img class="packMarket" data-art="${seasonalArt(g,'market')}" alt="">
+      <img class="packWalker" data-art="${walkArt(g.me,playerWearFor(g))}" alt="">
+      <h3>${CAST[g.me].name}’s bag is empty</h3>
+      ${active?'<p>Order from the city shops. Your day stays open.</p>'+button('bag-view','Browse shops','next','primary slim',bagTab('shop')):''}</div>`;
+  else content=bagDetail(g,k,shop)+
+    `<div class="packGrid" aria-label="${shop?'Items to buy':'Your items'}">${list.map(item=>{
+      const qty=g.bag?.[item]||0,price=orderPrice(g,item);
+      return button('bag-view',bagArt(item)+'<span>'+GOODS[item][0]+'</span>'+
+        (shop?'<small>'+(item==='rings'&&qty?'Owned':price+' zł')+'</small>':'')+
+        (qty?'<b>×'+qty+'</b>':''),null,'packTile',bagTab(tab,item)+' aria-pressed="'+(k===item)+'"');
+    }).join('')}</div>`;
+  const m=g.bagMoment;
+  modal('Backpack <small class="packCoins">'+g.coins+' zł</small>',`<div class="pack">
+    <div class="packTabs">${tabs.map(([id,label])=>button('bag-view',label,null,'',bagTab(id,k||'')+' aria-pressed="'+(tab===id)+'"')).join('')}</div>
+    ${message?'<div role="status" class="packReceipt">'+icon('check')+message+'</div>':''}
+    ${content}
+    ${tab==='bag'&&m&&TOGETHER[m.k]&&CITIZENS[m.id]?'<small class="packLast">Day '+m.day+' · '+CITIZENS[m.id].name+' · '+GOODS[m.k][0]+' · '+bagDelta(m.delta)+'</small>':''}
+    ${tab==='bag'&&active?'<small>Use one item with a friend per day for +1 or −1 heart. You can also give a gift after a visit lesson.</small>':''}
+    ${tab!=='home'&&g.stage==='town'?button('work-board','Earn money at work','briefcase','quiet'):''}
+    ${tab==='bag'&&g.stage==='visit'&&(itemsHere(g.visit.key).length||nightStore(g.visit.key).length)?button('shop','Shop here','gift','soft'):''}
+    </div>`);
+}
+const bagDelta=delta=>(delta>0?'+1':'−1')+' heart';
+function bagPeople(k){
+  const g=game,ids=bagContacts(g);
+  const rows=ids.map(id=>{
+    const f=g.friends[id]||g.pals[id];
+    return button('bag-pick',avatar(id)+'<span><b>'+CITIZENS[id].name+'</b><small>'+BAG_TASTES[id][1]+'</small></span>'+meter(f),'next','listRow',bagData(k,id));
+  });
+  modal('Use with whom?',`<p><b>${TOGETHER[k][0]}.</b> One item per day. Their tastes decide whether you gain or lose a heart.</p>
+    ${ids.length?'<div class="stack packPeople">'+rows.join('')+'</div>':'<p>Complete a visit lesson to meet someone first. Your item stays in your bag.</p>'}
+    ${button('bag-view','Back to bag','back','soft',bagTab('bag',k))}`);
+}
+function bagScene(k,id,delta=0){
+  const [action,line]=TOGETHER[k],name=CITIZENS[id].name,taste=BAG_TASTES[id];
+  const f=game.friends[id]||game.pals[id];
+  modal(delta?name+' · '+bagDelta(delta):action+'?',`<div class="packScene">
+    <div class="packPair">${avatar(game.me)}<div class="packArt">${bagArt(k)}</div>${avatar(id,delta>0?1:delta<0?6:0)}</div>
+    <h3>${name} ${meter(f)}</h3>
+    ${delta?'<p role="status">“'+taste[delta>0?2:3]+'”</p>':'<p>'+taste[1]+'</p>'}
+    </div>${flash(COACH,line,delta?' · '+action:'')}
+    ${delta?button('bag-view','Back to bag','pack','soft',bagTab('bag',k)):
+      '<small>Spend 1 × '+GOODS[k][0]+' for +1 or −1 heart. Once a day. You can still give a gift and finish your activity.</small>'+
+      button('bag-confirm','Use with '+name,'heart','primary slim',bagData(k,id))+
+      button('bag-use','Choose someone else','back','quiet',bagData(k))}`);
+}
+function bagAction(act,k,id){
+  const g=game;
+  if(!g||!bagOpen(g)||!BAG_ITEMS.includes(k))return;
+  if(act==='bag-order'){
+    const cost=orderPrice(g,k);
+    if(!orderItem(g,k))return;
+    redraw(false);inventory('bag',k,GOODS[k][0]+' added · −'+cost+' zł');chime(1);
+    say(COACH,GOODS[k][1]+'|'+GOODS[k][0],false,true);
+    return;
+  }
+  if(!g.bag?.[k]||!TOGETHER[k])return;
+  if(act==='bag-book'||act==='bag-water'){
+    if(!(act==='bag-book'?k==='book'&&readBook(g):k==='bottle'&&drinkWater(g)))return;
+    closeSheet();redraw(false);chime(1);
+    notice(k==='book'?'One option ruled out. Your book stays in your bag.':'Water break · +2 zł for each first-try task this shift.');
+    return;
+  }
+  if(g.bagMoment?.day===g.day)return;
+  if(act==='bag-use')return bagPeople(k);
+  if(act==='bag-pick'&&bagContacts(g).includes(id))return bagScene(k,id);
+  if(act==='bag-confirm'&&useTogether(g,k,id)){
+    const delta=g.bagMoment.delta;
+    redraw(false);bagScene(k,id,delta);chime(delta>0?1:3);
+  }
+}
+
 // A paper-cut Warsaw panorama. All scenery is local vector artwork.
 // Landmarks stay near the centre on small portrait screens.
 function vistula(){
@@ -9031,7 +9357,7 @@ function handle(el){
       notice(pl(greet)+' · '+en(greet));break;
     }
     case 'begin':launch(false);break;
-    case 'reset':confirmAction('Start over as '+CAST[picked].name+'?', 'This replaces this character’s current story and phrasebook. Your memories and other characters’ progress will stay.','fresh','Start a new story');break;
+    case 'reset':confirmAction('Start over as '+CAST[picked].name+'?', 'This replaces this character’s current story, backpack and phrasebook. Your memories and other characters’ progress will stay.','fresh','Start a new story');break;
     case 'fresh':launch(true);break;
     case 'help':help();break;
     case 'settings':settings();break;
@@ -9067,6 +9393,9 @@ function handle(el){
     case 'shop':shop();break;
     case 'buy':if(buy(g,item)){redraw(false);shop(item);chime(1)}break;
     case 'inventory':inventory();break;
+    case 'bag-view':inventory(id,item);break;
+    case 'bag-order':case 'bag-use':case 'bag-pick':case 'bag-confirm':
+    case 'bag-book':case 'bag-water':bagAction(act,item,id);break;
     case 'dictionary':dictionary();break;
     case 'my-words':dictionary(true);break;
     case 'tile-info':showDefinition(id);break;
@@ -9163,6 +9492,7 @@ document.addEventListener('keydown',e=>{
   if(e.repeat||e.metaKey||e.altKey||e.ctrlKey)return;
   if(e.target.matches('[data-word]')&&['Enter',' '].includes(e.key)){e.preventDefault();openWord(e.target);return}
   if(sheet.open||lookup.open)return;
+  if(game&&e.key.toLowerCase()==='b'&&!e.target.closest('input,select,textarea')){e.preventDefault();inventory();return}
   if(game?.stage==='town'&&moveKey(e))return;
   if(!game&&['ArrowLeft','ArrowRight'].includes(e.key)){
     e.preventDefault();

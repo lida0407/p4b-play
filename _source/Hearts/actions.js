@@ -74,7 +74,7 @@ function handle(el){
       notice(pl(greet)+' · '+en(greet));break;
     }
     case 'begin':launch(false);break;
-    case 'reset':confirmAction('Start over as '+CAST[picked].name+'?', 'This replaces this character’s current story and phrasebook. Your memories and other characters’ progress will stay.','fresh','Start a new story');break;
+    case 'reset':confirmAction('Start over as '+CAST[picked].name+'?', 'This replaces this character’s current story, backpack and phrasebook. Your memories and other characters’ progress will stay.','fresh','Start a new story');break;
     case 'fresh':launch(true);break;
     case 'help':help();break;
     case 'settings':settings();break;
@@ -110,6 +110,9 @@ function handle(el){
     case 'shop':shop();break;
     case 'buy':if(buy(g,item)){redraw(false);shop(item);chime(1)}break;
     case 'inventory':inventory();break;
+    case 'bag-view':inventory(id,item);break;
+    case 'bag-order':case 'bag-use':case 'bag-pick':case 'bag-confirm':
+    case 'bag-book':case 'bag-water':bagAction(act,item,id);break;
     case 'dictionary':dictionary();break;
     case 'my-words':dictionary(true);break;
     case 'tile-info':showDefinition(id);break;
@@ -206,6 +209,7 @@ document.addEventListener('keydown',e=>{
   if(e.repeat||e.metaKey||e.altKey||e.ctrlKey)return;
   if(e.target.matches('[data-word]')&&['Enter',' '].includes(e.key)){e.preventDefault();openWord(e.target);return}
   if(sheet.open||lookup.open)return;
+  if(game&&e.key.toLowerCase()==='b'&&!e.target.closest('input,select,textarea')){e.preventDefault();inventory();return}
   if(game?.stage==='town'&&moveKey(e))return;
   if(!game&&['ArrowLeft','ArrowRight'].includes(e.key)){
     e.preventDefault();
