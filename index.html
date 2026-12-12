@@ -213,7 +213,7 @@ function route(){
   frame.title=game[1];frame.allow='fullscreen; autoplay';
   const townGame=game[3]==='town';
   const player=townGame&&location.protocol!=='file:'?'town-media/game':game[3];
-  if(game[3]==='friends')frame.src='friends.html?v=lantern-9fcd674bb1#'+(questLink?location.hash.slice(1):game[0]==='lantern'?'intro':game[0]);
+  if(game[3]==='friends')frame.src='friends.html?v=lantern-f6eb69fa60#'+(questLink?location.hash.slice(1):game[0]==='lantern'?'intro':game[0]);
   else if(game[0]==='heart')frame.src='heart/index.html?v=4acc02952b';
   else frame.src=game[3]==='lisek'?'../lisek-cafe/':player+'.html?v='+(townGame?'map500-2d360a1be3':'1212d')+'#'+routeId;
   const msg=document.createElement('span');msg.textContent='Opening '+game[1]+'…';frame.style.opacity='0';

@@ -6089,8 +6089,11 @@ function readPL(text,el,slow=false,voice=selectedVoice()){
   player.onerror=()=>finish(true);
   try{
    player.src=clip;player.defaultPlaybackRate=player.playbackRate=slow?.82:1;player.preservesPitch=true;
-   player.play().then(()=>{if(nowSpeaking===ticket&&el)el.classList.add('voicing')},()=>finish(true))
-  }catch{finish(true)}
+   // A blocked autoplay attempt says nothing about the recording or the device voice.
+   // Leave the play button ready for the first tap and reserve synthesis for media errors.
+   player.play().then(()=>{if(nowSpeaking===ticket&&el)el.classList.add('voicing')},
+    error=>finish(!['NotAllowedError','AbortError'].includes(error?.name)))
+  }catch(error){finish(error?.name!=='NotAllowedError')}
   return
  }
  nativeVoice();
@@ -6105,7 +6108,7 @@ function readPL(text,el,slow=false,voice=selectedVoice()){
  const ref={utter,el};nowSpeaking=ref;
  function done(bad=false){if(nowSpeaking!==ref)return;nowSpeaking=null;if(el)el.classList.remove('voicing');if(bad)unavailable()}
  utter.onstart=()=>{if(nowSpeaking===ref&&el)el.classList.add('voicing')};
- utter.onend=()=>done();utter.onerror=e=>done(!['canceled','interrupted'].includes(e.error));
+ utter.onend=()=>done();utter.onerror=e=>done(!['canceled','interrupted','not-allowed'].includes(e.error));
  try{if(synth.paused)synth.resume();synth.speak(utter)}catch{done(true)}
  }
 }
@@ -9463,7 +9466,9 @@ function railEnglish(){
  const el=$('#railMeaning');if(!el)return;
  el.hidden=!el.hidden;$('#railHelp').setAttribute('aria-expanded',String(!el.hidden));
 }
-function railAuto(){if(chronicle.auto&&window.Audio)hearRail()}
+function railAuto(){
+ if(chronicle.auto&&window.Audio&&window.navigator?.userActivation?.hasBeenActive!==false)hearRail();
+}
 function journeyAudioOptions(){
  return '<div class="journeyAudioOptions">'+btn('setJourneyAudio(true,this)','Read clues aloud · '+(chronicle.auto?'On':'Off'),'chip','id="readClues" aria-pressed="'+chronicle.auto+'"')+
   btn('setJourneyAudio(false,this)','Bell sounds · '+(voyage.chimes?'On':'Off'),'chip','id="bellChimes" aria-pressed="'+voyage.chimes+'"')+'</div>';
