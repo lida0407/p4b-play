@@ -106,7 +106,7 @@ dialog{max-width:min(460px,92%);color:inherit;border:none;border-radius:23px;bac
       <span class="pin first">1</span><span class="pin second">2</span><span class="pin third">3</span>
     </div>
     <div class="intro">
-      <div class="eyebrow">500 words <span>·</span> 110 stages</div>
+      <div class="eyebrow">500 words <span>·</span> 120 stages</div>
       <h1>Map Hunt</h1>
       <p>Listen to a Polish clue and find the matching spot on the map.</p>
       <span class="action"><svg aria-hidden="true"><use href="#play"/></svg><span>Play Map Hunt</span></span>
@@ -145,7 +145,7 @@ dialog{max-width:min(460px,92%);color:inherit;border:none;border-radius:23px;bac
 <dialog id="tips" aria-labelledby="tipsTitle"><h2 id="tipsTitle">How to play</h2><div id="copy"></div><form method="dialog"><button>Got it</button></form></dialog>
 <script>
 const games=[
- ['map','Map Hunt',1,'town','Find 500 Polish words across 110 stages.','town','','Listen to a Polish clue, then tap a pin, a clock or a matching meaning. Slow plays a slower recording. Use Hint for English. Solve eight clues to unlock the next picture. Open Stages to practise words, actions or descriptions. Dress the fox in stage 88. In Time Hunt, drag the clock hands or use the buttons to plan the fox’s day. Tap Check to try your answer. Stages 99–110 add Fox Trails, Market Day and Sentence Builder. Follow directions, count groceries and put Polish words in the order you hear. Each completed stage has a dictionary with Polish audio and English explanations. Tap Words to search and listen to all 500.'],
+ ['map','Map Hunt',1,'town','Find 500 Polish words across 120 stages.','town','','Listen to a Polish clue, then tap a pin, a clock or a matching meaning. Slow plays a slower recording. Use Hint for English. Solve eight clues to unlock the next picture. Open Stages to practise words, actions or descriptions. Dress the fox in stage 88. In Time Hunt, drag the clock hands or use the buttons to plan the fox’s day. Tap Check to try your answer. Stages 99–110 add Fox Trails, Market Day and Sentence Builder. Follow directions, count groceries and put Polish words in the order you hear. In Town Stories, stages 111–120, choose Polish replies to plan a surprise picnic for Mela. Use the speaker or Slow to hear a reply before choosing. Each completed stage has a dictionary with Polish audio and English explanations. Tap Words to search and listen to all 500.'],
  ['lantern','Lantern Trail',1,'friends','Explore the valley, play three stories or take on 14 trail stages.','cover','','Choose Explore the valley to help Pip at the market. Tap the ground to walk, a sign to visit or the clock to switch between day and night. Find six gems to open two secret places. Open the Quest journal for three stories. Choose a Polish reply to hear it, then confirm. Tap your bag to inspect quest items. Finish the birthday quest to unlock Warsaw. Play the trail opens the 14-stage adventure. Walk with WASD or Walk there. Beat rivals to earn coins and XP for Alex’s home. Tap underlined words for help and Voices to switch narrators. Retries are free.'],
  ['heart','Heart of Warsaw',1,'heart','Spend a year making friends and speaking Polish in Warsaw.','','','Pick a character, then choose Play. Tap a place on the map or walk there with the arrow keys. Listen to the people you meet and choose a reply. Tap any underlined word for its meaning and pronunciation. After a visit or work shift, choose Evening to cook at home, or End day to move ahead.']
 ];
@@ -167,7 +167,7 @@ const stage=q('#stage'),slot=q('#slot'),lobby=q('#lobby'),tips=q('#tips');
 function guide(){
  q('#tipsTitle').textContent=active?active[1]:'How to play';
  q('#copy').innerHTML=active?'<p>'+active[7]+'</p><p>Choose All games at the top left to return here.</p>':
-  '<p><b>Map Hunt</b><br>Listen to a clue and tap the matching pin. Open Stages for Fox Trails, Market Day and Sentence Builder. Try Slow or Hint if you get stuck.</p>'+
+  '<p><b>Map Hunt</b><br>Listen to a clue and tap the matching pin. Open Stages to play a mini game or plan a picnic in Town Stories. Try Slow or Hint if you get stuck.</p>'+
   '<p><b>Lantern Trail</b><br>Explore the valley, choose a story in the Quest journal or follow Alex along the trail. Tap an underlined word for help.</p>'+
   '<p><b>Heart of Warsaw</b><br>Choose your character and visit a place in Warsaw. Speak Polish to meet people and make friends.</p>'+
   '<p>Surprise me picks one of these three games. Progress is saved in this browser when local storage is available.</p>';
@@ -186,7 +186,7 @@ function route(){
  const questLink=['#quests','#explore'].includes(location.hash);
  const routeId=questLink?'lantern':location.hash.slice(1);
  const pageId=(['warsaw','hearts','heart-of-warsaw','hearts-in-warsaw'].includes(routeId)?'heart':routeId);
- const game=routes.find(g=>g[0]===(['actions','descriptions','dress','time','day','trails','orders','sentences'].includes(routeId)?'map':pageId));
+ const game=routes.find(g=>g[0]===(['actions','descriptions','dress','time','day','trails','orders','sentences','stories'].includes(routeId)?'map':pageId));
  if(game){
   if(!active)lastY=window.scrollY;
   active=game;
@@ -198,7 +198,7 @@ function route(){
   const player=townGame&&location.protocol!=='file:'?'town-media/game':game[3];
   if(game[3]==='friends')frame.src='friends.html?v=lantern-04c46caaf7#'+(questLink?location.hash.slice(1):game[0]==='lantern'?'intro':game[0]);
   else if(game[0]==='heart')frame.src='heart/index.html?v=4acc02952b';
-  else frame.src=game[3]==='lisek'?'../lisek-cafe/':player+'.html?v='+(townGame?'map500-7ab625ef64':'1212d')+'#'+routeId;
+  else frame.src=game[3]==='lisek'?'../lisek-cafe/':player+'.html?v='+(townGame?'map500-07f22c97c6':'1212d')+'#'+routeId;
   const msg=document.createElement('span');msg.textContent='Opening '+game[1]+'…';frame.style.opacity='0';
   frame.onload=()=>{msg.remove();frame.style.opacity='1';frame.focus()};
   slot.replaceChildren(msg,frame)
