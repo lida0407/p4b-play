@@ -165,7 +165,7 @@ function route(){
   lobby.hidden=true;stage.hidden=false;document.body.style.overflow='hidden';
   const frame=document.createElement('iframe');
   frame.title=game[1];frame.allow='fullscreen; autoplay';
-  frame.src=game[3]==='lisek'?'../lisek-cafe/':game[3]+'.html?v=1212b#'+game[0];
+  frame.src=game[3]==='lisek'?'../lisek-cafe/':game[3]+'.html?v=1212c#'+game[0];
   const msg=document.createElement('span');msg.textContent='Opening '+game[1]+'…';frame.style.opacity='0';
   frame.onload=()=>{msg.remove();frame.style.opacity='1';frame.focus()};
   slot.replaceChildren(msg,frame)
