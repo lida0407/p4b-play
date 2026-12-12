@@ -96,6 +96,32 @@ dialog{max-width:min(460px,92%);color:inherit;border:none;border-radius:23px;bac
  #stage[data-trail]~#tips{max-height:calc(100dvh - 16px);overflow:auto;overscroll-behavior:contain}
 }
 @media(max-width:440px){#stage[data-trail] .bar button span{display:none}}
+/* The embedded game gets the whole safe viewport. Its toolbar moves to the
+   short edge when the player turns a phone sideways. */
+#stage[data-page="map"]{
+ top:var(--view-top,0px);bottom:auto;height:var(--view-height,100dvh);
+ padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)
+}
+#stage[data-page="map"] .bar button{min-width:44px;min-height:44px}
+@media(max-width:740px){
+ #stage[data-page="map"] .bar{padding:0 6px;display:grid;grid-template-columns:1fr auto 1fr}
+ #stage[data-page="map"] .bar>button{justify-self:start}
+ #stage[data-page="map"] .bar .row{justify-self:end;gap:0}
+ #stage[data-page="map"] .bar strong{font-size:20px}
+}
+@media(orientation:landscape) and (max-height:510px) and (min-width:550px) and (max-width:1100px){
+ #stage[data-page="map"]{flex-direction:row}
+ #stage[data-page="map"] .bar{display:flex;flex-direction:column;border-bottom:0;border-right:1px solid var(--stroke);padding:3px 1px;gap:3px}
+ #stage[data-page="map"] .bar .row{flex-direction:column;gap:3px}
+ #stage[data-page="map"] .bar span{display:none}
+ #stage[data-page="map"] .bar strong{font-size:18px;writing-mode:vertical-rl;transform:rotate(180deg)}
+}
+@media(max-height:300px){#stage[data-page="map"] .bar strong{display:none}}
+@media(max-width:740px),(max-height:510px){
+ #lobby{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+ #tips{max-height:calc(100dvh - 26px - env(safe-area-inset-top) - env(safe-area-inset-bottom));padding:20px}
+ #tips button{min-height:44px}
+}
 </style></head>
 <body>
 <svg style="position:absolute;width:0;height:0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -155,7 +181,7 @@ dialog{max-width:min(460px,92%);color:inherit;border:none;border-radius:23px;bac
 <dialog id="tips" aria-labelledby="tipsTitle"><h2 id="tipsTitle">How to play</h2><div id="copy"></div><form method="dialog"><button>Got it</button></form></dialog>
 <script>
 const games=[
- ['map','Map Hunt',1,'town','Find 500 Polish words across 150 stages.','town','','Listen to a Polish clue, then tap a pin, a clock or a matching meaning. Slow plays a slower recording. Use Hint for English. Solve eight clues to unlock the next picture. Open Stages to practise words, actions or descriptions. Dress the fox in stage 88. In Time Hunt, drag the clock hands or use the buttons to plan the fox’s day. Tap Check to try your answer. Stages 99–110 add Fox Trails, Market Day and Sentence Builder. Follow directions, count groceries and put Polish words in the order you hear. In Town Stories, stages 111–120, choose Polish replies to plan a surprise picnic for Mela. Use the speaker or Slow to hear a reply before choosing. Stages 121–150 add Town Detectives, Tram Dispatcher and Felek’s Kitchen. Inspect lost items, send passengers on the right tram or prepare a recipe. Each completed stage has a dictionary with Polish audio and English explanations. Tap Words to search and listen to all 500.'],
+ ['map','Map Hunt',1,'town','Find 500 Polish words across 150 stages.','town','','Listen to a Polish clue, then tap a pin, a clock or a matching meaning. Slow plays a slower recording. Use Hint for English. Solve eight clues to unlock the next picture. Open Stages and enter a number or choose a hunt. On a phone, tap Zoom to enlarge a picture and swipe to explore. Tap Fit to see it all. Turn your phone sideways for a wider view. Dress the fox in stage 88. In Time Hunt, drag the clock hands or use the buttons to plan the fox’s day. Tap Check to try your answer. Stages 99–110 add Fox Trails, Market Day and Sentence Builder. Follow directions, count groceries and put Polish words in the order you hear. In Town Stories, stages 111–120, choose Polish replies to plan a surprise picnic for Mela. Use the speaker or Slow to hear a reply before choosing. Stages 121–150 add Town Detectives, Tram Dispatcher and Felek’s Kitchen. Inspect lost items, send passengers on the right tram or prepare a recipe. Each completed stage has a dictionary with Polish audio and English explanations. Tap Words to search and listen to all 500.'],
  ['lantern','Lantern Trail',1,'friends','Play The Silent Bell, explore the valley or take on 14 trail stages.','cover','','Choose The Silent Bell to begin. Tap Polish words for help and tap a place to walk there. Open Team & gear to recruit a friend or buy equipment. Learn skills, restore four notes and meet the Fog King in The Fifth Voice. Visit Rival Camp to play nine Polish conversations. Pick a reply to hear it and confirm with Say it. Recall missed clues twice to master them. Choose Explore the valley to help Pip at the market. Tap the ground to walk, a sign to visit or the clock to switch between day and night. Find six gems to open two secret places. Open the Quest journal for three stories. Choose a Polish reply to hear it, then confirm. Tap your bag to inspect quest items. Finish the birthday quest to unlock Warsaw. Play the trail opens the 14-stage adventure. Walk with WASD or Walk there. Beat rivals to earn coins and XP for Alex’s home. Tap underlined words for help and Voices to switch narrators. Retries are free.'],
  ['heart','Heart of Warsaw',1,'heart','Spend a year making friends and speaking Polish in Warsaw.','','','Pick a character, then choose Play. Tap a place on the map or walk there with the arrow keys. Listen to the people you meet and choose a reply. Tap any underlined word for its meaning and pronunciation. After a visit or work shift, choose Evening to cook at home, or End day to move ahead.']
 ];
@@ -197,6 +223,16 @@ async function expand(){
 }
 document.addEventListener('fullscreenchange',()=>full.setAttribute('aria-label',document.fullscreenElement?'Exit full screen':'Full screen'));
 function leave(){history.replaceState(null,'',location.pathname+location.search);route()}
+// An on-screen keyboard can shrink the visible page without resizing the iframe.
+// Keep the word search and stage picker reachable. Leave pinch zoom to the browser.
+function fitMap(){
+ const view=window.visualViewport;
+ if(!view||stage.dataset.page!=='map'||stage.hidden||view.scale!==1)return;
+ stage.style.setProperty('--view-height',view.height+'px');
+ stage.style.setProperty('--view-top',view.offsetTop+'px');
+}
+window.visualViewport?.addEventListener('resize',fitMap);
+window.visualViewport?.addEventListener('scroll',fitMap);
 function route(){
  if(tips.open)tips.close();
  const questLink=['#quests','#explore','#rivals','#bell','#atlas','#skills','#finale'].includes(location.hash);
@@ -212,10 +248,11 @@ function route(){
   const frame=document.createElement('iframe');
   frame.title=game[1];frame.allow='fullscreen; autoplay';
   const townGame=game[3]==='town';
+  stage.dataset.page=game[0];fitMap();
   const player=townGame&&location.protocol!=='file:'?'town-media/game':game[3];
   if(game[3]==='friends')frame.src='friends.html?v=lantern-f6eb69fa60#'+(questLink?location.hash.slice(1):game[0]==='lantern'?'intro':game[0]);
   else if(game[0]==='heart')frame.src='heart/index.html?v=4acc02952b';
-  else frame.src=game[3]==='lisek'?'../lisek-cafe/':player+'.html?v='+(townGame?'map500-2d360a1be3':'1212d')+'#'+routeId;
+  else frame.src=game[3]==='lisek'?'../lisek-cafe/':player+'.html?v='+(townGame?'map500-9c72c9aae6':'1212d')+'#'+routeId;
   const msg=document.createElement('span');msg.textContent='Opening '+game[1]+'…';frame.style.opacity='0';
   frame.onload=()=>{msg.remove();frame.style.opacity='1';frame.focus()};
   slot.replaceChildren(msg,frame)
