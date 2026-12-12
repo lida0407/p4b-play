@@ -828,6 +828,207 @@ main:is(.overworld,.mission,.hunting,.completed):has(.trailTools) aside{padding:
 .homecoming>img:not(.bg){position:relative}
 @keyframes riseHome{from{transform:translateY(400%) scale(.6);opacity:0}to{transform:none;opacity:1}}
 @media(prefers-reduced-motion:reduce){.festivalSky span{animation:none}}
+
+/* The house is always one tap away. */
+.visitHome,.homeShortcut,.homeStats,.roomTints,.homeActions,.homeCard span,.editActions,.detailHeading,.duelLoot,.duelFoot,.xpStrip>div{display:flex;align-items:center;justify-content:center;gap:8px}
+.visitHome{min-height:43px;margin-top:16px;border:1px solid #ffedb986;padding:6px 16px;border-radius:22px;background:#123d32ec;color:#ffefcd;font-weight:900}
+.visitHome .treasure{width:24px;margin-left:7px}
+.visitHome+.coverLinks{margin-top:7px}
+.homeShortcut{height:44px;background:#154237;border:1px solid #f7eabd73;color:#fff4d8;border-radius:22px;padding:4px 12px;font-weight:900}
+.homeShortcut small{font-size:13px;color:#ffe58d;white-space:nowrap}
+.homeShortcut:hover,.visitHome:hover{background:#216553}
+.homeShortcut .icon{fill:#fff0c628}
+.furnitureLink{margin-bottom:14px;background:#e7f2d9}
+.cottageTop .pill:first-child{margin:0}
+.cottageTop h2{flex:1;text-align:center}
+.cottageTop .purse{cursor:default}
+.den .layout{width:min(95%,1460px);align-items:start;grid-template-columns:minmax(0,1fr) clamp(350px,30vw,446px);margin-top:clamp(12px,2.4vh,30px)}
+.den .world{padding:0 12px 12px}
+.den aside{padding:15px 18px 18px}
+.homeStats{gap:16px;padding:6px 10px 6px 5px}
+.homeStats>img{width:50px}
+.homeStats>small{font-weight:900;color:#735025}
+.xpStrip{flex:1;text-align:left}
+.xpStrip>div{justify-content:space-between;font-size:16px}
+.xpStrip small{color:#694621;font-weight:900}
+.xpStrip progress{display:block;appearance:none;width:100%;height:12px;border:0;border-radius:9px;background:#e8dab4;margin:3px 0 2px;overflow:hidden}
+.xpStrip progress::-webkit-progress-bar{background:#e8dab4;border-radius:9px;box-shadow:inset 0 2px 3px #71482d3b}
+.xpStrip progress::-webkit-progress-value{background:linear-gradient(180deg,#73cb9c,#188568);border-radius:8px}
+.xpStrip progress::-moz-progress-bar{background:#229075;border-radius:9px}
+.houseLamps{position:absolute;inset:0 4%;display:flex;justify-content:space-between;align-items:start;pointer-events:none}
+.houseLamps .lamp{width:6%;filter:drop-shadow(0 1px 6px #ffcf52)}
+.foxRoom .furn{transition:filter .2s}
+.foxRoom .sampleFurn{z-index:240;pointer-events:none;filter:drop-shadow(0 0 4px #fff3ac) drop-shadow(0 3px 2px #35170855);outline:2px dashed #fff8cc;outline-offset:1px;animation:arrive .3s var(--turn)}
+.foxRoom .furn.chosen{z-index:241!important}
+.roomTints{gap:12px;flex-wrap:wrap;margin:15px 0}
+.roomTints>b{margin-right:5px}
+.wallTint{height:39px;width:43px;border-radius:12px;background:var(--swatch);font-size:12px;font-weight:900;box-shadow:inset 0 0 0 2px #874d2740}
+.wallTint[aria-pressed=true]{outline:2px solid #164c3c;outline-offset:2px}
+.wallTint:disabled{cursor:default;background:linear-gradient(#fff8e699,#fff8e699),var(--swatch);color:#4b352a}
+.homeActions,.editActions{gap:10px;padding-bottom:4px}
+.homeActions button,.editActions button{flex:1;min-height:48px}
+.shelfTabs{display:flex;border-bottom:2px solid #e8dcc5;gap:6px}
+.shelfTab{font-weight:900;font-size:16px;padding:8px 4px;flex:1;color:#755338;min-height:46px}
+.shelfTab[aria-pressed=true]{box-shadow:0 3px var(--pine);color:var(--pine)}
+.shelfHint{font-size:14px;margin:12px 0}
+.stock{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;overflow:auto;max-height:calc(100svh - 232px);padding:4px 6px 8px;scrollbar-color:#b89a6a #f8efd9}
+.homeCard{border-radius:16px;padding:8px 4px 10px;text-align:center;border:1px solid #dec9a3;background:#fff3d4;display:flex;flex-direction:column;align-items:center;gap:3px;box-shadow:0 3px #e4ce9f}
+.homeCard:hover{background:#ffedbb;border-color:#c9953e}
+.homeCard>svg{width:74px;height:74px;filter:drop-shadow(0 3px 2px #66321c26)}
+.homeCard b{font:800 21px/1 Baloo;overflow-wrap:anywhere;max-width:100%}
+.homeCard small{color:#704b27;line-height:1.15}
+.homeCard span{gap:4px;background:#fffdf1;border:1px solid #dec391;padding:3px 11px;border-radius:40px;font-size:14px;font-weight:900;margin-top:4px;min-height:30px}
+.homeCard span b{font:900 15px/1 Nunito}
+.homeCard .treasure{width:22px;height:22px}
+.homeDetail .quiet{display:flex;align-items:center;min-height:42px}
+.detailHeading{justify-content:start;padding:16px 0;gap:16px}
+.detailHeading>svg{width:29%;max-width:105px;filter:drop-shadow(0 5px 3px #723d1726)}
+.detailHeading h2{font-size:clamp(25px,2.3vw,34px);line-height:1.1;overflow-wrap:anywhere}
+.homeDetail .tabs{margin:10px 0 22px}
+.homeDetail .objectLore{padding-top:16px;border-top:1px dashed #ccae79;font-size:15px}
+.homeDetail .btn:disabled{cursor:default;background:#e5dfce;color:#625340;box-shadow:0 3px #c9b895}
+.homeDetail .btn .treasure{margin-left:7px}
+/* Challengers float at a point on the walking path. */
+.roadRival{position:absolute;z-index:22;width:clamp(39px,8%,78px);transform:translate(calc(-50% + 15% * var(--offset)), -25%);filter:drop-shadow(0 2px #fffad4) drop-shadow(0 3px 2px #3623446b);border-radius:50%}
+.rivalSprite{width:100%;display:block;overflow:visible}
+.roadRival b{display:grid;place-items:center;position:absolute;top:-25%;right:-2%;height:clamp(20px,2.3vw,30px);aspect-ratio:1;border:2px solid #fff5c3;border-radius:50% 50% 50% 12%;background:#a03226;color:#fff9de;font:800 clamp(15px,1.65vw,22px)/1 Baloo}
+.duelBox{width:min(94%,710px);margin:clamp(12px,3vh,36px) auto;background:#fffaf0;border:1px solid #dfcfac;border-radius:25px;box-shadow:var(--shadow);overflow:hidden}
+.duelScene{display:flex;justify-content:space-around;align-items:center;min-height:158px;position:relative;isolation:isolate;overflow:hidden;padding:15px 6% 14px;gap:10px;background:#245c47}
+.duelScene:before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#173e3fa6,#2346313d 56%,#132f23cf);z-index:-1}
+.duelScene .bg{object-position:center 68%}
+.dueller{width:31%;display:flex;align-items:center;justify-content:end;flex-direction:column;z-index:1;gap:4px;animation:arrive .48s var(--turn) both}
+.dueller>img,.dueller>svg{height:clamp(106px,21svh,174px);width:100%;object-fit:contain;filter:drop-shadow(0 2px 0 #fff6d5) drop-shadow(0 6px 4px #35241777)}
+.dueller>img{object-position:center bottom}
+.dueller b,.prizeFlag{color:#ffefc3;font:800 21px/1.1 Baloo;letter-spacing:-.02em;border:2px solid #ffefa6;border-radius:30px;background:#144738;padding:5px 18px 4px;box-shadow:0 3px 2px #36221846}
+.rival b{background:#612e37}
+.duelScene.vanquished .rival{opacity:.68}
+.vanquished .rivalSprite{scale:.77;rotate:7deg}
+.prizeFlag{border-radius:17px;text-align:center;z-index:2;background:#523821;white-space:nowrap;font-size:24px;padding:9px 16px}
+.prizeFlag .treasure{margin-right:5px}
+.prizeFlag b{vertical-align:middle}
+.prizeFlag small{font:900 16px Nunito;color:#ffe576}
+.rivalTask,.rivalWin{padding:clamp(16px,2vw,26px) clamp(14px,2.4vw,36px)}
+.rivalTask h2,.rivalWin h2{line-height:1.13;margin:6px 0;font-size:clamp(25px,3vw,34px)}
+.rivalTask p,.rivalWin p{margin:6px 0 10px}
+.rivalTask .voiceBar{margin:10px 0 15px;justify-content:flex-start}
+.rivalTask .voiceBar:empty{display:none}
+.rivalTask .gateChoices{margin:14px 0}
+.duelFoot{justify-content:space-between;color:#754d2b}
+.duelFoot .quiet{min-height:42px}
+.duelLoot{font:800 27px/1 Baloo;color:#8b4919;margin:14px auto;gap:4px}
+.duelLoot .treasure{width:33px;height:33px}
+.duelLoot b+b{margin-left:24px;color:var(--pine)}
+.rivalWin{text-align:center}
+.rivalWin .xpStrip{width:min(100%,380px);margin:auto}
+.learned{margin:10px 0 18px;font-size:18px}
+.rivalWin .btn,.rivalWin .chip{width:min(100%,380px);margin:12px auto 0}
+@media(prefers-reduced-motion:no-preference){
+ .batWing{transform-origin:47px 88px;animation:flap .58s ease-in-out infinite alternate}
+ .rivalEyes{transform-origin:88px 93px;animation:blinkRival 4.7s ease-in-out infinite}
+ .roadRival .rivalSprite{animation:drift 1.6s ease-in-out infinite alternate}
+ .duelLoot{animation:arrive .6s var(--turn) both}
+}
+@keyframes blinkRival{0%,91%,98%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
+@keyframes flap{from{transform:rotate(-12deg)}to{transform:rotate(15deg)}}
+@media(min-width:841px) and (max-height:790px){
+ .den .layout{width:min(96%,calc(100svh * 1.78));grid-template-columns:minmax(0,1fr) clamp(350px,30vw,430px)}
+ .den .homeStats{padding-block:3px}
+ .roomTints{margin-block:10px}
+ .roomTints .wallTint{height:34px}
+ .duelScene{padding:9px 5%}
+ .rivalTask,.rivalWin{padding-block:14px}
+}
+@media(max-width:840px){
+ .den .layout{width:min(97%,710px);margin-top:9px;gap:12px}
+ .den .world{padding-inline:7px}
+ .den aside{padding:10px 12px 18px}
+ .stock{max-height:none;overflow:visible;grid-template-columns:repeat(3,minmax(0,1fr));padding-inline:2px}
+ .homeCard b{font-size:18px}
+ .homeCard>svg{width:60px;height:60px}
+ .roomTints{margin-block:10px}
+ .homeStats>img{width:40px}
+ .homeStats{gap:10px;padding:4px 8px}
+ .homeShortcut{padding-inline:10px}
+ .homeActions .btn,.homeActions .chip{padding:10px 5px;font-size:15px}
+ .dueller b{font-size:18px;padding-inline:12px}
+}
+@media(max-width:650px){
+ .homeShortcut span{display:none}
+ .homeShortcut{gap:4px;height:41px;padding:4px 7px}
+ .homeShortcut small{font-size:12px}
+ .duelBox{margin:10px auto}
+ .duelScene{padding:10px 4%}
+ .dueller>img,.dueller>svg{height:clamp(93px,27vw,140px)}
+ .prizeFlag{padding:6px 11px;font-size:19px}
+ .prizeFlag small{font-size:14px}
+ .dueller b{font-size:16px}
+ .homeDetail .tabs{margin:8px 0 18px}
+ .detailHeading{padding:6px 0 8px}
+ .visitHome{margin-top:13px}
+ .cottageTop h2{font-size:20px}
+ .cottageTop .pill,.cottageTop .purse{padding-inline:8px;font-size:14px;gap:4px}
+ .cottageTop .purse .treasure{width:22px}
+}
+@media(max-width:460px){
+ .homeShortcut small{display:none}
+ .homeShortcut{min-width:40px}
+ .homeCard b{font-size:16px}
+ .stock{gap:7px}
+ .shelfHint{margin:6px 0;font-size:14px}
+ .roomTints{gap:8px}
+ .wallTint{height:34px;width:36px;font-size:11px}
+ .homeStats .xpStrip>div{font-size:14px}
+ .homeCard small{font-size:13px}
+ .homeCard span{font-size:12px}
+ .homeCard>svg{width:52px;height:52px}
+ .duelFoot small{font-size:13px}
+}
+@media(max-width:365px){
+ .homeShortcut{padding-inline:5px;min-width:31px}
+ .homeShortcut .icon{width:16px}
+ .top:has(.stageHUD) .pill{padding-inline:4px!important}
+ .top .trailTools,.stageHUD,.top:has(.stageHUD){gap:2px}
+ .top:has(.stageHUD) .purse{padding-inline:2px 4px;font-size:14px}
+ .stageBadge .treasure{width:13px;height:14px}
+ .homeActions .btn,.homeActions .chip{font-size:13px;gap:4px}
+ .stock{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-height:740px){
+ .prologue{padding-block:12px}
+ .titleScreen .openingLine{margin-block:12px}
+ .visitHome{margin-top:11px}
+ .titleScreen .coverLinks{margin-top:3px}
+}
+/* Fit long balances and a full set of hearts without hiding the home shortcut. */
+.homeShortcut{position:relative;overflow:hidden}
+.homeShortcut:after{content:'';position:absolute;bottom:1px;left:8px;height:3px;border-radius:4px;background:#ffe993;width:calc((100% - 16px)*var(--progress))}
+@media(min-width:841px) and (max-width:1020px){
+ .top:has(.stageHUD)>.pill span,.homeShortcut span,.stageHUD .purse span{display:none}
+ .stageHUD{gap:8px}
+ .stageBadge{gap:8px;padding-inline:5px}
+ .stageBadge .treasure{width:23px}
+}
+@media(min-width:651px) and (max-width:770px){
+ .homeShortcut span{display:none}
+ .stageBadge{flex-direction:column;justify-content:center;gap:0}
+ .stageBadge small{font-size:16px}
+ .stageBadge .treasure{width:18px;height:18px}
+}
+@media(min-width:421px) and (max-width:540px){
+ .top:has(.stageHUD) .trailTools .pill b{display:none}
+ .stageBadge .treasure{width:16px;height:16px}
+ .homeShortcut small{display:none}
+}
+@media(min-width:390px) and (max-width:420px){
+ .homeShortcut small{display:block;font-size:11px}
+ .homeShortcut{padding-inline:6px;gap:3px}
+}
+@media(max-width:600px){
+ .roadRival{transform:translate(calc(-50% + 15% * var(--offset)), 9%)}
+ .roadRival b{right:-19%;top:9%}
+ .roadRival.upHill{transform:translate(calc(-50% + 15% * var(--offset)), -102%)}
+ .roadRival.upHill b{top:-12%;right:2%}
+}
 </style>
 <!--﻿Copyright 2019 The Baloo 2 Project Authors (https://github.com/EkType/Baloo2)
 
@@ -3091,7 +3292,9 @@ function frame(ts){
  }
  if(f.mode!=='furniture' && !(f.mode==='job'&&f.focus===7&&f.near===7) && Math.abs(xx-x)>.01)f.node.classList.toggle('faceLeft',xx<x);
  f.node.classList.toggle('walking',Math.abs(xx-x)+Math.abs(yy-y)>.01);
- walkTrack(f,xx,yy);f.p[0]=xx;f.p[1]=yy;syncPlayer();
+ walkTrack(f,xx,yy);f.p[0]=xx;f.p[1]=yy;
+ if(f.rival&&(x!==xx||y!==yy)&&meetOnPath(f,guided))return;
+ syncPlayer();
  if(keys.size||touchKeys.size||tapFrames.size||f.path.length)nextFrame();
  else{f.node.classList.remove('walking');f.lastFoot=null;f.node.style.marginTop='0';previous=0;save()}
 }
@@ -3122,7 +3325,16 @@ function shortcut(e){
   if(action&&$('#continue')&&(!e.target.matches('button,summary')||k==='e'||e.target===modal.querySelector('header button'))){e.preventDefault();if(!e.repeat)$('#continue').click()}
   return
  }
+ if(screen==='den'&&!e.repeat){
+  if(k==='escape'){
+   if(moving)alexRoom(selected);else if(selected>=0)alexRoom();else exitHome();
+   e.preventDefault();return;
+  }
+  if(k==='m'&&state.pieces[selected]){alexRoom(selected,true);return}
+  if(k==='c'&&state.pieces[selected]){recolour((state.pieces[selected][2]+1)%palette.length);return}
+ }
  if(!field){
+  if(rivalKey(e,k,action))return;
   if(challengeKey(e,k,action))return;
   if(screen==='welcome'&&!e.repeat){
    if(k==='1'||(action&&!e.target.matches('button'))){e.preventDefault();mainPlay()}
@@ -3141,7 +3353,7 @@ function shortcut(e){
  if(action&&!(k!=='e'&&e.target.matches('button,summary')&&e.target.matches(':focus-visible')&&e.target.id!=='use'&&!e.target.dataset.walk)){
   e.preventDefault();if(!e.repeat)interact()
  }
- if(!e.repeat&&k==='g'){e.preventDefault();goTo(field.goals[field.focus])}
+ if(!e.repeat&&k==='g'&&field.focus>=0){e.preventDefault();goTo(field.goals[field.focus])}
  if(k==='escape'){
   if(screen==='mission')world();
   else if(screen==='outing')cottage();
@@ -3206,7 +3418,7 @@ function page(kind,header,body){stopLine();clearTimeout(toastTimer);$('#toast').
  leaveField();
  if(modal.open){repeatAudio=false;closePop()}
  let changed=kind!==screen;screen=kind;
- root.className=kind;root.innerHTML=(kind==='welcome'?'':'<header class="top">'+btn('menu()',icon('menu')+'<span>Games</span>','pill','aria-label="Game menu"')+((header==='The Lantern Trail'&&kind!=='arrivals')?stageHUD()+trailTools():'<h2>'+header+'</h2>'+journalBtn())+'</header>')+body;
+ root.className=kind;root.innerHTML=(kind==='den'?homeHeader():kind==='welcome'?'':'<header class="top">'+btn('menu()',icon('menu')+'<span>Games</span>','pill','aria-label="Game menu"')+((header==='The Lantern Trail'&&kind!=='arrivals')?stageHUD()+trailTools():'<h2>'+header+'</h2>'+journalBtn())+'</header>')+body;
  if(changed||kind==='mission')window.scrollTo(0,0);
 }
 function journalBtn(){return btn('journal()',icon('book')+'<span>Wordbook</span> <b><i id="tally">'+state.seen.length+'</i> / 200</b>','pill','aria-label="Wordbook"')}
@@ -3265,7 +3477,7 @@ function lightUp(){
  (end?btn('cottage()','Visit Little Cottage '+icon('home'),'btn wide'):btn('mainPlay()','Back to the adventure','btn wide'))+'<div class="tabs">'+btn('mapView()','Open map','chip')+btn('repeatTrail('+i+')','Explore again','chip')+'</div>');
 }
 function repeatTrail(i){delete state.path[i];trail(i)}
-const unlocked=i=>i>=20||state.album.some(m=>m.i===i);
+const unlocked=i=>i>=20||explorer.owned.includes(i)||state.album.some(m=>m.i===i);
 const hearts=k=>new Set(state.album.filter(m=>m.g===k).map(m=>m.i*10+m.act)).size;
 function rank(k){let h=hearts(k);return h>=12?'Best friends':h>=6?'Close friends':h>=3?'Friends':h?'Playmates':'New neighbours'}
 function friendRow(k){return nameTag(k)+'<span>'+icon('heart')+' '+hearts(k)+' · '+rank(k)+'</span>'}
@@ -3281,24 +3493,24 @@ function cottage(id=-1,move=false){
  let tones=['transparent','#e5707b','#4abcd1','#9d83eb'];
  let room='<div class="scene room '+(move?'moving':'')+'" id="room" onclick="roomTap(event)">'+img('room','bg')+'<div class="wash" style="background:'+tones[state.tone||0]+'"></div>'+Object.keys(state.pieces).map(Number).map(roomPiece).join('')+(move?'':player(0,state.homePos||[155,514]))+'<div class="actor left" style="'+pos(82,96)+'">'+img(animals[g])+'</div></div>';
  let toolbar='<div class="bar">'+btn('friends()',icon('heart')+' Invite','chip')+btn('inventory()',icon('box')+' Decorate','chip')+btn('memories()',icon('book')+' Album','chip')+'</div>';
- let side=id<0?'<div class="eyebrow">COTTAGE ROUND '+(state.album.length+1)+'</div><h2>Home with '+names[g]+'</h2>'+who(g,g===1?'I brought my scrapbook. Let’s pick a place, try something together and bring back a gift.':'I found a shortcut through the woods! Let’s fill a new page in our album.')+btn(state.out?'outing()':'destinations()',state.out?'Resume outing with '+names[state.out.g]:'Plan an outing '+icon('next'),'btn wide')+'<p>Walk to your friend and press E for a surprise outing, or choose a place above. Approach furniture to decorate.</p><h4>Wall colour</h4><div class="tabs">'+tones.map((t,i)=>btn('paintWall('+i+')',[0,3,6,12][i]>h?[0,3,6,12][i]+icon('heart'):'','swatch '+((state.tone||0)===i?'on':''),'style="background:'+(i?t:'#ffe4b9')+'" aria-label="Wall colour '+(i+1)+'"')).join('')+'</div>':
+ let side=id<0?'<div class="eyebrow">COTTAGE ROUND '+(state.album.length+1)+'</div><h2>Home with '+names[g]+'</h2>'+who(g,g===1?'I brought my scrapbook. Let’s pick a place, try something together and bring back a gift.':'I found a shortcut through the woods! Let’s fill a new page in our album.')+btn(state.out?'outing()':'destinations()',state.out?'Resume outing with '+names[state.out.g]:'Plan an outing '+icon('next'),'btn wide')+btn('openHome()',icon('home')+' Furniture shop','chip')+'<p>Walk to your friend and press E for a surprise outing, or choose a place above. Approach furniture to decorate.</p><h4>Wall colour</h4><div class="tabs">'+tones.map((t,i)=>btn('paintWall('+i+')',[0,3,6,12][i]>h?[0,3,6,12][i]+icon('heart'):'','swatch '+((state.tone||0)===i?'on':''),'style="background:'+(i?t:'#ffe4b9')+'" aria-label="Wall colour '+(i+1)+'"')).join('')+'</div>':
  btn('cottage()',icon('back')+' Finish decorating','chip')+note(n)+'<small>M to move · C to recolour · Esc to finish</small>'+(move?'<p class="prompt">Use the arrows or tap the '+(wall.includes(id)?'wall':'floor')+' to place your '+words[n].en+'.</p>'+btn('cottage('+id+')','Cancel move','chip'):'<div class="tabs">'+palette.map((t,i)=>btn('recolour('+i+')','','swatch '+(state.pieces[id][2]===i?'on':''),'style="background:'+t+'" aria-label="Colour '+(i+1)+'"')).join('')+'</div><div class="tabs">'+btn('cottage('+id+',true)',icon('move')+' Move','btn')+btn('putAway()',icon('box')+' Store','chip')+'</div>');
  page('cottage','Little Cottage',layout(toolbar+room+((move||id<0)?'<div id="hint" class="homehint" aria-live="polite"></div>'+controller():'')+'<div class="bar bond">'+friendRow(g)+btn('friends()','Change','chip')+'</div>',side))
  if(move)movingControls(id);else if(id<0)homeControls()
 }
 function itemWordSafe(id){return id<0?0:itemWord(id)}
 function paintWall(i){let t=[0,3,6,12][i];if(t>Math.max(hearts(1),hearts(2)))return say('Earn '+t+' hearts with one friend');state.tone=i;save();cottage()}
-function choose(i){if(!moving)cottage(i)}
+function choose(i){if(!moving){if(screen==='den')selectHomeItem(i);else cottage(i)}}
 function roomTap(e){if(e.target.closest('button'))return;if(moving)placeHere(e);else if(selected<0)steer(e)}
 function placeHere(e){
  if(!moving)return;
  let b=e.currentTarget.getBoundingClientRect();dropAt((e.clientX-b.left)*100/b.width,(e.clientY-b.top)*100/b.height)
 }
 function dropAt(x,y){
- let id=selected,w=catalog[id][2];state.pieces[id]=[clamp(x,w/2,100-w/2),wall.includes(id)?clamp(y,1.8*w,51):clamp(y,56,100),state.pieces[id][2]];save();cottage(id)
+ let id=selected,w=catalog[id][2];state.pieces[id]=[clamp(x,w/2,100-w/2),wall.includes(id)?clamp(y,1.8*w,51):clamp(y,56,100),state.pieces[id][2]];save();furnitureView(id)
 }
-function recolour(c){state.pieces[selected][2]=c;state.paints[selected]=c;save();cottage(selected)}
-function putAway(){delete state.pieces[selected];save();cottage()}
+function recolour(c){state.pieces[selected][2]=c;state.paints[selected]=c;save();furnitureView(selected)}
+function putAway(){delete state.pieces[selected];save();furnitureView()}
 function inventory(){
  let ids=range(catalog.length).sort((a,b)=>+unlocked(b)-+unlocked(a));
  pop('Decorate your cottage','<p>'+ids.filter(unlocked).length+' of 24 items collected. Pick a piece to arrange it or see where to find it.</p><div class="shelf">'+ids.map(i=>btn('itemInfo('+i+')',piece(i,state.paints[i]??i%5)+pair(itemWord(i))+'<small>'+(state.pieces[i]?'In room':unlocked(i)?'Ready to place':'From '+words[i*10].en)+'</small>','tile '+(unlocked(i)?'':'locked'))).join('')+'</div>');
@@ -3345,7 +3557,7 @@ function active(){
  let [name,order,...todos]=jobs[i][variant];
  return {title,legs,i,who,variant,name,order:[...order].map(Number),todos,receiver:(who+1)%3}
 }
-function mainPlay(){if(run.failed)return failedStage();if(run.done)return finishRound();if(run.inside)mission();else world()}
+function mainPlay(){if(run.failed)return failedStage();if(run.done)return finishRound();if(run.inside)mission();else if(['asking','won'].includes(onRoad()?.phase))rivalPage();else world()}
 function setText(q,txt){let el=$(q);if(el)el.textContent=txt}
 function setAction(near,text,tip){
  let el=$('#use');el.classList.toggle('ready',near);el.innerHTML='<small>'+(near?'E · SPACE':'G · FOLLOW')+'</small>'+text;
@@ -3371,19 +3583,21 @@ function world(out=false){
    if(idx<0)return '<span class="village" style="'+pct(xy)+'"></span>';
    return btn('visitMark('+n+')',idx<(out?0:run.leg)?icon('yes'):String(idx+1),'stop '+(flag?'aim':''),'style="'+pct(xy)+'" aria-label="Walk to '+words[10*n].en+'"')+(flag?'<div class="wayName" style="'+pct([clamp(xy[0],163,837),xy[1]-65])+'">'+pair(10*n)+'</div>':'')
  }).join('');
- let scene='<div class="scene valley" onclick="steer(event)">'+img('map','bg')+'<svg class="route" viewBox="0 0 1000 562"><polyline id="way" fill="none" stroke="#fff9c1" stroke-width="6" stroke-dasharray="2 13" stroke-linecap="round"/></svg>'+marks+player(who,p,!out)+'</div>';
+ let scene='<div class="scene valley" onclick="steer(event)">'+img('map','bg')+'<svg class="route" viewBox="0 0 1000 562"><polyline id="way" fill="none" stroke="#fff9c1" stroke-width="6" stroke-dasharray="2 13" stroke-linecap="round"/></svg>'+marks+(out?'':roadMarker(i))+player(who,p,!out)+'</div>';
  let side=out?'<div class="eyebrow">COTTAGE ROUND '+(state.album.length+1)+'</div><h2>Out with '+names[o.g]+'</h2>'+whoBubble(o.g,'Meet me at the golden marker. Let’s find three things to keep in our album and try an activity.')+note(i*10):roster()+pack();
  let intro=out?btn('cottage()',icon('home')+' Home','chip'):'<b>Round '+run.round+'</b>';
  if(!out)page('overworld','The Lantern Trail',layout(taskPanel()+scene+trailControl(),routePanel()));
  else page('overworld',out?'Little Cottage':'The Lantern Trail',layout(banner(intro,'<span>'+names[who]+'</span>')+scene+controller(),side+
  '<p class="advice">Walk to the gold marker. Follow the dots across bridges. Press G for a guided walk, then E to enter.</p>'+btn('helpWalk()','Controls & tips','chip')));
- enterField('world',p,sites,n=>{if(n!==i)return goTo(sites[i]);if(out){o.mode='inside';outing()}else mission()},n=>{
+ enterField('world',p,sites,n=>{if(n!==i)return goTo(sites[i]);if(field.rival?.phase==='waiting'&&dist(field.p,field.rival.point)<18)return startRival(false);if(out){o.mode='inside';outing()}else mission()},n=>{
   let here=n===i;
   $('.stop.aim')?.classList.toggle('arrived',here);
   const label=document.querySelector('.wayName'); if(label)label.style.visibility=here?'hidden':'visible';
   if(!out)return cue(here);
   setAction(here,here?'Enter '+words[i*10].en:'Guide me',here?'You’ve arrived · '+words[i*10].pl:'Walk to '+words[i*10].pl+' · '+words[i*10].en)
- },i);save();if(!out)narrate()
+ },i);
+ if(!out&&!adventure.guided)field.rival=onRoad();
+ save();if(!out)narrate()
 }
 function whoBubble(k,msg){return who(k,msg)}
 function moreButton(fn,txt){return btn(fn,txt+icon('next'),'btn wide','id="continue"')}
@@ -3463,7 +3677,7 @@ function deliver(){
 }
 function nextRound(){
  if(!run.done||run.failed||!gateCleared())return;
- Object.assign(run,{round:run.round+1,done:false,hunts:[],fog:null,hp:maxHearts(),faults:0,retries:0,scouts:{},leg:0,pack:[],step:0,inside:false,local:[142,493]});save();world()
+ Object.assign(run,{round:run.round+1,done:false,hunts:[],rivals:[],fog:null,hp:maxHearts(),faults:0,retries:0,scouts:{},leg:0,pack:[],step:0,inside:false,local:[142,493]});save();world()
 }
 function outing(){
  const o=state.out;if(!o)return cottage();
@@ -3596,6 +3810,8 @@ function stopLine(){
  if(was.player){was.player.onended=null;was.player.onerror=null;was.player.pause()}else if(synth)synth.cancel()
 }
 function characterTalking(){
+ if(screen==='den')return 0;
+ if(screen==='duel'||screen==='stageLost'&&run.failed.at==='rival')return rivals[onRoad().id].voice;
  if(screen==='titleScreen'||screen==='arrivals')return guestIndex;
  if(screen==='stageLost'&&run.done)return currentTurn().who;
  if(screen==='fogGate')return run.fog.turns[run.fog.step].who;
@@ -3698,9 +3914,10 @@ function cue(near){
  setAction(near,near?label:'Walk there',tip);
  const b=$('#use');
  if(b)b.innerHTML='<small>'+(near?'E · ACTION':'G · AUTO WALK')+'</small>'+(near?label:'Walk there');
+ const rival=!inside&&!adventure.guided&&onRoad()?.phase==='waiting'?onRoad():null;
  const fly=!near && !inside && adventure.gates;
  if(fly)$('#nextMove').innerHTML=btn('pipFlight()',firefly()+'Fly with Pip <small>F</small>','chip','id="fly"');
- else $('#nextMove').textContent=tip;
+ else $('#nextMove').textContent=!near&&rival?'Walk to meet '+rivals[rival.id].name+' for coins and XP.':tip;
 }
 function routePanel(){
  const {name,receiver,i,order,todos,legs,who,title}=active();
@@ -3935,6 +4152,7 @@ function storyClue(i,variant) {
 }
 function toggleGuided() {
   adventure.guided=!adventure.guided;
+  if(screen==='overworld'&&$('#hearGoal'))world();
   save();
   helpWalk();
 }
@@ -3942,10 +4160,12 @@ function helpWalk() {
   pop('How to play','<div class="whatToDo"><h3>Follow a clue</h3>'+
     '<p>Tap any underlined Polish word for its sound and meaning. Listen repeats the line. Slow gives you more time to hear it.</p>'+
     '<h3>Walk, then act</h3><p>Tap a numbered marker or <b>Walk there</b>. When you arrive, tap the gold button. Each friend has three tasks before passing the bag.</p>'+
+    '<h3>Meet a rival</h3><p>Walk into a creature with an exclamation mark to answer a Polish question. Each victory earns coins and XP. Earn 30 XP to level up and receive 3 bonus coins. Flying skips the encounter.</p>'+
+    '<h3>Alex’s home</h3><p>Tap the house to buy furniture with trail coins. Preview a piece before you buy it. Tap it in the room to move, repaint or store it. Little Cottage gifts are yours to keep.</p>'+
     '<h3>Outsmart the Fog King</h3><p>When the markers disappear, pick the right action in Polish. Make three deliveries and win the final challenge to unlock the next stage. Tap the hearts to see the stage map.</p>'+
     '<h3>Hearts and coins</h3><p>A wrong answer costs one heart. At zero hearts the stage fails. Retry from your last checkpoint for free. Tap your coins for supplies. Word help and listening are always free.</p>'+
     '<h3>Find a firefly</h3><p>Use a word you just saw to uncover a spark. Try again, ask for a hint or skip the hunt. Rescue fireflies to earn coins and sparks.</p>'+
-    btn('toggleGuided()',adventure.guided?'Guided walks · Turn on hunts and choices':'Hunts and choices on · Use guided walks','chip','aria-pressed="'+!adventure.guided+'"')+
+    btn('toggleGuided()',adventure.guided?'Guided walks · Enable rivals, hunts and choices':'Rivals, hunts and choices on · Use guided walks','chip','aria-pressed="'+!adventure.guided+'"')+
     '<details><summary>Movement and keyboard controls</summary><p>Use the direction pad, arrow keys, WASD or tap the ground. Cross the river at a bridge. Press G to walk, E or Space to act and L to inspect nearby objects.</p>'+
     '<p>Press R to listen, Shift + R for slow speech, 1–3 to pick a clue and H for a hint. In Little Cottage use 1 or 2 to choose an activity.</p></details></div>'+
     moreButton('closePop()',screen==='titleScreen'?'Back to the title':'Back to the game'));
@@ -4252,6 +4472,7 @@ function titlePage() {
       btn('introduce('+i+')',img(animal)+'<span>'+name+soundIcon+'</span>', 'meet', 'id="pal'+i+'" aria-pressed="false" aria-label="Hear '+name+' speak Polish"')).join('')+
     '</div><div class="openingLine" id="greeting" aria-live="polite"><h2>'+heading+'</h2><p>'+line+'</p></div>'+
     btn('launchTrail()', (started?'Continue the trail':'Play the trail')+icon('next'),'btn gold begin')+
+    btn('openHome()',icon('home')+' Alex’s home '+coins(purse.balance),'visitHome','id="visitHome"')+
     '<div class="coverLinks">'+btn('helpWalk()','How to play','menuAction')+voiceButton('menuAction')+btn('journal()',icon('book')+' Wordbook','menuAction')+btn('stageMap()','Stages','menuAction')+'</div>'+
     (offline?'<small>Saving is unavailable here.</small>':'')+'</section>');
 }
@@ -4302,7 +4523,7 @@ function heartRow(){
 }
 function stageHUD(){
  return '<div class="stageHUD">'+btn('stageMap()','<small>Stage '+run.round+'</small>'+heartRow(),'stageBadge','title="Stage map" aria-label="Stage '+run.round+' map, '+run.hp+' hearts"')+
-  btn('shop()',coins(purse.balance)+'<span>Shop</span>','purse','id="wallet" aria-label="Shop, '+purse.balance+' coins"')+'</div>';
+  btn('shop()',coins(purse.balance)+'<span>Shop</span>','purse','id="wallet" aria-label="Shop, '+purse.balance+' coins"')+homeButton()+'</div>';
 }
 function refreshHUD(){
  const hud=$('.stageHUD');
@@ -4334,7 +4555,7 @@ function shop(message=''){
     (locked||(!toggle&&purse.balance<cost)?' disabled':''))+'</div>';
  }).join('');
  pop('Trail shop','<div class="shopBand">'+img('pigeon')+heartRow()+'<span>'+coins(purse.balance)+'</span></div>'+
-  '<p class="shopNote" role="status">'+(message||(run.failed?'Retry the stage for free to reopen the shop.':'Find fireflies for 1 coin each. Earn 2 on your first try without a hint. Clear the stage for 4 more.'))+'</p>'+goods+
+  '<p class="shopNote" role="status">'+(message||(run.failed?'Retry the stage for free to reopen the shop.':'Find fireflies for 1 coin each. Earn 2 on your first try without a hint. Clear the stage for 4 more.'))+'</p>'+btn('openHome()',icon('home')+' Furniture for Alex’s home','chip furnitureLink')+goods+
   moreButton('closePop()','Back to the trail'));
 }
 function buySupply(i){
@@ -4358,14 +4579,14 @@ function loseHeart(key){
  if(run.hp===1&&purse.acorn){purse.acorn=false;setTimeout(()=>say('Your acorn saved your last heart!'),0)}
  else run.hp--;
  if(!run.hp){
-  run.failed={at:run.done?'gate':'stop',key};
+  run.failed={at:screen==='duel'?'rival':run.done?'gate':'stop',key};
   save();failedStage();return true;
  }
  save();return false;
 }
 function failedStage(){
  const loss=run.failed;
- const label=loss.at==='gate'?'the final challenge':'this stop';
+ const label=loss.at==='gate'?'the final challenge':loss.at==='rival'?'the rival challenge':'this stop';
  const clue=reviewItem(loss.key);
  page('stageLost','The Lantern Trail','<section class="found defeat"><div class="wonScene">'+img('map','bg')+fogKing()+'</div>'+
   '<div class="foundText"><div class="eyebrow">Stage '+run.round+' · '+plan(run.round).title+'</div><h2>Stage failed</h2>'+
@@ -4376,7 +4597,13 @@ function failedStage(){
 }
 function retryStage(){
  if(!run.failed||screen!=='stageLost')return;
+ const lostAt=run.failed.at;
  run.failed=null;run.hp=maxHearts();run.retries++;
+ if(lostAt==='rival'){
+  const r=onRoad();r.index=0;
+  for(const q of r.questions){q.wrong=[];q.shown=false;q.options=shuffle(q.options)}
+  save();rivalPage();return;
+ }
  if(run.done){run.fog=null;save();fogGate();return}
  run.hunts[run.leg]=null;
  for(let i=0;i<3;i++){
@@ -4778,8 +5005,332 @@ function finishRound(){
  $(cleared?'#nextRound':'#openGate')?.focus({preventScroll:true});
 }
 
+// The Fog King's scouts. The same drawings mark the path and face the player.
+const rivals=[
+ {name:'Bramble',title:'Thorn collector',line:'A word for safe passage! What does this mean?',mode:'read',voice:0},
+ {name:'Echo',title:'Bat of the bell tower',line:'I heard a secret. Can you tell me what it means?',mode:'listen',voice:1},
+ {name:'Quill',title:'Keeper of lost letters',line:'Only the right Polish word will break my spell.',mode:'recall',voice:2}
+];
+function rivalArt(i){
+ const bat=i===1,owl=i===2;
+ const foot='<path fill="#9d5940" d="M56 133q-24 0-22 14t42 2M120 133q24 0 22 14t-42 2"/>';
+ const eyes='<g class="rivalEyes" fill="#402a31" stroke="none">'+[63,113].map(x=>
+  '<ellipse cx="'+x+'" cy="93" rx="8" ry="12"/><circle fill="#fffbed" cx="'+(x-2)+'" cy="89" r="3.3"/>').join('')+
+  '</g><path d="m49 78 22 7m55-7-21 7" fill="none" stroke="#483038" stroke-width="6"/>';
+ const face='<ellipse fill="#ff977f" stroke="none" cx="47" cy="108" rx="10" ry="6"/><ellipse fill="#ff977f" stroke="none" cx="129" cy="108" rx="10" ry="6"/>'+eyes;
+ const sprig='<path fill="#95ce5d" d="M88 46Q49 50 54 16 84 14 88 46ZM91 38Q95 9 125 15 129 40 91 38Z"/><circle cx="92" cy="37" r="15" fill="#e55450"/><circle cx="87" cy="32" r="4" fill="#ffe1a0" stroke="none"/>';
+ const wing='<path fill="#605086" d="M48 84Q14 45 4 58q17 19-1 35 25-2 23 19l21-2Z"/><path d="M44 96 20 73" fill="none" stroke="#a981c1"/>';
+ const body=bat?
+  '<g class="batWing">'+wing+'</g><g transform="translate(176) scale(-1 1)"><g class="batWing">'+wing+'</g></g>'+
+  '<path fill="#8f78b9" d="M37 73Q25 37 39 15q24 4 36 33l26-1q12-27 37-32 12 33 0 61 24 31-4 58-43 31-93-1Q14 106 37 73Z"/>'+
+  '<path fill="#f3a5af" d="M47 61Q41 43 45 30L64 54ZM129 61q6-18 2-31l-19 24Z"/>'+
+  '<path fill="#e0c3e4" d="M88 74Q57 44 38 86 23 123 88 138q59-11 50-52-16-43-50-12Z"/>'+
+  '<path fill="#634685" d="m72 50-5-21 19 11 13-16 5 26"/>'+face+
+  '<path fill="#482c45" d="M74 111q14 6 28 0-11 28-28 0Z"/><path d="m75 112 6 10 5-9m4 0 6 9 5-10" fill="#fffae6" stroke-width="2"/><path fill="#ffc451" d="m88 48 10 10-10 10-10-10Z"/>':
+ owl?
+  '<path fill="#54899c" d="M30 74 23 23Q44 21 64 42q25-9 48 0 23-22 43-19l-9 51q25 40-14 66-44 24-89 0-35-23-13-66Z"/>'+
+  '<path fill="#f5da99" d="M38 115Q39 70 88 81q52-10 49 34-2 30-49 32-40-2-50-32Z"/>'+
+  '<path fill="#fff3ca" d="M88 74Q39 36 30 88q-3 36 42 36l16-9 16 9q44 0 42-36-14-49-58-14Z"/>'+face+
+  '<path fill="#ffc24d" d="m76 104 12-9 12 9-12 15Z"/><circle cx="114" cy="94" r="24" fill="none" stroke="#c58431" stroke-width="5"/><path d="m133 109 10 24" stroke="#c58431"/>'+
+  '<path fill="#255e73" d="M28 105q-24 7-5 36 25-4 31-14M148 105q24 7 5 36-25-4-31-14"/>'+
+  '<path fill="#e4a449" d="M61 35 83 8l31 11-2 26Z"/><path fill="#fcda77" d="M61 35q29-10 51 9l-3 11q-20-18-48-9Z"/>':
+  '<path fill="#497b55" d="m29 130-20-9 13-18L5 86l19-9L14 56l23-1-2-22 25 6 12-20 21 19 22-12 5 16 24-8-2 23 20 1-12 20 20 9-16 17 13 17-28 12Z"/>'+
+  '<path fill="#74a953" d="M30 100Q24 68 45 59l2-11 17 7 13-12 21 8 18-3 9 11 17 3 6 36Z"/>'+
+  '<path fill="#f0ab63" d="M35 93Q39 51 88 58q52-7 54 35 17 46-54 57-68-8-53-57Z"/>'+
+  '<path fill="#ffe7bd" d="M31 109Q40 69 88 86q48-17 57 23-7 34-57 37-51-3-57-37Z"/>'+sprig+face+
+  '<ellipse fill="#603739" cx="88" cy="105" rx="10" ry="7"/><path fill="none" d="M88 112q-2 12-13 6m13-6q1 12 12 6"/>';
+ return '<svg class="rivalSprite" aria-hidden="true" viewBox="0 0 176 165" stroke="#492f36" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">'+foot+body+'</svg>';
+}
+const explorer=state.explorer??={xp:0,wins:0,owned:Object.keys(state.pieces).map(Number).filter(n=>n<20),wall:0};
+const xpStep=30;
+const level=()=>1+Math.floor(explorer.xp/xpStep);
+function xpStrip(){
+ const xp=explorer.xp%xpStep;
+ return '<div class="xpStrip"><div><b>Level '+level()+'</b><small>'+xp+' / '+xpStep+' XP</small></div>'+
+  '<progress aria-label="Experience to next level" value="'+xp+'" max="'+xpStep+'"></progress></div>';
+}
+const onRoad=()=>run.rivals?.[run.leg];
+// Place an encounter on walkable land, halfway along the computed path, even at bridges.
+function midpoint(start,end){
+ const path=[start,...navigate(start,end)];
+ let left=path.slice(1).reduce((sum,p,j)=>sum+dist(path[j],p),0)*.5;
+ for(let j=1;j<path.length;j++){
+  const p=path[j-1],q=path[j],d=dist(p,q);
+  if(left<=d)return p.map((c,k)=>c+(q[k]-c)*left/(d||1));
+  left-=d;
+ }
+ return end.slice();
+}
+function roadMarker(i){
+ if(adventure.guided)return '';
+ run.rivals??=[];
+ const r=run.rivals[run.leg]??={id:(run.leg+run.round-1)%rivals.length,point:midpoint(run.p,sites[i]),phase:'waiting'};
+ if(r.phase!=='waiting')return '';
+ const [x,y]=r.point;
+ const target=sites[i],edge=x>850?-1:1;
+ // Keep the marker's footprint on the path and lift the portrait clear of short walks.
+ const close=dist(target,r.point)<94||dist(run.p,r.point)<94;
+ const dx=close?(x<target[0]?-1:1):0;
+ const offset=dx&&(x<100||x>900)?edge:dx;
+ return btn('walkToRival()',rivalArt(r.id)+'<b>!</b>','roadRival'+(y>410?' upHill':''),'id="roadRival" aria-label="Walk to '+rivals[r.id].name+' for a Polish challenge" style="'+pct([x,y])+'--offset:'+offset+';"');
+}
+function walkToRival(){
+ const r=field?.rival;
+ if(!r||r.phase!=='waiting')return;
+ if(dist(field.p,r.point)<18)return startRival(false);
+ goTo(r.point);
+}
+function meetOnPath(f,wasFollowing){
+ const r=f.rival;
+ if(!r||r.phase!=='waiting'||dist(f.p,r.point)>16)return false;
+ const resume=wasFollowing&&f.path.length&&dist(f.path.at(-1),sites[active().i])<1;
+ startRival(!!resume);
+ return true;
+}
+function rivalQuestion(id,previous){
+ const {i,order,variant}=active(),task=tasksPL[2*i+variant];
+ const pool=order.map(n=>10*i+n),review=adventure.review.filter(n=>n!==previous);
+ let key,others;
+ // The first meeting revisits the sign Alex just heard. Later rivals draw on
+ // earlier discoveries, real errand lines and words in the practice list.
+ if(run.round===1&&run.leg===0){
+  key=10*i;others=plan(1).legs.map(l=>l.i*10).filter(n=>n!==key);
+ }else if(previous!==undefined&&review.length){
+  key=pickOne(review);others=reviewAlternatives(key);
+ }else if(previous!==undefined||run.round>3&&id===0){
+  key=pickOne(task.map(asLine).filter(n=>n!==previous));others=reviewAlternatives(key);
+ }else{
+  key=pickOne(pool);others=pool.filter(n=>n!==key);
+ }
+ return {key,options:shuffle([key,...shuffle(others).slice(0,2)]),wrong:[],shown:false};
+}
+function startRival(resume){
+ const r=field?.rival;
+ if(!r||r.phase!=='waiting'||modal.open||run.failed)return;
+ r.resume=resume;r.phase='asking';r.index=0;
+ r.questions=[rivalQuestion(r.id)];
+ if(run.round>=4&&run.leg===2)r.questions.push(rivalQuestion(r.id,r.questions[0].key));
+ save();rivalPage();
+}
+function rivalSound(slow=false){
+ const r=onRoad(),q=r.questions[r.index];
+ readPL(reviewItem(q.key).pl,$(slow?'#rivalSlow':'#rivalListen'),slow);
+}
+function showRivalClue(){
+ const r=onRoad(),q=r.questions[r.index];
+ q.shown=true;save();rivalPage(false);
+}
+function rivalPage(speak=true){
+ const r=onRoad(),enemy=rivals[r.id],won=r.phase==='won',q=r.questions[r.index],w=reviewItem(q.key);
+ const listen=enemy.mode==='listen',reverse=enemy.mode==='recall';
+ const xp=r.questions.length*10,coinsWon=r.questions.length*3;
+ const scene='<div class="duelScene '+(won?'vanquished':'')+'">'+img('map','bg')+motes(12)+
+  '<div class="dueller">'+img(animals[active().who])+'<b>'+names[active().who]+'</b></div>'+
+  '<div class="prizeFlag">'+(won?'Victory!':coins(coinsWon)+'<small>+'+xp+' XP</small>')+'</div>'+
+  '<div class="dueller rival">'+rivalArt(r.id)+'<b>'+enemy.name+'</b></div></div>';
+ let content;
+ if(won){
+  content='<div class="rivalWin"><div class="eyebrow">'+enemy.name+' steps aside</div><h2>'+(r.levelUp?'Level '+level()+' reached!':'You won the challenge!')+'</h2>'+
+   '<div class="duelLoot">'+coins('+'+r.coins)+'<b>+'+xp+' XP</b></div>'+xpStrip()+
+   (r.levelUp?'<p>Level bonus · 3 extra coins'+(roomTints.some(a=>a[0]===level())?' and a new wall colour':'')+'.</p>':'')+
+   '<div class="learned">'+reviewLabel(q.key)+btn('rivalSound()',soundIcon,'listenWord','aria-label="Replay Polish"')+'</div>'+
+   btn('leaveRival()', 'Keep walking '+icon('next'),'btn gold','id="walkOn"')+
+   btn('openHome()',icon('home')+' Furnish Alex’s home','chip')+'</div>';
+ }else{
+  const reveal=listen&&!q.shown;
+  const prompt=reveal?'Listen to '+enemy.name:reverse?w.en:revealClue(q.key);
+  const last=q.wrong.at(-1);
+  const choices=q.options.map((n,j)=>btn('answerRival('+j+')','<i>'+(j+1)+'</i><span lang="'+(reverse?'pl':'en')+'">'+
+   reviewItem(n)[reverse?'pl':'en']+'</span>','findChoice','data-answer="'+j+'"'+(q.wrong.includes(n)?' disabled':''))).join('');
+  content='<div class="rivalTask"><div class="eyebrow">'+enemy.title+' · Question '+(r.index+1)+' of '+r.questions.length+'</div>'+
+   '<h2>'+prompt+'</h2><p role="status">'+(last===undefined?enemy.line:'That was '+reviewLabel(last)+'. Try again.')+'</p>'+
+   '<div class="voiceBar">'+(!reverse?btn('rivalSound()',soundIcon+' Listen','readIt','id="rivalListen"')+btn('rivalSound(true)','Slow','slow','id="rivalSlow"'):'')+
+   (reveal?btn('showRivalClue()','Show clue','chip'):'')+'</div>'+
+   '<div class="gateChoices">'+choices+'</div><div class="duelFoot"><small>One heart per mistake</small>'+
+   btn('leaveRival()','Walk away','quiet')+'</div></div>';
+ }
+ page('duel','The Lantern Trail','<section class="duelBox">'+scene+content+'</section>');
+ if(speak&&(won||listen||autoOn&&!reverse))rivalSound();
+}
+function answerRival(j){
+ const r=onRoad();
+ if(screen!=='duel'||modal.open||r?.phase!=='asking')return;
+ const q=r.questions[r.index],n=q.options[j];
+ if(n===undefined||q.wrong.includes(n))return;
+ if(n!==q.key){
+  q.wrong.push(n);
+  if(loseHeart(q.key))return;
+  rivalPage(false);if(autoOn)readPL(reviewItem(n).pl,null);return;
+ }
+ if(r.index+1<r.questions.length){r.index++;save();rivalPage();return}
+ const oldLevel=level();
+ explorer.xp+=10*r.questions.length;explorer.wins++;
+ r.levelUp=level()>oldLevel;
+ r.coins=3*r.questions.length+(r.levelUp?3:0);
+ purse.balance+=r.coins;r.phase='won';
+ save();rivalPage();
+}
+function leaveRival(){
+ const r=onRoad();
+ if(screen!=='duel'||!r||run.failed)return;
+ resumeJourney();
+}
+function resumeJourney(){
+ const r=onRoad();
+ r.phase=r.phase==='won'?'cleared':'passed';
+ save();world();
+ if(r.resume)goTo(sites[active().i]);
+}
+function rivalKey(e,k,action){
+ if(screen!=='duel'||e.repeat)return false;
+ if(k==='r')rivalSound(e.shiftKey);
+ else if(k==='escape'||(action&&onRoad().phase==='won'&&!e.target.matches('button')))leaveRival();
+ else if(['1','2','3'].includes(k))answerRival(Number(k)-1);
+ else return false;
+ e.preventDefault();return true;
+}
+
+// The same pieces, colours and placements belong to Alex here and in Little Cottage.
+// Prices apply only to the 20 outing souvenirs. The four starter pieces are always owned.
+const homePrices=[4,3,5,6,16,14,7,5,8,18,12,3,24,10,6,3,5,9,6,20];
+const shopOrder=[15,6,4,12,10,1,17,9,11,0,13,5,19,3,2,7,8,14,16,18];
+const roomTints=[[1,'Apricot','transparent'],[2,'Meadow','#5baa68'],[3,'Bluebell','#618fdd'],[5,'Rose','#df617c'],[8,'Plum','#9661c8']];
+const furnitureSpots=[
+ [66,93],[44,70],[74,79],[89,70],[14,63],[19,96],[84,29],[56,73],[75,90],[80,69],
+ [16,36],[51,72],[78,79],[86,47],[94,89],[61,64],[43,72],[62,84],[34,96],[88,68]
+];
+let homeOrigin='titleScreen',shelf='shop',previewTint=0;
+function homeButton(){
+ return btn('openHome()',icon('home')+'<span>Home</span><small>Lv '+level()+'</small>','homeShortcut','id="homeLink" style="--progress:'+((explorer.xp%xpStep)/xpStep)+'" title="Alex’s home · '+explorer.xp+' XP" aria-label="Alex’s home, level '+level()+', '+explorer.xp+' XP"');
+}
+function openHome(){
+ homeOrigin=screen||'titleScreen';shelf='shop';
+ alexRoom();
+}
+function exitHome(){
+ if(homeOrigin==='cottage')return cottage();
+ if(homeOrigin==='titleScreen')return titlePage();
+ if(homeOrigin==='welcome')return menu();
+ if(homeOrigin==='duel'&&onRoad()?.phase==='won')return resumeJourney();
+ mainPlay();
+}
+function homeHeader(){
+ const back=homeOrigin==='titleScreen'?'Title':homeOrigin==='cottage'?'Cottage':homeOrigin==='duel'&&onRoad()?.phase==='won'?'Walk on':'Back';
+ return '<header class="top cottageTop">'+btn('exitHome()',icon('back')+back,'pill','id="leaveHome"')+
+  '<h2>Alex’s home</h2><span class="purse" id="homeCoins" aria-label="'+purse.balance+' coins">'+coins(purse.balance)+'</span></header>';
+}
+function houseShelf(tab){
+ shelf=tab?'owned':'shop';alexRoom();
+}
+function furnitureTarget(id){
+ const w=catalog[id][2];
+ if(!furnitureSpots[id])return state.pieces[id]?.slice(0,2)||[[27,78],[48,91],[50,96],[77,73]][id-20];
+ const [x,y]=furnitureSpots[id];
+ // Choose a clear spot for the preview. Users can put pieces anywhere afterwards.
+ const candidates=[[x,y],...(wall.includes(id)?[[15,28],[85,26],[15,49],[85,50]]:
+   [[57,66],[88,66],[12,64],[75,95],[18,96],[35,96],[60,96],[90,93]])];
+ function crowd([left,bottom]){
+  const mid=bottom-w*.8;
+  return Object.entries(state.pieces).reduce((sum,[other,[ox,oy]])=>{
+   if(+other===22||wall.includes(id)!==wall.includes(+other))return sum;
+   const width=catalog[other][2];
+   return sum+Math.max(0,(w+width)*.43-Math.abs(ox-left))*Math.max(0,(w+width)*.68-Math.abs(oy-width*.8-mid));
+  },0);
+ }
+ const [a,b]=candidates.sort((u,v)=>crowd(u)-crowd(v))[0];
+ return [clamp(a,w/2+1,99-w/2),wall.includes(id)?clamp(b,1.8*w,51):b];
+}
+function furniturePanel(){
+ const ids=shelf==='shop'?shopOrder.filter(n=>!unlocked(n)):range(catalog.length).filter(unlocked);
+ const items=ids.map(n=>{
+  const word=words[itemWord(n)];
+  const tag=unlocked(n)?(state.pieces[n]?'In room':'Place'):coins(homePrices[n]);
+  return btn('selectHomeItem('+n+')',piece(n,state.paints[n]??n%5)+'<b lang="pl">'+word.pl+'</b><small>'+word.en+'</small><span>'+tag+'</span>',
+   'homeCard','data-furn="'+n+'" aria-label="'+word.en+(unlocked(n)?'':', '+homePrices[n]+' coins')+'"');
+ }).join('');
+ const heading=btn('houseShelf(0)','Furniture shop','shelfTab','aria-pressed="'+(shelf==='shop')+'"')+
+  btn('houseShelf(1)','My things · '+range(catalog.length).filter(unlocked).length,'shelfTab','aria-pressed="'+(shelf==='owned')+'"');
+ return '<div class="shelfTabs">'+heading+'</div><p class="shelfHint">'+(shelf==='shop'?'Tap a piece to try it in the room.':'Select a piece to place, move or repaint it.')+'</p>'+
+  (items?'<div class="stock">'+items+'</div>':'<p>Alex owns every piece! You can rearrange them in My things.</p>'+btn('houseShelf(1)','My things','chip'));
+}
+function selectHomeItem(id){
+ if(!catalog[id])return;
+ previewTint=state.pieces[id]?.[2]??state.paints[id]??id%5;
+ alexRoom(id);readPL(words[itemWord(id)].pl,$('.homeDetail .listenWord'));
+}
+function tryPaint(c){
+ if(state.pieces[selected])return recolour(c);
+ previewTint=c;alexRoom(selected);
+}
+function chooseForHome(){
+ const id=selected;
+ if(screen!=='den'||!catalog[id]||state.pieces[id])return;
+ const owns=unlocked(id);
+ if(!owns){
+  const price=homePrices[id];
+  if(!Number.isInteger(price)||purse.balance<price)return;
+  purse.balance-=price;add(explorer.owned,id);
+ }
+ state.pieces[id]=[...furnitureTarget(id),previewTint];state.paints[id]=previewTint;
+ seen(itemWord(id));shelf='owned';save();alexRoom(id);
+ say((owns?'Placed ':'Bought ')+words[itemWord(id)].en+'!');
+}
+function homeDetail(id,move){
+ const w=words[itemWord(id)],placed=state.pieces[id],own=unlocked(id),price=homePrices[id],short=price-purse.balance;
+ const swatches=palette.map((t,i)=>btn('tryPaint('+i+')','','swatch '+((placed?.[2]??previewTint)===i?'on':''),'style="background:'+t+'" aria-label="Furniture colour '+(i+1)+'"')).join('');
+ let actions=move?'<p>Tap the '+(wall.includes(id)?'wall':'floor')+' to place it, or move with the arrows and press E.</p>'+btn('alexRoom('+id+')','Cancel move','chip'):
+  '<div class="tabs">'+swatches+'</div>'+(placed?
+   '<div class="editActions">'+btn('alexRoom('+id+',true)',icon('move')+' Move','btn','id="moveHome"')+btn('putAway()',icon('box')+' Store','chip','id="storeHome"')+'</div>':
+   btn('chooseForHome()',own?'Place in room':'Buy & place '+coins(price),'btn gold wide','id="buyHome"'+(!own&&short>0?' disabled':''))+
+   (!own&&short>0?'<p>Earn '+short+' more '+(short===1?'coin':'coins')+' on the trail or find this gift on a Little Cottage outing.</p>':''));
+ return '<div class="homeDetail">'+btn('alexRoom()',icon('back')+' '+(shelf==='shop'?'Furniture shop':'My things'),'quiet')+
+  '<div class="detailHeading">'+piece(id,placed?.[2]??previewTint)+'<div><div class="eyebrow">'+(placed?'In your room':'Preview')+'</div><h2 lang="pl">'+w.pl+pronounce(itemWord(id))+'</h2>'+w.en+'</div></div>'+
+  actions+'<p class="objectLore">'+w.note+'</p></div>';
+}
+function tintRoom(i){
+ if(!roomTints[i]||level()<roomTints[i][0])return;
+ explorer.wall=i;save();alexRoom();
+}
+function roomPalette(){
+ return '<div class="roomTints"><b>Walls</b>'+roomTints.map(([min,name,t],i)=>
+  btn('tintRoom('+i+')',level()>=min?(explorer.wall===i?icon('yes'):''):'Lv '+min,'wallTint','aria-pressed="'+(explorer.wall===i)+'" style="--swatch:'+(i?t:'#f0bf80')+'" aria-label="'+name+' walls, level '+min+'"'+(level()<min?' disabled':''))).join('')+'</div>';
+}
+function homeJourney(){
+ return '<div class="homeStats">'+img('fox')+xpStrip()+'<small>'+explorer.wins+' '+(explorer.wins===1?'win':'wins')+'</small></div>';
+}
+function alexRoom(id=-1,move=false){
+ selected=id;moving=move;
+ const preview=id>=0&&!state.pieces[id],spot=preview?furnitureTarget(id):null;
+ const ghost=preview?'<div class="furn sampleFurn" style="'+pos(...spot)+'width:'+catalog[id][2]+'%">'+piece(id,previewTint)+'</div>':'';
+ const mood=roomTints[explorer.wall][2];
+ const lights=level()>=2?'<div class="houseLamps">'+lantern()+lantern()+'</div>':'';
+ const room='<div class="scene room foxRoom '+(move?'moving':'')+'" id="room" onclick="roomTap(event)">'+img('room','bg')+
+  '<div class="wash" style="background:'+mood+'"></div>'+lights+Object.keys(state.pieces).map(Number).map(roomPiece).join('')+
+  (move?'':player(0,state.homePos||[155,514],true))+ghost+'</div>';
+ const actions=move?'<div id="hint" class="homehint" aria-live="polite"></div>'+controller():
+  id<0?roomPalette()+'<div class="homeActions">'+btn('homeToTrail()',icon('map')+' Walk the trail','btn gold','id="fromHome"')+
+   btn('cottage()',icon('heart')+' Visit friends','chip')+'</div>':'';
+ const panel=id<0?furniturePanel():homeDetail(id,move);
+ page('den','Alex’s home',layout(homeJourney()+room+actions,panel));
+ if(move)movingControls(id);
+ else if(id<0){
+  state.homePos??=[155,514];
+  const ids=Object.keys(state.pieces).map(Number);
+  const goals=ids.map(k=>[10*state.pieces[k][0],clamp(state.pieces[k][1]*5.62,340,535)]);
+  enterField('room',state.homePos,goals,k=>{if(k>=0)selectHomeItem(ids[k])},()=>{},-1);
+ }
+}
+function homeToTrail(){
+ if(homeOrigin==='duel'&&onRoad()?.phase==='won')return resumeJourney();
+ launchTrail();
+}
+function furnitureView(id=-1,move=false){
+ if(screen==='den')alexRoom(id,move);else cottage(id,move);
+}
+
 menu();</script>
 <script>if (location.hash==='#cottage') cottage();
+else if(location.hash==='#home')alexRoom();
 else if (location.hash==='#lantern') mainPlay();
 else if (location.hash==='#voices') preview();
 else titlePage();
