@@ -1,0 +1,270 @@
+{
+  "me": "alex",
+  "wear": 1,
+  "seed": 119,
+  "day": 3,
+  "stage": "evening",
+  "scene": null,
+  "visit": null,
+  "shift": null,
+  "savedWords": [],
+  "pos": 0,
+  "coins": 20,
+  "bag": {},
+  "progress": {},
+  "diary": [
+    {
+      "evening": {
+        "sender": "ola",
+        "reply": "plan",
+        "guest": "ola",
+        "plan": {
+          "kind": "thread",
+          "title": "A seat by the sea",
+          "recap": "Sprawdzimy razem rozkład?|Shall we check the timetable together?"
+        },
+        "date": false,
+        "flavour": null,
+        "recipe": null,
+        "mistakes": 0
+      }
+    },
+    null
+  ],
+  "lessons": [
+    {
+      "id": "guide",
+      "line": "Kuchnia|Kitchen",
+      "day": 1,
+      "rank": 0,
+      "seen": 0,
+      "misses": 0
+    },
+    {
+      "id": "ola",
+      "line": "Masz dziś czas?|Do you have time today?",
+      "day": 1,
+      "rank": 0,
+      "seen": 0,
+      "misses": 0
+    },
+    {
+      "id": "ola",
+      "line": "Mam jeszcze ten papierowy bilet.|I still have that paper ticket.",
+      "day": 1,
+      "rank": 0,
+      "seen": 0,
+      "misses": 0
+    },
+    {
+      "id": "alex",
+      "line": "Mogę pomóc?|Can I help?",
+      "day": 1,
+      "rank": 0,
+      "seen": 0,
+      "misses": 0
+    },
+    {
+      "id": "ola",
+      "line": "Kiedyś wysiadłam przed odjazdem.|Once I got off before the train left.",
+      "day": 1,
+      "rank": 0,
+      "seen": 0,
+      "misses": 0
+    },
+    {
+      "id": "ola",
+      "line": "Nie chcę, żeby ktoś decydował za mnie.|I don’t want someone else deciding for me.",
+      "day": 3,
+      "rank": 0,
+      "seen": 0,
+      "misses": 0
+    }
+  ],
+  "discoveries": [],
+  "partner": null,
+  "together": {},
+  "pals": {
+    "zofia": {
+      "n": 0,
+      "gifts": 0,
+      "last": 0
+    },
+    "iga": {
+      "n": 0,
+      "gifts": 0,
+      "last": 0
+    },
+    "franek": {
+      "n": 0,
+      "gifts": 0,
+      "last": 0
+    },
+    "bolek": {
+      "n": 0,
+      "gifts": 0,
+      "last": 0
+    },
+    "ewa": {
+      "n": 0,
+      "gifts": 0,
+      "last": 0
+    },
+    "tadek": {
+      "n": 0,
+      "gifts": 0,
+      "last": 0
+    }
+  },
+  "friends": {
+    "ola": {
+      "n": 2,
+      "spark": 0,
+      "dating": false,
+      "dates": 0,
+      "last": 1,
+      "history": [
+        {
+          "day": 1,
+          "homeVisit": true,
+          "title": "A seat by the sea",
+          "line": "Mogę pomóc?|Can I help?",
+          "reply": "Kiedyś wysiadłam przed odjazdem.|Once I got off before the train left.",
+          "detail": "You offered a hand."
+        }
+      ],
+      "gift": null,
+      "outings": [],
+      "route": 0
+    },
+    "bruno": {
+      "n": 0,
+      "spark": 0,
+      "dating": false,
+      "dates": 0,
+      "last": 0,
+      "history": [],
+      "gift": null,
+      "outings": [],
+      "route": 0
+    },
+    "kasia": {
+      "n": 0,
+      "spark": 0,
+      "dating": false,
+      "dates": 0,
+      "last": 0,
+      "history": [],
+      "gift": null,
+      "outings": [],
+      "route": 0
+    },
+    "leon": {
+      "n": 0,
+      "spark": 0,
+      "dating": false,
+      "dates": 0,
+      "last": 0,
+      "history": [],
+      "gift": null,
+      "outings": [],
+      "route": 0
+    },
+    "maja": {
+      "n": 0,
+      "spark": 0,
+      "dating": false,
+      "dates": 0,
+      "last": 0,
+      "history": [],
+      "gift": null,
+      "outings": [],
+      "route": 0
+    }
+  },
+  "study": {
+    "topics": {
+      "czas": {
+        "key": "czas",
+        "day": 1,
+        "rank": 0,
+        "seen": 0,
+        "misses": 0,
+        "side": 0
+      }
+    },
+    "weeks": {},
+    "daily": null,
+    "exercise": null
+  },
+  "threads": {
+    "ola": {
+      "step": 1,
+      "history": [
+        {
+          "kind": "thread",
+          "id": "ola",
+          "part": 0,
+          "title": "A seat by the sea",
+          "place": "tram",
+          "photo": "snap-ola0",
+          "first": 0,
+          "route": 0,
+          "intro": "Mam jeszcze ten papierowy bilet.|I still have that paper ticket.",
+          "page": "done",
+          "choice": "help",
+          "answer": "Mogę pomóc?|Can I help?",
+          "detail": "You offered a hand.",
+          "reply": "Kiedyś wysiadłam przed odjazdem.|Once I got off before the train left.",
+          "recap": "Sprawdzimy razem rozkład?|Shall we check the timetable together?",
+          "date": false,
+          "day": 1
+        }
+      ],
+      "next": 3,
+      "first": 1
+    }
+  },
+  "inbox": {
+    "day": 3,
+    "id": "ola",
+    "cue": "ask",
+    "offer": {
+      "kind": "thread",
+      "id": "ola",
+      "part": 1,
+      "title": "A seat by the sea",
+      "place": "tram",
+      "photo": "snap-ola1",
+      "first": 1,
+      "route": 0,
+      "intro": "Nie chcę, żeby ktoś decydował za mnie.|I don’t want someone else deciding for me."
+    },
+    "read": true
+  },
+  "evening": {
+    "daytime": null,
+    "dated": false,
+    "step": "plan",
+    "reply": "plan",
+    "guest": "ola",
+    "recipe": 0,
+    "wrong": [],
+    "mistakes": 0,
+    "hint": false,
+    "flavour": null,
+    "date": false,
+    "plan": {
+      "kind": "thread",
+      "id": "ola",
+      "part": 1,
+      "title": "A seat by the sea",
+      "place": "tram",
+      "photo": "snap-ola1",
+      "first": 1,
+      "route": 0,
+      "intro": "Nie chcę, żeby ktoś decydował za mnie.|I don’t want someone else deciding for me.",
+      "page": "start"
+    }
+  }
+}

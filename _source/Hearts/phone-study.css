@@ -1,0 +1,127 @@
+/* Study, friends and the year album share the main dialog. Limit layout
+   changes to these pages so other dialogs keep their own controls. */
+@media(max-width:700px),(max-width:950px) and (max-height:520px){
+  #sheet .modalBody:has(>:is(.studyEntry,.practiceCheck,.repeatLesson,.practiceResults,.lessonTopRow,.courseHeader,.studyQuestion,.vocabNav,.dress,.whole,.yearbook,[data-do=review-next]),>.stack>[data-do=person],>.multi [data-do=review-guess]),#lookup .wordCard{
+    grid-template-columns:minmax(0,1fr);
+    gap:12px;
+    overflow-wrap:anywhere;
+  }
+  #sheet .modalBody:has(>:is(.studyEntry,.practiceCheck,.repeatLesson,.practiceResults,.lessonTopRow,.courseHeader,.studyQuestion,.vocabNav,.dress,.whole,.yearbook,[data-do=review-next]),>.stack>[data-do=person],>.multi [data-do=review-guess]) button,#lookup .wordCard button{
+    min-height:44px;min-width:44px;
+  }
+  :is(#sheet,#lookup) :is(.term,summary){touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+  :is(#sheet,#lookup) .term:active{color:var(--gold);background:#ffd68b22}
+  #sheet .modalBody:has([data-do=review-guess]) button[data-do=slow]{min-width:52px}
+  #sheet .lessonTopRow .primary{flex-shrink:0}
+  #lookup .wordOnly{align-items:flex-start;gap:8px}
+  #lookup .wordOnly h3{margin:0 0 6px;font-size:1.28rem}
+  #lookup .wordOnly .audio{gap:6px;flex-shrink:0}
+  #lookup .wordRelatives{gap:8px}
+  #lookup .wordRelatives>span,.ybWords>span{
+    padding:3px 3px 3px 12px;gap:8px;border:1px solid var(--edge);
+    background:#fff3dc0b;border-radius:26px;max-width:100%;
+  }
+  #lookup .wordRelatives .term,.ybWords .term{
+    display:flex;align-items:center;min-height:44px;padding-right:4px;
+  }
+  #sheet .vocabNav{gap:8px}
+  #sheet .vocabNav .soft{padding:9px 5px}
+  #sheet .search{font-size:16px;min-height:46px;padding-inline:12px}
+  #lexicon:not(:placeholder-shown)+#vocabTools:has(>small){display:none}
+  #sheet .entry{column-gap:10px;padding-block:7px;grid-template-columns:minmax(0,38%) minmax(0,1fr) 44px}
+  #sheet .entry>.term{display:flex;align-items:center;min-height:44px;font-size:1.07rem}
+  #sheet .entry>.round{justify-self:end}
+  #sheet .practiceEntry .soft{padding:.68em .6em;font-size:.92rem;line-height:1.25}
+  #sheet .practiceEntry .soft .icon{flex-shrink:0}
+  #sheet .practicePhrase{min-width:0}
+  #sheet .studyEntry{gap:11px;padding:10px}
+  #sheet .studyEntry>span{min-width:0}
+  #sheet .studyEntry strong{font-size:1.16rem}
+  #sheet .practiceCheck .lessonHero,.studyQuestion .lessonHero{height:clamp(74px,13svh,124px)}
+  #sheet .practiceCheck .homeLine .audio{gap:7px}
+  #sheet .practiceInstructions{gap:8px}
+  #sheet .practiceInstructions .quiet{flex-shrink:0}
+  #sheet .practiceReply .answerArrow{min-width:56px}
+  #sheet .repeatSpeaker{gap:8px}
+  #sheet .repeatSpeaker>div,.repeatCue>div{min-width:0}
+  #sheet .practiceCheck [lang=pl],#sheet .repeatText strong,#sheet .studyQuestion [lang=pl]{line-height:1.42}
+  #sheet .studyQuestion .wordTile .round{border-left:1px solid var(--edge)}
+  #sheet .studyQuestion .lineHead{flex-wrap:wrap}
+  #sheet .studyQuestion .lineHead .audio{gap:8px}
+  #sheet .studyQuestion .lineHead>span[lang=pl]{flex:1 1 11rem}
+  #sheet .pathRow .soft{font-size:.88rem}
+  #sheet .pathRow small,#sheet .sectionLine small,.weekStats small{font-size:.84rem}
+  #sheet .weekNav{transform:translateY(27px);gap:7px}
+  #sheet .weekNav+.weekStats h3{padding:0 100px 0 0;margin-top:0;min-height:44px;display:flex;align-items:center}
+  #sheet .weekStats span small{font-size:13px}
+  #sheet .courseCard{height:auto;min-height:110px;display:flex;align-items:end}
+  #sheet .courseCard span{position:static;padding:23px 10px 10px}
+  #sheet .courseCard small{font-size:13px}
+  #sheet .courseCard b{font-size:1.06rem}
+  #sheet .modalBody .traits{gap:6px;flex-wrap:wrap}
+  #sheet .modalBody .byline{text-align:center}
+  #sheet .modalBody .whole{height:clamp(130px,25svh,210px)}
+  #sheet .dress{column-gap:8px;grid-template-columns:repeat(3,minmax(0,1fr))}
+  #sheet .dress img{height:clamp(94px,18svh,145px)}
+  #sheet .listRow[data-do=person]{gap:9px;padding:11px}
+  #sheet .listRow[data-do=person] .avatar{width:47px}
+  #sheet .listRow[data-do=person]>span:not(.avatar){min-width:0}
+  #sheet .yearbook .ybTab{font-size:clamp(13px,3.55vw,16px)}
+  #sheet .yearbook .ybTurn .round{width:44px;height:44px}
+  #sheet .yearbook .ybTabs{gap:3px}
+  #sheet .yearbook .ybPrint{max-width:96%}
+  #sheet .yearbook .ybFriend summary{min-height:44px}
+  /* Keep long example text together with a separate column for playback. */
+  #lookup .flash,#sheet :is(.yearbook,.practicePhrase,.practiceResults,.modalBody:has(>.whole,>[data-do=review-next])) .flash{
+    display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:7px 10px;
+    padding:10px;justify-content:normal;align-items:center;
+  }
+  #lookup .flash>div,#sheet :is(.yearbook,.practicePhrase,.practiceResults,.modalBody:has(>.whole,>[data-do=review-next])) .flash>div{
+    grid-column:1;grid-row:1 / span 2;min-width:0;
+  }
+  #lookup .flash strong,#sheet .flash strong[lang=pl]{line-height:1.5}
+  #lookup .flash .round,#sheet :is(.yearbook,.practicePhrase,.practiceResults,.modalBody:has(>.whole,>[data-do=review-next])) .flash .round:first-of-type{align-self:end}
+  #lookup .flash .round:last-child,#sheet :is(.yearbook,.practicePhrase,.practiceResults,.modalBody:has(>.whole,>[data-do=review-next])) .flash .round:last-child{align-self:start}
+}
+@media(max-width:500px){
+  #sheet .entry{grid-template-columns:minmax(0,1fr) 44px;row-gap:0;padding:7px 0 10px}
+  #sheet .entry>.term{min-height:36px}
+  #sheet .entry>.round{grid-row:1 / 3;grid-column:2}
+  #sheet .entry>span:not(.term){font-size:1rem}
+  #sheet .weekStats>div{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:12px}
+  #sheet .weekStats span{display:flex;align-items:center;justify-content:center;gap:8px}
+  #sheet .weekStats span:nth-child(odd){border-left:0}
+  #sheet .weekStats b{font-size:1.22rem}
+}
+@media(max-width:408px){
+  #sheet .listRow[data-do=person]:has(.meter){display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:5px 10px}
+  #sheet .listRow[data-do=person]:has(.meter) .avatar{grid-row:1 / 3}
+  #sheet .listRow[data-do=person]:has(.meter)>.icon{grid-row:1 / 3;grid-column:3}
+  #sheet .listRow[data-do=person] .meter{grid-column:2}
+  #sheet .lessonTopRow .learnHeading h3{font-size:1.14rem}
+  #sheet .lessonTopRow .learnHeading small{letter-spacing:.025em}
+  #sheet .courseCard span{padding-inline:7px}
+  #sheet .courseCard small{font-size:12px}
+  #sheet .practiceEntry .soft{text-align:center;justify-content:center}
+  #sheet .practiceEntry .soft .icon{display:none}
+  #sheet .pathRow .soft .icon{display:none}
+  #sheet .practiceCheck .homeLine{flex-direction:column;align-items:flex-start}
+  #sheet .practiceReply>div{min-width:0}
+}
+@media(min-width:530px) and (max-height:520px) and (max-width:950px){
+  #sheet .ybSpread{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:14px}
+  #sheet .ybPrint{max-width:min(96%,370px);justify-self:center}
+  #sheet .ybPrint figcaption{font-size:14px}
+  #sheet .ybCaption{gap:7px}
+}
+@media(min-width:500px) and (max-height:520px) and (max-width:950px){
+  #sheet .studyEntry img{height:58px}
+  #sheet .studyEntry>span{gap:1px}
+  #sheet .practiceCheck .lessonHero,#sheet .studyQuestion .lessonHero{height:62px}
+  #sheet .courseCard,#sheet .courseHeader>span{min-height:85px;height:auto}
+  #sheet .dress{grid-template-columns:repeat(6,minmax(0,1fr));font-size:.85rem}
+  #sheet .dress img{height:95px}
+  #sheet .modalBody:has(>.whole){grid-template-columns:120px minmax(0,1fr);align-content:start}
+  #sheet .modalBody>.whole{grid-row:span 3;height:170px;max-width:100%;object-fit:contain}
+  #sheet .modalBody:has(>.whole)>:nth-child(n+5){grid-column:1 / -1}
+}

@@ -1,0 +1,109 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Hearts in Warsaw//Development calendar//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Hearts in Warsaw · Phases 7–11
+BEGIN:VEVENT
+UID:how-7-devices-2026-12-14@hearts-in-warsaw.local
+DTSTAMP:20261212T204041Z
+DTSTART;VALUE=DATE:20261214
+DTEND;VALUE=DATE:20261215
+SUMMARY:Hearts in Warsaw · Phase 7 · Physical phones and first session
+DESCRIPTION:Tentative. Try an iPhone and Android on trusted Wi-Fi. Test rot
+ ation\, speech over music\, dictionary search\, interrupted shifts and sav
+ e recovery. Run an introductory session as needed.
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:how-7-polish-2026-12-15@hearts-in-warsaw.local
+DTSTAMP:20261212T204041Z
+DTSTART;VALUE=DATE:20261215
+DTEND;VALUE=DATE:20261216
+SUMMARY:Hearts in Warsaw · Phase 7 · Fluent Polish review
+DESCRIPTION:Tentative. Proposed review slot. Listen first. Check eight corr
+ ected recordings\, isolated words\, inflected forms\, gender\, register an
+ d the three conversation tasks. See phase6-language.md.
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:how-7-learners-2026-12-16@hearts-in-warsaw.local
+DTSTAMP:20261212T204041Z
+DTSTART;VALUE=DATE:20261216
+DTEND;VALUE=DATE:20261218
+SUMMARY:Hearts in Warsaw · Phase 7 · Five returning learners
+DESCRIPTION:Tentative. Individual sessions on two days. Use phase6-playtest
+ .md. Record first attempts\, help and spoken explanations. Participants ar
+ e still to be confirmed.
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:how-7-results-2026-12-18@hearts-in-warsaw.local
+DTSTAMP:20261212T204041Z
+DTSTART;VALUE=DATE:20261218
+DTEND;VALUE=DATE:20261219
+SUMMARY:Hearts in Warsaw · Phase 7 · Evaluate first attempts
+DESCRIPTION:Tentative. Check the 4 of 5 target on two or more independent r
+ esponses per player. Flag any missing sessions. Choose three fixes.
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:how-7-retest-2026-12-21@hearts-in-warsaw.local
+DTSTAMP:20261212T204041Z
+DTSTART;VALUE=DATE:20261221
+DTEND;VALUE=DATE:20261224
+SUMMARY:Hearts in Warsaw · Phase 7 · Corrections and retests
+DESCRIPTION:Tentative. Fix confusing Polish and phone blockers. Repeat devi
+ ce checks and check affected clips in context.
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:how-8-2027-01-07@hearts-in-warsaw.local
+DTSTAMP:20261212T204041Z
+DTSTART;VALUE=DATE:20270107
+DTEND;VALUE=DATE:20270116
+SUMMARY:Hearts in Warsaw · Phase 8 · Relationship memories and varied dat
+ es
+DESCRIPTION:Tentative. Start with Ola and the train ticket. Test all pairs\
+ , friendship and missing a plan. Address any open findings from Phase 7.
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:how-9-2027-01-18@hearts-in-warsaw.local
+DTSTAMP:20261212T204041Z
+DTSTART;VALUE=DATE:20270118
+DTEND;VALUE=DATE:20270130
+SUMMARY:Hearts in Warsaw · Phase 9 · Warsaw districts and directions
+DESCRIPTION:Tentative. Design a walk from Old Town and a tram to Praga. Reu
+ se Polish directions. Verify all venues and river crossings.
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:how-10-2027-02-01@hearts-in-warsaw.local
+DTSTAMP:20261212T204041Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270213
+SUMMARY:Hearts in Warsaw · Phase 10 · Animation and sound
+DESCRIPTION:Tentative. Start with Kasia’s rehearsal. Check expressions\, 
+ outfits\, speech over the score\, reduced motion and muted play.
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:how-11-2027-02-15@hearts-in-warsaw.local
+DTSTAMP:20261212T204041Z
+DTSTART;VALUE=DATE:20270215
+DTEND;VALUE=DATE:20270227
+SUMMARY:Hearts in Warsaw · Phase 11 · Installation and save portability
+DESCRIPTION:Tentative. Test transfer of six slots\, guarded imports and an 
+ optional offline phone installation with update recovery.
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,64 @@
+/* Spoken Polish and the three short conversations in the phrasebook. */
+.practiceEntry,.repeatPlay{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.practiceEntry .soft,.repeatPlay .soft{border-radius:14px;min-height:44px;padding:.65em .8em}
+.practiceEntry .soft{flex-direction:row-reverse;text-align:left;justify-content:flex-end;font-size:.92rem}
+.practiceEntry svg,.repeatPlay svg,.repeatSpeaker>.icon{color:var(--gold)}
+.repeatLesson,.practiceCheck,.practiceResults{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.repeatLesson small,.practiceCheck small,.practiceResults small{color:var(--faint);line-height:1.35}
+.repeatSpeaker,.practiceInstructions,.repeatCue{display:flex;align-items:center;gap:12px}
+.repeatSpeaker>.icon{width:36px;height:36px}
+.repeatSpeaker .avatar,.repeatCue .avatar{width:56px;flex-shrink:0}
+.repeatSpeaker>div{flex:1}
+.repeatSpeaker strong,.repeatSpeaker small,.practiceReply small{display:block}
+.repeatSpeaker .round,.practiceReply .round{width:38px;height:38px;font-size:1rem}
+.repeatSteps{display:flex;list-style:none;padding:0;gap:4px;margin:0;text-align:center}
+.repeatSteps li{flex:1;border-top:3px solid var(--edge);color:var(--faint);font-size:.84rem;font-weight:700;padding-top:7px}
+.repeatSteps [aria-current]{color:var(--gold);border-color:var(--gold)}
+.repeatText,.repeatCue{padding:1.15em;border-radius:16px;background:#110d2369;border:1px solid var(--edge)}
+.repeatText strong,.repeatCue p{font:var(--title);line-height:1.23;font-size:1.48rem}
+.repeatText p{margin-top:10px;color:var(--gold)}
+.repeatLesson>small{text-align:center}
+.practiceCheck .lessonHero{height:clamp(74px,13svh,124px)}
+.practiceCheck .homeLine{padding:13px 15px}
+.practiceCheck .homeLine strong{font-size:1.22rem}
+.practiceCheck .homeLine .audio{gap:4px}
+.practiceCheck .try{color:var(--rose)}
+.practiceCheck .studyResult{color:#a6ebd4;margin:0}
+.practiceCheck .studyResult svg{margin-right:5px}
+.practiceInstructions{justify-content:space-between}
+.practiceInstructions .quiet{color:var(--gold);padding:6px}
+.practiceReply{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:11px 12px;border:1px solid var(--edge);background:#fff8df0a;border-radius:15px;cursor:pointer}
+.practiceReply:hover,.practiceReply:focus-within{border-color:var(--gold)}
+.practiceReply.missed{border-color:#f99c9261;cursor:default}
+.practiceReply.missed .answerArrow{color:var(--rose)}
+.practiceReply strong{font-weight:680;line-height:1.3}
+.practiceReply small{margin-top:6px}
+.practiceReply .audio{gap:4px}
+.practiceReply .answerArrow{min-height:41px;min-width:42px}
+.practiceResults .layoutRow{gap:10px}
+.practiceResults .layoutRow small{text-align:right}
+.practiceResults summary{margin-bottom:8px}
+.repeatLesson .term,.practiceCheck .term{font:inherit}
+@media(max-width:520px){
+  .practiceEntry{gap:7px}
+  .practiceEntry .soft{font-size:.85rem;padding:.65em;gap:7px}
+  .repeatSpeaker,.repeatCue{gap:8px}
+  .repeatSpeaker .avatar{width:44px}
+  .repeatSpeaker .round{height:34px;width:34px}
+  .practiceCheck .homeLine{padding:12px}
+  .practiceCheck .homeLine strong{font-size:1.12rem}
+  .practiceCheck,.practiceResults{gap:11px}
+  .practiceReply{grid-template-columns:minmax(0,1fr) auto;gap:7px;padding:10px}
+  .practiceReply>div{grid-column:span 2}
+  .practiceReply .audio{gap:8px}
+  .practiceReply .audio .round{width:36px;height:36px}
+  .practiceReply .answerArrow{min-height:37px;min-width:52px}
+}
+@media(max-width:380px){
+  .practiceCheck .homeLine{flex-direction:column;align-items:flex-start}
+  .practiceCheck .homeLine .audio{gap:8px}
+  .practiceEntry .soft{font-size:.82rem}
+  .practiceEntry .soft .icon{display:none}
+  .repeatText strong,.repeatCue p{font-size:1.25rem}
+  .practiceResults .layoutRow{flex-wrap:wrap;gap:4px}
+}

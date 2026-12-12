@@ -1,0 +1,225 @@
+/* Keep the speaking character in view. On small screens the dialogue itself
+   scrolls if a longer answer, hint or translation needs the extra space. */
+@media(max-width:850px),(orientation:landscape) and (max-height:540px){
+  .picker,.stage{
+    --story-room:calc(100svh - var(--head) - env(safe-area-inset-bottom,0px));
+    --story-touch:40px;
+    --story-gap:clamp(8px,1.3svh,12px);
+    --story-cast:clamp(144px,25svh,280px);
+    min-width:0;width:100%;height:var(--story-room);flex:0 0 var(--story-room);
+    align-self:center;
+  }
+  .picker .round,.stage .round,.stage.daily .success>.round,.stage .replyBox .replyActions .round{
+    height:var(--story-touch);width:var(--story-touch);min-height:var(--story-touch);font-size:16px;
+  }
+  .picker .wardrobe{gap:0;max-width:100%;padding:2px 3px}
+  .picker .coatName{min-height:var(--story-touch);padding:4px 5px;min-width:0;font-size:.81rem}
+  .picker .bio .byline{min-width:0;flex-wrap:wrap;justify-content:flex-end;row-gap:2px}
+  .picker .nameRow{flex-shrink:0;gap:6px}
+  .picker .roster{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .picker .pick{min-width:0;min-height:45px}
+  .picker .pick b{right:0}
+  .picker .traits{flex-wrap:wrap}
+  .picker .traits span{font-size:.77rem;padding:.24em .71em}
+  .picker .goRow{gap:6px}
+  .picker .goRow button{min-height:45px;padding:.52em .7em;line-height:1.15}
+  .picker .goRow .quiet{font-size:.88rem}
+  .picker .introHelp{margin-top:5px;min-height:39px}
+  .stage{
+    display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(var(--story-cast),1fr) auto;
+    gap:0;padding:0;
+  }
+  .stage .location{position:relative;inset:auto;translate:none;transform:none;width:fit-content;max-width:97%;
+    justify-self:center;align-self:start;display:flex;align-items:center;gap:8px;
+    padding:7px 12px;border-radius:15px;line-height:1.12}
+  .stage .location small{display:block;font-size:.79rem}
+  .stage .location strong{margin:0;font-size:1.03rem}
+  .stage .location .term{font:inherit}
+  .stage>.actors,.stage>.visitors{min-height:0;grid-row:2}
+  .stage>.visitors img{max-height:44svh}
+  .stage.ending>.visitors img:only-child{right:50%;translate:50% 0}
+  .stage.ending>.visitors:has(img:only-child)::after{display:none}
+  .stage.ending>.visitors:has(img:only-child)::before{left:50%;translate:-50% 0}
+  .stage>.textbox,.picker>.selection{
+    min-height:0;min-width:0;overflow-y:auto;overscroll-behavior:contain;
+    scrollbar-width:thin;scrollbar-color:#d6a77f9c transparent;scroll-padding-block:12px;
+  }
+  .stage>.textbox{
+    grid-row:3;gap:var(--story-gap);padding:14px clamp(14px,4.7vw,32px) 18px;
+    justify-content:flex-start;border-radius:20px 20px 0 0;
+  }
+  .stage .textbox>*{flex-shrink:0;min-width:0}
+  .stage .textbox,.picker .selection{
+    /* The lower shadow recedes as the player reaches the last control. */
+    background:
+      linear-gradient(transparent,#19172e 80%) bottom/100% 30px no-repeat local,
+      linear-gradient(transparent,#120d27db) bottom/100% 14px no-repeat scroll,
+      linear-gradient(145deg,#292644fa,#19172efc);
+  }
+  .stage .sceneMeta{gap:7px;padding-bottom:6px;margin:0}
+  .stage .sceneMeta button,.stage .audio .quiet,.stage .lessonTop .quiet,.stage .reveal{min-height:var(--story-touch)}
+  .stage .sceneMeta .soft{min-height:var(--story-touch);padding:.55em .8em}
+  .stage .sceneMeta .met{text-align:left}
+  .stage .multi,.stage .multi.reply{grid-template-columns:minmax(0,1fr);gap:8px}
+  .stage .optionLine .choice{padding:9px 13px;min-height:45px}
+  .stage .termOption{padding:5px 8px 5px 12px}
+  .stage .replyBox[data-selectable]{padding:9px 10px 9px 13px}
+  .stage .replyActions{gap:6px}
+  .stage .replyCopy{min-width:0;overflow-wrap:anywhere;line-height:1.3}
+  .stage .answerArrow,.stage .replyBox .answerArrow{min-height:var(--story-touch);min-width:45px}
+  .stage .audio{gap:4px}
+  .stage .audio .quiet{border:1px solid #ffe1aa70;border-radius:24px;padding:5px 7px;font-size:.86rem}
+  .stage .lineHead,.stage .flash,.stage .lessonTop{gap:8px}
+  .stage .lessonTop .quiet,.stage .audio .quiet{flex-shrink:0;min-width:var(--story-touch)}
+  .stage .lineHead>:first-child,.stage .flash>div,.stage .selectedGloss{min-width:0;overflow-wrap:anywhere}
+  .stage .lineHead [lang=pl]{font-size:clamp(1.25rem,5.3vw,1.58rem)}
+  .stage .flash{padding:10px 12px}
+  .stage .flash>div>small:first-child{margin-bottom:3px}
+  .stage .wordTile .chip{min-height:42px}
+  .stage .wordTile .round{height:auto}
+  .stage .actions{gap:8px}
+  .stage .actions button,.stage.daily .actions button{
+    min-height:44px;min-width:0;padding:.6em .84em;max-width:100%;font-size:.92rem;white-space:normal;
+  }
+  .stage .actions button:only-child{flex:1}
+  .stage .parting{gap:4px 9px}
+  .stage .palMoment{grid-template-columns:minmax(0,1fr);gap:8px}
+  .stage.ending .actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+  .stage.ending .actions [data-do=yearbook]:nth-last-child(3){grid-column:1/-1}
+  .stage.ending .actions button{padding-inline:.5em;gap:.45em}
+}
+@media(max-width:850px) and (orientation:portrait){
+  .picker .selection{padding:clamp(13px,1.9svh,23px) clamp(15px,5vw,47px) 10px}
+  .picker .showcase{flex:auto;min-height:clamp(145px,26svh,330px)}
+  .picker .portrait.fullBody{left:30%;width:52%}
+  .picker .showcase:has(.fullBody) .wardrobe{
+    display:grid;grid-template-columns:repeat(3,1fr);justify-items:center;right:4%;bottom:9%;
+    border-radius:18px;padding:5px;
+  }
+  .picker .showcase:has(.fullBody) .coatName{grid-column:1/-1;grid-row:1;width:100%}
+  .picker .bio p{min-height:0}
+  .picker .goRow{margin-top:14px}
+  .picker .selection>*{flex-shrink:0}
+}
+@media(max-width:450px) and (orientation:portrait){
+  .stage .actors .actor{width:58%}
+  .stage .actors .player{right:46%}
+  .stage .actors .partner{left:46%}
+  .stage .sceneMeta .meter{font-size:10px}
+  .stage .sceneMeta>b{font-size:1.25rem}
+  .stage.daily .lessonTop{gap:6px}
+  .stage .flash small{font-size:.87rem}
+  .stage.daily .lessonTop small{font-size:.8rem}
+  .stage.ending .textbox h1{font-size:1.85rem}
+}
+@media(max-width:420px) and (max-height:735px) and (orientation:portrait){
+  .picker,.stage{--story-touch:38px;--story-gap:7px;--story-cast:clamp(133px,23svh,168px)}
+  .picker .pickerTitle .kicker{display:none}
+  .picker .pickerTitle h1{font-size:1.35rem;margin:0}
+  .picker .showcase{min-height:clamp(133px,24svh,166px)}
+  .picker .wardrobe{bottom:6px;right:9px}
+  .picker .selection{padding:11px 14px 5px}
+  .picker .roster{margin:13px 0 8px;gap:7px}
+  .picker .pick{gap:4px;font-size:.72rem}
+  .picker .bio{padding-top:7px}
+  .picker .bio h2{font-size:1.65rem}
+  .picker .traits{margin:5px 0 7px}
+  .picker .traits span{padding:.2em .63em}
+  .picker .bio p{font-size:.91rem;line-height:1.29}
+  .picker .goRow{margin-top:8px}
+  .picker .goRow .primary{font-size:.99rem}
+  .picker .introHelp{margin:0;font-size:.75rem}
+  .stage .textbox{padding:11px 13px 15px}
+  .stage .lineHead [lang=pl]{font-size:1.17rem}
+  .stage .location{padding:6px 11px}
+  .stage .sceneMeta .met b{font-size:1.21rem}
+  .stage .sceneMeta .met span{line-height:1.18}
+  .stage .sceneMeta button{gap:5px}
+  .stage .narration,.stage .textbox>p{font-size:.94rem;line-height:1.34}
+  .stage .lessonTop{font-size:.91rem}
+  .stage .lessonTop small{font-size:.74rem}
+  .stage .multi,.stage .multi.reply{gap:6px}
+  .stage .optionLine .choice{min-height:43px;padding:8px 10px}
+  .stage .replyBox[data-selectable]{padding:8px 8px 8px 11px}
+  .stage .replyBox strong{font-size:1rem}
+  .stage .replyCopy>span{font-size:.87rem}
+  .stage .actions button,.stage.daily .actions button{font-size:.86rem;gap:.38em}
+  .stage.ending .actions button svg{display:none}
+}
+@media(orientation:landscape) and (max-height:540px){
+  .picker,.stage{--story-touch:38px;--story-gap:8px;--story-edge:8px}
+  .picker,.stage{
+    display:grid;grid-template-columns:minmax(0,41fr) minmax(0,59fr);grid-template-rows:auto minmax(0,1fr);
+    gap:0 9px;margin:0;padding:0 var(--story-edge) var(--story-edge);align-items:stretch;
+  }
+  [data-view=intro] #landscape:after{background:linear-gradient(90deg,transparent 25%,#19183294 52%,#191832db)}
+  .picker .showcase,.stage>.actors,.stage>.visitors{grid-column:1;grid-row:2;min-height:0}
+  .picker .showcase{position:relative;inset:auto;grid-row:1/-1;width:100%}
+  .picker .showcase::after{display:none}
+  .picker .portrait,.picker .portrait.fullBody{width:100%;left:50%;height:calc(100% - 44px);bottom:44px}
+  .picker .wardrobe{left:50%;right:auto;bottom:0;transform:translateX(-50%);justify-content:center;width:max-content;max-width:100%;gap:0}
+  .picker .coatName{font-size:.76rem}
+  .picker .selection,.stage>.textbox{grid-column:2;grid-row:1/-1;border-radius:18px;align-self:stretch}
+  .picker .selection{
+    width:100%;transform:none;padding:11px 14px 4px;
+    border:1px solid #e8c699c9;box-shadow:0 8px 20px #17112654;
+  }
+  .picker .selection>*{flex-shrink:0}
+  .picker .pickerTitle .kicker{display:none}
+  .picker .pickerTitle h1{font-size:1.33rem;margin:0}
+  .picker .roster{margin:12px 0 9px;gap:7px}
+  .picker .pick{gap:4px;font-size:.72rem}
+  .picker .pick .avatar{max-width:clamp(37px,12svh,59px)}
+  .picker .bio{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;padding-top:5px}
+  .picker .bio h2{font-size:1.55rem}
+  .picker .bio .byline{justify-self:end;gap:5px;font-size:.78rem}
+  .picker .traits,.picker .bio p{grid-column:1/-1}
+  .picker .traits{margin:4px 0 7px;gap:6px}
+  .picker .traits span{font-size:.74rem;padding:.14em .62em}
+  .picker .bio p{min-height:0;font-size:.9rem;line-height:1.29;max-width:none}
+  .picker .goRow{margin-top:9px}
+  .picker .goRow .primary{font-size:.95rem}
+  .picker .introHelp{margin:0;font-size:.76rem}
+  .stage .location{width:fit-content;align-self:center;max-width:100%;padding:6px 9px;gap:7px}
+  .stage .location strong{font-size:.95rem}
+  .stage>.visitors img,.stage>.visitors.tall img{width:48%;max-height:100%}
+  .stage>.visitors img:first-child{right:51%}
+  .stage>.visitors img+img{left:51%}
+  .stage .actors .actor{width:60%;height:100%}
+  .stage .actors .actor:not(.active){height:91%}
+  .stage .actors .player{right:45%}
+  .stage .actors .partner{left:45%}
+  .stage .textbox{padding:12px 15px;gap:7px}
+  .stage .sceneMeta{padding-bottom:4px}
+  .stage .sceneMeta .met{display:flex;flex-direction:column;align-items:flex-start;gap:0}
+  .stage .sceneMeta .met b,.stage .sceneMeta>b{font-size:1.2rem}
+  .stage .sceneMeta .met span,.stage .sceneMeta button,.stage .sceneMeta .soft{font-size:.78rem}
+  .stage .meter{font-size:11px}
+  .stage .sceneMeta button{gap:7px}
+  .stage .lineHead [lang=pl]{font-size:1.21rem}
+  .stage .lineHead .audio .quiet svg{display:none}
+  .stage .translation,.stage .narration,.stage .textbox>p{font-size:.93rem;line-height:1.33}
+  .stage .lessonTop b,.stage .optionLine .choice{font-size:.91rem}
+  .stage .lessonTop small{font-size:.76rem;text-align:right}
+  .stage .multi,.stage .multi.reply{gap:6px}
+  .stage .replyBox[data-selectable],.stage .flash{padding:8px 10px}
+  .stage .replyBox strong,.stage .termOption strong{font-size:.98rem}
+  .stage .replyCopy>span,.stage .success{font-size:.86rem}
+  .stage .actions button,.stage.daily .actions button{font-size:.86rem}
+  .stage.ending .textbox h1{font-size:1.55rem}
+  .stage .actions:has([data-item="marry"]){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+  .stage .actions [data-do="ball-next"][data-item]{padding-inline:5px}
+  .stage .actions [data-do="ball-next"][data-item] svg{display:none}
+}
+
+@media(orientation:landscape) and (max-height:369px){
+  .picker .goRow{order:1;margin:0 0 8px}
+  .picker .bio{order:2}
+  .picker .introHelp{order:3}
+  .picker .wardrobe .round{width:37px}
+  .picker .wardrobe .coatName{font-size:.74rem;max-width:102px;white-space:normal}
+  .picker .wardrobe .coatName svg{display:none}
+}
+@media(min-width:851px) and (max-width:1050px){
+  .picker .pick b{right:0}
+}

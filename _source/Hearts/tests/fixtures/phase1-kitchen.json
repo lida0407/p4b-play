@@ -1,0 +1,337 @@
+{
+  "me": "alex",
+  "wear": 0,
+  "seed": 119,
+  "day": 2,
+  "stage": "evening",
+  "scene": null,
+  "visit": null,
+  "shift": null,
+  "savedWords": [],
+  "pos": 0,
+  "coins": 46,
+  "bag": {},
+  "progress": {
+    "cafe": 1
+  },
+  "diary": [
+    {
+      "id": "ola",
+      "place": "cafe",
+      "gift": false
+    }
+  ],
+  "lessons": [
+    {
+      "id": "guide",
+      "line": "Kawiarnia|Station café",
+      "day": 1,
+      "rank": 0,
+      "seen": 0,
+      "misses": 0
+    },
+    {
+      "id": "guide",
+      "line": "Na miejscu czy na wynos?|For here or to go?",
+      "day": 1,
+      "rank": 1,
+      "seen": 1,
+      "misses": 0
+    },
+    {
+      "id": "ola",
+      "line": "Cześć, jestem Ola.|Hi, I’m Ola.",
+      "day": 1,
+      "rank": 0,
+      "seen": 0,
+      "misses": 0
+    },
+    {
+      "id": "ola",
+      "line": "Czy ten stolik jest wolny?|Is this table free?",
+      "day": 1,
+      "rank": 0,
+      "seen": 0,
+      "misses": 0
+    },
+    {
+      "id": "alex",
+      "line": "Tak, proszę.|Yes, go ahead.",
+      "day": 1,
+      "rank": 0,
+      "seen": 0,
+      "misses": 0
+    },
+    {
+      "id": "alex",
+      "line": "Dla ciebie zawsze.|For you, always.",
+      "day": 1,
+      "rank": 0,
+      "seen": 0,
+      "misses": 0
+    },
+    {
+      "id": "ola",
+      "line": "Dziękuję. To dla ciebie.|Thanks. This is for you.",
+      "day": 1,
+      "rank": 0,
+      "seen": 0,
+      "misses": 0
+    },
+    {
+      "id": "ola",
+      "line": "Do zobaczenia jutro.|See you tomorrow.",
+      "day": 1,
+      "rank": 0,
+      "seen": 0,
+      "misses": 0
+    },
+    {
+      "id": "guide",
+      "line": "Przygotuj kakao.|Prepare hot cocoa.",
+      "day": 2,
+      "rank": 1,
+      "seen": 1,
+      "misses": 0
+    },
+    {
+      "id": "guide",
+      "line": "kakao|hot cocoa",
+      "day": 2,
+      "rank": 0,
+      "seen": 0,
+      "misses": 0
+    },
+    {
+      "id": "guide",
+      "line": "Wybierz właściwą etykietę.|Choose the right label.",
+      "day": 2,
+      "rank": 0,
+      "seen": 0,
+      "misses": 0
+    },
+    {
+      "id": "guide",
+      "line": "kawa|coffee",
+      "day": 2,
+      "rank": 1,
+      "seen": 1,
+      "misses": 0
+    },
+    {
+      "id": "guide",
+      "line": "Podaj sok i mleko.|Serve juice and milk.",
+      "day": 2,
+      "rank": 1,
+      "seen": 1,
+      "misses": 0
+    },
+    {
+      "id": "guide",
+      "line": "sok|juice",
+      "day": 2,
+      "rank": 0,
+      "seen": 0,
+      "misses": 0
+    },
+    {
+      "id": "guide",
+      "line": "mleko|milk",
+      "day": 2,
+      "rank": 0,
+      "seen": 0,
+      "misses": 0
+    },
+    {
+      "id": "guide",
+      "line": "Razem sześć złotych.|Total · 6 zł",
+      "day": 2,
+      "rank": 1,
+      "seen": 1,
+      "misses": 0
+    },
+    {
+      "id": "guide",
+      "line": "Podgrzej mleko.|Heat the milk.",
+      "day": 2,
+      "rank": 3,
+      "seen": 4,
+      "misses": 0
+    },
+    {
+      "id": "guide",
+      "line": "Kuchnia|Kitchen",
+      "day": 2,
+      "rank": 0,
+      "seen": 0,
+      "misses": 0
+    },
+    {
+      "id": "ola",
+      "line": "Masz dziś czas?|Do you have time today?",
+      "day": 2,
+      "rank": 0,
+      "seen": 0,
+      "misses": 0
+    },
+    {
+      "id": "alex",
+      "line": "Wpadnij na kakao.|Come over for cocoa.",
+      "day": 2,
+      "rank": 0,
+      "seen": 0,
+      "misses": 0
+    },
+    {
+      "id": "ola",
+      "line": "Jasne, zaraz będę!|Sure, I’ll be right there!",
+      "day": 2,
+      "rank": 0,
+      "seen": 0,
+      "misses": 0
+    },
+    {
+      "id": "guide",
+      "line": "Mleko i kakao.|Milk and cocoa.",
+      "day": 2,
+      "rank": 0,
+      "seen": 0,
+      "misses": 0
+    },
+    {
+      "id": "guide",
+      "line": "Dodaj kakao.|Add the cocoa.",
+      "day": 2,
+      "rank": 0,
+      "seen": 0,
+      "misses": 0
+    }
+  ],
+  "discoveries": [],
+  "partner": null,
+  "together": {},
+  "pals": {
+    "zofia": {
+      "n": 0,
+      "gifts": 0,
+      "last": 0
+    },
+    "iga": {
+      "n": 0,
+      "gifts": 0,
+      "last": 0
+    },
+    "franek": {
+      "n": 0,
+      "gifts": 0,
+      "last": 0
+    },
+    "bolek": {
+      "n": 0,
+      "gifts": 0,
+      "last": 0
+    },
+    "ewa": {
+      "n": 0,
+      "gifts": 0,
+      "last": 0
+    },
+    "tadek": {
+      "n": 0,
+      "gifts": 0,
+      "last": 0
+    }
+  },
+  "friends": {
+    "ola": {
+      "n": 1,
+      "spark": 0,
+      "dating": false,
+      "dates": 0,
+      "last": 1,
+      "history": [
+        {
+          "day": 1,
+          "title": "A seat by the window",
+          "line": "Tak, proszę.|Yes, go ahead.",
+          "reply": "Dziękuję. To dla ciebie.|Thanks. This is for you.",
+          "detail": "She slides over the second cup. There’s a tiny marshmallow island in the middle.",
+          "visit": null,
+          "choice": 0
+        }
+      ],
+      "gift": null,
+      "outings": [],
+      "route": 0
+    },
+    "bruno": {
+      "n": 0,
+      "spark": 0,
+      "dating": false,
+      "dates": 0,
+      "last": 0,
+      "history": [],
+      "gift": null,
+      "outings": [],
+      "route": 0
+    },
+    "kasia": {
+      "n": 0,
+      "spark": 0,
+      "dating": false,
+      "dates": 0,
+      "last": 0,
+      "history": [],
+      "gift": null,
+      "outings": [],
+      "route": 0
+    },
+    "leon": {
+      "n": 0,
+      "spark": 0,
+      "dating": false,
+      "dates": 0,
+      "last": 0,
+      "history": [],
+      "gift": null,
+      "outings": [],
+      "route": 0
+    },
+    "maja": {
+      "n": 0,
+      "spark": 0,
+      "dating": false,
+      "dates": 0,
+      "last": 0,
+      "history": [],
+      "gift": null,
+      "outings": [],
+      "route": 0
+    }
+  },
+  "inbox": {
+    "day": 2,
+    "id": "ola",
+    "cue": "ask",
+    "read": true
+  },
+  "evening": {
+    "daytime": {
+      "job": "cafe",
+      "place": "cafe",
+      "wage": 16,
+      "clean": 4
+    },
+    "dated": false,
+    "step": "cook",
+    "reply": "invite",
+    "guest": "ola",
+    "recipe": 1,
+    "wrong": [],
+    "mistakes": 0,
+    "hint": false,
+    "flavour": null,
+    "date": false,
+    "usedHint": false
+  }
+}

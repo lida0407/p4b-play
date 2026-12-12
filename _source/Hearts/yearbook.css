@@ -1,0 +1,99 @@
+/* Framed prints and a photo strip share the existing in-game journal. */
+#sheet:has(.yearbook){width:min(94vw,900px);max-height:94svh}
+#sheet:has(.yearbook) .modalBody{padding:0 clamp(16px,2.4vw,27px) 18px}
+.yearbook,.ybHeading,.ybExamples,.ybPeople,.ybReflection,.ybCaption,.ybNotes,.ybEmpty{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.yearbook{gap:20px;min-width:0;overflow-wrap:anywhere}
+.ybTabs,.ybTurn,.ybFloor,.ybWords,.ybWords>span,.ybFriend summary,.ybPrint figcaption{display:flex;align-items:center}
+.ybTabs{justify-content:space-between;border-bottom:1px solid var(--edge);gap:6px;padding:7px 0}
+.ybTab{min-height:43px;flex:auto;font-weight:800;border-radius:30px;font-size:.95rem;color:var(--faint)}
+.ybTab:hover,.ybTab[aria-pressed=true]{color:var(--ink);background:var(--gold)}
+.ybSpread{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:center;gap:clamp(20px,3vw,34px);padding:11px 6px}
+.ybPrint{margin:0;position:relative;padding:10px 10px 0;rotate:-2deg;border-radius:4px;background:linear-gradient(140deg,#fff5db,#ffe0af);color:#542938;box-shadow:0 12px 30px #09071d88}
+.ybPrint:before{content:'';position:absolute;top:-10px;left:36%;width:28%;height:28px;rotate:4deg;background:repeating-linear-gradient(45deg,#fda992af 0 4px,#ffd6bfb8 4px 8px);z-index:1;box-shadow:0 2px 3px #4e224322}
+.ybImage{aspect-ratio:1.55;position:relative;overflow:hidden;background:radial-gradient(#ffeacf,#ffa98f)}
+.ybScene{width:100%;height:100%;object-fit:cover}
+.ybPair{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;filter:drop-shadow(0 3px 4px #27142666)}
+.ybPair img{height:92%;width:40%;object-fit:contain;object-position:center bottom}
+.ybPair img+img{transform:scaleX(-1);margin-left:-9%}
+.ybPrint figcaption{justify-content:space-between;padding:11px 4px;gap:9px;font:var(--title);font-size:clamp(15px,1.7vw,18px)}
+.ybPrint figcaption span{color:#8f4e45}
+.ybStamp,.ybJob small,.ybReflection>small{font-size:.77rem;letter-spacing:.08em;text-transform:uppercase;color:var(--rose);font-weight:850}
+.yearbook h3{margin:0;color:var(--cream)}
+.ybCaption h3{font-size:clamp(1.7rem,3.8vw,2.4rem);color:var(--gold)}
+.ybHeading{gap:5px}
+.ybHeading h3,.ybEmpty h3{font-size:1.6rem;color:var(--gold)}
+.ybTurn{gap:16px;margin-top:3px}
+.ybTurn b{font-weight:700;font-variant-numeric:tabular-nums}
+.ybRoll{display:flex;position:relative;overflow-x:auto;gap:10px;padding:6px 5px 12px;scrollbar-color:#ad7987 #292943;scrollbar-width:thin}
+.ybThumb{flex:none;padding:3px;background:#ffe8c9;rotate:1deg;border-radius:3px}
+.ybThumb img{width:91px;height:63px;object-fit:cover}
+.ybThumb:nth-child(odd){rotate:-1deg}
+.ybThumb[aria-pressed=true]{outline:2px solid var(--rose);outline-offset:2px}
+.ybKeepsakes,.ybNotes{border-top:1px solid var(--edge);padding-top:16px}
+.ybKeepsakes h3{margin-bottom:6px;color:var(--gold)}
+.ybKeepsakes .icon{width:21px;height:21px;margin-right:5px}
+.ybPeople,.ybExamples,.ybRoster{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+.ybFriend summary{gap:12px;cursor:pointer;list-style:none;padding:2px}
+.ybFriend summary::-webkit-details-marker{display:none}
+.ybFriend .avatar{width:51px;flex:none}
+.ybFriend summary span:not(.avatar){margin-right:auto}
+.ybFriend summary small,.ybJob p{display:block;color:var(--faint)}
+.ybFriend[open] summary .icon{rotate:90deg}
+.ybReflection{margin-top:13px;border-top:1px dashed var(--edge);padding-top:13px}
+.ybFriend[open]{grid-row:span 2}
+.ybJob,.ybStats,.ybRoster{display:grid;gap:12px}
+.ybJob{align-items:center;grid-template-columns:32% auto;border:1px solid var(--edge);border-radius:16px;overflow:hidden;padding-right:10px;gap:19px}
+.ybJob img{width:100%;height:100%;min-height:122px;max-height:175px;object-fit:cover}
+.ybJob>div{padding-block:13px;display:grid;gap:5px}
+.ybJob p,.ybJob p+p{font-size:.92rem;margin:0}
+.ybInterior,.ybEmpty img{width:100%;height:clamp(150px,27svh,310px);object-fit:cover;border-radius:14px}
+.ybStats{grid-template-columns:repeat(4,minmax(0,1fr));padding:16px 0;border-block:1px solid var(--edge)}
+.ybStats div{display:grid;text-align:center;align-content:start;gap:6px}
+.ybStats b{font:var(--title);color:var(--gold);font-size:1.9rem}
+.ybWords{flex-wrap:wrap;gap:10px}
+.ybWords>span{gap:9px;padding:4px 5px 4px 14px;border:1px solid var(--edge);border-radius:28px}
+.ybWords .round{width:34px;height:34px;font-size:16px}
+.ybFloor{justify-content:space-between;padding-top:10px;border-top:1px solid var(--edge)}
+.ybFloor .quiet{color:var(--gold);padding-inline:6px;min-height:40px}
+.yearbook .flash{padding:11px 13px;gap:7px}
+.yearbook .flash>div{min-width:0}
+.yearbook .flash strong{font-size:1rem}
+.yearbook .flash small{font-size:.83rem}
+.yearbook .flash .round{width:36px;height:36px;flex:none}
+@media(max-width:785px){
+  .ybPeople,.ybExamples{grid-template-columns:minmax(0,1fr)}
+  .ybJob{grid-template-columns:26% auto}
+  .ybRoster .listRow{padding:10px;gap:8px}
+  .ybRoster .avatar{width:45px}
+}
+@media(max-width:650px){
+  .ybSpread{grid-template-columns:minmax(0,1fr);gap:20px;padding:9px 5px 0}
+  .ybCaption{gap:8px}
+  .ybPrint{width:min(98%,370px);justify-self:center;padding:7px 7px 0}
+  .ybPrint figcaption{padding:9px 4px}
+  .ybImage{aspect-ratio:1.85}
+  .ybTurn{justify-content:center}
+  .ybRoster{grid-template-columns:minmax(0,1fr)}
+  .ybStats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ybStats div{gap:1px}
+  .ybJob{gap:12px}
+  .ybJob img{max-height:none;min-height:0}
+  .ybJob h3{font-size:1.12rem}
+  .ybThumb img{width:74px;height:51px}
+  .yearbook{gap:14px}
+  .ybTab{font-size:14px;min-height:39px}
+  .ybTabs{gap:2px}
+  .ybFloor .quiet{font-size:.88rem}
+  .ybFriend summary{gap:8px}
+  .yearbook .flash{padding:10px 9px;gap:6px}
+  .yearbook .flash .round{width:33px;height:33px}
+}
+@media(max-width:385px){
+  #sheet:has(.yearbook) .modalBody{padding-inline:11px}
+  .ybTab{font-size:12px}
+  .ybFriend .avatar{width:41px}
+  .ybPrint figcaption{font-size:13px}
+  .yearbook .ybFriend{padding:10px}
+  .yearbook .flash{display:grid;grid-template-columns:auto auto;justify-content:start;gap:9px}
+  .yearbook .flash>div{grid-column:span 2}
+}

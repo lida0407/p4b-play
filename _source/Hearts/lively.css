@@ -1,0 +1,154 @@
+/* Short exchanges and evening activities share the journal's warm inks. */
+.bond{display:inline-flex;color:var(--rose);font-weight:850;font-variant-numeric:tabular-nums;gap:.32em;white-space:nowrap;align-items:center}
+.bond .icon{width:1.13em;height:1.13em}
+.listRow .bond,.stage .sceneMeta .bond,.modalBody .bond{font-size:.96rem}
+.nextSlot{margin-right:auto}
+.shortChat,.quickPair,.nightGoods,.nightOptions{display:grid;gap:9px;min-width:0}
+.shortChat .homeLine{padding:9px 14px;min-width:0;gap:8px}
+.shortChat .homeLine [lang=pl]{font-size:clamp(1.05rem,1.56vw,1.4rem)}
+.shortChat .homeLine small{font-size:.89rem;margin-top:3px}
+.shortChat .audio{flex:none}
+.quickPair{grid-template-columns:repeat(2,minmax(0,1fr))}
+.quickReply{border:1px solid var(--edge);background:#fff7dd08;border-radius:15px;display:flex;align-items:center;gap:7px;cursor:pointer;min-width:0;padding:9px 10px 9px 15px}
+.quickReply:hover{border-color:var(--gold);background:#fcb99712}
+.quickReply>div,.nightProduct>div,.nightMoment p,.nightTiles span,.nightPick>div{flex:1;min-width:0}
+.quickReply small,.nightProduct small,.nightTiles small{color:var(--faint);display:block;line-height:1.26;margin-top:3px}
+.quickReply strong,.quickReply small,.nightMoment p,.shortChat .homeLine>div,.nightProduct b{overflow-wrap:anywhere;min-width:0}
+.quickReply .round,.quickReply .answerArrow,.nightProduct .round,.nightWord .round{flex:none;width:40px;height:40px;min-width:40px;min-height:40px}
+.said,.fond,.nightWord,.nightStart,.atStake,.nightProduct,.visitorTag,.nightMoment,.nightResult,.nightPick{display:flex;align-items:center;gap:10px}
+.fond,.nightWord,.nightOwned b,.nightPick>div>small,.visitorTag small,.said{color:var(--gold)}
+.said{font-size:.94rem;display:block}
+.said svg,.said b{margin-right:.5em;vertical-align:middle}
+.shortChat.answered .homeLine,.stayCard,.nightMoment{animation:driftIn .38s ease-out both}
+@keyframes driftIn{from{opacity:0;transform:translateY(8px)}}
+.nightGoods{padding-block:3px}
+.nightProduct,.nightMoment,.nightOwned,.nightPick,.stayCard,.nightResult{background:#140e254f;border:1px solid #ffdfa347;border-radius:17px}
+.nightProduct,.nightMoment,.nightOwned,.stayCard,.nightResult{padding:10px}
+.nightProduct .nightPhoto,.nightMoment .nightPhoto{width:clamp(65px,8vw,95px);aspect-ratio:1;border-radius:11px;object-fit:cover}
+.nightProduct .costBtn{white-space:nowrap;justify-content:center;min-width:74px;padding:8px 11px}
+.nightProduct .costBtn:disabled{opacity:.68}
+.nightProduct b,.nightProduct small:first-child{color:var(--gold)}
+.nightOwned p{margin:4px 0}
+#sheet:has(.nightTiles){width:min(94vw,630px)}
+.nightTiles{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.nightTiles button{position:relative;overflow:hidden;isolation:isolate;border-radius:16px;box-shadow:0 6px 12px #100f2047;min-height:clamp(100px,18svh,154px);padding:16px 13px 10px;text-align:left;align-items:end;border:1px solid #ffe6af52}
+.nightTiles button:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 11%,#200e2654 33%,#100c20e3 77%,#100c20fa);z-index:-1}
+.nightTiles .icon{color:var(--gold);width:20px;margin-bottom:4px}
+.nightTiles .nightPhoto,.nightPick .nightPhoto,.nightScene img{height:100%;width:100%;object-fit:cover}
+.nightTiles .nightPhoto{position:absolute;inset:0;z-index:-2;transition:scale .3s ease}
+.nightTiles button:hover{border-color:var(--gold)}
+.nightTiles button:hover img{scale:1.06}
+.nightTiles b{font-size:1.05em}
+.nightTiles small{color:var(--gold)}
+.nightTiles .toShop img{filter:saturate(.6)}
+.nightPick{position:relative;display:grid;grid-template-columns:36% 1fr;overflow:hidden;gap:0}
+.nightPick .nightPhoto{position:absolute;top:0;left:0;width:36%}
+.nightPick>div{grid-column:2;padding:16px 14px}
+.nightPick h3{margin:4px 0;font-size:clamp(1.32rem,1.8vw,1.72rem)}
+.nightPick>div>small,.visitorTag small{font-weight:800;letter-spacing:.1em;text-transform:uppercase;font-size:.73rem}
+.nightWord{font-weight:750;line-height:1.18}
+.nightWord .round{width:34px;height:34px;min-width:34px;min-height:34px;font-size:.9em}
+.nightStart{margin-top:8px;gap:8px;flex-wrap:wrap}
+.nightStart .slim{padding:10px 14px;min-height:42px}
+.nightScene{overflow:hidden;height:clamp(120px,24svh,293px);border-radius:16px;position:relative}
+.nightScene img{object-position:center 58%}
+.nightScene:after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 20%,#fff5b534 45%,transparent 65%);animation:glowPass 3s ease-in-out both;pointer-events:none}
+@keyframes glowPass{0%{translate:-100%}100%{translate:100%}}
+.nightOptions .choice{padding:11px 15px;min-height:46px}
+.nightMoment p{font-size:.96rem}
+.stayCard{background:linear-gradient(135deg,#ed906720,#261c3a92);padding:13px;border-color:#ffc78f93}
+.visitorTag .avatar,.nightResult .avatar{width:46px;flex:none}
+.visitorTag .bond{margin-left:auto}
+.visitorTag b,.visitorTag small{display:block}
+.stayCard .homeLine{margin-top:9px}
+.stayCard .nightStart{justify-content:flex-end}
+.nightPanel .flatLinks:has([data-do=night-shop]){display:flex;flex-wrap:wrap;gap:7px}
+.nightPanel .flatLinks:has([data-do=night-shop]) .flatTool{flex:1;white-space:nowrap;width:auto;padding-inline:9px}
+.nightRoom .nightActions:has(.lateBtn){display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.nightActions:has(.lateBtn)>small{flex-basis:100%}
+.nightResult{background:linear-gradient(95deg,#9e485843,#322444)}
+.nightResult.hurt{background:#3c395836}
+.nightResult b{color:var(--rose);font-size:1.18rem}
+.nightResult span{margin-left:auto;color:var(--gold);font-weight:750}
+.nightResult .icon{animation:pulseHeart .6s cubic-bezier(.17,.88,.4,1.4) both}
+.nightResult.hurt .icon{color:#c6bbdc;animation:quietHeart .5s ease-out both}
+@keyframes pulseHeart{0%{transform:scale(.6)}45%{transform:scale(1.55) rotate(-8deg)}80%{transform:scale(.95)}}
+@keyframes quietHeart{from{opacity:0;transform:translateY(-13px)}}
+@media (max-width:780px),(max-height:540px){
+  .quickPair{grid-template-columns:1fr}
+  .quickReply,.shortChat .homeLine{padding:7px 8px 7px 12px;gap:5px}
+  .quickReply .round,.quickReply .answerArrow,.shortChat .round,.nightProduct .round,.nightWord .round{min-width:44px;min-height:44px}
+  .quickReply,.shortChat .homeLine>div{line-height:1.23}
+  .shortChat .homeLine .audio{gap:4px}
+  .quickReply small,.shortChat .homeLine small{font-size:.86rem}
+  .shortChat,.quickPair{gap:6px}
+  .nightRoom .nightPanel .flatLinks:has([data-do=night-shop]) .flatTool{font-size:.9rem;min-height:44px}
+  .nightRoom .nightPanel .homeLine>div{min-width:0;overflow-wrap:anywhere}
+  .nightPick>div{padding:11px}
+  .nightPick,.nightPick .nightPhoto{--pic:33%}
+  .nightPick{grid-template-columns:var(--pic) 1fr}
+  .nightPick .nightPhoto{width:var(--pic)}
+  .nightWord{gap:5px;font-size:.95rem;flex-wrap:wrap}
+  .nightStart .slim{padding:8px 11px;font-size:.92rem;min-height:44px}
+  .nightPick .nightStart .slim .icon{display:none}
+  .nightProduct{padding:6px;gap:6px}
+  .nightProduct .nightPhoto{width:50px;align-self:stretch;max-height:80px}
+  .nightProduct .costBtn{min-width:60px;padding:9px 8px}
+  .nightProduct small{font-size:.8rem}
+  .nightTiles{gap:8px}
+  .nightTiles button{min-height:clamp(118px,16.7svh,150px);padding:11px}
+  .nightTiles b{font-size:1rem}
+  .nightTiles .icon{display:none}
+  .nightScene{height:clamp(107px,18svh,154px)}
+  .nightRoom .nightActions:has(.lateBtn) button{font-size:.9rem;min-height:44px;padding-inline:11px}
+  .nightResult{gap:7px}
+  .nightResult b{font-size:1.05rem}
+  .nextSlot{margin-right:0}
+}
+@media(max-width:370px){
+  .nightProduct .nightPhoto{width:40px}
+  .nightRoom .nightActions:has(.lateBtn) button .icon,.flatLinks:has([data-do=night-shop]) .flatTool .icon{display:none}
+  .nightRoom .nightActions:has(.lateBtn) button{flex:1}
+  .nightPick .nightStart{gap:5px}
+  .nightPick .nightStart .slim{font-size:.87rem;flex:1;padding-inline:7px}
+}
+@media(max-height:500px) and (orientation:landscape){
+  .nightTiles{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .nightTiles button{min-height:108px}
+  .nightPick>div{padding-block:7px}
+  .nightPick .nightStart{margin-top:1px}
+}
+
+/* The player can skip the transition with a tap, Enter, Space or Escape. */
+#daybreak{position:fixed;inset:0;z-index:2000;width:100%;height:100%;overflow:hidden;isolation:isolate;outline:0;transform:none;display:block;background:linear-gradient(#151738,#393366 39%,#c47f98 63%,#efac8f 74%);animation:nightCut var(--time) linear both}
+#daybreak .skyMorning,#daybreak .horizon{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#daybreak .skyMorning{background:linear-gradient(#6382c1,#de9db3 31%,#ffc495 48%,#ffe8b6 63%)}
+#daybreak :is(.skyMorning,.riverMorning){animation:daylight var(--time) ease both}
+#daybreak :is(.starField,.windowGlow){animation:starlight var(--time) ease both}
+.moonset{animation:setMoon var(--time) ease-in both}
+.sunrise{animation:riseSun var(--time) ease-out both}
+.firstTram{animation:crossBridge var(--time) linear both}
+.cloudBanks{animation:cloudDrift var(--time) ease-out both}
+.shimmer{animation:riverShine .76s ease-in-out infinite alternate}
+.flight{animation:earlyBirds var(--time) ease-out both}
+.skyWords{position:absolute;top:21%;left:0;right:0;display:grid;justify-items:center;gap:12px;line-height:1.04;color:#fff4d8;text-shadow:0 3px 17px #20103559}
+.skyWords strong{font:var(--title);font-size:clamp(39px,min(7.5vw,9.5vh),108px);letter-spacing:-.03em}
+.skyWords small,.skipDay{font-size:clamp(12px,min(2.5vw,2.1vh),19px);font-weight:850;letter-spacing:.13em;text-transform:uppercase}
+.lightsOut{animation:goodNight var(--time) ease both}
+.wakeUp{animation:goodMorning var(--time) ease both;color:#352642;text-shadow:0 2px 15px #fff3ce6e}
+.skipDay{position:absolute;bottom:max(6%,env(safe-area-inset-bottom));right:6%;color:#fff4de;display:flex;align-items:center;font-size:12px;gap:4px;text-shadow:0 1px 5px #17172e}
+.skipDay .icon{width:16px}
+@keyframes nightCut{0%,100%{opacity:0}9%,91%{opacity:1}}
+@keyframes starlight{0%,35%{opacity:1}68%,100%{opacity:0}}
+@keyframes daylight{0%,34%{opacity:0}68%,100%{opacity:1}}
+@keyframes setMoon{0%{transform:translate(28px,-24px)}32%{transform:translate(2px,9px)}57%,100%{transform:translate(-45px,245px);opacity:0}}
+@keyframes riseSun{0%,39%{transform:translate(35px,184px);opacity:0}58%{opacity:1}100%{transform:translate(0,-29px)}}
+@keyframes earlyBirds{0%,55%{transform:translate(-162px,110px);opacity:0}73%{opacity:.9}100%{transform:translate(12px,-12px)}}
+@keyframes cloudDrift{from{transform:translateX(-70px)}to{transform:translateX(60px)}}
+@keyframes riverShine{from{transform:translateX(-5px);opacity:.28}to{transform:translateX(10px);opacity:.68}}
+@keyframes crossBridge{from{transform:translateX(265px)}to{transform:translateX(1060px)}}
+@keyframes goodNight{0%{opacity:0;transform:translateY(12px)}13%,33%{opacity:1;transform:none}47%,100%{opacity:0;transform:translateY(-13px)}}
+@keyframes goodMorning{0%,50%{opacity:0;transform:translateY(15px)}66%,100%{opacity:1;transform:none}}
+@media(min-aspect-ratio:19/10){.skyWords{top:12%;gap:6px}.skipDay{bottom:4%}}
+@media(max-width:500px){.skyWords{top:16%}.skyWords small{letter-spacing:.09em}}
+@media(prefers-reduced-motion:reduce){.shortChat.answered .homeLine,.stayCard,.nightMoment,.nightResult .icon,.nightScene:after{animation:none}}

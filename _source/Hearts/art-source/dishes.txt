@@ -1,0 +1,9 @@
+Original landscape 3:2 sprite atlas with SIX delicious plated food illustrations for a Polish cooking game, exactly 3 columns by 2 rows of equal square cells, no gutters, full bleed. Each square is a separate food photograph rendered in beautiful hand-painted Japanese anime background art, slightly top down, 3/4 view from diner seat, glowing highlights on ceramic, warm golden lighting, cosy soft focus kitchen in back. Match warm kitchen reference style. Each illustration an ENTIRE DISH on that same warm oak table with a small bit of red checkered tablecloth to the side. Center each plate and all food in the middle of its square with room to crop. No writing or UI, no people, no hands. Precisely these items in reading order:
+TOP LEFT. An old Polish wooden board with two big slices of rustic brown bread with thin swirls of pale yellow butter, tiny sprinkle of chives, a breakfast snack.
+TOP MIDDLE. A cobalt folk pattern white ceramic bowl full of steaming red tomato soup with small noodles, swirl of cream, green parsley and a bread slice on the side.
+TOP RIGHT. A plate full of delicious small round apple fritters, Polish racuchy, golden brown fried apples sprinkled with powdered sugar, slices of pink apple.
+BOTTOM LEFT. A steaming plate of pierogi ruskie, crescent shaped stuffed dumplings with crimped edges, browned onions, sour cream, chives.
+BOTTOM MIDDLE. A steaming mug of dark hot cocoa in red enamel mug with milk foam. A cinnamon stick nearby on a saucer.
+BOTTOM RIGHT. A charming brown paper bag full of colorful groceries with carrots, apple, glass milk bottle, loaf and tomatoes in it. All on the same tablecloth, kitchen light. Exactly 6 square pictures.
+
+Style reference: art/kitchen.webp

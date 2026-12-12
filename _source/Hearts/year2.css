@@ -1,0 +1,151 @@
+/* A short daily review and a four-week illustrated notebook. */
+.studyEntry,.lessonTopRow,.sectionLine,.weekNav,.wordRelatives,.wordRelatives span,.pathRow>div+div,.planPerson,.listenBadge{display:flex;align-items:center;gap:10px}
+.studyEntry,.lessonTopRow,.sectionLine{justify-content:space-between}
+.studyEntry,.lessonTopRow{background:linear-gradient(125deg,#573248a6,#723d562e);border:1px solid #ffc79387;border-radius:17px}
+.studyEntry{padding:9px 16px 9px 9px;text-align:left;gap:16px}
+.studyEntry img{width:24%;height:78px;border-radius:11px;object-fit:cover}
+.studyEntry>span{display:grid;gap:4px;flex:1}
+.studyEntry strong{font:var(--title);font-size:1.32rem}
+.studyEntry small:first-child,.learnHeading small{color:var(--gold);font-size:.77rem;letter-spacing:.06em;text-transform:uppercase}
+.studyEntry>.icon,.lessonTopRow>.icon{color:var(--gold)}
+.lessonTopRow{padding:14px 18px}
+.lessonTopRow>.icon{width:2em;height:2em}
+.modalBody .learnHeading h3{margin-top:4px;color:var(--cream)}
+.weekStats{display:grid;gap:11px}
+.weekStats>div{display:grid;grid-template-columns:repeat(4,1fr);background:#12112778;border-radius:15px;padding:13px 0}
+.weekStats span{display:grid;align-content:start;text-align:center;gap:5px;padding:0 6px}
+.weekStats span+span{border-left:1px solid var(--edge)}
+.weekStats b{font:var(--title);font-size:1.44rem;color:var(--gold)}
+.weekStats small,.sectionLine small,.pathRow small{color:var(--faint);line-height:1.26;font-size:.81rem}
+.weekStats span small{font-size:.73rem}
+.weekNav{height:0;justify-content:flex-end;transform:translateY(31px);gap:8px}
+.weekNav .round,.wordRelatives .round{height:35px;width:35px;font-size:15px}
+.weekNav+.weekStats{margin-top:-7px}
+.weekNav+.weekStats h3{padding:0 81px 4px 0}
+.sectionLine h3{margin-top:0}
+.sectionLine small{text-align:right}
+.courseCards,.courseHeader,.photoGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.courseCard,.courseHeader>span,.lessonHero,.invitePhoto{display:block;position:relative;overflow:hidden;border-radius:15px;text-align:left;background:#261d38;border:1px solid var(--edge);isolation:isolate}
+.courseCard,.courseHeader>span{height:clamp(99px,14svh,148px)}
+.courseCard img,.courseHeader img,.lessonHero img,.invitePhoto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.courseCard:before,.courseHeader>span:before,.lessonHero:before,.invitePhoto:before{content:'';position:absolute;inset:0;background:linear-gradient(transparent 8%,#0d091fbd 66%,#130e28f7);z-index:-1}
+.courseCard span,.courseHeader b,.lessonHero b,.invitePhoto>div{position:absolute;bottom:0;left:0;padding:12px 14px;text-shadow:0 1px 5px #0e0716}
+.courseCard b,.invitePhoto b{display:block;font:var(--title);font-size:1.18rem;letter-spacing:-.02em}
+.courseCard small,.invitePhoto small{font-weight:800;font-size:.77rem;color:#ffe4b2;display:block;margin-bottom:4px}
+.currentCourse{border-color:var(--gold)}
+.courseCard:hover,.studyEntry:hover,.photoTile:hover{border-color:var(--rose);box-shadow:0 0 0 2px #ffa7ab47}
+.pathList,.pathRow,.studyQuestion{display:grid;gap:13px}
+.pathRow{border-bottom:1px solid var(--edge);padding-bottom:13px;gap:8px}
+.pathRow strong{font-size:1.09rem;margin-right:5px}
+.pathRow small+small{display:block;color:var(--gold);font-size:.75rem}
+.pathRow>div+div{gap:7px}
+.pathRow .soft{flex:1;padding:9px 5px;font-size:.84rem;min-height:39px}
+.pathRow button:nth-child(2){flex:1.26}
+.pathRow button:last-child{color:var(--gold)}
+.lessonHero{height:clamp(105px,19svh,181px)}
+.lessonHero b{font:var(--title);font-size:1.43rem;padding:15px 19px}
+.studyQuestion>.lineHead{gap:10px}
+.studyQuestion .lineHead>span[lang=pl]{font-size:1.4rem}
+.studyQuestion .lineHead .term{font:inherit}
+.studyQuestion .quiet{color:var(--gold);flex-shrink:0}
+.studyQuestion .pricePick{min-height:48px}
+.studyQuestion .multi:has(.pricePick){grid-template-columns:1fr 1fr}
+.studyQuestion .multi>button{width:100%}
+.studyQuestion .try{color:var(--rose)}
+.listenBadge{color:var(--gold);font-weight:750}
+.wordRelatives{flex-wrap:wrap}
+.wordRelatives>small{width:100%;color:var(--faint)}
+.wordRelatives span{gap:6px;color:var(--gold)}
+.wordRelatives span .round{width:32px;height:32px}
+.savedPulse,.studyResult,.planPerson .avatar{animation:markSaved .44s ease-out}
+@keyframes markSaved{0%{opacity:.5;transform:translateY(4px)}50%{color:var(--gold)}100%{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.savedPulse,.studyResult,.planPerson .avatar{animation:none}}
+/* Photos are kept in the player's own slot. Wedding postcards stay separate. */
+.planTeaser{display:grid;gap:9px;border-radius:16px;border:1px solid #ffdfa754;background:#c08a7b12;padding:9px}
+.invitePhoto{height:126px;border-radius:11px}
+.invitePhoto img{object-position:center 36%}
+.invitePhoto:before{background:linear-gradient(12deg,#181025ed,#15102785 35%,transparent 68%)}
+.invitePhoto b{font-size:1.36rem}
+.handset .invitePhoto small{color:var(--gold)}
+.handset .planTeaser .homeLine{background:none;margin:0;padding:3px 4px;border:0}
+.handset .planTeaser .primary{min-height:44px}
+.planRoom{grid-template-columns:minmax(0,1fr) minmax(480px,48%);gap:4%;padding:2vh 0 5vh}
+.planPerson{gap:12px}
+.planPerson .avatar{width:48px}
+.planPerson>div{display:grid;line-height:1.35}
+.planPerson small,.planPerson>span{color:var(--faint);font-size:.83rem}
+.planPerson>span{margin-left:auto}
+.planPanel{padding:clamp(21px,3.8vh,38px) clamp(20px,2.4vw,36px);gap:clamp(12px,1.8vh,20px)}
+.planPanel .homeLine [lang=pl]{font:var(--title);font-size:1.28rem;line-height:1.2}
+.planPanel .homeLine [lang=pl] .term{font:inherit}
+.planPanel .nightTitle h2{font-size:clamp(1.7rem,2.75vw,2.68rem)}
+.mountedPhoto{position:relative;justify-self:center;width:min(91%,64svh);margin:0;transform:rotate(-3deg);border-radius:8px;background:#fff2d6;color:#552d3d;padding:clamp(9px,1vw,17px);box-shadow:0 14px 44px #10071ebd,0 2px 6px #10071e4d}
+.mountedPhoto img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:4px}
+.mountedPhoto:before{content:'';position:absolute;width:25%;height:7%;top:-1.6%;left:37%;background:repeating-linear-gradient(45deg,#fba291da 0 6px,#ffbb9fe0 6px 12px);transform:rotate(7deg);box-shadow:0 2px 2px #42142d20}
+.mountedPhoto figcaption{font:var(--title);text-align:center;font-size:1.36rem;padding:17px 4px 6px}
+.mountedPhoto figcaption .icon{color:#ae5059;width:1em}
+.outingCast{height:min(78svh,760px)}
+.outingCast img{height:100%;width:100%;object-fit:contain;filter:drop-shadow(1px 7px 10px #1a0d26a6)}
+.albumLink{font-size:.91rem}
+.photoTile{display:block;background:#fcf0d9;color:#472638;text-align:left;border-radius:8px;border:2px solid #ffedd1;padding:6px;overflow:hidden}
+.photoTile img{width:100%;aspect-ratio:1.2;object-fit:cover;object-position:center 37%;border-radius:4px}
+.photoTile span{padding:9px 4px 5px;display:grid;gap:3px}
+.photoTile b{font:var(--title);font-size:1.04rem}
+.photoTile small{font-size:.76rem;color:#884655}
+.photoReplay{display:grid;grid-template-columns:40% 1fr;gap:16px;align-items:center}
+.photoReplay img{width:100%;border:5px solid var(--cream);border-radius:6px;transform:rotate(-2deg)}
+.photoReplay small{color:var(--gold);display:block}
+.photoReplay p{margin-top:10px;font-size:.93rem}
+.projectStar{font-size:.95em;display:inline-grid;place-items:center;vertical-align:middle;border-radius:50%;padding:2px;color:var(--gold);background:#753950;margin:-3px -6px -2px 4px}
+.projectPlaque{background:#ffcf9114;border-radius:11px;border:1px solid #facc9147;padding:4px 11px 4px 4px;text-align:left;font-size:.9rem;color:var(--gold)}
+.projectPlaque img{width:45px;height:38px;object-fit:cover;border-radius:8px}
+.projectPlaque span{flex:1}
+@media(max-width:850px) and (orientation:portrait),(max-width:760px){
+  .planRoom{gap:0;padding:0}
+  .mountedPhoto{margin:auto;align-self:center;transform:rotate(-2deg);width:min(78vw,36svh);padding:7px}
+  .mountedPhoto img{aspect-ratio:1.22;object-position:center 36%}
+  .mountedPhoto figcaption{display:none}
+  .planRoom:has(.mountedPhoto){gap:15px;padding-top:12px}
+  .outingCast{height:31svh;flex:1;min-height:172px;position:relative}
+  .outingCast img{position:absolute;inset:0;object-position:center bottom}
+  .planPanel{padding:18px 17px max(23px,env(safe-area-inset-bottom));gap:11px}
+  .planPanel .homeLine [lang=pl]{font-size:1.11rem}
+  .planPanel .nightTitle h2{font-size:1.65rem}
+  .planPerson .avatar{width:38px}
+  .nightActions .albumLink{font-size:.83rem;padding-inline:12px}
+  .planPanel .nightActions button{flex:auto}
+}
+@media(max-width:560px){
+  .courseCard,.courseHeader>span{height:112px}
+  .courseCard b{font-size:1.06rem}
+  .courseCard span,.courseHeader b{padding:9px}
+  .courseCard small{font-size:.69rem}
+  .lessonTopRow{padding:11px 12px}
+  .weekStats>div{padding-block:10px}
+  .weekStats span{padding-inline:3px}
+  .weekStats span small{font-size:.71rem}
+  .weekStats>small{font-size:.75rem}
+  .pathRow .soft{gap:4px;font-size:.8rem}
+  .photoGrid,.courseCards{gap:9px}
+  .photoReplay{gap:11px}
+  .studyQuestion .chips{gap:7px}
+  .studyQuestion .lineHead>span[lang=pl]{font-size:1.18rem}
+  .studyQuestion .actions button,.lessonTopRow .primary{font-size:.91rem;padding:9px 13px}
+  .studyQuestion .pricePick{font-size:.85rem;padding:9px 7px}
+  .studyEntry{gap:11px}
+  .studyEntry strong{font-size:1.19rem}
+  .photoTile b{font-size:.97rem}
+}
+@media(max-width:380px){
+  .courseCard b,.planPanel .homeLine [lang=pl]{font-size:1.02rem}
+  .weekStats span small{font-size:.65rem}
+  .planPanel{padding:15px 12px 20px}
+  .studyEntry img{display:none}
+  .planTeaser .audio .round{width:29px;height:29px}
+  .photoReplay{grid-template-columns:1fr}
+  .photoReplay img{max-height:210px;object-fit:contain}
+  .pathRow .soft .icon{display:none}
+  .sectionLine h3{font-size:1.1rem}
+}
+.voiceNote{display:flex;align-items:center;gap:6px;color:var(--gold);font-size:.77rem;letter-spacing:.04em;font-weight:800;margin:3px 4px -6px}
+.voiceNote .icon{height:1.04em;width:1.04em}

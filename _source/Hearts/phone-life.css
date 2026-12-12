@@ -1,0 +1,335 @@
+/* Keep the label, playback and answer independently tappable. */
+@media(max-width:850px) and (orientation:portrait),(max-width:1024px) and (max-height:540px),(pointer:coarse) and (max-width:1100px){
+  :is(.workStage,.nightRoom,.handset,.flatMain,.furnList,.recipeIntro,.catalog,.jobForm,.specialTask,.planTeaser,.flatSub,.groceryHeader,.jobBadge,.dinnerPreview,.modalBody:has(.jobForm,.jobBadge,.furnList,.handset,.recipeIntro,.flatMain,.catalog)) button.round{
+    min-width:40px;min-height:40px;font-size:16px
+  }
+  :is(.workStage,.nightRoom,.handset,.flatMain,.furnList,.catalog,.jobForm,.specialTask,.flatSub,.modalBody:has(.jobForm,.furnList,.flatMain,.jobBadge,.handset,.recipeIntro,.catalog)) :is(.soft,.primary,.quiet,.choice,.answerArrow){
+    min-height:44px
+  }
+  :is(.workStage,.nightRoom,.handset,.flatMain,.jobForm) .answerArrow{min-width:44px}
+  :is(.workStage,.nightRoom,.handset,.flatMain,.jobForm,.recipeIntro,.specialTask,.dinnerPreview,.planTeaser) .audio{gap:4px}
+  :is(.homeAnswer,.orderText,.jobOption,.shiftFeedback,.workID,.workTop,.flatSub,.nightActions,.planPerson,.payLines>div,.catalog,.roomFoot,.roomLabel)>:is(div,span,small,p,b,strong):not(.audio,.avatar){
+    min-width:0;overflow-wrap:anywhere
+  }
+  :is(.flatMain,.nightRoom,.handset,.jobForm) .homeAnswer,.jobOption{gap:7px;padding:8px 9px 8px 12px}
+  .homeAnswer small:not(.intent),.jobOption small,.foodTag small,.furnRow small{font-size:.84rem;line-height:1.28}
+  :is(.flatMain,.nightRoom,.handset,.jobForm) .homeAnswer strong,.jobOption strong{font-size:1rem;line-height:1.32}
+  .catalog .soft{min-width:65px;padding:.52em .75em}
+  .furnRow .costBtn{width:63px;font-size:.86rem}
+  .roomFoot small{max-width:46%}
+  .roomFoot>div{gap:6px}
+  .flatSide,.flatIntro,.handset,.textChoices,.bubbles,.jobForm,.specialTask{grid-template-columns:minmax(0,1fr)}
+  .flatChoices,.flatLinks,.flatSub{gap:7px}
+  .flatChoices .quiet,.flatSub .quiet{font-size:.87rem}
+  .flatSub .quiet{padding-inline:3px}
+  .flatChoices .quiet{flex:1}
+  .flatLinks .flatTool,.flatSub .flatTool,.flatSub .primary.slim{font-size:.91rem;padding:8px 11px}
+  .flatLinks .flatTool{justify-content:center}
+  .flatSub small,.shopNote{line-height:1.3}
+  .memoryList{max-height:none;overflow:visible;padding:0}
+  .flatOutfits button{font-size:.86rem;padding:7px 4px;grid-template-rows:auto minmax(2.35em,auto)}
+  .workStage,.nightRoom{max-width:100%;min-width:0}
+  .nightRoom .kitchenCast.company>img{max-width:50%;left:0}
+  .nightRoom .kitchenCast.company>img+img{left:50%}
+  .nightPanel,.workPanel,.shiftSolo,.kitchenCast,.labelProduct{min-width:0}
+  .workPanel .stockArt b{top:3px;right:3px;width:25px;height:25px}
+  .workPanel .labelProduct{max-width:100%;overflow-wrap:anywhere}
+  .stockLabel,.kitchenPicks .termOption,.workOptions .termOption{overflow-wrap:anywhere}
+  .shiftFeedback .quiet,.shiftFeedback .primary{padding-inline:9px}
+  .shiftFeedback>span,.shiftFeedback>div{flex:1}
+  .shiftFeedback .quiet{gap:4px}
+  .stockChoice{min-width:0}
+  .workPanel .task2{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .workPanel .pricePick{padding-inline:6px;gap:4px}
+  .nightRoom .roomLabel .round{margin-left:0}
+  .nightPanel .kitchenPicks .termOption,.workOptions.task1 .termOption{padding:3px 4px 3px 11px;gap:6px}
+  .nightPanel .prepChoices .choice{padding:9px 12px}
+  .workPanel .orderText,.nightPanel .orderText,.handset .homeLine,.flatSide .homeLine,.jobForm .orderText,.specialTask .orderText{
+    gap:8px;padding:10px 11px
+  }
+  .nightRoom .planPerson .avatar{flex:none;margin-left:0}
+  .nightRoom .planPerson>span{white-space:nowrap}
+  .nightRoom .homeLine [lang=pl],.workPanel .orderText [lang=pl],.handset .homeLine [lang=pl],.jobForm .homeLine [lang=pl]{font-size:1.15rem}
+  .jobForm .homeLine small,.handset .homeLine small,.nightRoom .homeLine small,.workPanel .orderText small{font-size:.88rem;margin-top:3px;line-height:1.28}
+  .handset .planTeaser .homeLine{padding:3px}
+  .handset .contact{gap:10px}
+  .nightPanel .platePhoto>div{padding:24px 12px 8px;line-height:1.15;background:linear-gradient(transparent,#130820ee 85%)}
+  .payLines>div{gap:8px;padding-block:8px}
+  .payLines b{min-width:44px;font-size:.94rem}
+  .payHeading h1{font-size:2.2rem}
+  .workPanel .actions{gap:8px;flex-wrap:wrap}
+  .workPanel .actions strong{flex-basis:100%}
+}
+@media(max-width:850px) and (orientation:portrait){
+  .nightRoom .nightPanel,.workStage .workPanel{padding:16px 16px 18px;gap:11px}
+  .nightRoom .nightPanel.home{gap:10px}
+  .nightRoom .kitchenCast>.roomLabel{left:4%;gap:6px;padding:6px 9px;max-width:52%}
+  .nightRoom .kitchenCast>.roomLabel small{font-size:.78rem}
+  .nightPanel .nightTitle h2,.nightPanel.planPanel .nightTitle h2,.workPanel .workTop h2{font-size:clamp(22px,6.35vw,30px)}
+  .nightPanel .nightTitle small{margin-bottom:3px}
+  .nightPanel .platePhoto{height:clamp(85px,16svh,190px)}
+  .nightPanel>.recipePicture{height:clamp(85px,16svh,180px)}
+  .workStage .shiftSolo,.nightRoom .kitchenCast,.planRoom .outingCast{min-height:clamp(94px,15svh,165px)}
+  .workStage .shiftSolo:has(+.workPanel .payHeading),.nightRoom .kitchenCast:has(+.nightPanel.done){min-height:clamp(91px,12svh,144px)}
+  .shiftSolo .shiftPlace{top:50%;transform:translateY(-50%);left:4%;padding:8px 12px}
+  .nightRoom .kitchenCast>.roomLabel{top:50%;transform:translateY(-50%)}
+  .workPanel .workID{padding-bottom:7px;gap:6px}
+  .workPanel .workTop h2{margin-top:0}
+  .workPanel .workTop>div:first-child{display:flex;flex-direction:column;gap:1px}
+  .workPanel .pricePick{font-size:1.04rem}
+  .workPanel .stockArt{height:clamp(73px,12svh,145px)}
+  .workStage .workOptions.task2{gap:8px}
+  .workStage .workOptions.task2 .stockLabel{font-size:.84rem}
+  .workStage .stockLabel{margin-top:8px;line-height:1.22}
+  .workPanel .workID strong{font-size:1.05rem}
+  .workStage .workPanel:has(.task1){display:grid;grid-template-columns:30% minmax(0,1fr);align-items:center}
+  .workStage .workPanel:has(.task1)>:not(.labelProduct,.task1){grid-column:span 2}
+  .workStage .labelProduct{align-self:stretch;width:100%;flex-direction:column;justify-content:center;gap:6px;padding:6px}
+  .workStage:has(.task1) .labelProduct img{width:100%;height:90px}
+  .workStage .labelProduct b{font-size:.9rem;text-align:center}
+  .workPanel .payHeading h1{font-size:2rem;margin:.11em 0}
+  .nightRoom .inboxPreview{padding:7px 10px}
+  .nightRoom .planPerson .avatar{width:42px}
+  .planRoom .mountedPhoto{width:min(77%,32svh)}
+}
+@media(max-width:375px) and (orientation:portrait){
+  .nightRoom .nightPanel,.workStage .workPanel{padding:13px 12px 15px;gap:9px}
+  .nightRoom .roomLabel .teaPot{display:none}
+  .workPanel .workID b{padding:.37em .55em}
+  .jobForm .jobOption,.handset .homeAnswer,.flatSide .homeAnswer{gap:6px;padding:7px 7px 7px 9px}
+  .handset .homeAnswer .audio,.jobForm .jobOption .audio,.flatSide .homeAnswer .audio{flex-direction:column;gap:2px}
+  .workPanel .actions .primary,.workPanel .actions .soft,.workPanel .actions .quiet{font-size:.88rem}
+  .flatLinks .flatTool,.flatSub .flatTool,.flatSub .primary.slim,.flatSub .soft{font-size:.85rem;padding:8px;gap:6px}
+  .roomFoot>div{font-size:1.03rem;gap:4px}
+  .flatMain .roomFoot{gap:6px}
+  .flatMain .roomFoot small{font-size:.78rem}
+  .flatSide .flatChoices .quiet{gap:6px;font-size:.8rem}
+  .furnRow .costBtn{width:54px}
+  .furnRow img{width:35px;height:35px}
+  .furnRow>div b{font-size:.87rem}
+  .furnRow,.foodTag{gap:5px}
+  .platePhoto>div>span:first-child{font-size:1rem}
+  .workStage .workOptions.task2{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  .workPanel .workOptions.task2 .stockArt{height:64px}
+  .workPanel .workOptions.task2 .stockLabel{font-size:.83rem}
+  .workPanel .orderText [lang=pl],.nightRoom .homeLine [lang=pl]{font-size:1.06rem}
+  .workStage .workPanel:has(.task1){grid-template-columns:28% minmax(0,1fr)}
+  .workPanel .labelProduct b{font-size:.8rem}
+  .workPanel .labelProduct img{max-height:72px}
+  .handset .contact .avatar{width:42px}
+}
+@media(max-height:700px) and (orientation:portrait){
+  .nightRoom .kitchenCast,.workStage .shiftSolo,.planRoom .outingCast{min-height:96px}
+  .planRoom .mountedPhoto{width:min(62%,28svh)}
+  .nightPanel .nightTitle h2,.workPanel .workTop h2{font-size:1.29rem}
+  .workStage .workPanel,.nightRoom .nightPanel{gap:7px;padding-block:11px 13px}
+  .nightRoom .nightPanel .orderText,.workPanel .orderText{padding:7px 9px}
+  .nightPanel .prepChoices{gap:5px}
+  .nightPanel .shiftFeedback,.workPanel .shiftFeedback{min-height:44px}
+  .nightPanel>p{font-size:.91rem;line-height:1.3}
+  .workStage .workID>div{flex-direction:row;gap:8px;flex-wrap:wrap}
+  .nightPanel .platePhoto,.nightPanel>.recipePicture{height:87px}
+  .nightPanel .pantryCard .recipePicture{min-height:94px}
+  .nightPanel .pantryCard h3{margin:0;font-size:1.07rem}
+  .nightPanel .pantryCard .ingredients{margin-top:2px}
+  .nightPanel .nightActions{margin:0}
+  .nightPanel .homeAnswer{padding-block:6px}
+  .nightPanel .ingredients b{font-size:.89rem}
+  .nightPanel.planPanel{padding-top:10px}
+  .nightPanel .planPerson .avatar{width:34px}
+  .nightPanel.planPanel .nightTitle h2{font-size:1.35rem}
+  .nightPanel .planPerson small{font-size:.8rem}
+  .nightPanel .planPerson{gap:7px}
+  .nightTitle small{font-size:.7rem}
+  .workPanel .workTop>div:first-child{flex-direction:row;gap:9px;align-items:center;flex-wrap:wrap}
+  .workPanel .workTop .tally{display:none}
+  .workPanel .workID strong{font-size:1rem}
+  .flatSide .flatIntro h3{font-size:1.19rem}
+  .flatSide .flatIntro p{font-size:.86rem}
+  .flatSide .flatTime{padding-bottom:3px}
+  .flatMain .roomFoot{padding-top:4px}
+  .dishPick img{height:80px}
+  .jobPic{height:66px}
+  .handset .invitePhoto{height:93px}
+}
+/* On an iPhone SE-sized display preserve the answers before the scenery. */
+@media(max-width:365px) and (max-height:620px){
+  .workStage .shiftSolo,.nightRoom .kitchenCast,.planRoom .outingCast{min-height:77px}
+  .workStage:has(.task1) .workPanel{gap:6px}
+  .workOptions.task1 .termOption{padding-block:1px}
+  .workPanel .workID{padding-bottom:4px}
+  .workPanel .stockLabel{margin-top:5px}
+  .workPanel .shiftFeedback small{line-height:1.21;margin:0}
+  .nightPanel .prepChoices{display:flex;gap:6px}
+  .nightPanel .prepChoices .choice{flex:1;padding:6px;min-width:0;font-size:.92rem;justify-content:center;text-align:center;overflow-wrap:anywhere}
+  .nightPanel:has(.kitchenPicks.labels)>.recipePicture{height:61px}
+  .nightPanel .platePhoto{height:74px}
+  .nightPanel.serve .platePhoto{height:64px}
+  .nightPanel .homeAnswer{gap:5px;padding:5px 6px}
+  .nightPanel .homeAnswer small:not(.intent){line-height:1.13}
+}
+@media(min-width:541px) and (max-width:1024px) and (orientation:landscape) and (max-height:540px){
+  /* The left pane stays in view while the conversation scrolls. */
+  .nightRoom,.workStage,.nightRoom.planRoom:has(.mountedPhoto){
+    display:grid;grid-template-columns:minmax(0,27%) minmax(0,1fr);align-items:start;
+    gap:clamp(7px,1.3vw,16px);width:100%;padding:5px 10px 9px
+  }
+  .nightRoom .kitchenCast,.workStage .shiftSolo,.nightRoom .outingCast,.nightRoom .mountedPhoto{
+    position:sticky;top:8px;align-self:start;min-height:0;
+    height:calc(100svh - var(--head) - 16px);width:100%;margin:0
+  }
+  .nightRoom .mountedPhoto{height:auto;max-height:calc(100svh - var(--head) - 10px);padding:7px;top:17px;margin-top:12px;transform:rotate(-2deg)}
+  .nightRoom .mountedPhoto img{aspect-ratio:1.08;object-position:center 36%}
+  .nightRoom .mountedPhoto figcaption{display:none}
+  .nightRoom .outingCast img{height:100%;object-position:center bottom}
+  .nightRoom .kitchenCast>.roomLabel,.workStage .shiftPlace{
+    left:50%;transform:translateX(-50%);top:1px;max-width:100%;
+    padding:5px 10px;gap:6px;border-radius:15px;line-height:1.22
+  }
+  .workStage .shiftPlace{width:max-content}
+  .kitchenCast>.roomLabel>.icon,.kitchenCast>.roomLabel>.teaPot{display:none}
+  .kitchenCast>.roomLabel small,.workStage .shiftPlace small{font-size:.77rem;white-space:nowrap}
+  .kitchenCast>.roomLabel strong,.workStage .shiftPlace b{font-size:1.1rem}
+  .nightRoom .kitchenCast>img,.workStage .worker{width:100%;left:0;bottom:0;height:calc(100% - 58px)}
+  .nightRoom .kitchenCast.company>img{width:50%;height:100%;object-position:center}
+  .nightRoom .kitchenCast.company>.roomLabel{display:none}
+  .nightRoom .nightPanel,.workStage .workPanel,.workStage:has(.task1) .workPanel{
+    padding:12px 14px;gap:8px;min-height:0;border-radius:18px;align-self:center;max-width:100%
+  }
+  .nightRoom .nightPanel p,.workPanel p,.workPanel .shiftFeedback,.nightPanel .shiftFeedback{font-size:.9rem;line-height:1.35}
+  .nightRoom .nightPanel .nightTitle h2,.workPanel .workTop h2{font-size:1.25rem;margin:0;line-height:1.15}
+  .nightPanel .nightTitle small,.workPanel .workTop small{font-size:.7rem;letter-spacing:.07em;margin-bottom:0}
+  .nightRoom .nightTitle>div,.workPanel .workTop>div:first-child,.workStage .workID>div{
+    display:flex;flex-direction:row;align-items:center;gap:8px;flex-wrap:wrap
+  }
+  .nightPanel .nightTitle>div{justify-content:space-between}
+  .nightPanel .nightTitle h2{order:-1}
+  .workStage .workID{padding-bottom:5px;gap:6px}
+  .workStage .workID b{font-size:.83rem;padding:4px 9px}
+  .workStage .workID strong{font-size:1rem}
+  .workStage .workID small{font-size:.82rem}
+  .workPanel .orderText,.nightPanel .orderText,.handset .homeLine,.flatSide .homeLine,.jobForm .orderText,.specialTask .orderText{
+    padding:6px 9px;gap:6px;border-radius:12px
+  }
+  .nightRoom .homeLine [lang=pl],.workPanel .orderText [lang=pl],.handset .homeLine [lang=pl],.jobForm .homeLine [lang=pl]{font-size:1.06rem}
+  .nightRoom .homeLine small,.workPanel .orderText small,.handset .homeLine small,.jobForm .homeLine small{font-size:.82rem;margin-top:2px}
+  .nightRoom .homeAnswer,.handset .homeAnswer,.jobForm .jobOption{padding:7px 8px 7px 10px;line-height:1.22}
+  .nightRoom .homeAnswer strong,.handset .homeAnswer strong,.jobForm .jobOption strong{font-size:.94rem}
+  .nightRoom .homeAnswer small:not(.intent),.jobForm .jobOption small,.handset .homeAnswer small:not(.intent){margin-top:1px;font-size:.8rem}
+  .nightPanel .inboxPreview{padding:6px 10px}
+  .nightPanel .inboxPreview .avatar{width:40px}
+  .nightPanel .inboxPreview b{font-size:1rem}
+  .nightPanel .inboxPreview .icon{margin:0}
+  .nightPanel .pantryCard .recipePicture{min-height:85px;width:33%}
+  .nightPanel .pantryCard h3{display:inline;font-size:1.12rem;margin-right:8px}
+  .nightPanel .pantryCard small{font-size:.82rem}
+  .nightPanel .ingredients{margin-top:2px}
+  .nightPanel .pantryCard>div+div{padding-block:6px}
+  .nightPanel .nightActions{gap:7px;margin:0}
+  .nightPanel .nightActions .soft,.nightPanel .nightActions .primary{padding:8px 14px;font-size:.91rem}
+  .nightPanel .shiftFeedback,.workStage .shiftFeedback{min-height:43px;gap:6px}
+  .nightPanel .prepChoices{gap:5px}
+  .nightPanel .prepChoices .choice{padding:6px 10px;font-size:.93rem}
+  .nightPanel .planPerson .avatar{width:37px}
+  .nightPanel .planPerson>div{display:block}
+  .nightPanel .planPerson b{margin-right:9px}
+  .nightPanel .planPerson small{font-size:.81rem}
+  .workStage .workPanel:has(.task1){display:grid;grid-template-columns:clamp(92px,17vw,124px) minmax(0,1fr);align-items:center}
+  .workStage .workPanel:has(.task1)>:not(.labelProduct,.task1){grid-column:span 2}
+  .workStage .labelProduct{width:100%;height:100%;justify-content:center;flex-direction:column;padding:7px;text-align:center;gap:6px}
+  .workStage:has(.task1) .labelProduct img{width:100%;height:85px}
+  .workStage .labelProduct b{font-size:.83rem}
+  .workOptions.task1{display:flex;flex-direction:column;gap:4px}
+  .workOptions.task1 .termOption{padding-block:1px}
+  .workStage .stockArt,.specialTask .stockArt{height:clamp(64px,19svh,97px);padding:5px}
+  .workStage .stockLabel{margin-top:6px;line-height:1.1;font-size:.82rem}
+  .workStage .shiftFeedback small{margin:0;line-height:1.2}
+  .workStage .shiftFeedback .primary{min-height:44px;font-size:.89rem}
+  .workPanel .payHeading h1{font-size:1.9rem;margin:0}
+  .workPanel .payHeading{display:flex;align-items:center;gap:12px}
+  .workPanel .payHeading .kicker{display:none}
+  .workPanel .payHeading h1{white-space:nowrap}
+  .workPanel .payLines>div{padding-block:5px}
+  .workPanel .actions:has(.quickEnd) strong{flex-basis:auto;width:auto}
+  .workPanel .payLines>div>span{font-size:.91rem}
+  .workPanel .payLines small{line-height:1.2;font-size:.86rem}
+  /* Put the recipe beside the instructions instead of above them. */
+  .nightPanel:is(.prepare,.cook,.taste,.serve,.done):has(>.platePhoto,>.recipePicture){
+    display:grid;grid-template-columns:minmax(0,28%) minmax(0,1fr);align-items:center
+  }
+  .nightPanel:is(.prepare,.cook,.taste,.serve,.done):has(>.platePhoto,>.recipePicture)>:not(.platePhoto,.recipePicture,.nightTitle){
+    grid-column:2;min-width:0
+  }
+  .nightPanel:is(.prepare,.cook,.taste,.serve,.done) .nightTitle{grid-column:1/-1}
+  .nightPanel>.recipePicture,.nightPanel>.platePhoto{
+    grid-column:1;grid-row:2/span 3;align-self:stretch;height:auto;min-height:111px
+  }
+  .nightPanel>.platePhoto>img,.nightPanel>.recipePicture>img{position:absolute;inset:0}
+  .nightPanel>.platePhoto>div{flex-direction:column;align-items:start;gap:8px;font-size:.96rem;padding:25px 6px 8px;background:linear-gradient(transparent,#120e24f2 47%)}
+  .nightPanel>.platePhoto>div>span:first-child{overflow-wrap:anywhere}
+  .nightPanel>.platePhoto .audio{align-self:center}
+  .nightPanel .kitchenPicks.labels{grid-template-columns:1fr}
+  .nightPanel .kitchenPicks .stockArt{height:76px}
+  .nightPanel .kitchenPicks .choice{padding:8px 4px;min-height:44px}
+  .nightPanel:is(.serve,.taste,.done):has(>.platePhoto,>.recipePicture) .homeAnswer,
+  .nightPanel:is(.serve,.taste,.done):has(>.platePhoto,>.recipePicture) .nightActions{grid-column:1/-1}
+  .nightPanel:is(.serve,.taste)>.recipePicture,.nightPanel.serve>.platePhoto{grid-row:2/span 2}
+  .nightPanel.done:has(>.platePhoto):not(:has(.homeLine+.homeLine))>.platePhoto{grid-row:2/span 2}
+  #sheet:has(.flatMain){width:95vw}
+  #sheet:has(.flatMain) .modalBody{padding:11px 14px 14px}
+  .flatMain{grid-template-columns:minmax(0,1.2fr) minmax(263px,1fr);align-items:start;gap:13px}
+  .flatSide{gap:8px}
+  .flatMain .roomStage{position:sticky;top:75px}
+  .flatMain .roomFoot{flex-wrap:wrap;gap:5px;padding-top:6px}
+  .roomFoot small{font-size:.77rem}
+  .roomFoot>div{font-size:1rem}
+  .flatIntro h3{font-size:1.25rem}
+  .flatIntro p{font-size:.88rem;line-height:1.3}
+  .flatIntro small{display:none}
+  .flatTime{padding-bottom:4px}
+  .flatMain .flatLinks .flatTool,.flatChoices .quiet,.flatMain .flatSub .quiet,.flatSide>.flatTool{padding:7px;font-size:.84rem;gap:6px}
+  .flatOutfits img{height:75px}
+  .flatSide .furnRow{gap:5px;padding:5px}
+  .flatSide .furnRow img{width:36px;height:36px}
+  .furnRow .costBtn{width:58px}
+  .flatSide .furnRow b,.flatSide .furnRow small{font-size:.84rem}
+  .furnRow img,.foodTag img{width:40px;height:40px}
+  .flatSide .homeAnswer .audio{flex-direction:column}
+  .dishPick img,.jobPic{height:66px}
+  .handset .invitePhoto{height:98px}
+  .groceryHeader,.recipeIntro{gap:11px}
+  .jobOption .answerArrow,.nightRoom .answerArrow{min-width:44px}
+}
+@media(min-width:660px) and (max-width:1024px) and (orientation:landscape) and (max-height:540px){
+  .workStage .workPanel:has(.task1){grid-template-columns:minmax(76px,20%) minmax(0,1fr)}
+  .workStage .task1{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;align-self:stretch}
+  .workStage .task1 .termOption{flex-direction:column;justify-content:space-between;padding:8px 4px 4px}
+  .workStage .task1 .termOption strong{font-size:.91rem;text-align:center}
+  .workStage .task1 .answerArrow{width:100%}
+  .workStage:has(.task1) .labelProduct img{height:67px}
+  .nightRoom .nightPanel,.workStage .workPanel{padding:10px 15px;gap:6px}
+  .nightRoom .nightPanel.home:has(.inboxPreview){
+    display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch
+  }
+  .nightPanel.home :is(.nightTitle,p,.flatLinks,.nightActions,.flatTool[data-do=resident]){grid-column:1/-1}
+  .nightRoom .pantryCard .recipePicture{width:29%}
+  .nightRoom .nightPanel.home .pantryCard{gap:9px;padding-right:7px}
+  .nightRoom .nightPanel.home .pantryCard .ingredients{gap:4px}
+  .nightRoom .nightPanel .inboxPreview{gap:6px}
+  .nightRoom .nightPanel .inboxPreview b{font-size:.95rem}
+  .nightRoom .nightPanel .inboxPreview .icon{width:1em}
+  .nightRoom .nightPanel .inboxPreview .avatar{width:34px}
+  .nightRoom .nightPanel .inboxPreview small{font-size:.82rem}
+  .nightRoom .nightPanel .prepChoices{display:flex;gap:6px}
+  .nightRoom .nightPanel .prepChoices .choice{flex:1;justify-content:center;text-align:center;min-width:0;min-height:60px;padding:7px;overflow-wrap:anywhere}
+}
+@media(min-width:540px) and (max-width:659px) and (orientation:landscape) and (max-height:540px){
+  .nightRoom .nightPanel,.workStage .workPanel,.workStage:has(.task1) .workPanel{padding:9px 10px;gap:6px}
+  .workStage .workTop .tally{display:none}
+  .workPanel .workID>div{gap:5px}
+  .workStage .workID strong{font-size:.91rem}
+  .workPanel .task2 .stockLabel{font-size:.76rem}
+  .nightPanel .nightTitle>div{gap:3px}
+  .nightRoom .kitchenCast>.roomLabel,.workStage .shiftPlace{padding-inline:7px}
+}
+

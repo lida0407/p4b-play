@@ -1,0 +1,139 @@
+/* The city sits on two banks of the Wisła. Label and street coordinates
+   share the painting's native aspect ratio across all four editions. */
+.mapFrame{min-width:0;align-self:center;position:relative;width:100%}
+.mapFrame .mapWindow{width:100%;isolation:isolate;align-self:stretch}
+.mapFrame .cityMap{aspect-ratio:1586/992;min-height:0;isolation:isolate}
+.cityMap .landmark{width:auto;height:auto;min-width:7%;min-height:7%;padding:.28em;align-items:center;transform:translate(-50%,-50%);font-size:clamp(13px,1.43cqw,26px);z-index:2}
+.cityMap .landmark:active:not(:disabled){transform:translate(-50%,-50%) scale(.97)}
+.cityMap .landmark span{border-radius:8px;display:inline-flex;align-items:center;gap:.22em;padding:.35em .62em;background:linear-gradient(#fff9ee,#ffeaca);border:1.6px solid #fff8df;box-shadow:0 2px 6px #21143194,0 0 0 1px #5c3943}
+.cityMap .landmark.here span,.cityMap .landmark:is(:hover,:focus-visible) span{background:#713349;color:#fff4db;border-color:#ffc885}
+.cityMap .landmark.here span::before{content:'';border-radius:50%;width:.44em;height:.44em;background:#ffc58d}
+.cityMap .walker{height:11%;filter:drop-shadow(0 1px 1px #ffffed) drop-shadow(0 3px 4px #35162694)}
+.cityMap .pedestrian{height:8.5%;animation-name:stroll;filter:drop-shadow(0 1px 1px #fff3da) drop-shadow(0 2px 3px #311b3477)}
+@keyframes stroll{0%,100%{translate:-65% -100%}50%{translate:-20% -100%}}
+.travelLine{width:100%;height:100%;position:absolute;inset:0;pointer-events:none;z-index:1}
+.travelLine polyline{fill:none;stroke:#712c4ad9;stroke-width:11;stroke-linecap:round;stroke-linejoin:round}
+.travelLine polyline+polyline{stroke:#ffedbb;stroke-width:6;stroke-dasharray:3 12}
+.cartography{pointer-events:none;position:absolute;inset:0}
+.cartography i{position:absolute;translate:-50% -50%;padding:.29em .6em;border-radius:4px;color:#fffae9;background:#291c36a8;letter-spacing:.15em;font:850 1.17cqw/1 Nunito;text-transform:uppercase;white-space:nowrap;box-shadow:0 1px 6px #1a183240}
+.cartography i:nth-child(1){left:10%;top:7%}
+.cartography i:nth-child(2){left:72%;top:8%}
+.cartography i:nth-child(3){left:62%;top:29%;font:italic 600 2.45cqw/1 Georgia;letter-spacing:.15em;text-transform:none;text-shadow:0 2px 5px #082c53;rotate:61deg;background:none;box-shadow:none}
+.cartography i:nth-child(4){left:31.3%;top:40%}
+.cartography i:nth-child(5){left:91%;top:83%}
+.mapScale{display:none;position:absolute;top:10px;right:10px;font-size:13px;border:1px solid #ffdfa8;background:#211e37ed;box-shadow:0 4px 10px #18152744;padding:.65em 1em;border-radius:20px;align-items:center;color:#fff3dd}
+.mapScale svg{color:var(--gold)}
+.mapInfo{border-top:none;padding-top:0}
+.mapPaper .dayStamp .forecast{display:block;color:#efe9f6;line-height:1.15}
+.mapPaper .forecast strong{color:var(--gold)}
+.mapPaper .forecast .term{font-weight:850}
+.festivalLink{display:flex;position:relative;overflow:hidden;gap:.7em;text-align:left;width:100%;border-radius:15px;min-height:76px;padding:13px;border:1px solid #ffcc9a91;background:#70364b;isolation:isolate;color:#fff8e9;box-shadow:0 4px 14px #1511274c}
+.festivalLink img,.festivalLink::before{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.festivalLink::before{content:'';background:linear-gradient(95deg,#351326f2,#472038bb 60%,#53213a44);z-index:-1}
+.festivalLink.autumn::before{background:linear-gradient(95deg,#451b0df2,#52290fab 65%,#34160b50)}
+.festivalLink.summer::before{background:linear-gradient(95deg,#142c40f5,#123c47c4 65%,#31134355)}
+.festivalLink.winter::before{background:linear-gradient(95deg,#181d4efa,#2b3451bf 65%,#39166133)}
+.festivalLink:hover,.eventTile:not(:disabled):hover,.autoDress[aria-pressed=true]{border-color:#ffe0a2;box-shadow:0 0 0 1px var(--gold)}
+.festivalLink span{flex:1;display:grid;gap:4px;text-shadow:0 1px 3px #22111b}
+.festivalLink small,.festivalPanel .eventPlace{font-size:.75em;color:#ffe0ab;letter-spacing:.095em;text-transform:uppercase;font-weight:900}
+.festivalLink b{font:var(--title);font-size:1.28em;letter-spacing:-.02em}
+.eventCards,.eventAnswers,.guessSet,.promises{display:grid;gap:10px}
+.eventCards{grid-template-columns:repeat(2,minmax(0,1fr))}
+.eventTile{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;background:#fff2df09;position:relative;border:1px solid #ffd9a957;border-radius:16px;overflow:hidden;text-align:left;gap:0}
+.eventTile img{width:100%;aspect-ratio:2.5/1;object-fit:cover}
+.eventTile span{padding:10px 12px;display:grid;gap:4px}
+.eventTile small,.festivalPanel small{color:#e1dbeb}
+.eventTile .icon{position:absolute;right:7px;top:7px;background:#28213fd9;width:29px;height:29px;padding:5px;border-radius:100%}
+.eventTile:disabled{opacity:.72}
+.smallEvents img{aspect-ratio:4.3/1}
+.eventPrint{width:100%;max-height:min(28svh,260px);object-fit:cover;border-radius:15px}
+.eventInvite{justify-content:flex-start;text-align:left;width:100%;padding:7px 15px}
+.eventInvite .avatar{width:43px;flex-shrink:0}
+.eventInvite span{flex:1}
+.eventInvite.date{border-color:var(--rose);color:#ffc7c6}
+.eventInvite .icon{margin-left:auto}
+.outingStage{display:grid;grid-template-columns:minmax(0,1fr) minmax(510px,47%);align-items:center;gap:2.5vw;width:min(93vw,1580px);flex:1;margin:auto;position:relative;padding:1vh 0 4vh}
+[data-view=festival] #landscape:after{background:linear-gradient(180deg,#20173598,transparent 23%,#2518320d 60%,#180d2f6e)}
+.festivalCast{display:flex;align-items:flex-end;justify-content:center;align-self:stretch;position:relative;min-height:260px;pointer-events:none}
+.festivalCast img{height:min(92%,78svh);width:53%;object-position:center bottom;object-fit:contain;position:absolute;right:47%;bottom:3%;filter:drop-shadow(0 8px 11px #24143088)}
+.festivalCast img+img{transform:scaleX(-1);left:47%}
+.festivalCast.alone img{width:88%;right:6%}
+.festivalPanel{display:grid;gap:clamp(10px,1.65vh,20px);padding:clamp(18px,2.1vw,39px);background:linear-gradient(150deg,#352840fa,#1b1a34fa 88%);border:1px solid #f6cf99d9;box-shadow:0 18px 50px #130a2552,inset 0 0 0 5px #221d390f;border-radius:25px;font-size:clamp(16px,1.14vw,21px)}
+.festivalPanel h2{color:#ffdfa9;font-size:clamp(1.7rem,2.7vw,3rem)}
+.festivalPanel p{color:#efe9f5;line-height:1.43}
+.festivalPanel .homeLine{padding:12px 14px}
+.festivalPanel .homeLine strong{font-size:1.17em}
+.festivalPanel .homeLine small{font-size:.94em;margin-top:3px}
+.festivalPanel .actions{margin:0;flex-wrap:wrap}
+.festivalPanel .actions button,.guessSet .soft{font-size:.95em;white-space:normal;min-height:42px}
+.guessSet .soft{padding:.69em .83em;text-align:left;justify-content:flex-start}
+.solvedLine .icon{color:#aaefc9}
+.earnedPhoto{display:flex;gap:18px;align-items:center}
+.earnedPhoto img{width:29%;rotate:-4deg;aspect-ratio:1.1;object-fit:cover;border:5px solid #fff4e0;border-bottom-width:16px;box-shadow:0 7px 12px #150d24}
+.earnedPhoto small{font-weight:800;color:var(--gold);display:block;margin-bottom:8px}
+.yearEcho{font-size:.94em;color:#ffdeaa}
+.practicePhrase .quiet{display:flex;margin-left:auto;padding:.4em;font-size:.81em}
+.weather{position:absolute;inset:0;z-index:4;pointer-events:none;overflow:hidden}
+.weather i{position:absolute;width:var(--size);height:var(--size);background:#fffaf0;box-shadow:0 0 6px #fffbe19c;border-radius:50%;animation:cityFall 12s linear infinite}
+.weather.spring i,#snow.spring i,.weather.autumn i,#snow.autumn i{width:calc(var(--size)*2.1);height:calc(var(--size)*1.3);border-radius:80% 6% 85% 12%;background:#ffb5ce}
+.weather.autumn i,#snow.autumn i{background:#ee883b}
+.weather.summer i,#snow.summer i{background:#ffe5a0;box-shadow:0 0 8px #fff797;animation-direction:reverse;animation-duration:18s!important}
+.weather.rain,#snow.rain{background:#16325820}
+.weather.rain i,#snow.rain i{width:1px;height:20px;animation-duration:1.65s!important;opacity:.5}
+.weather.frost,#snow.frost{background:linear-gradient(156deg,#cadeff30,transparent 45%)}
+.weather.frost i,#snow.frost i{display:none}
+.weather i:nth-child(even){animation-duration:9s}
+.weather i:nth-child(3n){animation-duration:14s}
+@keyframes cityFall{from{top:-6%;opacity:0}12%,88%{opacity:.86}to{top:105%;transform:translateX(-4cqw) rotate(200deg);opacity:0}}
+.weather.rain i{animation-name:cityRain}
+@keyframes cityRain{from{top:-6%}to{top:106%;transform:translateX(-3cqw)}}
+@media(min-width:951px) and (max-height:820px){
+  .mapInfo{padding-bottom:6px;gap:4px}.routeArt{min-height:44px;max-height:10vh}.mapPaper{padding:14px;gap:8px}.mapPaper h1{font-size:2.15rem}
+  .festivalLink{min-height:62px;padding:10px}
+}
+@media(max-width:950px),(max-aspect-ratio:6/5){
+  .mapFrame{display:flex;flex:1;align-self:stretch;min-height:320px;max-height:calc(100svh - var(--head) - 235px)}
+  .mapFrame .mapWindow{max-height:none;min-height:0;height:auto;display:block;position:relative}
+  .mapFrame .cityMap{position:absolute;inset:0 auto auto 0;height:max(100%,480px);width:auto;min-width:max(100%,768px)}
+  .mapPaper .festivalLink{grid-column:1/-1;min-height:46px;padding:8px 12px}
+  .mapPaper .festivalLink span{display:flex;align-items:center;gap:12px}
+  .mapPaper .festivalLink b{font-size:1.18em}
+  .mapPaper{row-gap:7px}
+  .dayStamp .forecast{margin:2px 0 0;font-size:12px}
+  .mapScale{display:flex}
+  .mapFrame.overview{align-self:stretch;height:auto;flex:none;max-height:none;min-height:0}
+  .overview .mapWindow{aspect-ratio:1586/992;flex:1;background:#241b2f}
+  .overview .cityMap{width:100%;height:100%;min-width:0}
+  .overview .landmark{font-size:1.97cqw}
+  .overview .mapScale{top:100%;margin-top:12px;right:50%;transform:translateX(50%)}
+  .district:has(.overview) .mapGuide{margin-top:48px}
+}
+@media(max-width:925px){
+  .outingStage{display:flex;flex-direction:column;width:min(94vw,700px);padding-bottom:18px;gap:0}
+  .festivalCast{min-height:clamp(165px,30svh,390px);flex:1}
+  .festivalCast img{height:100%;bottom:0}
+  .festivalPanel{width:100%;border-radius:20px;padding:20px}
+}
+@media(max-width:540px){
+  .mapFrame{max-height:calc(100svh - var(--head) - 192px)}
+  .mapFrame .mapWindow{border-radius:16px}
+  .mapPaper .festivalLink{min-height:39px;padding:8px 9px;border-radius:11px}
+  .mapPaper .festivalLink span{gap:7px}.mapPaper .festivalLink b{font-size:1.07em}.festivalLink small{font-size:.74em}
+  .mapPaper .dayStamp .forecast{font-size:11px;white-space:normal;line-height:1.12}
+  .eventCards{gap:8px}.eventTile span{padding:8px}.eventTile strong{font-size:15px}.eventTile small{font-size:13px}
+  .festivalPanel{padding:15px;font-size:15px;gap:10px}.festivalPanel h2{font-size:1.55rem}
+  .festivalPanel .homeLine strong{font-size:1.11em}.festivalPanel .homeLine{padding:10px}
+  .festivalPanel .homeLine .audio{align-self:flex-start}
+  .festivalPanel .actions{gap:9px}
+  .festivalPanel .actions button{padding:.65em .8em}
+  .eventAnswers .homeAnswer,.promises .homeAnswer{gap:7px;padding:10px}
+  .eventAnswers .homeAnswer strong,.promises .homeAnswer strong{font-size:15px}
+  .earnedPhoto{gap:12px}
+}
+@media(max-width:365px){
+  .mapPaper .festivalLink{font-size:12px}.mapPaper .festivalLink small{letter-spacing:.03em}
+  .mapPaper .purse{gap:3px}.mapPaper .purse button{padding-inline:.5em}
+  .eventAnswers .homeAnswer,.promises .homeAnswer{display:grid;grid-template-columns:1fr auto auto}
+  .eventAnswers .homeAnswer>div,.promises .homeAnswer>div{grid-column:1/-1}
+  .eventAnswers .homeAnswer>.audio,.promises .homeAnswer>.audio{grid-column:2}
+}

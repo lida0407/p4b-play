@@ -1,0 +1,10 @@
+Use the kitchen reference solely for style. Original cozy Warsaw apartment game inventory art. A TRANSPARENT PNG sprite sheet of SIX separate isolated decorative objects. Landscape 3:2 proportions, 3 columns and 2 rows of equal square regions. Exactly one single full object precisely centered within the middle 78% of each region, with a large clear transparent margin all around. None touching, all items entirely visible. The same perspective on all six, ground at lower edge of item, very slightly from above and from the front. Each object sits by itself in air with no background, no shelf, no floor, no shadow outside object. Warm golden light from top left. Use jewel-toned pastel colors with dark precise ink contours, vintage wood, beautifully detailed hand-painted anime illustration with appealing stylized volume, elegant realism.
+Top left: one beautiful plump ivory glazed teapot with bold Polish cobalt flower folk motif and red knob, spout and handle.
+Top center: one lush tall potted indoor monstera with large leaves in a terracotta pot.
+Top right: one warm glowing amber scalloped table lamp with an ornate brass base and a red tassel, no halo.
+Bottom left: one forest green and mahogany vintage record player suitcase with open lid, black vinyl and a gold tonearm.
+Bottom center: one generous upholstered dark rose-pink velvet armchair with little round gold cushion and wooden legs, facing slightly toward the left.
+Bottom right: one low oval coffee table made of warm walnut wood on four tapered legs, viewed slightly from above. Its flat oval top is completely empty and bare.
+No extra items or letters, no border, no labels, no white contour, no gridlines or boxes. Transparent background required.
+
+Style reference: art/kitchen.webp
