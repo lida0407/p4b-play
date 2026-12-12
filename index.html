@@ -121,7 +121,7 @@ const games=[
  ['lisek','Lisek Café',2,'lisek','Listen to five orders and serve the fox.','bakery','lisek','Tap the speaker to hear Lisek. Choose what he ordered, then move to the next customer request. If he asks for two, tap the item twice.'],
  ['cottage','Little Cottage',1,'friends','Take friends on outings and decorate.','living','fox','Walk up to your guest or choose Plan an outing. Follow the marker, collect three memories and return home with a gift. Tap furniture to move it or change its colour.'],
  ['tram','Grammar Tram',3,'arcade','Fit the right word into each sentence.','arctram','','Choose a gap and a word tile for each sentence, then check your answers. Open the puzzle menu to change between A1 and A2.'],
- ['map','Map Hunt',1,'town','Solve 96 Polish clues across 12 pictures.','town','','Listen to the Polish clue and tap a matching pin or clock. Practise nouns, adjectives, verbs, place and time. Hint shows the translation. Solve eight clues to open the next picture. Use Stages to revisit any completed picture.'],
+ ['map','Map Hunt',1,'town','Find 500 Polish words across 63 stages.','town','','Listen to a Polish clue, then tap a pin, a clock or a matching meaning. Slow plays a slower recording. Use Hint for English. Solve eight clues to unlock the next picture. Stages also opens 42 word hunts in any order. Tap Words to search and listen to all 500.'],
  ['shop','My Polish Shop',2,'town','Pack a basket and count złoty.','market','squirrel','Read the order and tap items to fill the basket. Watch the total and choose how to pay.'],
  ['crosswords','Crosswords',3,'arcade','Solve English clues with Polish words.','arcfox','','Choose a clue and type the Polish word or use the letter tiles. Plain letters work too. Use the puzzle menu to change level.'],
  ['cat','Where Is My Cat?',1,'town','Look for Mela and learn object names.','bedroom','cat','Tap dots to discover the Polish names of objects. Search for Mela’s ears. Use Show me where if you need a hint.'],
@@ -165,7 +165,7 @@ function route(){
   lobby.hidden=true;stage.hidden=false;document.body.style.overflow='hidden';
   const frame=document.createElement('iframe');
   frame.title=game[1];frame.allow='fullscreen; autoplay';
-  frame.src=game[3]==='lisek'?'../lisek-cafe/':game[3]+'.html?v=1212d#'+game[0];
+  frame.src=game[3]==='lisek'?'../lisek-cafe/':game[3]+'.html?v='+(game[3]==='town'?'map500-94a901a06e':'1212d')+'#'+game[0];
   const msg=document.createElement('span');msg.textContent='Opening '+game[1]+'…';frame.style.opacity='0';
   frame.onload=()=>{msg.remove();frame.style.opacity='1';frame.focus()};
   slot.replaceChildren(msg,frame)
