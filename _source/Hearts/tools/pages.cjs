@@ -14,7 +14,7 @@ const src=path.resolve(root,'../outputs/HeartsInWarsawPhone');
 const html=fs.readFileSync(path.join(src,'index.html'),'utf8');
 const digest=data=>crypto.createHash('sha256').update(data).digest('hex');
 const assets=new Set(html.match(/media\/[\da-f]{24}\.(?:webp|mp3)/g));
-if(!assets.size||!html.includes('city-spring')||!html.includes("const SAVE='hearts-in-warsaw-year-v1'"))throw Error('Unexpected game bundle');
+if(!assets.size||!html.includes('city-spring')||!html.includes("const SAVE='p4b.hearts.1'")||!html.includes("const LEGACY_SAVE='hearts-in-warsaw-year-v1'"))throw Error('Unexpected game bundle');
 fs.mkdirSync(path.join(dest,'media'),{recursive:true});
 for(const f of assets){
   const from=path.join(src,f),to=path.join(dest,f);

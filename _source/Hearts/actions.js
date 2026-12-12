@@ -220,5 +220,6 @@ document.addEventListener('keydown',e=>{
     if(next&&game?.scene?.step!==3){e.preventDefault();next.click()}
   }
 });
-redraw(false);
+// Rendering alone must not rewrite a migration or preempt a pending account restore.
+redraw(false,{save:false});
 document.getElementById("startup")?.remove();

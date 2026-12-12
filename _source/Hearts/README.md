@@ -1,6 +1,6 @@
 # Hearts in Warsaw · A year together
 
-[Play on GitHub Pages](https://lida0407.github.io/p4b-play/#heart) on a phone or computer. For offline play, open **HeartsInWarsawYear.html** in a browser. Everything needed to play is inside the file, including 266 images, 5,243 Polish voice clips, two fonts and three pieces of original music. The game works offline. Sound begins after your first interaction. If you have the year edition open, reload that tab in the same browser profile. Your existing stories keep their place. GitHub Pages and the downloaded file store progress separately. The complete file is about 132.8 MiB.
+[Play Heart of Warsaw](https://polishforbeginners.com/play/#heart) on a phone or computer. For offline play, open **HeartsInWarsawYear.html** in a browser. Everything needed to play is inside the file, including 266 images, 5,243 Polish voice clips, two fonts and three pieces of original music. The game works offline. Sound begins after your first interaction. If you have the year edition open, reload that tab in the same browser profile. Your existing stories keep their place. The website and the downloaded file store progress separately. The complete file is about 132.8 MiB.
 
 ## Play on your phone
 
@@ -201,6 +201,8 @@ At the end of day 364, choose **Year album**. Independent years earn albums too.
 
 ## Saves
 
+The game loads `p4b.hearts.1` on each visit. If it’s missing, the game copies `hearts-in-warsaw-year-v1` exactly once, leaving the old value intact. An existing account save takes priority. Starting a new story replaces only the selected character in the current save. The site handles account copying for signed-in players, up to 900,000 characters for this key. An older save on a different website or browser stays on that origin.
+
 The year edition keeps one autosave per player character in the browser, separate from the earlier weekly edition. Use **Settings → Switch character** to change stories. A new story replaces that character’s slot while keeping ending memories. Keep the game file in one location and use the same browser profile. Moving the file or clearing browser storage can make progress unavailable. Neither edition needs an account or microphone. There is no analytics service. The standalone file needs no connection.
 
 ## Development roadmap
@@ -235,6 +237,7 @@ For browser tests, make Playwright available to Node and install its Chromium bu
 
 ```sh
 node tests/media.cjs
+node tests/save-migration.cjs
 node tests/lively-ui.cjs
 node tests/lively-ui.cjs --webkit
 node tests/work-ui.cjs

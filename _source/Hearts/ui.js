@@ -1,7 +1,19 @@
 const app=document.getElementById('app'),sheet=document.getElementById('sheet');
-const SAVE='hearts-in-warsaw-year-v1';
+const SAVE='p4b.hearts.1';
+const LEGACY_SAVE='hearts-in-warsaw-year-v1';
 let memory={},noSave=false,toastTimer,focusBefore=null;
-try{memory=JSON.parse(localStorage.getItem(SAVE))||{}}catch{noSave=true}
+try{
+  // Account restoration may have populated the current key before this load.
+  let raw=localStorage.getItem(SAVE);
+  if(raw===null){
+    raw=localStorage.getItem(LEGACY_SAVE);
+    if(raw!==null){
+      // A full browser store must not prevent the old story from opening.
+      try{localStorage.setItem(SAVE,raw)}catch{noSave=true}
+    }
+  }
+  if(raw!==null)memory=JSON.parse(raw)||{};
+}catch{noSave=true}
 const prefs={plMap:false,mini:false,muted:false,autoplay:true,music:true,musicLevel:.32,track:'auto',effects:true,rate:1,translations:true,motion:!matchMedia('(prefers-reduced-motion: reduce)').matches,...memory.prefs};
 const slots=memory.slots||{},album=memory.album||[];
 const yearbooks=memory.yearbooks||[];
@@ -10,7 +22,7 @@ let game=slots[memory.active]||null,picked=game?.me||'alex',wear=slots[picked]?.
 function storeGame(){
   if(game)slots[game.me]=game;
   archiveYear(yearbooks,game);
-  try{localStorage.setItem(SAVE,JSON.stringify({prefs,slots,active:game?.me||null,album,yearbooks}))}
+  try{localStorage.setItem(SAVE,JSON.stringify({...memory,prefs,slots,active:game?.me||null,album,yearbooks}))}
   catch{noSave=true;}
 }
 function notice(msg){
@@ -105,7 +117,7 @@ function background(name){
   snow.className=game?weatherClass(game):'winter';
   snow.hidden=!prefs.motion||!['warsaw','market','park','river','tram'].includes(name.split('-')[0]);
 }
-function redraw(voice=true){
+function redraw(voice=true,{save=true}={}){
   hush();
   const g=game;
   document.body.dataset.view=g?.stage||'intro';
@@ -115,7 +127,7 @@ function redraw(voice=true){
   app.innerHTML=!g?intro():g.stage==='evening'?eveningView(g):g.stage==='town'?town(g):g.stage==='festival'?festivalView(g):g.stage==='work'?workView(g):g.stage==='visit'?visitView(g):g.stage==='local'?dateView(g):g.stage==='ending'?ending(g):stage(g);
   hydrate(app);
   if(g?.stage==='town')centreMap(g.pos);
-  storeGame();
+  if(save)storeGame();
   if(voice&&g&&['meeting','ball'].includes(g.stage))autoLine(g);
   if(voice&&g?.stage==='festival')festivalVoice(g);
   if(voice&&g?.stage==='evening')eveningVoice(g);
