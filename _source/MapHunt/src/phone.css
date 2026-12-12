@@ -1,0 +1,518 @@
+/* Map Hunt adapts to the playing area, including the space left by the site toolbar. */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body[data-game="hunt"],body[data-game="town"]{min-height:100dvh;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+body:has(dialog[open]){overflow:hidden}
+dialog{overscroll-behavior:contain}
+button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:active:enabled{filter:brightness(.93)}
+.tripIntro,.tripFoot .phoneTools,.tripFoot #huntLinks{display:contents}
+.tripFoot #moreHunts,.atlas .pictureZoom{display:none}
+.pictureFrame{min-width:0}
+.pictureFrame.enlarged{overflow:auto;overscroll-behavior-x:contain;max-height:52dvh;box-shadow:0 4px #dcb783;border-radius:20px;scrollbar-color:#155346 #f8eacc}
+.pictureFrame.enlarged .panorama{width:180%;border-radius:0;box-shadow:none}
+.pictureZoom[aria-pressed=true] .plus{display:none}
+.stageFinder{display:grid;grid-template-columns:1fr minmax(86px,26%) auto;gap:0 8px;align-items:center;margin-top:8px;color:#154e41;font-weight:900}
+.stageFinder button,.stageFinder input{border-radius:14px;min-height:44px;font-size:16px}
+.stageFinder input{width:100%;min-width:0;padding:6px;border:1px solid #dcb783;text-align:center;background:#fffef9}
+.stageFinder button{display:flex;align-items:center;justify-content:center;gap:5px;padding:6px 15px;background:#17594c;color:#fffaf0}
+.stageFinder button .i{width:18px}
+#jumpStatus{grid-column:1/-1;color:#903018;font-size:14px}
+#jumpStatus:not(:empty){padding-top:7px}
+
+/* Portrait phones and the narrow side of a rotated phone use one thumb-sized
+   control row. Secondary destinations stay available without crowding the hunt. */
+@media(max-width:740px),(max-width:1100px) and (max-height:510px){
+ .journey.atlas{width:min(94%,555px);min-width:0}
+ .journey.atlas .tripRoute{padding-block:5px;line-height:1.15;gap:6px}
+ .journey .tripRoute button{min-height:44px;font-size:14px}
+ .journey .tripRoute .pill{padding:6px 10px;gap:4px}
+ .tripRoute>div{min-width:0;overflow-wrap:anywhere}
+ .tripRoute b{font-size:clamp(15px,4.4vw,18px)}
+ .tripRoute>div span{display:block;font-size:13px;font-weight:700;color:#68472a;margin-top:2px}
+ .tripRoute>div span:before{content:none}
+ .wordTally{gap:4px}
+ .journey.atlas .tripPrompt{display:block;padding-top:10px}
+ .journey .tripPrompt .eyebrow,.journey .storyTitle .eyebrow{font-size:11px;letter-spacing:.65px;line-height:1.3}
+ .tripPrompt h1,.storyScene h1,.bookTitle,.dictListen,.wordPlay,.tripHelp #tripNote,.say{min-width:0;overflow-wrap:anywhere}
+ .journey .tripAudio{margin:9px 0 0;gap:6px}
+ .journey .tripAudio button{flex:1;min-width:0;min-height:44px;padding:6px 4px;font-size:15px;line-height:1.16}
+ .journey.atlas .tripHelp{margin:5px 0 10px;min-height:45px;font-size:15px;gap:7px;line-height:1.24}
+ .journey.atlas .tripHelp button{min-height:44px;padding:7px 13px;font-size:15px}
+ .journey[data-solved=true] .tripHelp{color:#145849}
+ .journey[data-solved=true] #tripNote{font-weight:800}
+ .journey .tripMeter{gap:4px}
+ .journey .tripMeter i{height:5px}
+ .journey.atlas .tripFoot{display:block;margin:16px 0 0;padding:0 0 9px}
+ .tripFoot .phoneTools{display:flex;align-items:center;justify-content:space-between;gap:4px;border-top:1px solid #e1cc9f;padding:5px 0 1px}
+ .journey .phoneTools button,.atlas .pictureZoom,.tripFoot #moreHunts{display:flex;align-items:center;justify-content:center;gap:4px;min-height:44px;font-size:14px;color:#145849}
+ .phoneTools button .i,.pictureZoom .i{width:17px}
+ .phoneTools #earMode i{width:29px;height:18px;background:#8b7b68;flex-shrink:0}
+ .phoneTools #earMode[aria-pressed=true] i{background:#155346}
+ #moreHunts .i{transform:rotate(90deg)}
+ #moreHunts[aria-expanded=true] .i{transform:rotate(-90deg)}
+ .tripFoot #huntLinks{display:none}
+ .phoneTools:has([aria-expanded=true])+#huntLinks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;padding:5px 0}
+ .journey #huntLinks button{min-height:46px;padding:5px 7px;border-radius:13px;background:#fffaf0;border:1px solid #ead3a6;font-size:14px;line-height:1.2;color:#155346;justify-content:flex-start}
+ .journey #huntLinks button .i{width:20px}
+ .tripFoot span.tripTotal{display:block;text-align:center;font-size:13px;padding:5px 0;color:#745536}
+ .atlas .mapPin{width:44px;height:44px}
+ .atlas .mapPin span{width:76%;height:76%;font-size:19px}
+ .atlas .panorama{border-radius:19px}
+ .huntStatus{flex-wrap:wrap;font-size:14px;margin-top:12px}
+ .huntStatus button{min-height:44px}
+ .huntStatus .pictureZoom{margin:0 auto 0 0;text-decoration:none}
+ .huntStatus .cards{display:none}
+ .tripAudio.townAudio button,.huntFeedback button,.nav .pill,.nav .circle{min-height:44px}
+ .nav .circle{min-width:44px}
+ .journey .motionCaption{padding:5px 2px;min-height:44px;line-height:1.13;overflow-wrap:anywhere}
+ .stageBook,.dictRow,.wordBook,.wordPlay span,.dictListen span,.dbody,.wonStage button span,.pictureList button span,.topicRow button span{min-width:0;overflow-wrap:anywhere}
+ #modal[open]{width:min(98vw,610px);max-width:calc(100vw - 10px - env(safe-area-inset-left) - env(safe-area-inset-right));max-height:calc(100dvh - 12px - env(safe-area-inset-top) - env(safe-area-inset-bottom));border-radius:20px;scroll-padding-block:66px 70px}
+ #modal .dhead{z-index:3;padding:6px 10px 6px 15px;gap:5px}
+ #modal .dhead h2{font-size:clamp(19px,5.6vw,23px)}
+ #modal .circle{height:44px;width:44px;min-width:44px}
+ #modal .dbody{padding-inline:13px}
+ #modal .dictRow p{font-size:14px;line-height:1.38;margin-left:29px}
+ #modal .dictListen b{font-size:17px}
+ #modal .dictListen,.mapEntry .wordPlay{hyphens:auto}
+ #modal .bookActions{padding-block:8px;gap:5px;z-index:2}
+ #modal .bookActions button{font-size:14px}
+ #modal .dictNext{padding:8px 12px}
+ #modal .wordSlow,.mapTabs button,.wonStage .openBook{min-height:44px}
+ .wonStage .openBook{width:44px;padding:7px}
+ #modal input{font-size:16px;min-height:44px}
+ #modal .mapTabs{margin:7px 0;gap:4px}
+ #modal .huntMenu .mapTabs{grid-template-columns:repeat(3,minmax(0,1fr));border-radius:15px}
+ #modal .huntMenu .mapTabs button{border-radius:12px;font-size:13px;min-height:48px;line-height:1.14;padding:5px 2px;overflow-wrap:anywhere}
+ #modal .huntMenu .mapTabs button b{display:block;font-size:12px;margin:2px 0 0}
+ .stageFinder{margin:5px 0 10px}
+ .huntMenu p,.wordBook p{font-size:14px;margin:8px 0}
+ .huntMenu .pictureList,.huntMenu .topicList{margin-top:5px}
+ #modal .huntMenu .bookHelp{font-size:13px}
+ .wordBook #wordSearch{scroll-margin:10px}
+ .wordBook .mapEntry .wordPlay{min-width:0;gap:8px;padding:7px 3px}
+ .topicList .topicRow{grid-template-columns:23% minmax(0,1fr)}
+ .topicList .topicRow img{width:100%}
+ .topicList .topicRow>div{min-width:0}
+ .topicList .topicRow button{gap:5px}
+ .missionStamp{gap:2px}
+ .missionStamp i{width:clamp(15px,4.8vw,22px);height:clamp(15px,4.8vw,22px)}
+}
+@media(max-width:385px),(max-width:1100px) and (max-height:510px){
+ .journey .phoneTools button,.tripFoot #moreHunts{font-size:13px;gap:3px}
+ .phoneTools #motionToggle .i{display:none}
+ .journey #huntLinks button{font-size:13px}
+ #modal .huntMenu .mapTabs button{font-size:12px}
+}
+@media(max-width:350px){
+ #modal .dbody{padding-inline:9px}
+ #modal .dictRow p{margin-left:0}
+ .stageFinder{font-size:14px}
+ .journey .tripRoute button{min-width:0}
+ .journey.atlas{width:95%}
+ .journey .tripRoute button{font-size:13px}
+ .journey .tripRoute .pill{padding-inline:8px}
+ .phoneTools #earMode i{width:25px;height:16px;padding:2px}
+ .journey .phoneTools button,.tripFoot #moreHunts{font-size:12px}
+ .journey #huntLinks button{font-size:12px;gap:4px}
+ .tripFoot #moreHunts .i{width:14px}
+ .tripRoute b{font-size:14px}
+ .huntStatus{font-size:13px}
+ .huntStatus button{margin-left:0}
+ .pictureList img{width:64px}
+ .pictureList button,.topicRow button{font-size:14px}
+ .timeUnit{grid-template-columns:42px minmax(0,1fr) 42px}
+ .timeNumbers{grid-template-columns:1fr 10px 1fr}
+ .timeNumbers i,.timeNumbers b{font-size:27px}
+}
+
+/* In portrait, put the picture next to its Polish prompt and the controls below
+   it. Keep the 16:9 art uncropped so the entire scene remains tappable. */
+@media(max-width:740px) and (orientation:portrait),(max-width:499px){
+ .journey:is([data-round=pin],[data-round=clock]){display:flex;flex-direction:column}
+ .journey:is([data-round=pin],[data-round=clock]) .tripPrompt{display:contents}
+ .journey:is([data-round=pin],[data-round=clock]) .promptText{padding:clamp(10px,2.1svh,21px) 2px 12px}
+ .journey:is([data-round=pin],[data-round=clock]) h1{font-size:clamp(26px,7.8vw,36px);line-height:1.09;margin-top:5px}
+ .journey:is([data-round=pin],[data-round=clock]) .tripAudio{order:1;margin:20px 0 0}
+ .journey:is([data-round=pin],[data-round=clock]) .tripAudio button{min-height:48px}
+ .journey:is([data-round=pin],[data-round=clock]) .tripHelp{order:2;margin:9px 0 0}
+ .journey:is([data-round=pin],[data-round=clock]) .tripFoot{order:3;margin-top:11px}
+ .journey:not(.withMotion) .tripPrompt h1{font-size:clamp(25px,7vw,32px)}
+ .journey .meaningBoard .townArt{max-height:clamp(72px,calc(100dvh - 457px),280px);object-fit:cover}
+ .meaningChoice{font-size:clamp(18px,5.25vw,23px)}
+ .timeShow{max-height:clamp(162px,calc(100dvh - 460px),310px)}
+ #timeDial{max-width:clamp(154px,calc(100dvh - 468px),295px)}
+ .timeStory{max-height:96%;max-width:clamp(125px,calc(100dvh - 497px),245px)}
+ .timeStory.framed{max-width:clamp(95px,calc(100dvh - 536px),195px)}
+ .timeUnit button{min-width:42px}
+ .miniTools button,.journey .miniTools .huntStart{min-height:44px}
+ .trailPlan{padding-block:8px}
+ .trails #trailMap{width:100%;margin-inline:auto;max-width:clamp(238px,calc((100dvh - 413px)*1.3889),500px)}
+ .trails .miniFrame{max-width:clamp(271px,calc((100dvh - 413px)*1.3889 + 8px),508px)}
+ .trailSlots,.trailPlan .miniTools{margin:8px auto 4px}
+ .compassKey{line-height:1.25}
+ .cookScene{height:clamp(112px,calc(100dvh - 580px),190px)}
+ .storyScene .tripAudio{margin:8px 7px 0}
+ .storyGame .storyScene{grid-template-rows:minmax(clamp(133px,calc(100dvh - 534px),238px),1fr) auto}
+ .storyGame .storyScene .actor{max-height:97%}
+ .extraProof button{min-width:44px;min-height:44px}
+ .journey .foodPick,.journey .toolPick{overflow-wrap:anywhere}
+}
+@media(max-width:740px) and (max-height:710px) and (orientation:portrait),(max-width:499px) and (max-height:710px){
+ .journey.atlas .tripRoute{padding-block:2px}
+ .journey.atlas .tripPrompt{padding-top:7px}
+ .journey .tripAudio{margin-top:5px}
+ .journey.atlas .tripHelp{min-height:44px;margin:2px 0 5px;font-size:14px}
+ .journey.atlas .tripHelp button{font-size:14px;padding:5px 10px}
+ .journey:is([data-round=pin],[data-round=clock]) .tripAudio{margin-top:14px}
+ .journey:is([data-round=pin],[data-round=clock]) .promptText{padding-block:9px 10px}
+ .journey .tripPrompt h1,.journey.withMotion .tripPrompt h1{font-size:clamp(20px,5.65vw,24px)}
+ .journey .guideFace{width:42px}
+ .meaningRow{padding:7px;gap:5px}
+ .meaningChoice{padding:5px 11px;min-height:48px}
+ .timeBoard #clockControls{padding:5px 7px 9px;gap:7px}
+ #clockControls:has(.timeHalf){display:grid;grid-template-columns:1fr 1fr;align-items:center}
+ .timeNumbers{grid-column:span 2}
+ .timeHalf{gap:4px}
+ .timeHalf small{display:none}
+ .timeHalf button,#clockControls .huntStart{min-height:44px;padding-block:4px}
+ .trailPlan{padding-block:5px}
+ .trails #trailMap{max-width:clamp(232px,calc((100dvh - 362px)*1.3889),380px)}
+ .trails .miniFrame{max-width:clamp(286px,calc((100dvh - 362px)*1.3889 + 8px),388px)}
+ .trailPlan .miniTools button,.marketPack .miniTools button{min-height:44px}
+ .storyTitle{margin-block:5px}
+ .storyTitle h2{font-size:18px}
+ .storyGame .speakerPaper{padding:14px 10px 10px;margin-block:23px 10px}
+ .speechBalloon h1{font-size:19px}
+ .storyTitle .picnicLink{padding-block:4px}
+ .storyScene .tripAudio{margin-top:6px}
+ .answerBar{min-height:47px;margin-block:0 3px}
+ .say{font-size:18px;padding:6px}
+ .answers{padding-bottom:10px}
+ .caseDesk,.departures,.cookBench{padding-block:6px 9px}
+ .commitRow{min-height:44px;margin-top:7px}
+ .caseCard{padding-top:14px;gap:3px}
+ .caseCard>svg{max-height:54px}
+ .caseContents{min-height:46px}
+ .caseContents svg{height:23px}
+ .witnessView{min-height:94px;padding:19px 3% 6px}
+ .witnessNote{padding:12px 6px 5px;width:72%}
+ .extraProof{gap:4px}
+ .extraProof b{font-size:16px}
+ .witnessPortrait{width:31%}
+ .stationView svg{max-height:65px}
+ .stationLabel{font-size:15px;padding:6px}
+ .stationLabel small{margin-top:2px}
+ .railTable{padding-block:1px 5px}
+ button.railRow{min-height:44px;padding-block:2px;margin-top:3px}
+ .railHead{min-height:22px}
+ .prepGrid+.cookHeading{margin-top:9px}
+ .cookHeading{font-size:16px;margin-bottom:4px}
+ .foodPick svg{height:37px}.toolPick svg{height:32px}
+ .goodsBtn{height:clamp(50px,calc(23dvh - 83px),76px)}
+}
+@media(max-width:740px) and (max-height:580px) and (orientation:portrait),(max-width:499px) and (max-height:580px){
+ .journey.atlas .tripHelp{margin:2px 0 4px;font-size:13px}
+ .journey .tripPrompt .eyebrow,.journey .storyTitle .eyebrow{font-size:10px;letter-spacing:.35px}
+ .journey .tripAudio button{font-size:14px}
+ .journey .tripPrompt h1,.journey.withMotion .tripPrompt h1{font-size:19px;line-height:1.08}
+ .journey.atlas .tripRoute button{min-height:44px}
+ .storyTitle h2{font-size:16px}
+ .journey .storyScene{grid-template-rows:minmax(111px,1fr) auto}
+ .storyGame .speakerPaper{margin-block:20px 8px;padding:11px 8px 8px}
+ .storyGame .speakerName{font-size:14px;padding:5px 9px;top:-11px}
+ .answerBar #tripNote{font-size:15px}
+ .witnessView{min-height:84px}
+ .witnessNote>span{font-size:13px;padding:5px 9px}
+ .witnessNote{padding-top:10px}
+ .stationView svg{max-height:49px}
+ .caseCard>svg{max-height:44px}
+ .caseContents svg{height:18px}
+ .caseContents{min-height:40px}
+ .cookScene{height:84px}
+ .foodPick svg{height:32px}.toolPick svg{height:27px}
+ .cookHeading span{padding-block:2px}
+ .foodPick,.toolPick{min-height:47px}
+ .journey .commitRow>*{padding-block:5px}
+}
+
+.timeBoard .timeShow{width:100%}
+@media(min-width:741px) and (min-height:511px){
+ .pictureFrame.enlarged~.tripFoot .pictureZoom{display:flex}
+}
+@media(min-height:711px) and (max-width:740px) and (orientation:portrait){
+ .journey:is([data-round=pin],[data-round=clock]) .promptText{padding:clamp(20px,3.8dvh,38px) 2px 22px}
+ .journey:is([data-round=pin],[data-round=clock]) h1{font-size:clamp(30px,9vw,40px);margin-top:8px}
+ .journey:is([data-round=pin],[data-round=clock]) .tripAudio{margin-top:28px}
+ .journey:is([data-round=pin],[data-round=clock]) .tripHelp{margin:15px 0 8px;font-size:16px}
+ .journey:is([data-round=pin],[data-round=clock]) .tripFoot{margin-top:18px}
+ .journey:is([data-round=pin],[data-round=clock]) .tripRoute{padding-block:10px}
+}
+@media(max-height:610px) and (max-width:499px){
+ .dispatcher .station{grid-template-columns:29% 1fr}
+ .journey:is(.shiftGame,.orders,.sentences)[data-solved=false] .tripIntro{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 6px}
+ .journey:is(.shiftGame,.orders,.sentences)[data-solved=false] :is(.tripPrompt,.tripHelp){display:contents}
+ .tripIntro>:is(.tripRoute,.tripMeter),.tripIntro :is(.promptText,#tripNote){grid-column:1/-1}
+ .tripIntro .promptText{padding-top:5px}
+ .tripIntro .tripHelp .pill{grid-area:4/2;align-self:end}
+ .tripIntro #tripNote{margin:5px 0 6px}
+ .dispatcher .departures{padding-top:3px}
+ .journey:is(.shiftGame,.orders,.sentences) .tripAudio button{padding-inline:2px}
+ .journey:is(.shiftGame,.orders,.sentences) .tripAudio #tripHear{flex:1.24}
+ .dispatcher .railHead{min-height:20px}
+ .dispatcher .stationLabel{font-size:14px;padding:3px}
+ .dispatcher .stationView svg{max-height:43px}
+ .orders .miniStall .shopTop{height:32px}
+ .shiftGame .railTable{padding-bottom:3px}
+ .orders .packedRow{min-height:44px;padding-block:2px}
+ .orders .marketPack{padding-block:4px 9px}
+ .orders .miniCaption{font-size:15px}
+ .orders .goodsShelf{gap:4px;padding-block:4px}
+ .orders .miniTools{margin:4px 0 0}
+ .journey .tripAudio{gap:4px}
+ .trails .miniFrame{max-width:316px}
+}
+@media(min-width:500px) and (max-width:1100px) and (max-height:510px) and (orientation:landscape){
+ .journey.atlas,.atlas.hunt{
+   display:grid;grid-template-columns:clamp(214px,35%,338px) minmax(0,1fr);
+   column-gap:clamp(10px,2vw,24px);width:calc(100% - 24px);align-items:center;
+   padding:7px 0 10px;min-width:0
+ }
+ .journey .tripIntro{display:block;min-width:0}
+ .journey>.tripFoot{grid-column:1/-1}
+ .journey.atlas .tripRoute{display:grid;grid-template-columns:minmax(0,1fr) auto;padding:0 0 5px}
+ .journey .wordTally{justify-self:end}
+ .journey .tripRoute .pill{justify-self:start}
+ .journey .tripRoute>div{grid-column:1/-1;grid-row:2;text-align:left;line-height:1.12}
+ .journey .tripRoute>div b{font-size:17px}
+ .journey .tripRoute>div span{display:inline;margin:0;font-size:13px}
+ .journey .tripRoute>div span:before{content:'· '}
+ .journey .tripAudio button{font-size:14px;min-height:44px;padding:4px}
+ .journey .tripAudio #tripHear{flex:1.15}
+ .journey .tripAudio{margin-top:9px;gap:4px}
+ .journey .tripPrompt .eyebrow{font-size:10px;letter-spacing:.45px}
+ .journey .tripPrompt h1,.journey.withMotion .tripPrompt h1{font-size:clamp(20px,3vw,27px);line-height:1.09}
+ .journey.atlas .tripHelp{font-size:14px;margin:6px 0 0;flex-wrap:wrap;gap:5px}
+ .journey .tripHelp #tripNote{flex:1 1 124px}
+ .journey.atlas .tripHelp button{margin-left:auto;font-size:14px;padding:5px 10px}
+ .journey .guideFace{display:none}
+ .describing .promptText:has(.guideFace){display:block}
+ .journey.atlas .tripFoot{margin:12px auto 0;width:100%}
+ .tripFoot .phoneTools,.tripFoot #huntLinks{max-width:560px;margin:auto}
+ .tripFoot .phoneTools{justify-content:space-around}
+ .tripFoot .phoneTools #motionToggle .i{display:inline}
+ .tripFoot .phoneTools button,.tripFoot .phoneTools #moreHunts{font-size:15px}
+ .tripFoot .phoneTools:has([aria-expanded=true])+#huntLinks{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .atlas .pictureFrame,.journey>.panorama{width:min(100%,calc((100dvh - 26px)*1.777));justify-self:center}
+ .pictureFrame.enlarged{max-height:calc(100dvh - 24px)}
+ .journey .meaningBoard{display:grid;grid-template-columns:1fr;background:#fff9e9;aspect-ratio:auto}
+ .journey .meaningBoard .townArt{position:static;height:clamp(75px,calc(100dvh - 201px),168px);object-fit:cover}
+ .journey .meaningRow{position:static;display:grid;grid-template-columns:1fr;gap:5px;padding:6px;background:none}
+ .journey .meaningChoice{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;background:#f7e9c9;
+  box-shadow:none;min-height:46px;font-size:18px;border-radius:12px;text-align:left;padding:5px 8px}
+ .journey .meaningChoice.miss{background:#ffdec5}
+ .journey .meaningChoice.right{background:#145849}
+ .journey .meaningChoice :is(span,.letter,.swatch,svg,svg:not(.i)){width:32px;height:32px;min-height:32px}
+ .journey .meaningChoice .numeral{font-size:30px}
+ .journey .motionRow{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:0 2px;max-width:none}
+ .journey .motionChoice{grid-column:auto;border-radius:13px}
+ .journey .motionCaption{font-size:clamp(12px,1.9vw,18px)}
+ .journey .motionCaption svg{display:none}
+ .journey .sceneLetter{font-size:15px;min-width:22px}
+ .journey.describing>.lookRow:has(> :nth-child(3)){display:flex;gap:10px;max-width:none}
+ .journey .wardrobe,.journey .genderBoard{gap:11px;flex-direction:row}
+ .journey .wardrobe #dressedFox,.journey .genderBoard .nounArt{width:min(42%,76dvh)}
+ .journey .wardrobe .lookRow{gap:8px}
+ .journey .outfitCount{font-size:17px}
+ .journey .endingList{width:50%;gap:11px}
+ .journey .endingChoice{font-size:19px;min-height:47px}
+ .journey .endingChoice .i{right:4px;width:16px}
+ .journey .timeBoard{grid-template-columns:minmax(0,1fr) 150px;border-radius:18px}
+ .timeBoard .timeShow{height:100%;aspect-ratio:auto;min-height:214px;max-height:none;border-radius:14px}
+ .timeBoard #timeDial{top:3%;right:50%;transform:translateX(50%);width:min(94%,53dvh);max-width:210px}
+ .timeBoard .timeStory{left:2%;bottom:1%;width:min(32%,18dvh)}
+ .timeBoard .timeStory.framed{width:min(28%,15dvh);bottom:3%}
+ .timeBoard #clockControls,.timeBoard #clockControls:has(.timeHalf){display:flex;align-items:stretch;gap:8px;padding:6px}
+ .timeBoard .timeNumbers{grid-template-columns:1fr;gap:3px}
+ .timeNumbers i,.timeBoard .timeHalf small{display:none}
+ .timeBoard .timeUnit{grid-template-columns:44px 1fr 44px;row-gap:0}
+ .timeBoard .timeUnit span{font-size:13px}
+ .timeBoard .timeNumbers b{font-size:29px}
+ .timeBoard .timeHalf{gap:4px}
+ .timeBoard .timeHalf button,.timeBoard #checkTime{min-height:44px}
+ .timeBoard .timeWon{font-size:31px}
+ .journey .miniFrame{width:100%;margin:auto}
+ .trails #miniPlay,.orders #miniPlay{grid-template-columns:minmax(214px,61%) minmax(0,1fr)}
+ .trails .miniFrame{max-width:none}
+ .trails #trailMap{width:100%;max-width:calc((100dvh - 38px)*1.38);margin:auto}
+ .trailPlan,.marketPack{display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:7px;padding:5px 5px 10px}
+ .miniCaption{font-size:17px;justify-content:center}
+ .miniCaption .i,.trailPlan .miniCaption span{display:none}
+ .miniCaption span{font-size:13px;padding:3px 7px}
+ .miniTools,.miniGame .trailPlan .miniTools{width:100%;flex-wrap:wrap;gap:7px 4px;margin:0}
+ .miniTools button,.miniTools button.huntStart{font-size:14px;padding:5px 7px;min-height:44px}
+ .miniTools .i{display:none}
+ .orders .miniTools .huntStart{flex-basis:100%}
+ .trailPlan .trailSlots{margin:3px auto;flex-wrap:wrap;gap:6px}
+ .trailPlan .trailSlots span{width:31px;border-radius:10px}
+ .compassKey{line-height:1.3;font-size:13px}
+ .orders .miniStall .shopTop{height:clamp(43px,19dvh,92px);object-fit:cover}
+ .goodsShelf{gap:5px;padding:5px}
+ .goodsBtn{height:clamp(56px,23dvh,102px)}
+ .packedRow{margin-top:0;gap:6px;padding:6px 1px;min-height:58px;font-size:14px}
+ .packed{width:44px}
+ .packed b,.packed i{width:21px;height:21px;font-size:14px}
+ .sentences .miniFrame{display:block;position:relative;padding:0}
+ .sentences .storyPhoto{position:absolute;top:3px;left:8px;width:55px;margin:0}
+ .sentences .miniCaption{margin-left:64px;min-height:48px}
+ .sentences #miniPlay{padding:7px 9px 10px}
+ .sentences .writingLine,.sentences .tileBank{min-height:55px;gap:6px;margin:6px auto 10px;padding:4px 2px}
+ .sentences .loose,.sentences .placed{padding:6px 8px;font-size:16px}
+ .journey.storyGame{grid-template-columns: minmax(0,49%) minmax(0,1fr);align-content:start}
+ .storyGame .tripIntro .tripRoute{display:flex}
+ .storyGame .tripIntro .tripRoute>div{text-align:center}
+ .storyGame .tripRoute .wordTally span{display:none}
+ .journey .storyTitle{grid-column:1;align-self:start;margin:5px 0 6px;gap:5px}
+ .journey .storyTitle h2{font-size:17px}
+ .storyTitle .picnicLink{flex-direction:column;gap:1px;line-height:1.1;font-size:12px;border-radius:13px;padding:4px 7px}
+ .conversation,.journey .speechBalloon{display:contents}
+ .speechBalloon:before{display:none}
+ .journey .storyScene{grid-column:1;display:grid;grid-template-columns:30% 1fr;grid-template-rows:minmax(112px,1fr) auto;min-height:0;padding:0;background:none}
+ .journey .storyScene :is(.storyBackdrop,.actor){grid-area:1/1/2/3}
+ .storyScene .storyBackdrop{border-radius:16px}
+ .storyScene .actor{width:34%;max-height:100%;left:-2%;bottom:0}
+ .speakerPaper{grid-area:1/2;position:relative;background:#fffaf0;margin:20px 6px 8px 0;border-radius:14px;padding:13px 8px 9px}
+ .speakerName{font-size:14px;top:-12px;left:10px;padding:5px 10px}
+ .speechBalloon h1{font-size:19px;margin-top:3px}
+ .speechBalloon p{font-size:13px}
+ .journey .storyScene .tripAudio{grid-area:2/1/3/3;margin:7px 0 0}
+ .journey .answers{grid-area:1/2/4/3;min-width:0;padding:2px 0 5px}
+ .journey .answerBar{margin:0 0 5px;gap:4px}
+ .answerBar #tripNote{font-size:17px}
+ .answerBar #tripNote span{font-size:13px}
+ .replyRow{gap:3px;padding-right:4px}
+ .replyRow+.replyRow{margin-top:9px}
+ .say{font-size:18px;gap:5px;padding:8px 4px;min-height:66px}
+ .say i{height:23px;width:23px;font-size:14px}
+ .say small,#storyRetry small{font-size:13px}
+ .playReply.slowReply{font-size:13px;padding:0 6px}
+}
+
+@media(min-width:500px) and (max-width:1100px) and (max-height:510px) and (orientation:landscape){
+ .journey.shiftGame{grid-template-columns:clamp(210px,34%,325px) minmax(0,1fr)}
+ .journey.shiftGame #missionBoard{border-width:3px}
+ .station{grid-template-columns:34% minmax(0,1fr)}
+ .station .stationView svg{max-height:clamp(42px,calc(100dvh - 322px),85px)}
+ .stationLabel{font-size:15px;padding:4px 2px}
+ .stationLabel small{font-size:12px}
+ .caseDesk,.departures,.cookBench{padding:5px 5px 8px}
+ .commitRow{margin-top:5px;min-height:44px}
+ .commitRow>*{padding:5px 11px}
+ .railTable{padding-block:1px 4px}
+ .railHead{min-height:21px}
+ button.railRow{min-height:44px;padding-block:2px;margin-top:3px}
+ .witnessView{min-height:88px;padding:16px 3% 6px}
+ .witnessNote{width:75%;padding:12px 5px 5px}
+ .witnessNote>span{font-size:14px;padding-block:4px}
+ .witnessPortrait{width:29%}
+ .extraProof{gap:4px}
+ .extraProof b{font-size:16px}
+ .extraProof button{min-width:44px;min-height:44px;padding:4px 9px}
+ .extraProof button:first-child{padding:6px}
+ .caseCard{padding-top:12px;gap:3px}
+ .caseCard>svg{max-height:clamp(42px,calc(100dvh - 289px),82px)}
+ .caseCard>b{font-size:14px}
+ .caseContents{min-height:44px;gap:1px}
+ .caseContents svg{height:23px}
+ .witnessRetry{margin-top:6px}
+ .cookScene{height:clamp(66px,calc(100dvh - 256px),156px)}
+ .cookFox{width:44%}
+ .dish{height:98%}
+ .foodPick,.toolPick{font-size:clamp(12px,1.66vw,16px);min-height:48px;overflow-wrap:anywhere}
+ .foodPick svg{height:clamp(27px,10dvh,49px)}
+ .toolPick svg{height:clamp(25px,9dvh,43px)}
+ .cookHeading{font-size:16px;margin-bottom:3px}
+ .cookHeading span{padding-block:2px}
+ .prepGrid+.cookHeading{margin-top:8px}
+ .atlas.hunt .mapTitle{display:block;padding:0}
+ .atlas.hunt .mapTitle h1{font-size:23px}
+ .atlas.hunt .huntFeedback{max-width:none;flex-wrap:wrap;gap:4px;margin-top:5px;text-align:left;justify-content:space-between}
+ .atlas.hunt .pictureFrame{grid-area:1/2/4/3;width:min(100%,calc((100dvh - 90px)*1.777))}
+ .atlas.hunt .tripAudio{margin:5px 0}
+ .atlas.hunt .tripAudio button{padding:6px 9px;font-size:14px}
+ .atlas.hunt .huntStatus{margin:0;padding:0;gap:7px}
+ .atlas.hunt .huntStatus .pictureZoom{margin:0}
+ #modal[open]{width:min(97vw,750px);scroll-padding-block:60px}
+ #modal .huntMenu .mapTabs{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #modal .huntMenu .mapTabs button{min-height:44px}
+ #modal .huntMenu .mapTabs button b{display:inline;margin-left:4px}
+ #modal .stageFinder{grid-template-columns:auto 102px 80px;justify-content:center}
+ #modal .stageFinder label{margin-right:8px}
+ #modal .dhead{padding-block:3px}
+ #modal .bookActions{padding-block:5px}
+}
+@media(min-width:500px) and (max-width:670px) and (max-height:510px) and (orientation:landscape){
+ .journey.atlas{width:calc(100% - 18px);column-gap:9px}
+ .journey.atlas .tripAudio button{font-size:13px;padding:4px 2px}
+ .journey .tripAudio #tripHear{flex:1}
+ .journey .tripAudio #tripHear svg{display:none}
+ .journey .tripRoute .wordTally span{display:none}
+ .journey .tripRoute>div b{font-size:15px}
+ .journey .tripRoute>div span{font-size:12px}
+ .journey .tripPrompt .eyebrow{font-size:10px;letter-spacing:0}
+ .journey .tripHelp #tripNote{flex-basis:100px}
+ .journey.atlas .tripHelp{font-size:13px;gap:3px}
+ .journey.withMotion .tripPrompt h1{font-size:19px}
+ .journey .tripRoute>div{margin-top:-2px}
+ .sentences .tileBank,.sentences .writingLine{margin:4px 0;padding:2px;gap:5px}
+ .sentences .loose,.sentences .placed{padding-inline:6px;font-size:15px}
+ .sentences .miniCaption{font-size:16px;min-height:42px}
+ .sentences .storyPhoto{width:49px}
+ .sentences #miniPlay{padding:4px 6px 7px}
+ .journey .storyTitle .eyebrow{font-size:10px;letter-spacing:0}
+ .journey .storyTitle h2{font-size:16px;line-height:1.04}
+ .journey .storyTitle{margin-block:3px}
+ .journey .storyScene{grid-template-rows:minmax(87px,1fr) auto}
+ .storyGame .speechBalloon h1{font-size:17px}
+ .storyGame .speakerPaper{padding:11px 6px 7px}
+ .storyGame .tripIntro .tripRoute>div span{display:none}
+ .shiftGame .stationLabel{font-size:14px;padding-block:2px}
+ .shiftGame .station .stationView svg{max-height:34px}
+ .shiftGame .railHead{min-height:19px}
+ .shiftGame .caseCard{gap:2px}
+ .shiftGame .caseCard>b{font-size:12px}
+ .shiftGame .witnessView{min-height:74px;padding-top:13px}
+ .shiftGame .extraProof b{font-size:14px}
+ .shiftGame .departures{padding-top:2px}
+ .shiftGame .commitRow{margin-top:4px}
+ .journey .motionCaption{font-size:12px}
+ .motionChoice .motionCaption b{overflow-wrap:anywhere}
+ .journey .wardrobe .lookRow{gap:7px;padding:0}
+ .journey .wardrobe .lookChoice{min-width:44px;min-height:44px}
+ .outfitCount .i,.outfitCount i{width:13px;height:13px}
+ .journey .endingChoice .i{display:none}
+ .timeBoard .timeStory{width:32%}
+ .timeBoard .timeShow #timeDial{top:9%;width:min(100%,184px)}
+ .trails #miniPlay,.orders #miniPlay{grid-template-columns:minmax(0,1fr)}
+ .trails #trailMap{max-width:256px}
+ .trails .trailPlan{gap:2px;flex-direction:row;align-items:center;flex-wrap:wrap}
+ .trailPlan .compassKey{flex-basis:100%}
+ .orders .miniStall .shopTop{height:38px}
+ .orders .goodsBtn{height:48px}
+ .orders .marketPack{gap:3px}
+ .packedRow{min-height:51px}
+ .orders .miniTools .huntStart{flex-basis:auto}
+ .journey.storyGame .tripIntro .tripRoute{display:grid;row-gap:2px}
+ .journey.storyGame .tripIntro .tripRoute>div{font-size:13px;text-align:left}
+ .storyGame .playReply{min-width:40px}
+ .storyGame .say{font-size:16px}
+ .storyGame .say i{display:none}
+ .storyTitle .picnicLink{padding:4px}
+ .storyTitle .picnicLink svg{display:none}
+ .railRow{font-size:13px}
+ .railHead{font-size:11px}
+ .railRow>span:nth-child(2){padding-left:0}
+ .railRow small{font-size:10px}
+ .count4.caseOptions,.prepGrid{gap:3px}
+ .count4 .caseCard>b,.count4 .caseCard small,.count4 .caseContents{font-size:11px}
+ .foodPick,.toolPick{font-size:11px}
+}

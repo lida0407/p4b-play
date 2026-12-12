@@ -1,0 +1,197 @@
+.journey.miniGame{width:min(94%,970px)}
+.miniGame .tripPrompt h1{font-size:clamp(25px,2.7vw,35px);text-wrap:balance}
+.miniFrame{margin:0 auto;border-radius:26px;background:#fffcf1;box-shadow:0 5px #d4ae7a,0 10px 24px #69471920;border:4px solid #fffdf6}
+.trails #miniPlay,.orders #miniPlay,.sentences .miniFrame{
+  display:grid;grid-template-columns:58% minmax(0,1fr);align-items:center
+}
+.trailPlan,.marketPack,.sentences #miniPlay{min-width:0;padding:clamp(12px,2vw,26px)}
+.miniCaption,.miniTools,.miniTools button,.trailSlots,.trailSlots span,.packedRow,.tileBank,.writingLine{
+ display:flex;align-items:center;justify-content:center;gap:8px
+}
+.miniCaption{font:normal clamp(21px,2vw,25px)/1.1 Baloo,Nunito,sans-serif;color:#145849;justify-content:flex-start}
+.miniCaption span{margin-left:auto;background:#f8e4ba;color:#67411e;font:900 16px/1.3 Nunito,sans-serif;padding:4px 11px;border-radius:20px}
+.miniCaption .i{width:24px;height:24px}
+.miniTools{margin:18px auto 4px;gap:9px}
+.miniTools button{min-height:44px;background:#faedce;border:1px solid #e8c996;border-radius:25px;padding:8px 14px;font-size:16px;gap:5px;color:#684124}
+.miniTools button .i{width:19px;height:19px}
+.miniTools button.huntStart{flex:1;background:#155e51;color:#fffdf3;border-color:transparent}
+.miniTools button:disabled{opacity:.55}
+.miniTools.done{max-width:330px}
+.miniWon .miniCaption span{background:#c9ebbd;color:#154e41}
+.miniGame button:focus-visible,#trailMap:focus-visible{outline:3px solid #1653a3;outline-offset:3px}
+
+/* The four 5 × 4 maps share road positions, so arrow keys and taps agree. */
+#trailMap{position:relative;border-radius:22px;container-type:inline-size}
+#trailMap>svg{border-radius:22px}
+.trailMove{position:absolute;transform:translate(-50%,-50%);background:#156554;color:#fffef0;border:3px solid #fffcdf;
+ border-radius:50%;box-shadow:0 3px 0 #124638,0 5px 9px #16392f56;display:grid;place-items:center;
+ width:clamp(44px,13cqw,63px);aspect-ratio:1;font:900 clamp(25px,7cqw,36px)/1 Arial,sans-serif;touch-action:manipulation}
+.trailMove:active{transform:translate(-50%,-46%) scale(.94)}
+.trailSlots{margin:24px auto;gap:7px}
+.trailSlots span{width:48px;aspect-ratio:1;border:2px dashed #d2b88a;border-radius:14px;background:#fff3d4;color:#946631;font-weight:900}
+.trailSlots .taken,.trailSlots .wrongStep{background:#175c4f;color:white;font:900 25px/1 Arial;border:0}
+.miniGame .wrongStep{background:#ffded1;color:#903018;outline:2px solid #b94627;outline-offset:-2px;text-decoration:underline}
+.compassKey{font-size:14px;line-height:1.75;color:#684124;font-weight:900;text-align:center}
+
+/* The stall holds the available stock. Each basket group removes one per tap. */
+.orders #miniPlay{grid-template-columns:54% minmax(0,1fr)}
+.miniStall{align-self:stretch;border-radius:21px;overflow:hidden;background:#9c5633}
+.shopTop{width:100%}
+.goodsShelf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;
+ background:#a35c36;padding:8px;border-bottom:7px solid #d88b51}
+.goodsShelf.six{grid-template-columns:repeat(3,minmax(0,1fr))}
+.goodsBtn{display:grid;place-items:center;background:linear-gradient(#ffdaa1,#ffecbe);position:relative;
+ border-radius:13px;border:3px solid #e5a667;box-shadow:0 3px #784327,inset 0 4px #d4995461;
+ height:clamp(85px,10vw,119px);touch-action:manipulation}
+.goodsBtn svg{width:auto;height:85%;max-width:75%;position:absolute;filter:drop-shadow(0 3px 0 #9c603627)}
+.goodsBtn b,.packed i,.packed b{position:absolute;right:5px;bottom:5px;width:28px;height:28px;display:grid;place-items:center;
+ background:#156554;border:2px solid #fff5d5;border-radius:50%;font:900 21px/1 Nunito;color:white}
+.goodsBtn:disabled b{background:#785334}
+.miniWon .goodsBtn b{display:none}
+.packedRow{flex-wrap:wrap;gap:6px;min-height:112px;margin:17px auto 0;padding:12px 4px;
+ background:#fff0d4;border:2px dashed #d8af72;border-radius:17px;color:#79522b;text-align:center;font-size:15px;font-weight:800}
+.packed{width:30%;max-width:90px;aspect-ratio:1;position:relative;background:#fffcf2;border-radius:16px;box-shadow:0 3px #debc8b;touch-action:manipulation}
+.packed svg{width:78%;display:block;margin:auto}
+.packed b,.packed i{bottom:auto;top:-3px;right:-2px;font-size:16px;width:25px;height:25px}
+.packed i{top:auto;bottom:-3px;left:-2px;color:#8e3915;background:#ffe0cb;border-color:#fffdf5;font-size:19px}
+.packed:disabled i{display:none}
+
+/* The same sheet holds the assembled phrase and the shuffled word bank. */
+.sentences .miniFrame{grid-template-columns:37% minmax(0,1fr)}
+.storyPhoto{margin:12px;transform:rotate(-2.3deg);border-radius:19px;overflow:hidden;border:5px solid white;box-shadow:0 4px 0 #d9b786,0 7px 13px #65492e32}
+.sentences #miniPlay{padding-left:12px}
+.writingLine,.tileBank{flex-wrap:wrap;gap:10px 8px;align-content:center}
+.writingLine{min-height:101px;margin:15px auto 0;border-radius:14px;
+ background:repeating-linear-gradient(#fff7df 0 28px,#e6d9b7 29px,#fff7df 30px);border:1px solid #e6d9b7;
+ padding:12px 8px 15px;color:#78502d;font-size:16px;font-weight:800}
+.tileBank{margin-top:16px;min-height:51px}
+.loose,.placed{padding:7px 13px;border-radius:13px;font-size:clamp(16px,1.55vw,21px);line-height:1.22;
+ min-height:44px;min-width:44px;max-width:100%;background:#ffedbf;color:#55331b;border:1px solid #e3b973;box-shadow:0 3px #cf985b;touch-action:manipulation}
+.placed{background:#176254;color:#fffdf0;box-shadow:0 3px #114539;border:0}
+.placed.wrongStep{box-shadow:0 3px #b34a2b}
+.loose.used{color:transparent;border:1px dashed #d9bd92;background:#f5ecda;box-shadow:none}
+.miniWon .writingLine{background:#e2f2da;border-color:#badbb3}
+.miniWon .placed{min-width:auto;color:#145849;background:none;padding:0;box-shadow:none;min-height:0}
+@media(hover:hover){
+ .trailMove:hover{background:#0d463c}
+ .goodsBtn:enabled:hover,.loose:enabled:hover,.packed:enabled:hover{transform:translateY(-3px)}
+ .miniTools button:enabled:hover{filter:brightness(.94)}
+}
+@media(min-width:741px) and (max-width:950px){
+ .trails #miniPlay{grid-template-columns:56% minmax(0,1fr)}
+ .miniTools button{font-size:14px;padding:7px 10px}
+ .miniTools{gap:6px}
+ .trailPlan,.marketPack{padding-inline:13px}
+}
+@media(max-width:740px){
+ .journey:not(.withMotion) #earMode{grid-column:auto}
+ .journey.withMotion #earMode{grid-column:span 2}
+ .journey.miniGame #earMode{grid-column:auto}
+ .journey.miniGame{width:min(94%,510px)}
+ .miniGame .tripPrompt h1{font-size:clamp(21px,6.1vw,27px)}
+ .miniGame .tripHelp{margin:3px 0 8px}
+ .trails #miniPlay,.orders #miniPlay{grid-template-columns:minmax(0,1fr)}
+ .miniFrame{border-radius:21px}
+ .trailPlan,.marketPack{padding:13px 15px}
+ .trailSlots{margin:12px auto}
+ .trailSlots span{width:39px;border-radius:12px}
+ .miniTools{margin-top:12px;gap:7px}
+ .miniTools button{font-size:15px;padding:7px 12px}
+ .miniCaption{font-size:20px}
+ .miniCaption span{font-size:14px}
+ .miniCaption .i{width:21px;height:21px}
+ .compassKey{font-size:13px}
+ .goodsBtn{height:clamp(68px,19vw,90px)}
+ .goodsBtn b{width:23px;height:23px;right:2px;bottom:3px;font-size:18px}
+ .goodsShelf{padding:6px;gap:6px;border-bottom-width:4px}
+ .packedRow{min-height:72px;margin-top:8px;padding:7px 3px;font-size:14px}
+ .packed{width:57px;border-radius:12px}
+ .packed b,.packed i{width:22px;height:22px;font-size:14px}
+ .packed i{font-size:18px}
+ .sentences .miniFrame{display:block;position:relative;padding:11px 0 0}
+ .sentences #miniPlay{padding:10px 12px 13px}
+ .storyPhoto{width:37%;max-width:145px;margin:0 auto;border-width:3px}
+ .writingLine{min-height:78px;margin-top:8px;padding:9px 5px 11px;font-size:15px}
+ .loose,.placed{padding:8px 11px;font-size:17px}
+ .tileBank{margin-top:12px}
+}
+@media(max-width:375px){
+ .miniTools button{font-size:14px;padding:6px 9px}
+ .miniTools button .i{width:17px}
+ .trailPlan,.marketPack{padding-inline:9px}
+ .miniTools{gap:5px}
+ .loose,.placed{padding:7px 9px;font-size:16px}
+}
+@media(max-width:740px) and (max-height:690px){
+ .miniGame .tripRoute{padding:4px 0}
+ .miniGame .tripPrompt{padding-top:7px}
+ .miniGame .tripPrompt h1{font-size:21px}
+ .miniGame .tripAudio{margin:6px 0 2px}
+ .miniGame .tripHelp{margin:2px 0 6px;font-size:14px;min-height:42px}
+ .miniGame .tripHelp button{min-height:40px;padding-block:5px}
+ .miniGame .tripAudio button{min-height:40px;padding-block:4px}
+ .trailPlan,.marketPack{padding:7px}
+ .trailSlots{margin:5px auto}
+ .trailSlots span{width:32px}
+ .miniTools{margin:7px auto 2px}
+ .miniStall .shopTop{height:53px;object-fit:cover}
+ .goodsBtn{height:59px}
+ .packedRow{min-height:59px}
+ .packed{width:47px}
+ .storyPhoto{width:25%;max-width:90px}
+ .sentences #miniPlay{padding-top:6px}
+ .writingLine{min-height:59px}
+ .tileBank{margin-top:8px}
+}
+@media(max-width:520px){
+ .huntMenu .mapTabs button:last-child{font-size:12px}
+ .huntMenu .mapTabs button{line-height:1.14;min-height:43px}
+}
+
+.goodsBtn.checkGoods,.packed.overpacked{outline:3px solid #9a321a;outline-offset:-4px}
+.goodsBtn.checkGoods b,.packed.overpacked b{background:#9a321a}
+@media(max-width:740px) and (max-height:690px){
+ .miniStall{background:#a8ddd5}
+ .miniStall .shopTop{height:60px}
+ .sentences .miniFrame{padding-top:0}
+ .sentences .storyPhoto{position:absolute;left:8px;top:6px;width:62px}
+ .sentences .miniCaption{margin-left:66px;min-height:60px}
+ .sentences .miniCaption .i{display:none}
+ .sentences .miniCaption{font-size:18px}
+ .writingLine{margin-top:5px}
+ .trailPlan{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 8px}
+ .trailPlan .miniCaption{font-size:16px}
+ .trailPlan .miniCaption .i,.trailPlan .miniCaption span{display:none}
+ .trailPlan .miniTools{margin:2px auto;flex-basis:100%}
+ .trailPlan .trailSlots{margin:1px auto;gap:4px}
+ .compassKey{flex-basis:100%;font-size:12px}
+}
+@media(max-width:740px) and (max-height:600px){
+ .miniGame .tripRoute{padding-block:1px}
+ .miniGame .tripRoute button{min-height:39px}
+ .miniGame .tripPrompt h1{font-size:20px}
+ .miniGame .tripHelp,.miniGame .tripAudio{margin:3px 0}
+ .miniGame .tripHelp{min-height:38px;margin-bottom:5px}
+ .miniGame .tripHelp button{min-height:38px;padding-block:4px}
+ .miniGame .tripAudio button{padding-block:2px}
+ .orders .miniStall .shopTop{height:47px}
+ .goodsBtn{height:53px}
+ .marketPack .miniCaption .i{display:none}
+ .marketPack .miniCaption{font-size:16px}
+ .marketPack .miniCaption span{padding-block:2px}
+ .marketPack .packedRow{margin-top:5px;padding-block:5px}
+ .miniTools button{min-height:42px}
+ .trails #trailMap{max-width:290px;width:100%;margin-inline:auto}
+ .trails .miniFrame{max-width:305px}
+ .trailPlan .miniTools button:disabled{display:none}
+ .trailPlan .miniTools:not(:has(button:enabled)){display:none}
+ .trailPlan .miniTools:has(#miniRetry) .undoMini{display:none}
+ .trailPlan .miniTools{margin:0 auto}
+ .trailPlan .trailSlots span{width:28px;border-radius:9px}
+ .trailPlan .trailSlots .taken,.trailPlan .trailSlots .wrongStep{font-size:20px}
+ .trailPlan .miniCaption{font-size:15px}
+ .trails .compassKey{line-height:1.28}
+ .sentences .writingLine{padding-block:5px 8px}
+ .sentences .tileBank,.sentences .writingLine{gap:7px 5px}
+ .sentences .loose,.sentences .placed{padding:5px 8px}
+}

@@ -1,0 +1,105 @@
+/* A clock and the fox share the same landscape on small screens. */
+.huntMenu .mapTabs button:last-child:nth-child(5){grid-column:span 2}
+.huntMenu .mapTabs button:last-child:nth-child(5) b{display:inline;margin-left:4px}
+.journey.timing{width:min(94%,1060px)}
+.timeBoard{display:grid;grid-template-columns:1fr clamp(325px,34%,378px);align-items:center;
+ background:#fffdf3;border-radius:26px;box-shadow:0 5px 0 #d8b27f,0 12px 25px #69471920;border:4px solid #fffdf6}
+.timeShow{position:relative;overflow:hidden;border-radius:22px;aspect-ratio:1.75;
+ background:linear-gradient(#75cfd2 0%,#d1eee2 61%,#fdf2b9 88%)}
+.timeShow .timeSky,.timeStory .timeShine{position:absolute;inset:0;width:100%;height:100%}
+.timeStory{width:46%;position:absolute;left:1%;bottom:6%}
+.timeStory.framed{width:38%;bottom:18%;left:4%;transform:rotate(-4deg);border:4px solid #fffcdf;
+ border-radius:17%;box-shadow:0 4px 0 #7b654271,0 6px 15px #32543b36;background:#fffcdf}
+.framed svg{border-radius:15%}
+.timeStory .timeShine{overflow:visible}
+#timeDial{display:block;width:55%;position:absolute;right:1.25%;top:50%;transform:translateY(-50%);
+ filter:drop-shadow(0 4px 1px #23492a42);font:normal 21px Baloo,Nunito,sans-serif;fill:#154e41;
+ touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+#timeDial.turning{cursor:grabbing}
+.onTime #timeDial{pointer-events:none}
+#clockControls{display:flex;flex-direction:column;padding:17px clamp(13px,1.4vw,25px) 20px;gap:20px;min-width:0}
+.timeNumbers,.timeHalf{display:grid;grid-template-columns:1fr 16px 1fr;align-items:end;justify-items:stretch}
+.timeNumbers i,.timeNumbers b,.timeWon{font:normal clamp(32px,3vw,42px)/1 Baloo,Nunito,sans-serif;letter-spacing:-.03em}
+.timeNumbers i{text-align:center;color:#82522e;line-height:46px}
+.timeUnit{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;text-align:center;color:#125849;row-gap:6px}
+.timeUnit span{grid-column:span 3;font-weight:900;font-size:16px}
+.timeUnit:last-child{color:#ac3b14}
+.timeUnit button{height:44px;font-size:27px;font-weight:800;border-radius:50%;background:#e2f2e7;border:1px solid #bfdbc8;line-height:1}
+.timeUnit:last-child button{background:#ffead6;border-color:#f7d1b4}
+.timeHalf{grid-template-columns:1fr 1fr;gap:5px}
+.timeHalf button{min-height:44px;border-radius:23px;background:#fff2d6;color:#644321;border:1px solid #e8cfaa}
+.timeHalf [aria-pressed=true]{background:#23594f;color:#fffbed;border-color:#23594f}
+.timeHalf small{color:inherit;font-weight:800;font-size:13px;margin-left:5px}
+.timeWon{color:#145849;display:flex;align-items:center;justify-content:center;gap:10px;font-size:42px}
+.timeWon .i{width:35px;height:35px}
+#clockControls .huntStart{min-height:46px;font-size:18px}
+#clockControls .huntStart .i{width:21px;height:21px}
+.dayAlbum{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:12px auto;text-align:center;color:#154e41;font-weight:900;font-size:14px}
+.dayAlbum svg{background:#bce9de;border-radius:14%;margin-bottom:3px}
+@media(hover:hover){
+ #clockControls button:hover{filter:brightness(.93)}
+}
+@media(max-width:850px){
+ .timeBoard{grid-template-columns:1fr 305px}
+ #clockControls{gap:12px;padding:12px 10px 15px}
+ .timeUnit{grid-template-columns:42px 1fr 42px}
+}
+@media(max-width:740px){
+ .journey:not(.withMotion) #earMode{grid-column:span 2}
+ .journey.withMotion #earMode{grid-column:auto}
+ .journey.timing{width:min(94%,538px)}
+ .timeBoard{grid-template-columns:1fr;border-radius:21px}
+ .timeShow{border-radius:17px}
+ #timeDial{width:56%;right:.8%}
+ #clockControls{padding:10px 15px 16px;gap:12px}
+ .timeUnit{grid-template-columns:44px 1fr 44px;row-gap:2px}
+ .timeUnit span{font-size:14px}
+ .timeNumbers{grid-template-columns:1fr 25px 1fr}
+ .timeNumbers i,.timeNumbers b{font-size:35px}
+ .timeHalf{gap:12px}
+ .timing .tripFoot{margin-top:13px}
+}
+@media(max-width:375px){
+ #clockControls{padding-inline:7px;gap:10px}
+ .timeNumbers{grid-template-columns:1fr 12px 1fr}
+ .timeNumbers i,.timeNumbers b{font-size:30px}
+ .timeUnit{grid-template-columns:40px 1fr 40px}
+ .dayAlbum{font-size:12px}
+}
+@media(max-width:740px) and (max-height:680px){
+ .timing .tripRoute{padding:3px 0}
+ .timing .tripAudio{margin:6px 0}
+ .timing .tripHelp{margin:3px 0 6px;min-height:42px}
+ .timing .tripPrompt{padding-top:7px}
+ .timing .tripPrompt h1{font-size:23px}
+ #clockControls{gap:7px;padding-block:5px 10px}
+ .timeUnit span{font-size:13px}
+ .timing .tripAudio button,.timing .tripHelp button,.timeHalf button{min-height:40px}
+ .timeShow{max-height:210px}
+ #timeDial{max-width:210px;right:3%}
+ .timeStory{max-width:178px}
+ .timeStory.framed{max-width:147px}
+}
+
+.timeShow .moonlight,.timeShow[data-sky=night] .daylight{display:none}
+.timeShow[data-sky=night] .moonlight{display:inline}
+.timeShow[data-sky=dusk]{background:linear-gradient(#eaa69f,#ffd99c 54%,#fff5b4)}
+.timeShow[data-sky=night]{background:linear-gradient(#293968,#69689e 58%,#b5b3cf)}
+.timeShow[data-sky=night] .hills{filter:brightness(.65) saturate(.8)}
+@media(max-width:740px) and (max-height:610px){
+ #clockControls:has(.timeHalf){display:grid;grid-template-columns:1fr 1fr;align-items:center}
+ .timeNumbers{grid-column:span 2}
+ .timeHalf{gap:4px}
+ .timeHalf small{display:none}
+ #clockControls .huntStart{min-height:40px;padding-block:6px}
+}
+@media(max-width:740px) and (max-height:560px){
+ .timing .tripPrompt h1{font-size:21px}
+ .timing .tripHelp,.timing .tripAudio{margin:2px 0}
+ .timing .tripHelp{margin-bottom:5px}
+ .timing .tripAudio button{padding-block:3px}
+ .timing .tripHelp button{min-height:35px;padding:4px 10px}
+ .timing .tripRoute button{min-height:38px}
+ .timing .tripHelp{min-height:38px}
+ .timing .tripRoute{padding-block:2px}
+}

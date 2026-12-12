@@ -1,0 +1,184 @@
+/* New hunts share the word bar, speech controls and dictionary. */
+.journey.shiftGame{width:min(94%,1030px)}
+.shiftGame .tripPrompt h1{font-size:clamp(25px,2.4vw,34px);line-height:1.13}
+.shiftGame .tripPrompt{gap:20px}
+.shiftGame .tripHelp{margin:5px 0 12px}
+.shiftGame .tripFoot{margin-top:16px}
+.shiftHint{display:block;color:#155346;font-weight:800;margin-top:3px}
+#missionBoard{overflow:hidden;background:#fffcef;border:5px solid #fffdf2;border-radius:26px;box-shadow:0 6px #d4ae7c,0 13px 22px #86572f20;display:grid;grid-template-columns:37% minmax(0,1fr)}
+#missionBoard button:focus-visible{outline-offset:-3px}
+#missionBoard button{touch-action:manipulation}
+#missionBoard button:disabled{opacity:1}
+#missionBoard .chosen{background:#ffedb5;border-color:#c8791b;box-shadow:0 3px #bf731b,0 0 0 1px #c8791b}
+#missionBoard .jobDone{background:#daf1c9;border-color:#438351;box-shadow:0 3px #79ae6a}
+#missionBoard .miss{background:#ffe5d9;box-shadow:0 3px #bf623c;border-color:#bc5b37}
+#missionBoard .i{width:21px;height:21px}
+#missionBoard small{display:block;line-height:1.18}
+.commitRow,.stationLabel,.cookHeading,.missionReward,.missionStamp,.extraProof,.extraProof>div+div,#caseRetry,.commitRow>*{display:flex;align-items:center;gap:8px}
+.commitRow{justify-content:center;min-height:50px;margin-top:14px}
+.commitRow>*{min-height:46px;color:#fffcf0;background:#17594c;padding:9px 22px;border-radius:25px;box-shadow:0 4px #0e3c33;font-size:17px}
+#missionBoard .commitRow button:disabled{color:#765634;background:#f9eacf;box-shadow:0 3px #dbc09a}
+.commitRow .stampWon{background:none;color:#14624b;border:2px solid #1f765c;box-shadow:none;text-transform:uppercase;border-radius:10px;font:normal 19px/1 Baloo;letter-spacing:1.3px;transform:rotate(-2deg)}
+.shiftGame:not(:has(#motionToggle[aria-pressed=true])) .stampWon{animation:appear .24s ease-out}
+.witnessView,.cookScene,.stationView{min-width:0;isolation:isolate;position:relative;overflow:hidden}
+.witnessBg,.cookBg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3}
+.witnessView{display:flex;align-items:flex-end;justify-content:center;min-height:340px;padding:0 5% 5%;background:#c4994f}
+.witnessPortrait{position:absolute;max-width:90%;width:auto;height:70%;bottom:27%;object-fit:contain;object-position:bottom;filter:drop-shadow(0 3px 6px #4e291a66);z-index:-1}
+.witnessNote{position:relative;min-width:82%;background:#fffbeb;padding:19px 15px 11px;border-radius:18px;box-shadow:0 4px 0 #9c5e2e8a;color:#165649}
+.witnessNote>span{position:absolute;left:15px;top:-15px;color:#fff9e6;background:#9c4527;border-radius:16px;font:normal 17px/1 Baloo;padding:6px 12px;transform:rotate(-2deg)}
+.extraProof{justify-content:center;flex-wrap:wrap;text-align:center;line-height:1.12}
+.extraProof b{font:normal 21px/1.1 Baloo}
+.extraProof>div+div{justify-content:center}
+.extraProof button{min-width:44px;min-height:44px;background:#fae8c3;border-radius:22px;font-size:14px;padding:7px 12px}
+.extraProof button:first-child{padding:10px;background:#195c4b;color:#fff8df}
+.extraProof svg,#caseRetry svg{width:20px;vertical-align:middle;flex-shrink:0}
+#missionBoard .voicing{background:#ffda65;color:#61391a}
+.lockedProof{min-height:44px}
+.caseDesk,.departures,.cookBench{padding:20px;align-self:center;min-width:0}
+.caseOptions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.caseOptions.count4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.caseCard,.foodPick,.toolPick{background:#fffaf0;color:#155346;border-radius:15px;border:2px solid #e8d2a9;box-shadow:0 3px #e4c291;position:relative;min-width:0;line-height:1.12}
+.caseCard{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:8px;padding:20px 6px 8px}
+.caseCard>svg{width:95%;max-width:135px;margin:auto}
+.caseCard>b{display:block;font:normal 18px/1.08 Baloo;overflow-wrap:anywhere}
+.caseLetter{position:absolute;left:6px;top:6px;border-radius:50%;width:26px;height:26px;background:#17594c;color:white;font:normal 17px/26px Baloo}
+.caseContents{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;align-content:center;gap:3px;background:#f5e4bd;color:#714217;border-radius:10px;font-size:14px;padding:5px;width:100%;min-height:63px}
+.caseContents.opened{background:#f9edce}
+.caseContents span{width:100%;overflow-wrap:anywhere}
+.caseContents svg{height:36px;width:36px}
+.witnessRetry{display:flex;align-items:center;margin-top:12px;gap:6px;justify-content:center}
+#retrySlow{background:#ffefd6;color:#783720;border-radius:20px;min-height:44px;padding:8px 10px;font-size:14px}
+#caseRetry{margin:0;border-radius:12px;min-height:44px;color:#89391e;background:#ffecd5;line-height:1.16;padding:7px 12px}
+#missionBoard.tramBoard{grid-template-columns:38% minmax(0,1fr)}
+.station{min-width:0;background:#184e43;color:#fffcef;align-self:stretch;display:flex;flex-direction:column;justify-content:center;border-radius:18px;overflow:hidden}
+.stationView{background:#a8ddd9;flex-grow:1;display:grid;align-items:end}
+.stationView>svg{display:block;width:100%}
+.stationView .rider{position:absolute;width:37%;left:-2%;bottom:-3%;filter:drop-shadow(0 3px 4px #512a1d66)}
+.stationLabel{padding:16px 21px;gap:13px;font:normal 21px/1.1 Baloo;justify-content:center}
+.stationLabel b{font-weight:normal}
+.stationLabel small{font:800 14px/1.16 Nunito;color:#ffe8b1;margin-top:3px}
+.railTable{background:#144a41;color:#fff7d9;border-radius:16px;padding:5px 6px 7px;font-variant-numeric:tabular-nums}
+.railRow{display:grid;grid-template-columns:12% 31% 21% 21% 15%;align-items:center;width:100%;min-height:55px;line-height:1.09;font-size:17px}
+.railRow>span:nth-child(2){text-align:left;padding-left:9px}
+.railHead{font-size:13px;color:#ffdf91;min-height:35px;font-weight:900;text-align:center}
+button.railRow{border:2px solid transparent;border-radius:11px;background:#fffbee;color:#144e43;font-weight:900;margin-top:4px;padding-block:4px}
+#missionBoard .railRow.chosen,#missionBoard .railRow.miss,#missionBoard .railRow.jobDone{box-shadow:inset 0 0 0 1px currentColor}
+.railRow b{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:7px;color:#fff;background:#a74728;font:normal 20px/1 Baloo}
+.railRow .delayed{color:#a0391f}
+.railRow s{display:block;font-size:.81em;color:#735746}
+.railRow small{font-size:13px;margin-top:3px}
+#missionBoard.cookBoard{grid-template-columns:40% minmax(0,1fr)}
+.cookScene{min-height:355px;background:#ffdfb4}
+.cookFox{position:absolute;width:66%;height:75%;top:1%;object-fit:contain;object-position:bottom;left:17%;filter:drop-shadow(0 3px 5px #56381966);z-index:-2}
+.counterTop{position:absolute;bottom:0;background:repeating-linear-gradient(0deg,#cf8550 0 2px,#e6a361 2px 6px,#f5be7d 6px 38px);height:34%;width:100%;border-top:5px solid #995627;z-index:-1}
+.dish{position:absolute;bottom:3%;left:18%;width:64%;height:48%;display:flex;justify-content:center;border-radius:22px;border:2px solid transparent;align-items:flex-end}
+.dish svg{height:96%;width:100%;max-width:258px;filter:drop-shadow(0 2px 3px #75421f36)}
+.dish b{font:normal 18px/1.1 Baloo;position:absolute;bottom:0;background:#145649;color:white;box-shadow:0 2px #0e3a32;border-radius:20px;padding:6px 17px}
+#missionBoard .dish.chosen,#missionBoard .dish.jobDone{background:#fff8de44;border-color:#fff9de}
+.cookHeading{justify-content:space-between;font:normal 22px/1.1 Baloo;color:#155346;margin-bottom:9px}
+.cookHeading span{color:#75451f;font:900 14px/1 Nunito;background:#f8e9c4;padding:5px 11px;border-radius:15px}
+.prepGrid+.cookHeading{margin-top:20px}
+.prepGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.foodPick,.toolPick{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 2px;font:900 16px/1.1 Nunito}
+.foodPick svg,.toolPick svg{width:90%;height:clamp(58px,8vh,82px);max-width:82px}
+.toolPick{background:#f4f4d9;border-color:#d4d7b0;box-shadow:0 3px #c6bf91}
+.toolPick svg{height:clamp(47px,7vh,65px)}
+.foodPick small{font-size:13px;font-weight:800;min-height:1.25em;margin-top:2px}
+.foodPick .ok{position:absolute;top:4px;right:4px;background:#196348;color:white;padding:2px;border-radius:50%}
+.missionReward{background:#f8ebc9;border-radius:14px;padding:12px;margin:12px 0;color:#155346;justify-content:center;gap:15px}
+.missionReward>svg{width:78px;max-width:22%}
+.missionReward>.i{width:38px;height:38px}
+.missionStamp{gap:4px;margin-top:6px}
+.missionStamp i{display:grid;place-items:center;width:23px;height:23px;border:1.5px dashed #ba8f5b;border-radius:50%;color:#67411e;font:900 12px/1 Nunito}
+.missionStamp i.filled{background:#17604f;color:#fffdeb;border:0}
+.missionStamp .i{width:16px;height:16px}
+@media(hover:hover){
+ #missionBoard button:enabled:hover{border-color:#27755d;filter:brightness(.98)}
+ .caseCard:enabled:hover,.foodPick:enabled:hover,.toolPick:enabled:hover{transform:translateY(-3px)}
+ .dish:enabled:hover{background:#fff8de36;border-color:#fff9de}
+}
+@media(min-width:741px) and (max-width:975px){
+ .caseDesk,.departures,.cookBench{padding:14px}
+ .caseCard,.toolPick,.foodPick{font-size:14px}
+ .caseOptions,.prepGrid{gap:6px}
+ .caseCard>b{font-size:15px}
+ .caseContents{font-size:12px}
+ .railRow{font-size:15px}.railHead{font-size:12px}
+ .stationLabel{font-size:18px;padding:12px}
+ .foodPick,.toolPick{font-size:clamp(12px,1.58vw,15px)}
+ .foodPick small{font-size:12px}
+ .witnessNote{padding-inline:10px}
+}
+@media(max-width:740px),(max-width:1100px) and (max-height:510px){
+ .journey.shiftGame{width:min(94%,535px)}
+ .shiftGame .tripPrompt h1{font-size:clamp(21px,5.55vw,26px)}
+ .shiftGame .tripHelp{margin:4px 0 7px}
+ .journey.shiftGame #earMode{grid-column:auto}
+ #missionBoard,#missionBoard.tramBoard,#missionBoard.cookBoard{display:block;border-radius:21px;border-width:4px}
+ .witnessView{border-radius:16px;justify-content:flex-end;padding:23px 4% 12px;min-height:138px;align-items:center}
+ .witnessPortrait{height:99%;bottom:0;width:38%;left:-2%}
+ .witnessNote{width:67%;min-width:0;padding:16px 8px 7px;border-radius:14px}
+ .witnessNote>span{font-size:15px;left:10px;top:-14px}
+ .extraProof{gap:6px}.extraProof b{font-size:17px}.extraProof small{font-size:13px}
+ .extraProof button{min-width:42px;min-height:42px;padding:6px 11px}
+ .caseDesk,.departures,.cookBench{padding:11px 8px}
+ .caseOptions{gap:6px}
+ .caseCard{padding:17px 3px 4px;gap:6px;border-radius:12px}
+ .caseCard>b{font:900 clamp(12px,3.35vw,15px)/1.08 Nunito}
+ .caseCard>svg{max-width:98px}
+ .caseCard small{font-size:12px}
+ .caseLetter{top:3px;left:3px;width:20px;height:20px;font-size:13px;line-height:20px}
+ .caseContents{font-size:12px;min-height:54px;padding:3px 1px}
+ .caseContents svg{width:29px;height:29px}
+ .commitRow{margin-top:11px}
+ .commitRow>*{font-size:15px;padding:8px 15px;min-height:44px}
+ .station{display:grid;grid-template-columns:48% minmax(0,1fr);align-items:stretch;border-radius:16px}
+ .stationLabel{font-size:17px;padding:9px;text-align:center}
+ .stationLabel .i{display:none}
+ .stationLabel small{font-size:12px}
+ .railRow{font-size:15px;min-height:47px}
+ .railHead{font-size:12px;min-height:26px}
+ .railRow>span:nth-child(2){padding-left:4px}
+ .railRow b{width:25px;height:25px;font-size:17px}
+ .railRow small{font-size:11px}
+ .departures{padding-top:8px}
+ .railTable{padding:3px 4px 6px}
+ .cookScene{min-height:0;height:clamp(132px,19svh,184px);border-radius:15px}
+ .cookFox{top:0;left:-2%;width:43%;height:105%}
+ .counterTop{height:30%}
+ .dish{left:36%;width:62%;height:91%}
+ .dish b{font-size:15px;padding:4px 14px}
+ .cookHeading{font-size:18px;margin-bottom:5px}
+ .cookHeading span{font-size:12px}
+ .prepGrid+.cookHeading{margin-top:13px}
+ .prepGrid{gap:6px}
+ .toolPick,.foodPick{font-size:clamp(12px,3.35vw,15px);border-radius:11px;padding:4px 1px}
+ .foodPick small{font-size:11px}
+ .foodPick svg{height:51px}
+ .toolPick svg{height:42px}
+ .missionReward{gap:9px;padding:10px 6px}
+ .missionStamp{gap:2px}
+ .missionStamp i{width:clamp(15px,4.7vw,21px);height:clamp(15px,4.7vw,21px);font-size:10px}
+ .missionStamp .i{width:12px;height:12px}
+}
+@media(max-width:370px){
+ .journey.shiftGame{width:96%}
+ .railRow{font-size:13px}.railHead{font-size:11px}
+ .caseDesk,.cookBench{padding-inline:4px}
+ .caseOptions,.prepGrid{gap:4px}
+ .count4 .caseCard b,.count4 .caseCard small,.count4 .caseContents{font-size:11px}
+ .toolPick,.foodPick{font-size:11px}
+ .foodPick small{font-size:10px}
+ .cookScene{height:118px}
+ .shiftGame .tripPrompt h1{font-size:20px}
+ .shiftGame .tripHelp .huntStart{padding-inline:10px}
+}
+@media(max-height:680px) and (max-width:740px),(max-width:1100px) and (max-height:510px){
+ .shiftGame .tripAudio{margin-top:7px}
+ .shiftGame .tripHelp{margin-block:2px 5px}
+ .foodPick svg{height:41px}.toolPick svg{height:35px}
+ .witnessView{min-height:108px}
+ .caseCard>svg{max-height:58px}
+ .stationView svg{max-height:74px}
+}
+@media(prefers-reduced-motion:reduce){.commitRow .stampWon{animation:none}}

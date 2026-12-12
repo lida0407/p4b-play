@@ -1,0 +1,166 @@
+/* New hunts keep the same map controls, colour palette and tap targets. */
+.journey.describing{width:min(94%,1080px,max(710px,calc((100svh - 350px)*3)))}
+.describing .promptText:has(.guideFace){display:grid;grid-template-columns:auto 1fr;column-gap:13px;align-items:center}
+.guideFace{width:78px;grid-row:span 2}
+.promptText .blank{letter-spacing:1px;color:#b27626}
+.guideMouth,.journey:has(.voicing) .guideSmile{display:none}
+.journey:has(.voicing) .guideMouth{display:inline;transform-origin:0 24px;animation:sayWords .34s infinite alternate}
+@keyframes sayWords{from{transform:scaleY(.28)}to{transform:scaleY(1.05)}}
+.lookRow,.endingList,.wardrobe,.genderBoard,.outfitCount,.outfitCount span,.endingChoice,.bookActions,
+.wonStage,.bookTitle,.dictListen,.dictRow>div,.dictNext,.dictExample,.bookHelp{display:flex;align-items:center;gap:12px}
+.lookRow{justify-content:center;align-items:stretch;gap:clamp(12px,2vw,24px);padding:5px}
+.lookRow .lookChoice{min-width:0;flex:1;max-width:38%;align-self:center}
+.lookChoice .sceneLetter{width:13%;font-size:clamp(14px,2vw,25px)}
+.lookChoice .motionCaption{padding:0 3px}
+.lookChoice:disabled{opacity:1}
+.wardrobe,.genderBoard{margin:4px auto;justify-content:center;gap:clamp(20px,4vw,47px)}
+.nounArt,#dressedFox{
+ border-radius:24px;overflow:hidden;box-shadow:0 0 0 4px #fffdf6,0 5px 0 4px #dcb783,0 9px 22px #63350a27;
+ width:min(42%,420px);flex-shrink:0
+}
+.genderBoard .nounArt{width:clamp(256px,41%,444px)}
+.endingList{flex-direction:column;align-items:stretch;width:min(37%,330px);gap:17px}
+.endingChoice{position:relative;min-height:60px;border-radius:20px;justify-content:center;
+ color:#154e41;background:#fffdf6;box-shadow:0 4px 0 #d9b677;border:2px solid #e8c99a;
+ font:normal clamp(23px,2.4vw,32px)/1.12 Baloo,Nunito,sans-serif}
+.endingChoice strong{font-weight:inherit;color:#b84316}
+.endingChoice.right{background:#145849;color:white;border-color:#1d6251;box-shadow:0 4px 0 #0e4038}
+.endingChoice.right strong{color:#ffdc81}
+.endingChoice.miss{background:#ffdfca;color:#a74324;border-color:#be5137}
+.endingChoice .i{position:absolute;right:9px;width:23px}
+.wardrobe .rack{flex:1;min-width:0}
+.wardrobe #dressedFox{width:min(39%,390px)}
+.outfitCount{justify-content:center;font:normal 25px/1 Baloo,Nunito;color:#145849;margin-bottom:19px}
+.outfitCount span{gap:4px}.outfitCount i,.outfitCount .i{width:22px;height:22px;display:block;border-radius:50%}
+.outfitCount i{background:#e8dabb;border:2px solid #d5bb8c}
+.outfitCount .i{background:#145849;color:#fff4d5;padding:3px;stroke-width:3}
+.wardrobe .lookRow{gap:14px}
+.wardrobe .lookChoice{max-width:42%;touch-action:none;user-select:none;cursor:grab}
+.wardrobe .sceneLetter{width:17%;font-size:clamp(14px,1.5vw,19px)}
+.wardrobe .lookChoice:active{cursor:grabbing}
+.carrying{position:fixed;pointer-events:none;z-index:5;transform:translate(-50%,-55%) rotate(5deg);width:98px;border-radius:18px;opacity:.86;box-shadow:0 8px 18px #3f241544}
+#dressedFox.canDrop{outline:5px solid #157862;outline-offset:3px}
+@media(min-width:741px){
+ .tripFoot{justify-content:center;gap:0 18px}
+ .tripFoot>span{order:1;flex-basis:100%;text-align:center;font-size:13px}
+}
+@media(max-width:740px){
+ .journey.describing{width:94%}
+ .tripFoot>span,.withMotion .tripFoot>span{grid-row:auto;order:2}
+ .journey:not(.withMotion) #earMode{grid-column:auto}
+ .journey.withMotion #earMode{grid-column:span 2}
+ .journey .tripFoot button{font-size:clamp(12px,3.8vw,15px)}
+ .tripFoot button:nth-last-child(-n+2){color:#6b492d}
+ .guideFace{width:56px}
+ .describing .promptText:has(.guideFace){column-gap:8px}
+ .describing .tripPrompt h1{font-size:clamp(23px,6.6vw,29px)}
+ .describing .tripRoute b{font-size:14px}
+ .describing .tripRoute>div span{font-size:12px}
+ .describing .tripPrompt .eyebrow{font-size:10px;letter-spacing:.7px}
+ .describing .tripHelp{margin:5px 0 8px}
+ .describing .tripHelp #tripNote{line-height:1.26}
+ .wardrobe{gap:19px}
+ .genderBoard .nounArt{width:45%}
+ .endingList{width:41%}
+ .endingChoice .i{width:18px;right:4px}
+ .lookRow .lookChoice{max-width:46%}
+ .wardrobe .lookRow{gap:10px}
+ .lookChoice .sceneLetter{width:18%;font-size:14px}
+}
+@media(max-width:570px){
+ .describing .tripPrompt{padding-top:10px}
+ .describing .tripAudio{margin-top:8px}
+ .describing>.lookRow:has(> :nth-child(3)){
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 13px;
+  max-width:min(441px,max(302px,54svh));margin:auto;padding-inline:4px
+ }
+ .describing>.lookRow:has(> :nth-child(3)) .lookChoice{grid-column:span 2;max-width:none}
+ .describing>.lookRow:has(> :nth-child(3)) .lookChoice:last-child{grid-column:2 / span 2}
+ .describing>.lookRow .lookChoice{max-width:none}
+ .describing .lookChoice .motionCaption{gap:4px;font-size:clamp(14px,4vw,18px)}
+ .wardrobe{flex-direction:column;gap:14px}
+ .wardrobe #dressedFox{width:min(67%,30svh)}
+ .wardrobe .rack{width:100%}
+ .wardrobe .lookChoice{border-radius:13px;max-width:min(42%,153px)}
+ .outfitCount{font-size:18px;margin:2px 0 7px}
+ .outfitCount .i,.outfitCount i{width:17px;height:17px}
+ .wardrobe .sceneLetter{width:19%;font-size:13px}
+ .genderBoard{flex-direction:column;gap:18px}
+ .genderBoard .nounArt{width:min(70%,33svh)}
+ .endingList{width:100%;gap:10px}
+ .endingChoice{font-size:23px;min-height:47px;border-radius:16px}
+ .endingChoice .i{right:13px;width:22px}
+ .withMotion .tripFoot{margin-top:15px}
+}
+@media(max-width:370px){
+ .guideFace{width:43px}
+ .describing .tripPrompt .eyebrow{font-size:9.4px;letter-spacing:.4px}
+ .describing .tripPrompt h1{font-size:22px}
+ .journey .tripFoot .i{width:15px}
+}
+@media(max-width:570px) and (max-height:620px){
+ .describing>.lookRow:has(> :nth-child(3)){display:flex;gap:9px;padding:4px 1px}
+ .describing .lookChoice .motionCaption{font-size:clamp(11px,3.5vw,15px)}
+ .describing .lookChoice .motionCaption svg{display:none}
+ .genderBoard{flex-direction:row;gap:12px}
+ .genderBoard .nounArt{width:44%}
+ .endingChoice{font-size:17px}
+ .endingChoice .i{display:none}
+ .wardrobe #dressedFox{width:28svh}
+ .wardrobe .lookChoice{max-width:32%}
+}
+
+/* Completed stages keep a dictionary accessible independently of replay. */
+.huntMenu .mapTabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-radius:19px}
+.huntMenu .mapTabs button{border-radius:15px;font-size:14px;min-height:45px;padding:6px}
+.huntMenu .mapTabs button b{display:inline-block;margin-left:4px}
+.wonStage{gap:2px}
+.wonStage button:first-child{min-width:0;flex:1}
+.wonStage .openBook{height:44px;width:44px;min-height:44px;flex-shrink:0;padding:9px;justify-content:center;background:#f8ecd5}
+.huntMenu .bookHelp{color:#155346;font-weight:800;font-size:14px;gap:7px}
+.huntMenu .bookHelp .i{width:19px}
+dialog:has(.stageBook){width:min(94vw,610px);max-height:90svh;overscroll-behavior:contain}
+dialog:has(.stageBook) .dbody{padding-bottom:0}
+dialog:has(.stageBook) .dhead{z-index:2;background:#145849;color:#fffbef}
+dialog:has(.stageBook) .circle{background:#fffaf0;color:#145849}
+.bookTitle{color:#145849;font:normal 23px/1.12 Baloo,Nunito,sans-serif;gap:9px;margin:13px 0 6px}
+.bookTitle .i{width:22px}
+.stageBook #voiceStatus{font-size:14px;color:#694529;margin:0 0 12px}
+.dictRow{border-top:1px solid #e0ceb0;padding:10px 0}
+.dictRow>div{justify-content:space-between;gap:8px}
+.dictListen,.dictExample{text-align:left;gap:10px;color:#145849;line-height:1.32;flex:1;min-height:44px}
+.dictListen svg,.dictExample svg{width:20px;flex-shrink:0}
+.dictListen span span,.dictRow p{display:block;color:#62452b;font-weight:700}
+.dictListen b{font-size:18px}
+.dictListen span span{font-size:15px;margin-top:3px}
+.dictExample{margin-top:7px;color:#68452a;font-weight:600}
+.dictRow p{font-size:14px;line-height:1.45;margin:5px 0 0 30px}
+.dictRow p b,.dictExample b{color:#125548}
+.dictAnswer{display:block}
+.dictRow .voicing{background:#ffdf75;border-radius:12px;color:#523211}
+.bookActions{position:sticky;bottom:0;background:#fffbf0;box-shadow:0 -4px 14px #80604415;
+ padding:12px 0;justify-content:space-between;gap:10px;border-top:1px solid #e5cead}
+.dictBack,.dictNext{font-size:15px;min-height:44px}
+.dictBack{color:#155346}
+.dictNext{margin-left:auto;background:#145849;color:#fffcf1;justify-content:center;gap:6px;border-radius:26px;padding:10px 17px}
+.dictNext .i{width:19px}
+.outfitShelf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:10px 0}
+.outfitShelf svg{border-radius:10px}
+@media(max-width:520px){
+ .huntMenu .mapTabs button{font-size:13px;padding:4px}
+ .huntMenu .mapTabs button b{display:block;margin-left:0}
+ .huntMenu .bookHelp{font-size:12px}
+ .wonStage .openBook{width:38px;padding:6px}
+ .wonStage button:first-child{gap:6px;padding:7px 4px}
+ dialog:has(.stageBook) .dhead{padding:11px 14px}
+ dialog:has(.stageBook) .dbody{padding-inline:13px}
+ dialog:has(.stageBook) .dhead h2{font-size:21px}
+ .bookTitle{font-size:19px}
+ .dictRow p{font-size:13px}
+ .dictListen b{font-size:16px}
+ .dictListen span span{font-size:14px}
+ .dictRow .wordSlow{font-size:13px;padding:6px 9px;flex-shrink:0}
+ .dictNext,.dictBack{font-size:13px}
+ .dictNext{padding:9px 12px}
+}
+@media(prefers-reduced-motion:reduce){.journey:has(.voicing) .guideMouth{animation:none}}

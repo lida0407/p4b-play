@@ -1,0 +1,214 @@
+body:has(.journey) header{display:none}
+.journey{width:min(94%,1220px,max(710px,calc((100svh - 287px)*1.777)));min-width:0}
+.journey .panorama{aspect-ratio:16/9;container-type:inline-size}
+.journey .townArt{object-fit:fill}
+.tripRoute,.tripPrompt,.tripHelp,.tripFoot,.tripAudio,.tripAudio button,.tripMeter,.clockRow,
+.wordTally,.tripFoot button,.mapEntry,.wordPlay,.continueHunt,.topicRow button,.pictureList button{
+ display:flex;align-items:center;gap:8px;justify-content:space-between
+}
+.tripRoute{padding:10px 0;color:#155346;font-weight:800}
+.tripRoute>div{text-align:center}.tripRoute b{font-size:1.16em}
+@media(min-width:741px){.tripRoute>div span:before{content:"· "}}
+.tripRoute button{min-height:44px;flex-shrink:0}
+.wordTally{gap:6px;color:#17594c;padding:5px 0;font-variant-numeric:tabular-nums}
+.wordTally .i{width:24px}
+.tripMeter{gap:5px}
+.tripMeter i{background:#e8d9bc;flex:1;height:6px;border-radius:4px}
+.tripMeter .current{background:#eca52e}
+.tripMeter .done{background:#2b7c63}
+.tripPrompt{padding:14px 0 0}
+.tripPrompt h1{font-size:clamp(28px,3vw,42px);color:#144e43;margin-top:3px;text-wrap:pretty}
+.tripPrompt .eyebrow{font-weight:900;color:#93501d;letter-spacing:1.3px;text-transform:uppercase;font-size:13px}
+.tripAudio{flex:none}
+.tripAudio button,.wordSlow{
+ border:1px solid #d6c29e;background:#fffdf6;padding:8px 14px;min-height:44px;
+ border-radius:24px;color:#154e41;gap:5px;justify-content:center
+}
+.tripAudio button:first-child,.tripAudio button[aria-pressed=true]{background:#17594c;color:#fffdf6;border-color:#17594c}
+.tripAudio svg,.wordPlay svg{width:20px;height:20px;flex-shrink:0}
+.tripAudio button.voicing,.mapEntry button.voicing{background:#ffdb78;color:#462916}
+.townAudio{justify-content:flex-start;flex-wrap:wrap;margin:0 0 14px}
+.tripHelp{margin:4px 0 13px;min-height:50px;line-height:1.3}
+.tripHelp button{flex:none;min-height:44px}.tripHelp b{color:#176552}
+.tripFoot{margin:14px 0 0;padding-bottom:8px;font-size:.92rem;color:#6b492d;flex-wrap:wrap;column-gap:18px}
+.tripFoot>span{margin-inline:auto;font-weight:700}
+.tripFoot button{min-height:42px;gap:5px;justify-content:center;color:#155346}
+.tripFoot .i{width:18px}
+#earMode i{display:flex;align-items:center;width:30px;height:18px;padding:3px;background:#a1937e;border-radius:9px}
+#earMode i:after{content:'';width:12px;height:12px;border-radius:50%;background:#fffaf0}
+#earMode[aria-pressed=true] i{background:#155346;justify-content:flex-end}
+.clockRow{position:absolute;inset:0;justify-content:center;background:#3a261c66;gap:3%}
+.dial{width:25%;max-width:180px;padding:2%;border-radius:15%;background:#fffcf0;color:#11463e;box-shadow:0 6px 0 #b6854c;font:normal min(4.5cqw,38px)/1 Baloo}
+.dial svg{width:100%;display:block;margin-bottom:8%}.dial.right{background:#b4edaf}.dial.miss{background:#ffb39e}.dial:disabled:not(.right){opacity:.6}
+.journey .mapPin:active{transform:translate(-50%,-92%) scale(.94)}
+.journey .mapPin.under{transform:translate(-50%,-8%)}
+.journey .mapPin.under span:after{top:auto;bottom:97%;transform:rotate(180deg)}
+.journey .mapPin.under:active{transform:translate(-50%,-8%) scale(.94)}
+.journey .mapPin:focus-visible{outline:3px solid #064687;outline-offset:-1px}
+.journey button:disabled{cursor:default}
+
+/* English choices sit along the bottom of the painting, with the whole scene still visible. */
+.meaningRow{
+ position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:2.2%;align-content:end;padding:4.8% 5%;
+ background:linear-gradient(transparent 35%,#25150720 60%,#301607ab)
+}
+.meaningChoice{
+ display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;
+ background:#fff9e9;border-radius:18px;box-shadow:0 5px 0 #d9b677,0 8px 15px #27160638;
+ padding:clamp(10px,2.4cqw,24px) 8px;font:normal clamp(21px,2.6cqw,32px)/1.07 Baloo,Nunito,sans-serif;
+ color:#155346;text-wrap:balance
+}
+.meaningChoice>span{display:grid;place-items:center;min-height:42px}
+.meaningChoice .letter,.meaningChoice .swatch{
+ display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#ffda64;
+ font:normal 23px/1 Baloo;color:#503019
+}
+.meaningChoice .swatch{border:2px solid #654f3a55}.meaningChoice .numeral{font:normal 42px/1 Baloo;color:#a3481c}
+.meaningChoice svg{width:44px;height:44px}.meaningChoice svg:not(.i){width:60px;height:60px}
+.meaningChoice.miss{background:#ffdec5;color:#8e3219}.meaningChoice.right{background:#145849;color:#fffbef;box-shadow:0 5px #0e4038}
+.meaningChoice:disabled:not(.right){opacity:.78}
+@media(hover:hover){
+ .meaningChoice:hover:enabled{transform:translateY(-3px)}
+ .tripFoot button:hover,.wordTally:hover{ text-decoration:underline;text-underline-offset:3px }
+ .pictureList button:enabled:hover,.topicRow button:hover,.wordPlay:hover{background:#f8ecd5}
+}
+
+/* Stage browser and pronunciation list share the existing town dialog. */
+.mapTabs{display:flex;gap:5px;margin:12px 0 10px;background:#f5e8cb;padding:4px;border-radius:24px}
+.mapTabs button{flex:1;border-radius:24px;padding:8px 3px;color:#654428;font-size:.96rem;min-height:40px}
+.mapTabs button[aria-pressed=true],.continueHunt{background:#17594c;color:#fffaf0}
+.mapTabs b{font-variant-numeric:tabular-nums}
+.huntMenu p,.wordBook p{font-size:.94rem;line-height:1.35;color:#68472a;margin:12px 0}
+.continueHunt{width:100%;border-radius:13px;min-height:44px;padding:9px 16px}
+.pictureList,.topicList{margin:10px 0 18px}
+.pictureList button,.topicRow button{
+ text-align:left;color:#155346;width:100%;min-height:56px;padding:8px;gap:12px;line-height:1.24;border-radius:12px
+}
+.pictureList button span,.topicRow span,.wordPlay span{flex:1}
+.pictureList small,.topicRow small,.wordPlay small{display:block;margin-top:3px}
+.pictureList .ok,.topicRow .ok{background:#def0cc;border-radius:50%;padding:2px}
+.pictureList img,.topicRow img{width:106px;aspect-ratio:16/9;border-radius:9px}
+.pictureList button:disabled{cursor:default;color:#745b46}.pictureList button:disabled img{filter:grayscale(.85);opacity:.64}
+.huntMenu button[aria-current=step]{background:#f9e9b7}
+.topicRow{display:grid;grid-template-columns:106px auto;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid #e8d9bd}
+.topicRow>div:first-child small{text-align:center;color:#155346;font-weight:900}
+.tripEnd img{width:100%;border-radius:12px;margin-bottom:6px}.tripEnd{text-align:center}.tripEnd .soft{margin-top:12px}
+.mapEntry{gap:10px;border-top:1px solid #e8d9bd;padding:5px 0}
+.wordPlay{gap:12px;flex:1;padding:8px;text-align:left;border-radius:10px;line-height:1.3}
+.wordPlay svg,.wordPlay b{color:#155346}.wordPlay b{font-size:1.08rem}
+.wordPlay small{font-size:.84rem}
+@media(max-width:850px){
+ .tripFoot{font-size:14px;column-gap:12px}.tripFoot>span{margin:0}
+ .tripPrompt .eyebrow{letter-spacing:1px}
+}
+@media(max-width:740px){
+ .tripPrompt{display:block}.tripAudio{margin:12px 0 4px;justify-content:flex-start}
+ .tripAudio button{padding:7px 12px}.tripRoute,.tripFoot{font-size:14px}
+ .tripRoute .pill{padding:7px 9px;gap:4px}.tripRoute>div{text-align:center;line-height:1.18}
+ .tripRoute>div span{display:block;font-size:.92em}
+ .tripPrompt h1{font-size:29px}.tripHelp{font-size:15px;margin-bottom:10px}
+ .tripFoot{display:grid;grid-template-columns:1fr 1fr;gap:2px 6px}
+ .tripFoot>span{grid-row:3;grid-column:span 2;text-align:center;padding:8px 0}
+ .tripFoot button:nth-last-child(-n+2){color:#6b492d;font-size:13px}
+ .journey .mapPin{width:40px;height:40px}.journey .mapPin span{font-size:19px}
+ .journey .meaningBoard{aspect-ratio:auto;background:#fff8e6;display:block}
+ .journey .meaningBoard .townArt{width:100%;height:auto;position:static;aspect-ratio:16/9}
+ .meaningRow{position:static;grid-template-columns:1fr;gap:7px;padding:10px;background:none}
+ .meaningChoice{flex-direction:row;gap:14px;justify-content:flex-start;padding:8px 12px;min-height:54px;
+   background:#f7e9c9;border-radius:12px;font-size:21px;text-align:left;box-shadow:none}
+ .meaningChoice.right{box-shadow:none}.meaningChoice>span{min-height:34px;width:38px}
+ .meaningChoice .letter,.meaningChoice .swatch,.meaningChoice svg,.meaningChoice svg:not(.i){width:34px;height:34px}
+ .meaningChoice .numeral{font-size:31px}
+}
+@media(max-width:520px){
+ .tripRoute>div span{display:block;font-size:12px}
+ .tripRoute .pill,.wordTally{font-size:13px}.tripRoute .pill .i,.wordTally .i{width:18px}
+ .journey .tripPrompt .eyebrow{font-size:11px;letter-spacing:.9px}
+ .tripRoute b{font-size:15px}
+ .tripHelp .huntStart{padding:10px 13px}
+ .tripAudio button{flex:1;font-size:15px}.townAudio button{flex:none}
+ dialog:has(.huntMenu,.wordBook) .dbody{padding-inline:13px}
+ .pictureList img,.topicRow img{width:78px}.topicRow{grid-template-columns:78px auto;gap:8px}
+ .mapTabs button{font-size:13px}.pictureList button,.topicRow button,.wordPlay{font-size:15px;gap:8px}
+ .pictureList small,.topicRow small,.wordPlay small{font-size:12px}
+ .wordSlow{padding:7px 10px;font-size:14px}.mapEntry{gap:4px}
+}
+@media(max-width:370px){
+ .tripAudio button{font-size:14px;padding:6px 9px}.tripRoute{gap:4px}.tripRoute b{font-size:14px}
+ .wordTally span{display:none}.tripRoute button{font-size:12px}.tripHelp{font-size:14px}
+ .tripFoot{font-size:13px}.journey .mapPin{width:36px;height:36px}
+}
+@media(prefers-reduced-motion:reduce){.journey button,.huntMenu button,.wordBook button{transition:none}}
+
+/* Each scene is also an audio button once the player solves the clue. */
+.journey.withMotion{width:min(94%,1110px,max(710px,calc((100svh - 360px)*3)))}
+.motionRow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.8vw,22px);margin:7px 4px 0}
+.motionChoice{
+ display:block;border-radius:22px;overflow:hidden;text-align:center;background:#fffbef;
+ box-shadow:0 0 0 4px #fffdf6,0 5px 0 4px #dcb783,0 10px 24px #63350a27;color:#124c41
+}
+.motionChoice.right{background:#145849;color:white;box-shadow:0 0 0 4px #157862,0 5px 0 4px #0f503e}
+.motionChoice.miss{box-shadow:0 0 0 4px #b04425,0 5px 0 4px #873923}
+.motionChoice:focus-visible{outline-offset:6px}
+.motionWindow{position:relative;display:block}
+.motionArt{display:block;width:100%;height:auto;pointer-events:none}
+.sceneLetter{
+ position:absolute;display:grid;place-items:center;top:5%;left:5%;width:14%;aspect-ratio:1;
+ font:normal clamp(17px,2.1vw,28px)/1 Baloo,Nunito;background:#ffefb0;color:#603817;
+ border:2px solid #fff9db;border-radius:50%;box-shadow:0 2px 3px #50230040
+}
+.motionChoice.right .sceneLetter{background:#145849;color:white}
+.motionChoice.miss .sceneLetter{background:#a03e24;color:white}
+.sceneLetter svg{width:72%;height:72%;stroke-width:3}
+.motionCaption{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;font-size:clamp(17px,1.5vw,22px)}
+.motionCaption svg{width:20px;flex-shrink:0}
+.motionChoice.voicing .motionCaption{background:#ffdf75;color:#533211}
+.verbPair{color:#145849;display:inline-block;font-weight:900;margin-left:10px}
+.withMotion .tripFoot{margin-top:20px}
+.huntMenu .mapTabs button b{display:block;font-size:.86em}
+.huntMenu .mapTabs{border-radius:29px}
+.huntMenu .mapTabs button{border-radius:26px;line-height:1.28}
+.huntMenu .actionList button>.i:first-child{width:33px;height:33px;color:#94611a}
+@media(hover:hover){
+ .motionChoice:hover{transform:translateY(-3px)}
+}
+@media(max-width:1020px){
+ .withMotion .tripFoot>span{order:1;flex-basis:100%;text-align:center}
+}
+@media(max-width:740px){
+ .journey.withMotion{width:94%}
+ .withMotion .tripFoot>span,.tripFoot>span{grid-row:4}
+ .withMotion .tripFoot button:nth-last-child(-n+2){font-size:14px}
+ .withMotion .tripHelp .huntStart{padding:9px 13px;font-size:14px}
+ .verbPair{display:block;margin-left:0}
+ .motionChoice{border-radius:16px}
+ .sceneLetter{width:17%}
+}
+@media(max-width:570px){
+ .motionRow{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 13px;max-width:min(440px,max(300px,52svh));margin:6px auto 0;padding:0 4px}
+ .motionChoice{grid-column:span 2}
+ .motionChoice:last-child{grid-column:2 / span 2}
+ .motionCaption{font-size:16px;min-height:34px;gap:4px}
+ .motionCaption svg{width:17px}
+ .withMotion .tripFoot{margin-top:13px}
+}
+@media(max-width:370px){
+ .huntMenu .mapTabs{gap:0}
+ .huntMenu .mapTabs button{padding-inline:1px;font-size:12px}
+ .motionCaption{font-size:14px}
+ .motionRow{padding-inline:2px}
+ .tripFoot button{font-size:13px}
+}
+@media(max-width:740px){
+ .journey:not(.withMotion) #earMode{grid-column:span 2}
+}
+@media(max-width:570px) and (max-height:610px){
+ .motionRow{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding-inline:1px;max-width:none}
+ .motionChoice,.motionChoice:last-child{grid-column:auto;border-radius:12px}
+ .motionCaption{font-size:clamp(11px,3.55vw,16px)}
+ .motionCaption svg{display:none}
+ .sceneLetter{font-size:14px;width:21%;top:3%;left:3%}
+ .withMotion .tripPrompt h1{font-size:25px}
+ .withMotion .tripPrompt{padding-top:9px}
+}
