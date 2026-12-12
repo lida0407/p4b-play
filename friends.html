@@ -3044,7 +3044,7 @@ function routePanel(){
  const inside=run.inside,step=run.step;
  const items=todos.slice(0,3).concat('Pass the bag to '+names[receiver]);
  const task='<div class="eyebrow">ROUND '+run.round+' · '+title+'</div><h2>'+name+'</h2>';
- const checklist='<div class="checklist">'+items.map((t,j)=>'<div class="'+(step>j?'checked':inside&&step===j?'nextTask':'')+'"><i>'+(step>j?icon('yes'):j+1)+'</i><div>'+t+(j<3?'<small lang="pl">'+words[i*10+order[j]].pl+'</small>':'')+'</div>').join('')+'</div>';
+ const checklist='<div class="checklist">'+items.map((t,j)=>'<div class="'+(step>j?'checked':inside&&step===j?'nextTask':'')+'"><i>'+(step>j?icon('yes'):j+1)+'</i><div>'+t+(j<3?'<small lang="pl">'+words[i*10+order[j]].pl+'</small>':'')+'</div></div>').join('')+'</div>';
  if(inside)return task+checklist+note(10*i+(step===3?8+active().variant:order[step]))+btn('world()',icon('map')+' Back to map','chip');
  const row=legs.map(({who,i,variant},j)=>'<div class="role '+(j===run.leg?'currentRole':'')+'">'+img(animals[who],'portrait')+'<div><b>'+names[who]+'</b> · '+words[i*10].en+'<small>'+jobs[i][variant][0]+'</small></div>'+(j<run.leg?icon('yes'):j===run.leg?icon('next'):'')+'</div>').join('');
  return '<div class="eyebrow">ROUND '+run.round+' · '+run.pack.length+' OF 3 DELIVERIES</div><h2>'+title+'</h2><div class="roster">'+row+'</div><div class="preview"><b>At this stop</b><p>'+todos.slice(0,3).join('. ')+'. Then pass the bag to '+names[receiver]+'.</p></div>'+btn('helpWalk()','Controls & tips','chip')+pack()
