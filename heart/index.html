@@ -2822,6 +2822,61 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   .packPeople .listRow{padding-inline:6px}
   .packPeople .listRow .avatar{width:36px}
 }
+
+/* The tailor keeps his drawings on square-ruled cream paper. */
+.buildLink{display:flex;width:100%;text-align:left;gap:14px;min-width:0;padding:9px 16px 9px 10px;border:1px solid #d6aa7977;border-radius:14px;background:#191830ab}
+.buildLink .tailorSketch{width:63px;height:80px;flex-shrink:0;border-radius:9px;background:linear-gradient(160deg,#ffedc5,#eec28f)}
+.buildLink>span{display:grid;gap:3px;min-width:0;margin-right:auto}
+.buildLink strong{font:var(--title);font-size:1.13rem;color:var(--cream)}
+.buildLink small{font-weight:620;font-size:.81rem;color:var(--faint)}
+.buildLink small:first-child,.buildLink .icon{color:var(--gold);font-weight:850}
+.buildLink:hover{background:#453150;border-color:var(--gold)}
+.habitPage,.extraList,.extraReceipt{display:grid;gap:12px;min-width:0}
+.habitPage>*,.extraList>*{min-width:0}
+.habitPage>small{color:var(--faint)}
+.sketchPage{color:#51303c;background:linear-gradient(90deg,#9f664015 1px,transparent 1px) 50% 50%/16px 16px,linear-gradient(#9f664015 1px,transparent 1px) 50% 50%/16px 16px,linear-gradient(110deg,#fff1ce,#fce0b8);text-align:center;border-radius:15px;box-shadow:inset 0 0 0 4px #ffefce,inset 0 0 0 5px #8f593966;padding:12px 10px 16px}
+.sketchPage>small{display:block;color:#833e34;letter-spacing:.13em;font-weight:900;font-size:.73rem;text-transform:uppercase;margin-bottom:8px}
+.sketchPair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));line-height:1.1}
+.sketchPair>div+div{border-left:1px dashed #93563d77}
+.sketchPair>div{display:grid;grid-template-rows:auto auto 1fr;justify-items:center;gap:5px}
+.sketchPair strong{font:var(--title);font-size:1.06rem}
+.sketchPair small{font-weight:850;font-size:.82rem}
+.sketchPair .tailorSketch{height:clamp(128px,23svh,204px);max-width:100%;overflow:visible}
+.habitPeriod,.habitRow{display:flex;justify-content:space-between;align-items:baseline;gap:6px;flex-wrap:wrap}
+.habitPeriod h3{margin:0}
+.habitRow{font-size:.92em;align-items:center}
+.habitRow strong{color:var(--gold)}
+.habitRow span{flex-basis:100%;display:grid;grid-template-columns:repeat(14,1fr);gap:4px}
+.habitRow i{height:10px;border-radius:3px;background:#625972}
+.habitRow .future{background:transparent;border:1px dashed #655671}
+.habitRow .marked{background:#f3ad7e}
+.habitRow.active .marked{background:#94dfce}
+.extraChoice{display:grid;grid-template-columns:62px minmax(0,1fr) auto;align-items:center;gap:8px 13px;border-top:1px solid var(--edge);padding-top:12px}
+.extraChoice .extraArt>*{display:block;object-fit:contain;width:60px;height:60px}
+.extraChoice .extraArt img[data-art^=dish]{border-radius:8px;object-fit:cover}
+.extraChoice .round,.habitPage .round,.modalBody:has(.extraReceipt) .homeLine .round{width:44px;height:44px}
+.extraChoice>div:nth-child(2){min-width:0;display:grid;line-height:1.3}
+.extraChoice>small{grid-column:span 2;color:var(--faint)}
+.extraChoice .soft{min-height:44px;padding:8px 13px;color:var(--gold)}
+.extraChoice strong{color:var(--gold);margin-block:3px}
+.extraReceipt h3{margin:0}
+.nightRoom .nightActions:has(.extraBtn){gap:8px;flex-wrap:wrap}
+.nightRoom .nightActions:has(.extraBtn)>small{flex-basis:100%;max-width:none}
+.nightRoom .nightActions:has(.extraBtn)>button{min-height:44px;flex:1 1 auto;padding:9px 12px}
+@media(max-width:500px){
+  .buildLink{gap:9px;padding:8px}
+  .buildLink .tailorSketch{width:49px;height:68px}
+  .buildLink small{font-size:13px}
+  .buildLink strong{font-size:1rem}
+  .sketchPair strong{font-size:15px}
+  .extraChoice{gap:7px;grid-template-columns:50px minmax(0,1fr) auto}
+  .extraChoice .extraArt>*{width:48px;height:48px}
+  .habitPage,.extraList{font-size:15px}
+  .habitPage .homeLine,.modalBody:has(.extraReceipt) .homeLine{flex-wrap:wrap;padding:9px;gap:6px}
+  .habitPage .homeLine>div,.modalBody:has(.extraReceipt) .homeLine>div{min-width:0;flex:1 1 124px}
+  .habitPage .audio,.modalBody:has(.extraReceipt) .audio{gap:4px}
+  .nightRoom .nightActions:has(.extraBtn) button{font-size:14px}
+}
 </style>
 </head>
 <body>
@@ -4520,6 +4575,7 @@ function eveningLog(g){
     ...(e.reply==='later'&&g.inbox.offer?{deferred:g.inbox.offer}:{}),
     ...(e.activity?{activity:e.activity.key}:{}),...(e.stay?{stay:true}:{}),
     ...(e.late?.delta?{hearts:e.late.delta,topic:e.late.index}:{}),
+    ...(e.helping?{helping:e.helping,...(e.joined?{joined:true}:{})}:{}),
     ...(e.meal?{dish:e.meal.key,resident:!!e.resident,favourite:!!e.meal.favourite}:{}),
     ...(e.plan?{plan:{kind:e.plan.kind,title:e.plan.title,recap:e.plan.recap}}:{}),
     date:e.date,flavour:e.flavour,recipe:e.recipe===3?'cocoa':null,mistakes:e.meal?.mistakes??e.mistakes}};
@@ -6912,6 +6968,7 @@ function help(){
     <p>Chapters and neighbour visits earn two hearts. At eight hearts someone you know well might ask to sleep on the sofa. You can say no. After a shared evening, choose One more talk and listen for what your guest needs. Your reply adds or costs two hearts. Chapters and dating commitments stay intact.</p>
     <h3>Morning to night</h3><p>Check your phone for a message from someone you know. After work or a visit, choose Evening to go home, or End day to skip straight to tomorrow. Choose Home on the map to visit your apartment. You can decorate, change clothes or stock up on groceries before work.</p>
     <p>Open the phone before cooking. Try a new outing, invite someone for cocoa or dinner, suggest tomorrow or say no. From chapter two, look for a personal story with three parts. Help neighbours with projects. Replay voice notes in Friends → Photo album. You can ignore a message and cook solo. Milk and cocoa are free. Only someone you’re already dating can share a date at home, once per day. Go to sleep to save both parts of the day in Goals.</p>
+    <h3>Build & habits</h3><p>Open your profile or a friend’s profile to see Tadek’s sketches. A gym or pool visit counts as one active day. Choose Night snack after dinner or an evening activity for an extra helping. A guest may want to share a favourite. Only the people taking part get a mark on their chart.</p>
     <h3>At home</h3><p>Choose Kitchen for four recipes. Buy missing ingredients as a batch, or tap Groceries to buy one portion. Cook after starting the evening. Bread and butter is always free. Your wall holds gifts, photos and work certificates. After moving in, choose a print together and eat at home with your partner.</p>
     <h3>Solo work</h3><p>Choose Work on the map for a day on your own. Read orders, label products, fill a two-item order and check the total. The base wage rises after three shifts and again after eight at the same place. Each first try adds 1 zł. Promoted workers can earn another 3 zł by completing a special order on the payslip. Try an optional application and interview on the Work screen.</p>
     <h3>Learning journal</h3><p>Open Polish → Learning journal for four weeks of everyday situations. Try both settings or build a sentence. Revisit up to five suggestions a day without spending time or coins.</p><h3>Everyday Polish</h3><p>Tap an underlined word or a book on a word tile for its meaning, base form and pronunciation. Save it to My words for review. The book beside an answer lets you inspect words before you commit. Use the speaker or the slow button to listen. Retry as often as you like. Visit a place six times to collect all six phrases, then try the listening and missing-word exercises.</p>
@@ -6923,6 +6980,7 @@ function help(){
 function ownProfile(){
   const c=CAST[game.me];
   modal(c.name+' · Your story',`<p class="plot">${c.wish}</p>${tags(game.me)}
+  ${buildLink(game,game.me)}
   <h3>Wardrobe</h3><div class="dress">${looks(game.me).map((a,i)=>button('change','<img data-art="'+bodyArt(game.me,i)+'" alt="">'+a,null,'','data-n="'+i+'" aria-pressed="'+(!game.autoWear&&game.wear===i)+'"')).join('')}</div>
   ${wardrobeSeason(game)}
   <small>Your map outfit changes here. The gym, pool and ballroom have their own dress codes. Story close-ups use the three portrait outfits.</small>
@@ -6943,6 +7001,7 @@ function profile(id){
     <div class="byline">${c.animal} · ${pal?'Friend only':c.age} · ${c.job}</div>
     ${pal?'':tags(id)}<p>${c.bio}</p>
     ${pal?meter(f)+'<b>'+Math.min(4,f.n)+' / 4 chapters · '+f.n+' visits</b>':(f.n>=2?'<p class="plot">'+c.secret+'</p>':'')+'<div class="layoutRow">'+meter(f)+'<small>'+f.n+' / 5 chapters · '+f.dates+' dates</small></div>'}
+    ${buildLink(game,id)}
     ${talkMemories(id,f)}
     ${f.given?'<p>Last gift · '+GOODS[f.given][0]+'</p>':''}
     ${f.n>=(pal?4:5)?'<p class="keepsake">Keepsake · '+(c.keepsake||c.reward)+'</p>':''}
@@ -7654,7 +7713,7 @@ function homeHeader(g,subtitle,title){
 }
 function bedtime(g){
   const e=g.evening;
-  return (e.step==='done'&&e.guest&&!e.late?button('late-open','One more talk','heart','primary slim lateBtn'):'')+button('sleep',g.day===YEAR_END?'Finish the year':'Go to sleep',g.day===YEAR_END?'sparkle':'moon','soft sleepBtn');
+  return extraButton(g)+(e.step==='done'&&e.guest&&!e.late?button('late-open','One more talk','heart','primary slim lateBtn'):'')+button('sleep',g.day===YEAR_END?'Finish the year':'Go to sleep',g.day===YEAR_END?'sparkle':'moon','soft sleepBtn');
 }
 function kitchenWelcome(g){
   const e=g.evening,t=messageToday(g),guest=e.guest,invite=phoneOptions(g).length;
@@ -7751,7 +7810,8 @@ function eveningVoice(g){
 }
 function calendarEvening(e){
   if(!e)return '';
-  return calendarActivity(e)+((e.stay||e.hearts)?'<br><span class="calendarNight">'+[e.stay?'Stayed over':'',e.hearts?heartLabel(e.hearts):''].filter(Boolean).join(' · ')+'</span>':'');
+  const extra=e.helping==='seconds'?'Seconds':helpingItems.includes(e.helping)?GOODS[e.helping][0]:'';
+  return calendarActivity(e)+(extra?'<br><span class="calendarNight">'+extra+(e.joined?' · Shared':'')+'</span>':'')+((e.stay||e.hearts)?'<br><span class="calendarNight">'+[e.stay?'Stayed over':'',e.hearts?heartLabel(e.hearts):''].filter(Boolean).join(' · ')+'</span>':'');
 }
 function calendarActivity(e){
   if(!e)return '';
@@ -8187,7 +8247,7 @@ function mealPanel(g){
       ${planAnswer(g,'friendly',DINNER.talk,'share-food',date?'Just dinner':'Ask about the day')}
       ${date?planAnswer(g,'date',SEND.date,'share-food','Make it a date'):''}`;
   }
-  return `${homeHeader(g,'Day '+g.day+' · Night',!id?'A quiet dinner':e.date?'A dinner date':m.favourite?name+'’s favourite':'One more helping')}
+  return `${homeHeader(g,'Day '+g.day+' · Night',!id?'A quiet dinner':e.date?'A dinner date':m.favourite?name+'’s favourite':'Supper for two')}
     ${picture}
     <p>${id?m.detail:'You take a seat by the window. Across the courtyard another light turns on, then another.'}</p>
     ${m.room?homeLine(id,m.room.line):''}
@@ -9070,6 +9130,7 @@ function bagBenefit(g,k){
     case 'book':return g.bookDay===g.day?'Book hint used today. Try again tomorrow.':'Rule out a wrong answer once a day. Open your bag before answering a visit quiz.';
     case 'map':return g.mapDeliveryDay===g.day?'Free delivery used today. It returns tomorrow.':'Keep for one free delivery per day, starting with your next order.';
     case 'bottle':return 'Drink before task 1 at work for +2 zł per first-try task this shift.';
+    case 'cake':case 'honey':return TOGETHER[k][0]+' or have a night snack after an evening activity.';
     case 'rings':return 'Keep for the final dance. Wedding bands are optional for vows.';
     default:return TOGETHER[k][0]+'. Pick someone to try it with for +1 or −1 heart.';
   }
@@ -9090,6 +9151,7 @@ function bagDetail(g,k,shop){
     actions=button('bag-order',owned?'Owned':g.coins<price?'Need '+(price-g.coins)+' zł more':'Buy · '+price+' zł',null,'primary slim',bagData(k)+(owned||g.coins<price?' disabled':''));
   }else if(bagOpen(g)&&k!=='rings'){
     const id=g.visit?.id;
+    if(helpingItems.includes(k)&&canHaveExtra(g))actions+=button('extra-menu','Night snack','cup','primary slim');
     if(k==='book'&&canReadBook(g))actions+=button('bag-book','Use hint','book','primary slim',bagData(k));
     if(k==='bottle'&&canDrink(g))actions+=button('bag-water','Drink','cup','primary slim',bagData(k));
     if(g.bagMoment?.day!==g.day)actions+=button('bag-use','Use with…','people','soft',bagData(k));
@@ -9183,6 +9245,204 @@ function bagAction(act,k,id){
     const delta=g.bagMoment.delta;
     redraw(false);bagScene(k,id,delta);chime(delta>0?1:3);
   }
+}
+
+// Character design, not health data. Widths are drawing coordinates only.
+// Baseline frame, shoulder radius, waist radius, coat, fur, ear style.
+const FRAMES={
+  alex:  ['Lean',     23,18,'#267777','#e98943','fox'],
+  ola:   ['Petite',   21,17,'#b74558','#df975b','cat'],
+  bruno: ['Broad',    29,26,'#865038','#ae704b','bear'],
+  kasia: ['Slender',  22,16,'#805598','#e3cfc5','rabbit'],
+  leon:  ['Tall',     24,19,'#385888','#494356','cat'],
+  maja:  ['Willowy',  21,18,'#417658','#c48454','deer'],
+  zofia: ['Soft',     22,23,'#8b536d','#aaa2aa','cat'],
+  iga:   ['Petite',   20,17,'#825086','#ce7044','squirrel'],
+  franek:['Athletic', 27,19,'#27758b','#95614d','otter'],
+  bolek: ['Stocky',   27,25,'#99632a','#946040','beaver'],
+  ewa:   ['Round',    24,24,'#675087','#a56c4f','owl'],
+  tadek: ['Compact',  23,21,'#456852','#cb8954','spaniel']
+};
+const HABIT_DAYS=14;
+const helpingItems=['cake','honey'];
+const helpingLine=(g,key)=>key==='seconds'?DISHES[g.evening.meal.key].label:GOODS[key][1]+'|'+GOODS[key][0];
+function canHaveExtra(g){
+  return g.stage==='evening'&&g.evening.step==='done'&&!g.evening.helping;
+}
+function guestJoins(g,key){
+  const e=g.evening,id=e.guest;
+  if(!id)return false;
+  return key==='seconds'?TASTE[id]?.[0]===e.meal?.key:!!BAG_TASTES[id]?.[0].split(' ').includes(key);
+}
+function haveExtra(g,key){
+  if(!canHaveExtra(g))return false;
+  const e=g.evening;
+  if(key==='seconds'){
+    if(e.meal?.index!==3||!Object.hasOwn(DISHES,e.meal.key))return false;
+  }else if(!helpingItems.includes(key)||!takeGood(g,key))return false;
+  e.helping=key;
+  if(guestJoins(g,key))e.joined=true;
+  learn(g,COACH,helpingLine(g,key));
+  return true;
+}
+// Read existing dates and companions directly from the diary, including both
+// weekend slots. Today's actions preview what will be recorded at bedtime.
+function habitWindow(g,id){
+  const self=id===g.me,days=[];
+  for(let day=Math.max(1,g.day-HABIT_DAYS+1);day<=g.day;day++){
+    const d=g.diary[day-1];
+    let entries=dayActivities(d),e=d?.evening;
+    if(day===g.day&&!d&&!['ending','ball'].includes(g.stage)){
+      e=g.evening;
+      const visit=g.visit?.done?{place:g.visit.key,id:g.visit.id}:null;
+      entries=[g.morning,e?.daytime||visit];
+    }
+    const active=entries.some(a=>a&&!a.festival&&['gym','pool'].includes(a.place)&&(self||a.id===id));
+    const together=self||(e?.guest===id&&e.joined===true);
+    const extra=!!(together&&(e?.helping==='seconds'||helpingItems.includes(e?.helping)));
+    days.push({day,active,extra});
+  }
+  return days;
+}
+function buildProfile(g,id){
+  const days=habitWindow(g,id),frame=FRAMES[id],extras=days.filter(d=>d.extra).length,active=days.filter(d=>d.active).length;
+  const size=Number(extras>=3)+Number(extras>=6),tone=Number(active>=3)+Number(active>=6);
+  return {days,extras,active,size,tone,base:frame[0],shape:[frame[0],'Fuller','Rounder'][size],
+    strength:['Everyday','Toned','Muscular'][tone]};
+}
+
+// Tadek's fitting sketch. The sweater is cut from separate shoulder, hem,
+// waist and sleeve measurements. Faces, ears, legs and shoes keep their shape.
+function tailorSketch(id,size=0,tone=0){
+  const [,shoulders,waist,coat,fur,kind]=FRAMES[id],ink='#402638';
+  const shoulder=shoulders+tone*5+size,belly=waist+size*10,hip=waist+4+size*5;
+  const sleeve=7+tone*2,hand=Math.max(hip+6,shoulder+7,belly+4),knee=10+size*2;
+  const mirrored=draw=>draw+'<g transform="scale(-1 1)">'+draw+'</g>';
+  const ears={
+    cat:'M7 39 24 24Q28 21 24 49Z',
+    fox:'M8 40Q29 11 27 25L24 48Z',
+    rabbit:'M4 35Q2 -3 13 3Q24 7 15 38Z',
+    deer:'M15 42Q37 20 34 31Q31 44 20 48Z',
+    spaniel:'M15 41Q31 22 33 60Q29 76 18 58Z',
+    owl:'M11 38 26 29 24 50Z',
+    squirrel:'M9 40 14 26 16 31 22 24Q26 26 22 48Z'
+  };
+  const ear=ears[kind]?' <path d="'+ears[kind]+'"/>':'<circle cx="19" cy="38" r="9"/><circle cx="19" cy="38" r="5" fill="#70404a" stroke="none"/>';
+  const detail={
+    otter:mirrored('<path d="M14 58l12 -1m-12 4 11 2m-13 0 8 4" stroke-width="1.25" fill="none"/>'),
+    beaver:'<path d="M-5 65h10v6H-5zm5 0v6" fill="#fff3cd" stroke-width="1.2"/>',
+    deer:mirrored('<path d="M19 48l1 -2m-5-3 1 -2" stroke="#ffe0a6" stroke-width="2.7"/>'),
+    squirrel:'<path d="M-19 38Q-17 28 -4 31L4 29 -1 36Q-12 35 -19 38Z" fill="#94452d"/>'
+  };
+  const face=kind==='owl'?'<ellipse cx="11" cy="52" rx="13" ry="15" fill="#fff3cd"/>':
+    '<ellipse cx="6" cy="61" rx="11" ry="8" fill="#ffe5c0" stroke="none"/>';
+  const leg=`<path fill="#45405b" d="M0 113 H${hip-2} Q${hip-1} 127 ${knee+7} 152 H${knee-6} L0 125"/>
+    <path d="M${knee-7} 147h14l4 4q6 2 4 9H${knee-7}Z" fill="${coat}"/>
+    <path d="M${knee-6} 157h20m-16-6h6" stroke="#fff1d2" fill="none"/>`;
+  const arm=`<ellipse cx="${hand}" cy="114" rx="7" ry="8" fill="${fur}"/>
+    <path fill="${coat}" d="M15 73 Q${shoulder+sleeve} 70 ${hand+sleeve} 108 L${hand-sleeve+1} 112 L12 89Z"/>
+    <path fill="#ffd47f" d="M${hand-sleeve} 105l${2*sleeve} -3 1 7 -${2*sleeve} 3Z"/>`;
+  const seam=side=>`Q${side*shoulder} 73 ${side*shoulder} 84 C${side*shoulder} 93 ${side*(belly+size*4)} 103 ${side*hip} 118`;
+  const sweater=`<path fill="${coat}" d="M0 69 L11 69 ${seam(1)} Q0 125 -${hip} 118
+    C-${belly+size*4} 103 -${shoulder} 93 -${shoulder} 84 Q-${shoulder} 73 -11 69Z"/>
+    <path d="M-${hip} 113Q0 120 ${hip} 113" stroke="#ffdb8d" stroke-width="3" fill="none"/>
+    <path fill="#ffd47f" d="M0 86 3 94 11 97 3 100 0 108 -3 100 -11 97 -3 94Z"/>
+    <path fill="#f3a05d" d="M-13 67Q0 73 13 67L14 76Q0 83 -14 76Z"/>`;
+  const outline=kind==='fox'?'M-24 47Q-18 25 0 32Q18 25 24 47L31 57L23 58Q0 86 -23 58L-31 57Z':
+    'M-25 51Q-25 30 0 31Q25 30 25 51Q28 70 0 72Q-28 70 -25 51Z';
+  const eyes=`<ellipse cx="11" cy="51" rx="3.1" ry="4.3" fill="${ink}" stroke="none"/><circle cx="12" cy="49" r="1.25" fill="#fffbee" stroke="none"/>
+    <ellipse cx="18" cy="57" rx="4" ry="2" fill="#e58a79" stroke="none"/>`;
+  return `<svg class="tailorSketch" aria-hidden="true" viewBox="-65 0 130 168" stroke="${ink}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cy="159" rx="40" ry="5" fill="#602f4430" stroke="none"/>
+    ${mirrored(leg)}${mirrored(arm)}${sweater}
+    <g fill="${fur}">${mirrored(ear)}<path d="${outline}"/></g>
+    ${['cat','deer','owl'].includes(kind)?mirrored('<path fill="none" stroke="#603a4266" stroke-width="3" d="M6 34L4 39M15 36L12 40"/>'):''}
+    ${mirrored(face+eyes)}
+    ${kind==='owl'?'<path fill="#eba554" d="M-4 57H4L0 63Z"/>':
+      '<path fill="'+ink+'" d="M-3 58Q0 56 3 58L0 61Z"/><path fill="none" d="M0 61V63Q3 67 6 63M0 63Q-3 67 -6 63"/>'}
+    ${detail[kind]||''}
+    ${id==='leon'||id==='zofia'?mirrored('<path fill="none" d="M0 50h3m16 0h6"/><circle fill="none" cx="11" cy="51" r="8"/>'):''}
+    ${id==='maja'||id==='ola'?'<path fill="#ec7d77" d="m16 39 -8 -5 -1 9 9-2 7 3 2-10Z"/><circle cx="16" cy="40" r="3" fill="#ffdb79"/>':''}
+    </svg>`;
+}
+
+function buildLink(g,id){
+  const b=buildProfile(g,id);
+  const counts=b.extras+(b.extras===1?' extra helping':' extra helpings')+' · '+b.active+(b.active===1?' active day':' active days');
+  return button('habits',tailorSketch(id,b.size,b.tone)+
+    `<span><small>Build & habits</small><strong>${b.shape}${b.tone?' · '+b.strength:''}</strong>
+    <small>${counts}</small></span>`,'next','buildLink','data-id="'+id+'"');
+}
+function habitChart(b,key,label){
+  const dots=b.days.map(d=>'<i class="'+(d[key]?'marked':'')+'" title="Day '+d.day+'"></i>').join('');
+  return `<div class="habitRow ${key}"><b>${label}</b><strong>${b.days.filter(d=>d[key]).length}</strong>
+    <span aria-hidden="true">${'<i class="future"></i>'.repeat(HABIT_DAYS-b.days.length)}${dots}</span></div>`;
+}
+function habitsView(id){
+  const g=game,c=CITIZENS[id],b=buildProfile(g,id),dish=DISHES[TASTE[id][0]];
+  const today=b.days.at(-1),moves=today.active?CITY_LINES.gym[4]:CITY_LINES.gym[1];
+  modal(c.name+' · Build & habits',`<div class="habitPage">
+    <div class="sketchPage">
+      <small>Tadek’s sketchbook</small>
+      <div class="sketchPair">
+        <div><small>Starting build</small>${tailorSketch(id)}<strong>${b.base}</strong></div>
+        <div><small>Day ${g.day}</small>${tailorSketch(id,b.size,b.tone)}<strong>${b.shape}${b.tone?' · '+b.strength:''}</strong></div>
+      </div>
+    </div>
+    <div class="habitPeriod"><h3>Last 14 days</h3><small>Including today</small></div>
+    ${habitChart(b,'extra','Nights with seconds or a late snack')}
+    ${habitChart(b,'active','Gym or pool days')}
+    <p>The sketch gets fuller after three nights with extras and rounder after six. Three active days add muscle tone, and six give a muscular build. Each day drops off the chart after two weeks.</p>
+    <small>${id===g.me?'After dinner or an evening activity, choose Night snack. A regular dinner doesn’t count as an extra.':'Only shared visits and extra portions that '+c.name+' joins count here.'} These changes affect the sketch only. Hearts and dates stay the same.</small>
+    <h3>Favourite dinner</h3>
+    ${homeLine(COACH,dish.label,true)}
+    ${homeLine(id,TASTE[id][3],true)}
+    <h3>${today.active?'After training':'At the gym'}</h3>
+    ${homeLine(COACH,moves,true)}
+    ${button(id===g.me?'me':'person','Back to profile','back','soft','data-id="'+id+'"')}
+    </div>`);
+}
+function extraButton(g){
+  if(g.evening.step!=='done')return '';
+  return g.evening.helping?button('habits','Build & habits','coat','quiet extraBtn','data-id="'+g.me+'"'):
+    button('extra-menu','Night snack','cup','soft extraBtn');
+}
+function extraChoice(g,key){
+  const e=g.evening,seconds=key==='seconds',food=seconds?DISHES[e.meal.key]:null;
+  const line=helpingLine(g,key),join=guestJoins(g,key),count=g.bag?.[key]||0;
+  const available=seconds||count>0;
+  const action=available?button('extra-eat',join?'Share':'Eat',null,'soft','data-id="'+key+'"'):
+    button('bag-view','Shop',null,'soft',bagTab('shop',key));
+  return `<div class="extraChoice">
+    <div class="extraArt">${food?'<img data-art="'+food.art+'" alt="">':bagArt(key)}</div>
+    <div><small>${seconds?'Seconds · Free':'In bag × '+count}</small><strong lang="pl">${sentence(COACH,line)}</strong>
+      <span>${en(line)}</span></div>
+    ${speakBtn(COACH,line)}
+    ${join?'<small>'+CITIZENS[e.guest].name+' wants some too.</small>':'<small>One portion for you</small>'}
+    ${action}</div>`;
+}
+function extraMenu(){
+  const g=game;
+  if(!canHaveExtra(g))return;
+  const list=g.evening.meal?['seconds',...helpingItems]:helpingItems;
+  modal('Night snack',`<p>Pick one extra helping tonight. If a guest wants to share, one serving covers both of you.</p>
+    <div class="extraList">${list.map(k=>extraChoice(g,k)).join('')}</div>
+    <small>Frequent extras change your profile sketch. Taking seconds or skipping them leaves hearts unchanged.</small>
+    ${button('close','No thanks','back','quiet')}`);
+}
+function extraEat(key){
+  const g=game,e=g.evening;
+  if(!haveExtra(g,key))return;
+  redraw(false);
+  const line=helpingLine(g,key),b=buildProfile(g,g.me);
+  modal(e.joined?'A bite for two':'One more bite',`<div class="extraReceipt" role="status">
+    <h3>${e.joined?'You split a portion with '+CITIZENS[e.guest].name+'.':'You finish your extra portion.'}</h3>
+    <p>${b.extras} ${b.extras===1?'night':'nights'} with extras in the last 14 days.</p></div>
+    ${homeLine(COACH,line,true)}
+    ${e.joined?'<strong>'+CAST[g.me].name+'</strong>':''}${buildLink(g,g.me)}
+    ${e.joined?'<strong>'+CITIZENS[e.guest].name+'</strong>'+buildLink(g,e.guest):''}
+    ${button('close','Back to the evening','moon','primary slim')}`);
+  say(COACH,line,false,true);
 }
 
 // A paper-cut Warsaw panorama. All scenery is local vector artwork.
@@ -9365,6 +9625,9 @@ function handle(el){
     case 'home':switchHome();break;
     case 'close':closeSheet();break;
     case 'me':ownProfile();break;
+    case 'habits':habitsView(id);break;
+    case 'extra-menu':extraMenu();break;
+    case 'extra-eat':extraEat(id);break;
     case 'change':g.autoWear=false;g.wear=n;redraw(false);ownProfile();break;
     case 'relationships':relationships();break;
     case 'person':profile(id);break;

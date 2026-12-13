@@ -194,6 +194,7 @@ function eveningLog(g){
     ...(e.reply==='later'&&g.inbox.offer?{deferred:g.inbox.offer}:{}),
     ...(e.activity?{activity:e.activity.key}:{}),...(e.stay?{stay:true}:{}),
     ...(e.late?.delta?{hearts:e.late.delta,topic:e.late.index}:{}),
+    ...(e.helping?{helping:e.helping,...(e.joined?{joined:true}:{})}:{}),
     ...(e.meal?{dish:e.meal.key,resident:!!e.resident,favourite:!!e.meal.favourite}:{}),
     ...(e.plan?{plan:{kind:e.plan.kind,title:e.plan.title,recap:e.plan.recap}}:{}),
     date:e.date,flavour:e.flavour,recipe:e.recipe===3?'cocoa':null,mistakes:e.meal?.mistakes??e.mistakes}};

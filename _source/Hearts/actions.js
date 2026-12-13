@@ -82,6 +82,9 @@ function handle(el){
     case 'home':switchHome();break;
     case 'close':closeSheet();break;
     case 'me':ownProfile();break;
+    case 'habits':habitsView(id);break;
+    case 'extra-menu':extraMenu();break;
+    case 'extra-eat':extraEat(id);break;
     case 'change':g.autoWear=false;g.wear=n;redraw(false);ownProfile();break;
     case 'relationships':relationships();break;
     case 'person':profile(id);break;

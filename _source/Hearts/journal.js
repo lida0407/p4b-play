@@ -43,6 +43,7 @@ function help(){
     <p>Chapters and neighbour visits earn two hearts. At eight hearts someone you know well might ask to sleep on the sofa. You can say no. After a shared evening, choose One more talk and listen for what your guest needs. Your reply adds or costs two hearts. Chapters and dating commitments stay intact.</p>
     <h3>Morning to night</h3><p>Check your phone for a message from someone you know. After work or a visit, choose Evening to go home, or End day to skip straight to tomorrow. Choose Home on the map to visit your apartment. You can decorate, change clothes or stock up on groceries before work.</p>
     <p>Open the phone before cooking. Try a new outing, invite someone for cocoa or dinner, suggest tomorrow or say no. From chapter two, look for a personal story with three parts. Help neighbours with projects. Replay voice notes in Friends → Photo album. You can ignore a message and cook solo. Milk and cocoa are free. Only someone you’re already dating can share a date at home, once per day. Go to sleep to save both parts of the day in Goals.</p>
+    <h3>Build & habits</h3><p>Open your profile or a friend’s profile to see Tadek’s sketches. A gym or pool visit counts as one active day. Choose Night snack after dinner or an evening activity for an extra helping. A guest may want to share a favourite. Only the people taking part get a mark on their chart.</p>
     <h3>At home</h3><p>Choose Kitchen for four recipes. Buy missing ingredients as a batch, or tap Groceries to buy one portion. Cook after starting the evening. Bread and butter is always free. Your wall holds gifts, photos and work certificates. After moving in, choose a print together and eat at home with your partner.</p>
     <h3>Solo work</h3><p>Choose Work on the map for a day on your own. Read orders, label products, fill a two-item order and check the total. The base wage rises after three shifts and again after eight at the same place. Each first try adds 1 zł. Promoted workers can earn another 3 zł by completing a special order on the payslip. Try an optional application and interview on the Work screen.</p>
     <h3>Learning journal</h3><p>Open Polish → Learning journal for four weeks of everyday situations. Try both settings or build a sentence. Revisit up to five suggestions a day without spending time or coins.</p><h3>Everyday Polish</h3><p>Tap an underlined word or a book on a word tile for its meaning, base form and pronunciation. Save it to My words for review. The book beside an answer lets you inspect words before you commit. Use the speaker or the slow button to listen. Retry as often as you like. Visit a place six times to collect all six phrases, then try the listening and missing-word exercises.</p>
@@ -54,6 +55,7 @@ function help(){
 function ownProfile(){
   const c=CAST[game.me];
   modal(c.name+' · Your story',`<p class="plot">${c.wish}</p>${tags(game.me)}
+  ${buildLink(game,game.me)}
   <h3>Wardrobe</h3><div class="dress">${looks(game.me).map((a,i)=>button('change','<img data-art="'+bodyArt(game.me,i)+'" alt="">'+a,null,'','data-n="'+i+'" aria-pressed="'+(!game.autoWear&&game.wear===i)+'"')).join('')}</div>
   ${wardrobeSeason(game)}
   <small>Your map outfit changes here. The gym, pool and ballroom have their own dress codes. Story close-ups use the three portrait outfits.</small>
@@ -74,6 +76,7 @@ function profile(id){
     <div class="byline">${c.animal} · ${pal?'Friend only':c.age} · ${c.job}</div>
     ${pal?'':tags(id)}<p>${c.bio}</p>
     ${pal?meter(f)+'<b>'+Math.min(4,f.n)+' / 4 chapters · '+f.n+' visits</b>':(f.n>=2?'<p class="plot">'+c.secret+'</p>':'')+'<div class="layoutRow">'+meter(f)+'<small>'+f.n+' / 5 chapters · '+f.dates+' dates</small></div>'}
+    ${buildLink(game,id)}
     ${talkMemories(id,f)}
     ${f.given?'<p>Last gift · '+GOODS[f.given][0]+'</p>':''}
     ${f.n>=(pal?4:5)?'<p class="keepsake">Keepsake · '+(c.keepsake||c.reward)+'</p>':''}

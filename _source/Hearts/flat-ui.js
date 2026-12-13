@@ -135,7 +135,7 @@ function mealPanel(g){
       ${planAnswer(g,'friendly',DINNER.talk,'share-food',date?'Just dinner':'Ask about the day')}
       ${date?planAnswer(g,'date',SEND.date,'share-food','Make it a date'):''}`;
   }
-  return `${homeHeader(g,'Day '+g.day+' · Night',!id?'A quiet dinner':e.date?'A dinner date':m.favourite?name+'’s favourite':'One more helping')}
+  return `${homeHeader(g,'Day '+g.day+' · Night',!id?'A quiet dinner':e.date?'A dinner date':m.favourite?name+'’s favourite':'Supper for two')}
     ${picture}
     <p>${id?m.detail:'You take a seat by the window. Across the courtyard another light turns on, then another.'}</p>
     ${m.room?homeLine(id,m.room.line):''}

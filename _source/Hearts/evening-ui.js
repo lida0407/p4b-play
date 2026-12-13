@@ -95,7 +95,7 @@ function homeHeader(g,subtitle,title){
 }
 function bedtime(g){
   const e=g.evening;
-  return (e.step==='done'&&e.guest&&!e.late?button('late-open','One more talk','heart','primary slim lateBtn'):'')+button('sleep',g.day===YEAR_END?'Finish the year':'Go to sleep',g.day===YEAR_END?'sparkle':'moon','soft sleepBtn');
+  return extraButton(g)+(e.step==='done'&&e.guest&&!e.late?button('late-open','One more talk','heart','primary slim lateBtn'):'')+button('sleep',g.day===YEAR_END?'Finish the year':'Go to sleep',g.day===YEAR_END?'sparkle':'moon','soft sleepBtn');
 }
 function kitchenWelcome(g){
   const e=g.evening,t=messageToday(g),guest=e.guest,invite=phoneOptions(g).length;
@@ -192,7 +192,8 @@ function eveningVoice(g){
 }
 function calendarEvening(e){
   if(!e)return '';
-  return calendarActivity(e)+((e.stay||e.hearts)?'<br><span class="calendarNight">'+[e.stay?'Stayed over':'',e.hearts?heartLabel(e.hearts):''].filter(Boolean).join(' · ')+'</span>':'');
+  const extra=e.helping==='seconds'?'Seconds':helpingItems.includes(e.helping)?GOODS[e.helping][0]:'';
+  return calendarActivity(e)+(extra?'<br><span class="calendarNight">'+extra+(e.joined?' · Shared':'')+'</span>':'')+((e.stay||e.hearts)?'<br><span class="calendarNight">'+[e.stay?'Stayed over':'',e.hearts?heartLabel(e.hearts):''].filter(Boolean).join(' · ')+'</span>':'');
 }
 function calendarActivity(e){
   if(!e)return '';

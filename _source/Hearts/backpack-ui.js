@@ -26,6 +26,7 @@ function bagBenefit(g,k){
     case 'book':return g.bookDay===g.day?'Book hint used today. Try again tomorrow.':'Rule out a wrong answer once a day. Open your bag before answering a visit quiz.';
     case 'map':return g.mapDeliveryDay===g.day?'Free delivery used today. It returns tomorrow.':'Keep for one free delivery per day, starting with your next order.';
     case 'bottle':return 'Drink before task 1 at work for +2 zł per first-try task this shift.';
+    case 'cake':case 'honey':return TOGETHER[k][0]+' or have a night snack after an evening activity.';
     case 'rings':return 'Keep for the final dance. Wedding bands are optional for vows.';
     default:return TOGETHER[k][0]+'. Pick someone to try it with for +1 or −1 heart.';
   }
@@ -46,6 +47,7 @@ function bagDetail(g,k,shop){
     actions=button('bag-order',owned?'Owned':g.coins<price?'Need '+(price-g.coins)+' zł more':'Buy · '+price+' zł',null,'primary slim',bagData(k)+(owned||g.coins<price?' disabled':''));
   }else if(bagOpen(g)&&k!=='rings'){
     const id=g.visit?.id;
+    if(helpingItems.includes(k)&&canHaveExtra(g))actions+=button('extra-menu','Night snack','cup','primary slim');
     if(k==='book'&&canReadBook(g))actions+=button('bag-book','Use hint','book','primary slim',bagData(k));
     if(k==='bottle'&&canDrink(g))actions+=button('bag-water','Drink','cup','primary slim',bagData(k));
     if(g.bagMoment?.day!==g.day)actions+=button('bag-use','Use with…','people','soft',bagData(k));

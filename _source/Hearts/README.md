@@ -41,6 +41,14 @@ Open the backpack beside the phone or press **B** during play. Every character k
 - **Water bottle** gives another 2 zł for each first-try task in a shift. Drink one before the first task.
 - **Wedding bands** stay in your bag for the finale.
 
+## Build & habits
+
+Tap your name or open a friend’s profile and choose **Build & habits**. Tadek’s sketchbook compares their starting build and current look. Listen to the character’s favourite dinner line in Polish and tap any underlined word to study it.
+
+- After dinner, cocoa or an evening activity, open **Night snack**. Have seconds from the meal for free, or use one cake or jar of honey from your backpack. The button tells you when a guest wants to share. You can have one extra helping per evening.
+- Within the last 14 days including today, three nights with extras make the sketch fuller and six make it rounder. Regular dinners have no effect. Three days visiting the gym or pool add muscle tone and six give a muscular build. Two workouts on a weekend day count as one active day.
+- A companion’s chart counts their own shared helpings and visits. The two traits can change independently. As days leave the chart, the sketch can return to the original build. These fictional rules affect the profile sketch only. They leave the illustrated story outfits, heart points, wages and endings unchanged.
+
 ## The Warsaw map and seasonal outings
 
 The Wisła divides the map. Find the Royal Castle above Śródmieście, Łazienki near the southern edge, and Praga and the stadium on the other bank. Three bridges join the two sides. Walking follows the drawn streets. **Settings → Weather and motion** turns the animated trail and weather on or off. On a small screen use **Overview** for the whole river and **Explore** to return to the street view. **Places** also gives you a list, Polish names and pronunciation.
@@ -249,6 +257,7 @@ For browser tests, make Playwright available to Node and install its Chromium bu
 node tests/media.cjs
 node tests/save-migration.cjs
 node tests/backpack.cjs
+node tests/habits.cjs
 node tests/lively-ui.cjs
 node tests/lively-ui.cjs --webkit
 node tests/work-ui.cjs

@@ -1,0 +1,54 @@
+/* The tailor keeps his drawings on square-ruled cream paper. */
+.buildLink{display:flex;width:100%;text-align:left;gap:14px;min-width:0;padding:9px 16px 9px 10px;border:1px solid #d6aa7977;border-radius:14px;background:#191830ab}
+.buildLink .tailorSketch{width:63px;height:80px;flex-shrink:0;border-radius:9px;background:linear-gradient(160deg,#ffedc5,#eec28f)}
+.buildLink>span{display:grid;gap:3px;min-width:0;margin-right:auto}
+.buildLink strong{font:var(--title);font-size:1.13rem;color:var(--cream)}
+.buildLink small{font-weight:620;font-size:.81rem;color:var(--faint)}
+.buildLink small:first-child,.buildLink .icon{color:var(--gold);font-weight:850}
+.buildLink:hover{background:#453150;border-color:var(--gold)}
+.habitPage,.extraList,.extraReceipt{display:grid;gap:12px;min-width:0}
+.habitPage>*,.extraList>*{min-width:0}
+.habitPage>small{color:var(--faint)}
+.sketchPage{color:#51303c;background:linear-gradient(90deg,#9f664015 1px,transparent 1px) 50% 50%/16px 16px,linear-gradient(#9f664015 1px,transparent 1px) 50% 50%/16px 16px,linear-gradient(110deg,#fff1ce,#fce0b8);text-align:center;border-radius:15px;box-shadow:inset 0 0 0 4px #ffefce,inset 0 0 0 5px #8f593966;padding:12px 10px 16px}
+.sketchPage>small{display:block;color:#833e34;letter-spacing:.13em;font-weight:900;font-size:.73rem;text-transform:uppercase;margin-bottom:8px}
+.sketchPair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));line-height:1.1}
+.sketchPair>div+div{border-left:1px dashed #93563d77}
+.sketchPair>div{display:grid;grid-template-rows:auto auto 1fr;justify-items:center;gap:5px}
+.sketchPair strong{font:var(--title);font-size:1.06rem}
+.sketchPair small{font-weight:850;font-size:.82rem}
+.sketchPair .tailorSketch{height:clamp(128px,23svh,204px);max-width:100%;overflow:visible}
+.habitPeriod,.habitRow{display:flex;justify-content:space-between;align-items:baseline;gap:6px;flex-wrap:wrap}
+.habitPeriod h3{margin:0}
+.habitRow{font-size:.92em;align-items:center}
+.habitRow strong{color:var(--gold)}
+.habitRow span{flex-basis:100%;display:grid;grid-template-columns:repeat(14,1fr);gap:4px}
+.habitRow i{height:10px;border-radius:3px;background:#625972}
+.habitRow .future{background:transparent;border:1px dashed #655671}
+.habitRow .marked{background:#f3ad7e}
+.habitRow.active .marked{background:#94dfce}
+.extraChoice{display:grid;grid-template-columns:62px minmax(0,1fr) auto;align-items:center;gap:8px 13px;border-top:1px solid var(--edge);padding-top:12px}
+.extraChoice .extraArt>*{display:block;object-fit:contain;width:60px;height:60px}
+.extraChoice .extraArt img[data-art^=dish]{border-radius:8px;object-fit:cover}
+.extraChoice .round,.habitPage .round,.modalBody:has(.extraReceipt) .homeLine .round{width:44px;height:44px}
+.extraChoice>div:nth-child(2){min-width:0;display:grid;line-height:1.3}
+.extraChoice>small{grid-column:span 2;color:var(--faint)}
+.extraChoice .soft{min-height:44px;padding:8px 13px;color:var(--gold)}
+.extraChoice strong{color:var(--gold);margin-block:3px}
+.extraReceipt h3{margin:0}
+.nightRoom .nightActions:has(.extraBtn){gap:8px;flex-wrap:wrap}
+.nightRoom .nightActions:has(.extraBtn)>small{flex-basis:100%;max-width:none}
+.nightRoom .nightActions:has(.extraBtn)>button{min-height:44px;flex:1 1 auto;padding:9px 12px}
+@media(max-width:500px){
+  .buildLink{gap:9px;padding:8px}
+  .buildLink .tailorSketch{width:49px;height:68px}
+  .buildLink small{font-size:13px}
+  .buildLink strong{font-size:1rem}
+  .sketchPair strong{font-size:15px}
+  .extraChoice{gap:7px;grid-template-columns:50px minmax(0,1fr) auto}
+  .extraChoice .extraArt>*{width:48px;height:48px}
+  .habitPage,.extraList{font-size:15px}
+  .habitPage .homeLine,.modalBody:has(.extraReceipt) .homeLine{flex-wrap:wrap;padding:9px;gap:6px}
+  .habitPage .homeLine>div,.modalBody:has(.extraReceipt) .homeLine>div{min-width:0;flex:1 1 124px}
+  .habitPage .audio,.modalBody:has(.extraReceipt) .audio{gap:4px}
+  .nightRoom .nightActions:has(.extraBtn) button{font-size:14px}
+}
