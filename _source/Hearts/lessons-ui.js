@@ -7,6 +7,7 @@ function wordFamily(w,lemma){
 function registerLookup(){
   if(!game)return;
   if(sheet.open){
+    if(sheet.querySelector('.momentScene'))return;
     if(sheet.querySelector('.practiceCheck'))practiceHelp(game);
     else if(sheet.querySelector('.repeatLesson'))return;
     else if(sheet.querySelector('.jobForm,.specialTask')){careerHelp(game)}

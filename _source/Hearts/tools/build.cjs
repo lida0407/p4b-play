@@ -11,8 +11,8 @@ function assetFile(f){
   return path.join(root,'../../heart',released[f]);
 }
 const publicFiles={};
-const scripts=['cast.js','stories.js','extras.js','pairs.js','city.js','talk.js','work.js','engine.js','evening.js','paths.js','letters.js','learning.js','plans.js','domestic.js','career.js','flat.js','pastimes.js','seasons.js','streets.js','practice.js','yearbook.js'].map(read).join('\n');
-const {CAST,IDS,STORIES,EXTRA,PAIRS,PLACES,NEIGHBOURS,CITY_LINES,PROMISES,PLACE_WORDS,ITEM_WORDS,DATE_REPLIES,LOCAL_DATES,WORK_LINES,lateLines,pastimeLines,talkLines,eveningLines,pathLines,personalLines,responseLines,domesticLines,careerLines,seasonLines,practiceLines}=vm.runInNewContext(scripts+'\n;({CAST,IDS,STORIES,PAIRS,EXTRA,PLACES,NEIGHBOURS,CITY_LINES,PROMISES,PLACE_WORDS,ITEM_WORDS,DATE_REPLIES,LOCAL_DATES,WORK_LINES,lateLines,pastimeLines,talkLines,eveningLines,pathLines,personalLines,responseLines,domesticLines,careerLines,seasonLines,practiceLines})');
+const scripts=['cast.js','stories.js','extras.js','pairs.js','city.js','talk.js','work.js','engine.js','evening.js','paths.js','letters.js','learning.js','plans.js','domestic.js','career.js','flat.js','pastimes.js','seasons.js','streets.js','practice.js','yearbook.js','romance.js'].map(read).join('\n');
+const {CAST,IDS,STORIES,EXTRA,PAIRS,PLACES,NEIGHBOURS,CITY_LINES,PROMISES,PLACE_WORDS,ITEM_WORDS,DATE_REPLIES,LOCAL_DATES,WORK_LINES,lateLines,pastimeLines,talkLines,eveningLines,pathLines,personalLines,responseLines,domesticLines,careerLines,seasonLines,practiceLines,romanceLines}=vm.runInNewContext(scripts+'\n;({CAST,IDS,STORIES,PAIRS,EXTRA,PLACES,NEIGHBOURS,CITY_LINES,PROMISES,PLACE_WORDS,ITEM_WORDS,DATE_REPLIES,LOCAL_DATES,WORK_LINES,lateLines,pastimeLines,talkLines,eveningLines,pathLines,personalLines,responseLines,domesticLines,careerLines,seasonLines,practiceLines,romanceLines})');
 const manifest=new Map(), examples={};
 function speak(id,line){
   if(!line)return;
@@ -46,10 +46,10 @@ for(const id of IDS)for(const lines of Object.values(PROMISES))speak(id,lines);
 for(const id of IDS)speak(id,[...DATE_REPLIES,...Object.values(LOCAL_DATES).map(row=>row[1])]);
 speak('guide',WORK_LINES);talkLines(speak);pastimeLines(speak);lateLines(speak);
 eveningLines(speak);
-pathLines(speak);personalLines(speak);responseLines(speak);domesticLines(speak);careerLines(speak);seasonLines(speak);practiceLines(speak);
+pathLines(speak);personalLines(speak);responseLines(speak);domesticLines(speak);careerLines(speak);seasonLines(speak);practiceLines(speak);romanceLines(speak);
 if(process.argv.includes('--lines')){fs.writeFileSync(1,JSON.stringify([...manifest.values()])+'\n');process.exit()}
 const dev=process.argv.includes('--dev'),phone=process.argv.includes('--phone');
-const out=path.resolve(root,'../outputs');
+const out=path.resolve(process.env.HEARTS_BUILD_DIR||path.join(root,'../outputs'));
 const phoneRoot=path.join(out,'HeartsInWarsawPhone');
 if(phone)fs.mkdirSync(path.join(phoneRoot,'media'),{recursive:true});
 const dict={};
@@ -78,8 +78,14 @@ function encode(f,type){
 }
 const artFiles=new Set(Object.keys(released).filter(f=>f.startsWith('art/')).map(f=>f.slice(4)));
 if(fs.existsSync(path.join(root,'art')))for(const f of fs.readdirSync(path.join(root,'art')))artFiles.add(f);
-for(const file of [...artFiles].sort())if(file.endsWith('.webp')&&file!=='town.webp')
+for(const file of [...artFiles].sort())if(file.endsWith('.webp')&&file!=='town.webp'&&!file.startsWith('romance-'))
   art[file.slice(0,-5)]=encode('art/'+file,'image/webp');
+// The private illustration pack is opt-in. Pages always builds from the public sprite bank.
+if(process.argv.includes('--local-art')&&!process.argv.includes('--asset-map')){
+  for(const file of fs.readdirSync(path.join(root,'art')).sort()){
+    if(/^romance-[a-z0-9-]+[.]webp$/.test(file))art[file.slice(0,-5)]=encode('art/'+file,'image/webp');
+  }
+}
 for(const id of IDS)for(let i=0;i<12;i++)
   if(!art[id+i]&&!dev)throw Error('Missing sprite '+id+i);
 for(const [,,name] of Object.values(PLACES))
@@ -103,7 +109,7 @@ for(const k of manifest.keys()){
 let html=read('index.html');
 if(phone)html=html.replace('  <!--MEDIA-->\n','');
 const licenses=['Nunito','Fraunces'].map(name=>'/* '+read('fonts/OFL-'+name+'.txt')+' */').join('\n');
-const css=licenses+'\n'+(read('game.css')+'\n'+read('year.css')+'\n'+read('work.css')+'\n'+read('evening.css')+'\n'+read('year2.css')+'\n'+read('home.css')+'\n'+read('seasons.css')+'\n'+read('practice.css')+'\n'+read('yearbook.css')+'\n'+read('phone.css')+'\n'+read('phone-story.css')+'\n'+read('phone-life.css')+'\n'+read('phone-study.css')+'\n'+read('lively.css')+'\n'+read('backpack.css')+'\n'+read('habits.css')).replace(/file\((\w+)\)/g,(_,name)=>'url('+encode('fonts/'+name+'.woff2','font/woff2')+')');
+const css=licenses+'\n'+(read('game.css')+'\n'+read('year.css')+'\n'+read('work.css')+'\n'+read('evening.css')+'\n'+read('year2.css')+'\n'+read('home.css')+'\n'+read('seasons.css')+'\n'+read('practice.css')+'\n'+read('yearbook.css')+'\n'+read('phone.css')+'\n'+read('phone-story.css')+'\n'+read('phone-life.css')+'\n'+read('phone-study.css')+'\n'+read('lively.css')+'\n'+read('backpack.css')+'\n'+read('habits.css')+'\n'+read('romance.css')).replace(/file\((\w+)\)/g,(_,name)=>'url('+encode('fonts/'+name+'.woff2','font/woff2')+')');
 // Keep the large ASCII recordings outside the executable JavaScript. Only
 // referenced image and audio chunks become strings on a phone's JS heap.
 const blocks=[];
@@ -119,7 +125,7 @@ function pack(entries){
 }
 const bank=object=>phone?JSON.stringify(object):'mediaIndex('+pack(object)+')';
 const code=['const DICT='+JSON.stringify(dict)+';',read('media.js'),
-  'const ASSETS='+bank(art)+', AUDIO='+bank(voices)+', SCORE='+bank(score)+';',scripts,...['icons.js','audio.js','ui.js','dialogue.js','journal.js','year.js','wordbook.js','work-ui.js','evening-ui.js','lessons-ui.js','plans-ui.js','flat-ui.js','career-ui.js','season-ui.js','practice-ui.js','yearbook-ui.js','phone.js','pastimes-ui.js','backpack.js','backpack-ui.js','habits.js','sketch.js','habits-ui.js','dawn.js','actions.js'].map(read)].join('\n');
+  'const ASSETS='+bank(art)+', AUDIO='+bank(voices)+', SCORE='+bank(score)+';',scripts,...['icons.js','audio.js','ui.js','dialogue.js','journal.js','year.js','wordbook.js','work-ui.js','evening-ui.js','lessons-ui.js','plans-ui.js','flat-ui.js','career-ui.js','season-ui.js','practice-ui.js','yearbook-ui.js','phone.js','pastimes-ui.js','backpack.js','backpack-ui.js','habits.js','sketch.js','habits-ui.js','dawn.js','romance-ui.js','actions.js'].map(read)].join('\n');
 new vm.Script(code);
 html=html.replace('<!--MEDIA-->',()=>blocks.map((text,i)=>'<script id="media-'+i+'" type="application/octet-stream">'+text+'</script>').join('\n'));
 html=html.replace('/*CSS*/',()=>css).replace('/*JS*/',()=>code.replace(/<\/script/gi,'<\\/script'));

@@ -65,7 +65,7 @@ function ownProfile(){
 function relationships(){
   const group=(list,pal)=>'<div class="stack">'+Object.entries(list).map(([id,f])=>
     button('person',avatar(id)+'<span><strong>'+CITIZENS[id].name+'</strong><small>'+(pal?palStatus(f):status(f)+(f.dates?' · '+f.dates+' dates':''))+'</small></span>'+meter(f),'next','listRow','data-id="'+id+'"')).join('')+'</div>';
-  modal('Friends in Warsaw',scrapbookLink(game)+'<h3>Friends or dates</h3>'+group(game.friends,false)+'<h3>Neighbours · Friends only</h3>'+group(game.pals,true));
+  modal('Friends in Warsaw',momentAlbumLink(game)+scrapbookLink(game)+'<h3>Friends or dates</h3>'+group(game.friends,false)+'<h3>Neighbours · Friends only</h3>'+group(game.pals,true));
 }
 function profile(id){
   const c=CITIZENS[id],pal=game.pals[id],f=pal||game.friends[id];

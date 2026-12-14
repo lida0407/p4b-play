@@ -43,7 +43,7 @@ async function run(phone){
     }
     await f.waitForFunction(()=>typeof dailySlots==='function'&&!!app.querySelector('.district'));
     const info=await f.evaluate(()=>[Object.keys(ASSETS).length,Object.keys(AUDIO).length,Object.keys(DICT).length,document.querySelectorAll('.landmark').length]);
-    assert.deepEqual(info,[266,5243,1793,16]);
+    assert.deepEqual(info,[266,5644,1897,16]);
     await f.evaluate(async()=>{
       await document.fonts.ready;
       await Promise.all([...document.images].filter(el=>el.offsetWidth).map(el=>el.decode()));

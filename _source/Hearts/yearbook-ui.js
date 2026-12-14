@@ -23,6 +23,7 @@ function yearBookView(n,page='photos',pic=0){
     <div class="ybTabs" role="group" aria-label="Album pages">
       ${items.map(([k,label])=>yearButton(k,n,label,null,'ybTab','aria-pressed="'+(k===page)+'"')).join('')}
     </div>
+    ${page==='photos'?momentAlbumLink(b,n):''}
     ${pages[page](b,n,pic)}
     <div class="ybFloor">
       ${button('album','All memories','heart','quiet')}

@@ -29,17 +29,17 @@ const url=pathToFileURL(path.resolve(process.argv[2]||path.join(__dirname,'../..
     });
     console.log(media);
     assert.deepEqual(media.warnings,[]);
-    assert.equal(media.images,266);
-    assert.equal(media.voices,5243);
+    assert.ok([266,287].includes(media.images));
+    assert.equal(media.voices,5644);
     await p.evaluate(()=>{
       prefs.motion=false;prefs.muted=true;
-      if(Object.keys(DICT).length<1793)throw Error('Dictionary incomplete');
+      if(Object.keys(DICT).length<1897)throw Error('Dictionary incomplete');
       for(const w of Object.keys(DICT))if(!AUDIO['word|'+w])throw Error('No pronunciation for '+w);
       for(const key of Object.keys(AUDIO)){
         const line=key.split('|')[1];
         for(const word of line.match(/\p{L}+/gu))if(!DICT[word.toLowerCase()])throw Error(word);
       }
-      for(const group of [talkLines,pastimeLines,lateLines,eveningLines,pathLines,personalLines,responseLines,domesticLines,careerLines,seasonLines,practiceLines])group((id,lines)=>{for(const l of [lines].flat(Infinity))if(!AUDIO[id+'|'+pl(l)])throw Error('Missing evening audio '+id+' '+l)});
+      for(const group of [talkLines,pastimeLines,lateLines,eveningLines,pathLines,personalLines,responseLines,domesticLines,careerLines,seasonLines,practiceLines,romanceLines])group((id,lines)=>{for(const l of [lines].flat(Infinity))if(!AUDIO[id+'|'+pl(l)])throw Error('Missing evening audio '+id+' '+l)});
       for(const [id,p] of Object.entries(NEIGHBOURS))for(const line of p.lines)if(!AUDIO[id+'|'+pl(line)])throw Error(line);
       for(const line of Object.values(CITY_LINES).flat().concat(PLACE_WORDS,ITEM_WORDS,WORK_LINES))if(!AUDIO[COACH+'|'+pl(line)])throw Error(line);
       for(const me of IDS)for(const id of IDS.filter(x=>x!==me)){

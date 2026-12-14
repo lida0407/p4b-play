@@ -1791,3 +1791,107 @@ zepsuł(zepsuć) broke · zepsuł się = it broke
 zna(znać) knows
 zrobienia(zrobienie) doing / making · do zrobienia = to do
 łopaty(łopata) shovels
+buziaka(buziak) a little kiss
+ciepło warm, warmth
+czekam(czekać) I’m waiting
+czekoladę(czekolada) chocolate
+delikatnie gently
+dnia(dzień) of the day
+drogą(droga) by the way, along the road
+drżą(drżeć) they tremble
+dwoje two people, a pair
+dłuższą(długi) longer
+kawiarnię(kawiarnia) a café
+klatka frame of film, cage
+kocem(koc) blanket, as in under a blanket
+kolejny next, another
+kończy(kończyć) finishes, ends
+kończyć to finish
+kubki(kubek) mugs
+kwiatami(kwiat) with flowers
+leje(lać) it’s pouring
+lustro mirror
+my we, us
+napiszesz(napisać) you’ll write
+narysowałam(narysować) I drew (female speaker)
+niespodzianka surprise
+no well, so
+nosie(nos) on the nose
+obudzisz(obudzić) you’ll wake someone up
+obudzę(obudzić) I’ll wake someone up
+odjedziemy(odjechać) we’ll leave by vehicle
+odkładam(odkładać) I’m putting down
+odprowadzisz(odprowadzić) you’ll walk someone to a place
+odłożysz(odłożyć) you’ll put down
+oprzeć to lean, to rest against
+oprzyj(oprzeć) lean, rest against
+pamięci(pamięć) memory, from memory
+parasolem(parasol) umbrella, as in under an umbrella
+pary(para) of a pair, to match
+patrzę(patrzeć) I’m looking
+piekarnię(piekarnia) a bakery
+piosence(piosenka) in a song
+plany(plan) plans
+pocałować to kiss
+pocałuj(pocałować) kiss (request)
+pocałujesz(pocałować) you’ll kiss
+pocałuję(pocałować) I’ll kiss
+poczekać to wait a while
+poczytam(poczytać) I’ll read for a while
+poczytamy(poczytać) we’ll read for a while
+podwórku(podwórko) in the courtyard
+policzek cheek
+policzku(policzek) on the cheek
+powieszę(powiesić) I’ll hang up
+powinien should (masculine)
+prowadź(prowadzić) lead, guide
+przebiśniegi(przebiśnieg) snowdrops
+przeczytaj(przeczytać) read (request)
+przeczytałam(przeczytać) I read (female speaker, past)
+przepuścimy(przepuścić) we’ll let go by
+przerwa break, pause
+płatek petal, flake
+rogiem(róg) corner, as in around the corner
+roku(rok) of the year
+ruszać to move
+ręce(ręka) hands, arms
+samowyzwalacz camera self-timer
+scenę(scena) stage, scene
+skończyć to finish
+spieszmy(spieszyć) let’s hurry
+stań(stanąć) stand, stop
+stokrotce(stokrotka) about a daisy
+stokrotka daisy
+stokrotką(stokrotka) with a daisy
+stokrotkę(stokrotka) a daisy
+strona page, side
+stronę(strona) page, direction
+stąd from here
+szkic sketch
+szkicu(szkic) of a sketch
+taktów(takt) bars of music
+tempo pace, tempo
+ucho ear
+ucichła(ucichnąć) fell silent, died down
+ustaw(ustawić) set, position
+ustawiam(ustawiać) I’m setting
+uśmiechać to smile (with się)
+warszawy(Warszawa) of Warsaw
+wcale at all (with a negative)
+wersu(wers) of a line of poetry
+wieczora(wieczór) evening, until evening with do
+wpiąć to pin, tuck in
+wrócić to return
+wymyśliłam(wymyślić) I thought of (female speaker)
+włożę(włożyć) I’ll put in
+zagrasz(zagrać) you’ll play
+zakończenia(zakończenie) of the ending
+zamknięta(zamknięty) closed (feminine)
+zamknąłeś(zamknąć) you closed (to a man)
+zanuć(zanucić) hum a tune
+zatańczmy(zatańczyć) let’s dance
+zaznaczę(zaznaczyć) I’ll mark
+zdradzaj(zdradzać) give away, reveal
+zmieniaj(zmieniać) change (instruction)
+zostańmy(zostać) let’s stay
+śpią(spać) they’re asleep

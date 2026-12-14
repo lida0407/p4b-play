@@ -1,0 +1,63 @@
+.momentInvite.soft{border-color:#fca1a9;color:#ffd2cb;background:#a6446847}
+.momentInvite .icon{fill:#fc94a0;color:#fc94a0}
+#sheet:has(.momentScene){width:min(940px,96vw);max-height:94dvh}
+#sheet:has(.momentScene) .modalBody{padding:clamp(12px,2vw,22px)}
+.momentScene{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr);gap:clamp(14px,2vw,26px);align-items:center}
+.momentScene>*{min-width:0}
+.momentImage,.momentThumb{position:relative;display:block;overflow:hidden;border-radius:17px;border:1px solid #e8c69999;background:#171528}
+.momentImage{height:clamp(340px,65dvh,590px);position:sticky;top:85px;align-self:start}
+.momentPrint,.momentCast,.momentThumb>img,.momentPrint>img{display:block;width:100%;height:100%;object-fit:contain}
+.momentPrint{cursor:zoom-in;position:relative}
+.momentPrint span{position:absolute;bottom:8px;right:8px;padding:8px;border-radius:50%;background:#221931d9;color:var(--gold);line-height:0}
+.momentScene.zoom{display:block}
+.momentScene.zoom .momentImage{height:calc(90dvh - 106px);position:relative;top:0}
+.momentScene.zoom .momentPrint{cursor:zoom-out}
+.momentScene.zoom .momentText{display:none}
+.momentCast{position:relative;isolation:isolate}
+.momentCast img{display:block;height:100%;width:100%;object-fit:cover}
+.momentCast img:first-child{filter:brightness(.76) saturate(.9)}
+.momentCast img+img{position:absolute;bottom:0;left:-8%;width:66%;height:91%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 3px 8px #170f2f70)}
+.momentCast img:last-child{left:auto;right:-8%;transform:scaleX(-1)}
+#sheet .momentAfter{color:var(--gold);font-style:italic}
+.momentCast::after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 84%,#21163591)}
+.momentText,.momentShelf,.momentSpeech{display:grid;gap:10px;min-width:0}
+.momentTitle>small,.momentText>b,.momentSpeech>b,.momentGroup h3 small{font:800 .78rem/1.3 Nunito,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+#sheet .momentText h3{margin:4px 0 0;color:var(--cream);font:var(--title);font-size:clamp(1.45rem,2.1vw,1.9rem)}
+.momentText p,.momentShelf p{font-size:.96rem;line-height:1.45;margin:0}
+.momentSpeech{gap:4px}
+.momentText .homeLine,.momentText .homeAnswer{display:flex;align-items:center;gap:7px;padding:9px 10px 9px 13px}
+.momentText :is(.homeLine,.homeAnswer)>div{min-width:0;flex:1;overflow-wrap:anywhere}
+.momentText .homeLine [lang=pl],.momentText .homeLine [lang=pl] .term{font-size:1.12rem;line-height:1.35}
+.momentText .homeLine small,.momentText .homeAnswer small{font-size:.89rem;line-height:1.3;margin-top:3px}
+.momentText .audio{gap:3px}
+#sheet .momentText :is(.round,.answerArrow){width:40px;height:40px;min-width:40px;font-size:1rem}
+.momentFoot,.momentGroup h3{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.momentGroup h3{margin:0 0 10px}
+.momentRoll{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(126px,100%),1fr));gap:10px}
+.momentRoll button{display:grid;gap:5px;text-align:left;align-content:start;padding:7px;border:1px solid var(--edge);border-radius:16px;background:#ffffff07}
+.momentRoll button:hover{border-color:var(--gold)}
+.momentRoll b{color:var(--gold)}
+.momentRoll small{color:var(--faint);line-height:1.25}
+.momentThumb{height:135px;width:100%;border-radius:10px;border:none}
+.momentShelf{gap:20px}
+@media (max-width:740px){
+  #sheet:has(.momentScene){width:min(520px,96vw)}
+  .momentScene{grid-template-columns:1fr;gap:12px}
+  .momentImage{position:relative;top:0;height:clamp(144px,26dvh,255px)}
+  .momentText{gap:8px}
+  .momentText .audio{flex-direction:column}
+  #sheet .momentText :is(.round,.answerArrow){width:44px;height:44px;min-width:44px}
+  .momentText .homeLine,.momentText .homeAnswer{padding:5px 7px 5px 11px;gap:5px}
+  .momentText .homeAnswer strong{font-size:1rem}
+  .momentThumb{height:122px}
+  .momentGroup h3{font-size:1.12rem}
+}
+@media(max-height:500px) and (min-width:580px){
+  #sheet:has(.momentScene){width:96vw}
+  .momentScene{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)}
+  .momentImage{position:sticky;top:65px;height:64dvh}
+}
+@media(prefers-reduced-motion:no-preference){
+  body:not(.still) .momentImage{animation:momentIn .38s ease-out both}
+  @keyframes momentIn{from{opacity:.35;transform:translateY(4px)}to{opacity:1;transform:none}}
+}

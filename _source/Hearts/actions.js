@@ -64,6 +64,19 @@ function handle(el){
   const {do:act,id,item,line,slow}=el.dataset,n=Number(el.dataset.n),g=game,s=g?.scene;
   unlock();
   switch(act){
+    case 'moment':showMoment(dateMoment(g));break;
+    case 'moment-choose':{
+      const m=keepMoment(g,id,n);
+      if(m){redraw(false);showMoment(m);chime()}
+      break;
+    }
+    case 'moment-replay':showMoment(savedMoment(n===-1?g:yearbooks[n],id,item),true,n);break;
+    case 'moment-album':momentAlbum(n);break;
+    case 'moment-zoom':{
+      const zoom=el.closest('.momentScene').classList.toggle('zoom');
+      el.setAttribute('aria-expanded',zoom);
+      sheet.scrollTop=0;break;
+    }
     case 'pick':picked=id;pose=0;wear=slots[picked]?.wear||0;redraw();chime();break;
     case 'full-look':fullLook=!(fullLook||wear>=3);if(!fullLook)wear=wear%3;redraw(false);break;
     case 'pose':pose=(pose+1)%4;redraw(false);break;

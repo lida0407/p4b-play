@@ -1,6 +1,6 @@
 # Hearts in Warsaw · A year together
 
-[Play Heart of Warsaw](https://polishforbeginners.com/play/#heart) on a phone or computer. For offline play, open **HeartsInWarsawYear.html** in a browser. Everything needed to play is inside the file, including 266 images, 5,243 Polish voice clips, two fonts and three pieces of original music. The game works offline. Sound begins after your first interaction. If you have the year edition open, reload that tab in the same browser profile. Your existing stories keep their place. The website and the downloaded file store progress separately. The complete file is about 132.8 MiB.
+[Play Heart of Warsaw](https://polishforbeginners.com/play/#heart) on a phone or computer. For offline play, open **HeartsInWarsawYear.html** in a browser. Everything needed to play is inside the file, including 266 standard images, 5,644 Polish voice clips, two fonts and three pieces of original music. The game works offline. Sound begins after your first interaction. If you have the year edition open, reload that tab in the same browser profile. Your existing stories keep their place. The website and the downloaded file store progress separately. The file size depends on the illustration pack.
 
 ## Play on your phone
 
@@ -178,6 +178,22 @@ Each milestone is a choice. Watch for its button during a visit or after a story
 
 Dates are cumulative. Choosing a partner keeps other connections friendly for the rest of the year. If you miss a milestone you can still accept it at a later encounter. If you finish the year without all the milestones, you can celebrate a friendship or end your year independently.
 
+### Moments together
+
+Any two of the six protagonists can date. Play either side of all 15 pairings. Neighbours remain friends. A heart button appears after eligible dates, before you leave. You can skip the moment, choose a Polish reply or ask for a quiet minute. Summer offers a kiss or a hug as well. Every word opens the dictionary. Use the speaker or the slow playback button to listen.
+
+| Moment | When to look for it |
+| --- | --- |
+| Spring | Finish a date in weeks 1–13 |
+| Summer | Finish a date in weeks 14–26 with at least two dates together, including this one |
+| Autumn | Finish a date as partners in weeks 27–39 |
+| Winter | Finish a date after saying “I love you” in weeks 40–52 |
+| Just us at home | After saying “I love you”, finish cocoa, dinner or a shared activity at home as a date |
+
+Spring through winter count dates out, including festival dates. You can miss a season and still play later scenes. Each choice saves one memory for that person and scene in this story. Your phrases enter the phrasebook. Your day, date count, hearts and promises stay the same.
+
+Open **Friends → Moments together** to replay memories. The **Photos** tab of a finished year keeps the album after starting another story. A replay leaves the original choice intact. The optional local illustrations and the public sprites share the same memory IDs.
+
 ## Your first month of Polish
 
 Open **Polish → Learning journal** at any time. Choose any week. Use **Try it** for the first situation, **Use again** for the second or **Build** to arrange the second sentence yourself. A pair counts as complete when you have answered in both settings. The 18 pairs are available from day one. Practice uses no coins or game time.
@@ -199,7 +215,7 @@ For example, listen for *Przygotuj kawę* on a barista shift. On a later day, li
 
 - Tap an underlined Polish word to see its meaning and base form. For example, *kawę* is a form of *kawa* (coffee). In replies and answer choices, tap a word for help and use the arrow to submit your answer.
 - In a word-order puzzle, selecting a tile shows its meaning and speaker. Tap its book icon to look up the word without moving it. This works on both sides of the puzzle.
-- Each of the **1,793 word forms** has its own recording. Use the speaker or the slower control (0.7×). A separate example, when available, lets you hear the word in a sentence. For *w* and *z*, the individual recording says the letter name. The sentence demonstrates connected speech.
+- Each of the **1,897 word forms** has its own recording. Use the speaker or the slower control (0.7×). A separate example, when available, lets you hear the word in a sentence. For *w* and *z*, the individual recording says the letter name. The sentence demonstrates connected speech.
 - Choose **Save to My words** in a definition, then open **Dictionary → My words** to practise up to five saved words at a time. Search by Polish, English or base form without typing accents. The voices use Polish text-to-speech. The writing and audio have not had an independent native-speaker review.
 - Switch to Polish map labels in **Places**. This list also lets you hear each location’s name.
 - Each place introduces six practical phrases. Repeated visits cycle through meaning, translation into Polish, listening and missing-word practice. Story lessons include word-order challenges. Mistakes cost no money or affection.
@@ -292,7 +308,11 @@ The source in `_source/Hearts` uses `media.json` to find each picture, voice and
 
 To refresh a local arcade checkout from this source, run `node tools/pages.cjs /path/to/p4b-play`. This builds the mobile edition, checks the content hashes, updates the game link in the lobby and its source template, and leaves older cached assets in place. It does not publish by itself. After serving the checkout locally, `node tests/pages.cjs http://127.0.0.1:58643/` tests the embedded game in Chromium and WebKit. You can also pass the deployed arcade URL.
 
+The public build uses sprites for all pairs. The optional private edition uses matching WebP files from the local art folder. Run `node tools/build.cjs --local-art` or `node tools/build.cjs --phone --local-art` only where the local pack exists. Never deploy this folder. The Pages builder uses an isolated directory and excludes the private pack. Test a public phone page with `node tests/romance.cjs path/to/heart/index.html` or append `--local-art` when testing the illustrated phone page.
+
 ## Edit the game
+
+- `romance.js` holds the date conditions and Polish dialogue. `romance-ui.js` handles scenes and album replay. Keep the saved choice indices stable. The optional `romance` field holds only a day and choice per person and scene. The year album keeps a copy of these references.
 
 - `talk.js` holds the shuffled character conversations and personal dates. `pastimes.js` defines the activities, guest reactions, overnight invitations and late questions. `pastimes-ui.js`, `dawn.js` and `lively.css` display them and animate the day change. To cut just the six new illustrations from the new art sheet, use `node tools/apartment.cjs --night` with Sharp installed.
 

@@ -12,7 +12,7 @@ function mapMessage(g){
     (m.cue!=='again'?'About last night':'About tonight'),'next','morningMsg');
 }
 function eveningButtons(g,exit='end-day',prominent=false){
-  return (canAfternoon(g)?button('afternoon','Afternoon · 2/2','sun','primary slim nextSlot'):'')+
+  return momentButton(g)+(canAfternoon(g)?button('afternoon','Afternoon · 2/2','sun','primary slim nextSlot'):'')+
     button(exit,endLabel(g),'moon','quiet quickEnd')+
     button('start-evening','Evening','house',prominent&&!canAfternoon(g)?'primary slim':'soft goNight');
 }
@@ -95,7 +95,7 @@ function homeHeader(g,subtitle,title){
 }
 function bedtime(g){
   const e=g.evening;
-  return extraButton(g)+(e.step==='done'&&e.guest&&!e.late?button('late-open','One more talk','heart','primary slim lateBtn'):'')+button('sleep',g.day===YEAR_END?'Finish the year':'Go to sleep',g.day===YEAR_END?'sparkle':'moon','soft sleepBtn');
+  return momentButton(g)+extraButton(g)+(e.step==='done'&&e.guest&&!e.late?button('late-open','One more talk','heart','primary slim lateBtn'):'')+button('sleep',g.day===YEAR_END?'Finish the year':'Go to sleep',g.day===YEAR_END?'sparkle':'moon','soft sleepBtn');
 }
 function kitchenWelcome(g){
   const e=g.evening,t=messageToday(g),guest=e.guest,invite=phoneOptions(g).length;
