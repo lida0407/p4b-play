@@ -41,12 +41,12 @@ function changeMapScale(all,focus=null){
   const frame=app.querySelector('.mapFrame'),view=frame.querySelector('.mapWindow');
   const button=frame.querySelector('.mapScale'),canvas=view.querySelector('.cityMap');
   frame.classList.toggle('overview',all);
-  button.querySelector('span').textContent=all?'Explore':'Overview';
-  button.setAttribute('aria-label',all?'Explore streets':'Show entire city');
+  button.querySelector('span').textContent=localText(all?'Explore':'Overview');
+  button.setAttribute('aria-label',localText(all?'Explore streets':'Show entire city'));
   button.setAttribute('aria-pressed',String(all));
   for(const node of frame.querySelectorAll('.landmark')){
     node.dataset.do=all?'map-focus':'walk';
-    node.title=(all?'Zoom to ':'Visit ')+PLACES[VENUES[node.dataset.n]][0]+' · '+districtFor(node.dataset.n);
+    node.title=localText((all?'Zoom to ':'Visit ')+PLACES[VENUES[node.dataset.n]][0]+' · '+districtFor(node.dataset.n));
   }
   if(!all){
     const [x,y]=focus||heroPosition(game.pos);

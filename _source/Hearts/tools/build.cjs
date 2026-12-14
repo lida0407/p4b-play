@@ -13,11 +13,12 @@ function assetFile(f){
 const publicFiles={};
 const scripts=['cast.js','stories.js','extras.js','pairs.js','city.js','talk.js','work.js','engine.js','evening.js','paths.js','letters.js','learning.js','plans.js','domestic.js','career.js','flat.js','pastimes.js','seasons.js','streets.js','practice.js','yearbook.js','romance.js'].map(read).join('\n');
 const {CAST,IDS,STORIES,EXTRA,PAIRS,PLACES,NEIGHBOURS,CITY_LINES,PROMISES,PLACE_WORDS,ITEM_WORDS,DATE_REPLIES,LOCAL_DATES,WORK_LINES,lateLines,pastimeLines,talkLines,eveningLines,pathLines,personalLines,responseLines,domesticLines,careerLines,seasonLines,practiceLines,romanceLines}=vm.runInNewContext(scripts+'\n;({CAST,IDS,STORIES,PAIRS,EXTRA,PLACES,NEIGHBOURS,CITY_LINES,PROMISES,PLACE_WORDS,ITEM_WORDS,DATE_REPLIES,LOCAL_DATES,WORK_LINES,lateLines,pastimeLines,talkLines,eveningLines,pathLines,personalLines,responseLines,domesticLines,careerLines,seasonLines,practiceLines,romanceLines})');
-const manifest=new Map(), examples={};
+const manifest=new Map(), examples={},meanings=new Set();
 function speak(id,line){
   if(!line)return;
   if(Array.isArray(line))return line.forEach(item=>speak(id,item));
   const [pl,en]=line.split('|');
+  meanings.add(en);
   if(!en||!pl||line.split('|').length!==2) throw Error(line);
   const {voice,speed=.89}=CAST[id]||NEIGHBOURS[id]||{voice:'F2'};
   for(const word of pl.toLowerCase().match(/\p{L}+/gu)||[]){
@@ -109,7 +110,7 @@ for(const k of manifest.keys()){
 let html=read('index.html');
 if(phone)html=html.replace('  <!--MEDIA-->\n','');
 const licenses=['Nunito','Fraunces'].map(name=>'/* '+read('fonts/OFL-'+name+'.txt')+' */').join('\n');
-const css=licenses+'\n'+(read('game.css')+'\n'+read('year.css')+'\n'+read('work.css')+'\n'+read('evening.css')+'\n'+read('year2.css')+'\n'+read('home.css')+'\n'+read('seasons.css')+'\n'+read('practice.css')+'\n'+read('yearbook.css')+'\n'+read('phone.css')+'\n'+read('phone-story.css')+'\n'+read('phone-life.css')+'\n'+read('phone-study.css')+'\n'+read('lively.css')+'\n'+read('backpack.css')+'\n'+read('habits.css')+'\n'+read('romance.css')).replace(/file\((\w+)\)/g,(_,name)=>'url('+encode('fonts/'+name+'.woff2','font/woff2')+')');
+const css=licenses+'\n'+(read('game.css')+'\n'+read('year.css')+'\n'+read('work.css')+'\n'+read('evening.css')+'\n'+read('year2.css')+'\n'+read('home.css')+'\n'+read('seasons.css')+'\n'+read('practice.css')+'\n'+read('yearbook.css')+'\n'+read('phone.css')+'\n'+read('phone-story.css')+'\n'+read('phone-life.css')+'\n'+read('phone-study.css')+'\n'+read('lively.css')+'\n'+read('backpack.css')+'\n'+read('habits.css')+'\n'+read('romance.css')+'\n'+read('localize.css')).replace(/file\((\w+)\)/g,(_,name)=>'url('+encode('fonts/'+name+'.woff2','font/woff2')+')');
 // Keep the large ASCII recordings outside the executable JavaScript. Only
 // referenced image and audio chunks become strings on a phone's JS heap.
 const blocks=[];
@@ -124,8 +125,19 @@ function pack(entries){
   flush();return JSON.stringify(rows);
 }
 const bank=object=>phone?JSON.stringify(object):'mediaIndex('+pack(object)+')';
-const code=['const DICT='+JSON.stringify(dict)+';',read('media.js'),
-  'const ASSETS='+bank(art)+', AUDIO='+bank(voices)+', SCORE='+bank(score)+';',scripts,...['icons.js','audio.js','ui.js','dialogue.js','journal.js','year.js','wordbook.js','work-ui.js','evening-ui.js','lessons-ui.js','plans-ui.js','flat-ui.js','career-ui.js','season-ui.js','practice-ui.js','yearbook-ui.js','phone.js','pastimes-ui.js','backpack.js','backpack-ui.js','habits.js','sketch.js','habits-ui.js','dawn.js','romance-ui.js','actions.js'].map(read)].join('\n');
+const translations=JSON.parse(read('translations.json'));
+const names=new Set([...Object.values(CAST),...Object.values(NEIGHBOURS)].map(c=>c.name));
+for(const [,gloss] of Object.values(dict))meanings.add(gloss);
+for(const key of meanings){
+  if(!names.has(key)&&!Object.hasOwn(translations,key))throw Error('Missing lesson translation for '+key);
+}
+for(const [key,values] of Object.entries(translations)){
+  const markers=s=>(s.match(/%|\{name\}/g)||[]).sort().join();
+  if(!Array.isArray(values)||values.length!==4||values.some(x=>typeof x!=='string'||!x.trim()||
+    /[<>|▁⁇�]/.test(x)||markers(x)!==markers(key)))throw Error('Invalid translations for '+key);
+}
+const code=['const TRANSLATIONS='+JSON.stringify(translations)+';','const DICT='+JSON.stringify(dict)+';',read('media.js'),
+  'const ASSETS='+bank(art)+', AUDIO='+bank(voices)+', SCORE='+bank(score)+';',scripts,...['icons.js','audio.js','ui.js','localize.js','dialogue.js','journal.js','year.js','wordbook.js','work-ui.js','evening-ui.js','lessons-ui.js','plans-ui.js','flat-ui.js','career-ui.js','season-ui.js','practice-ui.js','yearbook-ui.js','phone.js','pastimes-ui.js','backpack.js','backpack-ui.js','habits.js','sketch.js','habits-ui.js','dawn.js','romance-ui.js','actions.js'].map(read)].join('\n');
 new vm.Script(code);
 html=html.replace('<!--MEDIA-->',()=>blocks.map((text,i)=>'<script id="media-'+i+'" type="application/octet-stream">'+text+'</script>').join('\n'));
 html=html.replace('/*CSS*/',()=>css).replace('/*JS*/',()=>code.replace(/<\/script/gi,'<\\/script'));

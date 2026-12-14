@@ -27,6 +27,7 @@ function showDefinition(w,label=w,line='',id=''){
       ${wordFamily(w,lemma)}
       ${line?flash(id,line,' · In context'):''}
     </div>`;
+  localizeView(lookup);
   lookup.scrollTop=0;
   if(!lookup.open)lookup.showModal();
   else lookup.querySelector('button').focus({preventScroll:true});
@@ -41,7 +42,7 @@ function toggleTerm(w,el){
   el.setAttribute('aria-pressed',String(i<0));
   el.classList.toggle('savedPulse',i<0);
   if(i<0)chime();
-  el.innerHTML=(i<0?'Saved to My words':'Save to My words')+icon(i<0?'check':'book');
+  el.innerHTML=localText(i<0?'Saved to My words':'Save to My words')+icon(i<0?'check':'book');
   storeGame();
   if(sheet.open&&sheet.querySelector('#lexicon'))dictionaryResults(sheet.querySelector('#lexicon').value);
 }
@@ -59,12 +60,14 @@ function dictionary(only=false){
 }
 function dictionaryResults(q){
   const key=plain(q.trim()),saved=game?.savedWords||[],keys=new Set(saved.map(t=>t.key));
-  const list=vocabulary.filter(w=>(!savedOnly||keys.has(w))&&plain([w,...DICT[w].slice(0,2)].join(' ')).includes(key))
+  const list=vocabulary.filter(w=>(!savedOnly||keys.has(w))&&plain([w,...DICT[w].slice(0,2),localText(DICT[w][1])].join(' ')).includes(key))
     .sort((a,b)=>Number(plain(b)===key)-Number(plain(a)===key)||Number(plain(b).startsWith(key))-Number(plain(a).startsWith(key)));
   document.getElementById('vocabTools').innerHTML=savedOnly?
     saved.length?button('review-words','Practise '+Math.min(saved.length,5)+' word'+(saved.length===1?'':'s'),'book','primary slim'):'<p>Open a word and tap “Save to My words” to practise it here.</p>':
     `<small>${vocabulary.length} word forms · ${saved.length} saved. You can type without Polish accents.</small>`;
   document.getElementById('entries').innerHTML=list.map(w=>`<div class="entry">${words(w)}<span>${DICT[w][1]}</span>${wordAudio(w)}</div>`).join('')||(savedOnly&&!saved.length?'':'<p>No matching entries.</p>');
+  localizeView(document.getElementById('vocabTools'));
+  localizeView(document.getElementById('entries'));
 }
 function puzzleChip(part,index,built,disabled=false){
   const w=termKey(part);

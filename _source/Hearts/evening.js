@@ -118,6 +118,56 @@ function answerMessage(g,reply){
   learn(g,g.me,SEND[reply]);learn(g,t.id,acknowledgement(reply));
   return true;
 }
+// Follow-ups are small talk about yesterday. They never accept an invitation,
+// consume time, or set evening.reply (which schedules tonight's plans).
+// Every line has a recording for each of the six player characters.
+const FOLLOW_UPS={
+  glad:['Cieszę się, że się znamy.|I’m glad we know each other.','Show appreciation'],
+  friend:['Dziękuję za twoją przyjaźń.|Thank you for your friendship.','Thank a friend'],
+  count:['Możesz na mnie liczyć.|You can count on me.','Offer support'],
+  listen:['Kiedy mnie słuchasz, łatwiej mi mówić o sobie.|When you listen to me, it’s easier to talk about myself.','Open up'],
+  believe:['Wierzę w ciebie.|I believe in you.','Encourage them'],
+  close:['Tak mi dobrze przy tobie.|I feel so good next to you.','Show affection'],
+  special:['Dzięki tobie nawet zwykły dzień jest wyjątkowy.|Thanks to you, even an ordinary day is special.','Show appreciation'],
+  care:['Zależy mi na tobie.|I care about you.','Show affection'],
+  chat:['Miło było pogadać.|It was nice to chat.','Look back'],
+  day:['To był nasz dzień.|It was our day.','Look back'],
+  again:['Do następnego razu!|Until next time!','Say goodbye'],
+  bye:['Trzymaj się!|Take care!','Say goodbye'],
+  write:['Piszmy do siebie przed snem.|Let’s write to each other before bed.','Keep in touch'],
+  cocoa:['Chodźmy na gorącą czekoladę.|Let’s go for hot chocolate.','Suggest an idea'],
+  park:['Pokażę ci mój ulubiony park.|I’ll show you my favourite park.','Suggest an idea'],
+  coffee:['Znam małą kawiarnię za rogiem.|I know a little café around the corner.','Suggest an idea']
+};
+function followUpChoices(g){
+  const t=g.inbox;
+  if(!t||t.day!==g.day||t.followUp||!['thanks','recap'].includes(t.cue)||
+     ['ball','ending'].includes(g.stage)||!(g.friends[t.id]||g.pals[t.id]))return [];
+  const last=g.diary[g.day-2]?.evening;
+  const formal=t.id==='zofia';
+  const date=(t.date||last?.plan&&last.date)&&g.friends[t.id]?.dating&&openHeart(g,t.id);
+  const seed=kind=>drawSeed(g,'follow-'+kind+'-'+t.id+'-'+g.day);
+  const pick=(kind,items)=>items[seed(kind)%items.length];
+  const personal=formal?'glad':date?pick('date',['close','care','special']):
+    last?.stay?pick('stay',['count','listen']):last?.plan?pick('plan',['believe','count','friend']):
+    pick('friend',['glad','friend']);
+  const memory=date?pick('memory',['day','chat']):formal?pick('memory',['chat','coffee']):
+    pick('memory',['chat',t.cue==='thanks'?'cocoa':last?.dish?'coffee':last?.plan?'park':'write']);
+  const goodbye=formal?'again':pick('bye',['bye','again']);
+  return shuffle([personal,memory,goodbye].map(key=>({key,
+    bonus:key===personal&&seed('heart')%3===0?1:0})),seed('order'));
+}
+function sendFollowUp(g,key){
+  const choice=followUpChoices(g).find(c=>c.key===key);
+  if(!choice)return false;
+  const t=g.inbox,f=g.friends[t.id]||g.pals[t.id];
+  t.followUp=choice;
+  if(choice.bonus)f.heartChange=(f.heartChange||0)+choice.bonus;
+  learn(g,g.me,FOLLOW_UPS[key][0]);
+  return true;
+}
+
+
 function beginRecipe(g){
   const e=g.evening;
   if(g.stage!=='evening'||e.step!=='home'||supperGuest(e)||['hang','formalHang'].includes(e.reply))return false;

@@ -24,9 +24,8 @@ function homeLine(id,line,show=prefs.translations){
   return `<div class="orderText homeLine"><div><strong lang="pl">${sentence(id,line)}</strong>
     ${show?'<small>'+en(line)+'</small>':''}</div>${homeSound(id,line)}</div>`;
 }
-function homeAnswer(g,action,key,title=''){
-  const line=SEND[key];
-  return `<div class="homeAnswer ${key==='date'?'roseAnswer':''}" ${action==='text-back'?'':'data-selectable'}>
+function homeAnswer(g,action,key,title='',line=SEND[key]){
+  return `<div class="homeAnswer ${key==='date'?'roseAnswer':''}" ${action==='text-back'||action==='text-follow-up'?'':'data-selectable'}>
     <div>${title?'<small class="intent">'+title+'</small>':''}<strong lang="pl">${sentence(g.me,line)}</strong>
       ${prefs.translations?'<small>'+en(line)+'</small>':''}</div>
     ${homeSound(g.me,line)}${button(action,icon('arrow'),null,'answerArrow','data-id="'+key+'" aria-label="'+en(line)+'"')}
@@ -42,7 +41,7 @@ function phoneView(play=true){
   }
   storeGame();
   for(const el of app.querySelectorAll('.phoneLink.unread,.inboxPreview.unread')){
-    el.classList.remove('unread');el.setAttribute('aria-label','Phone');
+    el.classList.remove('unread');el.setAttribute('aria-label',localText('Phone'));
   }
   app.querySelector('.morningMsg')?.remove();
   const id=t.id, c=CITIZENS[id],options=phoneOptions(g),lines=messageLines(t);
@@ -57,7 +56,18 @@ function phoneView(play=true){
   }else if(options.length){
     foot=`<div class="textChoices"><small>Tap a word for help. Use the arrow to send.</small>
       ${options.map(k=>homeAnswer(g,'text-back',k)).join('')}</div>`;
-  }else if(['thanks','recap'].includes(t.cue)||e){
+  }else if(['thanks','recap'].includes(t.cue)){
+    const sent=t.followUp,choices=followUpChoices(g);
+    if(sent&&Object.hasOwn(FOLLOW_UPS,sent.key)){
+      rows+='<div class="outgoing">'+homeLine(g.me,FOLLOW_UPS[sent.key][0])+'</div>';
+      foot='<small class="sentReply">'+(sent.bonus?icon('heart','full')+' '+c.name+' · +1 heart':'Reply sent')+'</small>';
+    }else if(choices.length){
+      foot=`<div class="textChoices followUps"><b>How would you reply?</b>
+        <small>Optional practice. Listen or tap a word, then send with the arrow. A personal reply can earn a heart.</small>
+        ${choices.map(({key})=>homeAnswer(g,'text-follow-up',key,FOLLOW_UPS[key][1],FOLLOW_UPS[key][0])).join('')}</div>`;
+    }
+    foot+=button('close','Back','back','soft');
+  }else if(e){
     foot=button('close','Back','back','soft');
   }else if(g.stage==='town'){
     foot=`<p>Reply from home this evening, after a shift or a visit.</p><div class="actions">

@@ -13,6 +13,20 @@ If your mobile browser opens local HTML files with JavaScript, the single file i
 
 In portrait, **Places**, **Dictionary**, **Work** and **Home** are along the bottom of the map. Rotate to landscape to put the controls beside the map. Drag across the streets or tap **Overview** and choose a neighbourhood. The first tap on the overview zooms in without spending a day. Tap a venue in street view to visit it. In short landscape scenes, slide the dialogue panel up to see the rest of the replies. The search field and close button stay within reach while the keyboard is open. Press Enter to put the keyboard away.
 
+## Language preview
+
+Choose **EN** on the character screen or open **Settings → Language** during a story. English is the default. Deutsch, Türkçe, Tiếng Việt and 简体中文 are preview translations. The menus, story text, explanations, dictionary meanings and phrasebook use the selected language. Tap a Polish word to hear it or search the dictionary in Polish, English or the selected language. The Polish map option still works separately.
+
+The translations are bundled locally. Playing requires no translation service. The language choice is stored as the optional `prefs.language` field inside `p4b.hearts.1`. Existing saves with no language choice continue in English. Stored lines keep their original Polish and English text, so switching languages also works for old lessons. No language is required to continue a story.
+
+`translations.json` maps an English source string to four values in the order German, Turkish, Vietnamese and Simplified Chinese. Keep `{name}` and `%` placeholders intact. When adding a lesson, check the exact English side of the line, the answer choices and the word meanings. The build rejects invalid rows and missing placeholders. The preview uses machine-assisted translations and still needs fluent-speaker review, particularly for word senses and text assembled from multiple parts.
+
+## Replying to messages
+
+A thank-you or a memory of last night offers three optional Polish replies. Open the phone during the day or evening. Tap a word to look it up, listen at normal or slow speed and tap the arrow to send. Your sent line joins the phrasebook. A personal reply can earn one heart on roughly one in three follow-ups. The options and chance stay the same on reload. Only one reply counts, and skipping has no penalty.
+
+These messages never book plans or spend an activity. For an invitation, reply at home before starting an evening activity. Friend-only neighbours stay friends.
+
 ## Music and speech
 
 Open the gear and use **Track → Follow the scene**. *Morning Tram* accompanies daytime, *Two Cups at Home* plays in the apartment and *Lanterns on the Vistula* accompanies dates and the ball. Choose one piece to keep it playing across scenes. **Music volume** offers Quiet, Soft and Full. Turn **Background music** off to keep practising Polish without accompaniment. The score fades under each spoken word and pauses in the background. The [soundtrack notes](music/README.md) include all three in-game recordings and their production details.
@@ -252,6 +266,7 @@ node tools/build.cjs
 node tests/routes.cjs
 node tests/work.cjs
 node tests/evening.cjs
+node tests/messages.cjs
 node tests/learning.cjs
 node tests/apartment.cjs
 node tests/seasons.cjs
@@ -272,6 +287,7 @@ For browser tests, make Playwright available to Node and install its Chromium bu
 ```sh
 node tests/media.cjs
 node tests/save-migration.cjs
+node tests/languages.cjs
 node tests/backpack.cjs
 node tests/habits.cjs
 node tests/lively-ui.cjs

@@ -170,3 +170,12 @@
   #sheet:has(.aptThumb) .modalBody{gap:10px;padding-block:12px 19px}
   #sheet:has(.aptThumb) .modalBody>button{padding:10px 12px;min-height:42px}
 }
+
+.handset .sentReply{display:flex;gap:.45em;align-items:center;justify-content:flex-end;color:var(--gold);font-weight:800}
+.sentReply .icon{color:var(--rose)}
+.handset .followUps .intent{display:block;letter-spacing:.025em;line-height:1.3}
+.handset .followUps>small{line-height:1.4;color:var(--faint)}
+.handset .followUps .homeAnswer>div{min-width:0;overflow-wrap:anywhere}
+.handset .followUps .answerArrow{min-width:40px;min-height:44px}
+
+.handset [lang=pl]{hyphens:none;overflow-wrap:normal}

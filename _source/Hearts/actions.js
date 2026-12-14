@@ -150,6 +150,13 @@ function handle(el){
     case 'start-evening':case 'evening-phone':
       if(startEvening(g)){toTown();if(act==='evening-phone')phoneView()}
       break;
+    case 'text-follow-up':
+      if(sendFollowUp(g,id)){
+        redraw(false);phoneView(false);
+        sheet.querySelector('.sentReply')?.scrollIntoView({block:'nearest'});
+        say(g.me,FOLLOW_UPS[id][0],false,true);
+      }
+      break;
     case 'text-back':
       if(answerMessage(g,id)){redraw(false);phoneView();chime()}
       break;

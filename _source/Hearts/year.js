@@ -45,7 +45,7 @@ function town(g){
         <div class="cityMap">
           <img class="townPainting" data-art="${seasonalArt(g,'town')}" alt="Warsaw in ${name.toLowerCase()}. Old Town, Śródmieście and Łazienki west of the Vistula, with Praga, the stadium and Saska Kępa across the bridges.">
           <div class="cartography" aria-hidden="true"><i>Wola</i><i>Praga</i><i>Wisła</i><i>Śródmieście</i><i>Saska Kępa</i></div>
-          ${VENUES.map((k,i)=>`<button data-do="walk" data-n="${i}" class="landmark ${i===g.pos?'here':''}" style="${marker(i)}" title="Visit ${PLACES[k][0]} · ${districtFor(i)}"><span lang="${prefs.plMap?'pl':'en'}">${prefs.plMap?PLACES[k][1]:LABELS[i]}${projectsAt(g,k).length?'<i class="projectStar" aria-label="Neighbourhood project">'+star()+'</i>':''}</span></button>`).join('')}
+          ${VENUES.map((k,i)=>`<button data-do="walk" data-n="${i}" class="landmark ${i===g.pos?'here':''}" style="${marker(i)}" title="Visit ${PLACES[k][0]} · ${districtFor(i)}"><span lang="${prefs.plMap?'pl':'en'}">${prefs.plMap?PLACES[k][1]:language()!=='en'&&k==='florist'?'Flower shop':LABELS[i]}${projectsAt(g,k).length?'<i class="projectStar" aria-label="Neighbourhood project">'+star()+'</i>':''}</span></button>`).join('')}
           ${townsfolk(g)}
           <div class="walker" style="left:${x}%;top:${y}%"><b>${icon('heart','full')}</b><img data-art="${walkArt(g.me,playerWearFor(g))}" alt="${CAST[g.me].name} on the map"></div>
           ${mapWeather(g)}
@@ -168,6 +168,7 @@ function inspect(line,id){
   const hasAudio=id&&AUDIO[id+'|'+pl(line)];
   lookup.innerHTML=`<div class="modalTitle"><h2 id="wordTitle">Tap a word</h2>${round('word-close','Close','close')}</div>
     <div class="modalBody"><h3>${words(pl(line),line,id)}</h3>${hasAudio?speakBtn(id,line):''}</div>`;
+  localizeView(lookup);
   lookup.showModal();
 }
 function lessonReward(g){

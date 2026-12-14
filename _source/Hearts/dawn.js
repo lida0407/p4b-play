@@ -73,11 +73,12 @@ function finishDay(g,slow){
   const screen=document.createElement('button'),duration=slow?3100:1850;
   screen.id='daybreak';screen.type='button';
   screen.style.setProperty('--time',duration+'ms');
-  screen.setAttribute('aria-label','Good morning, '+DAY[weekday(g)]+', day '+g.day+'. Skip animation');
+  screen.setAttribute('aria-label',[localText('Good morning'),localText(DAY[weekday(g)]),localText('Day '+g.day),localText('Skip animation')].join(' · '));
   screen.innerHTML=`<span class="skyMorning"></span>${vistula()}
     <span class="skyWords lightsOut"><strong lang="pl">Dobranoc</strong><small>Good night</small></span>
     <span class="skyWords wakeUp"><strong lang="pl">Dzień dobry</strong><small>Good morning · ${DAY[weekday(g)]} · Day ${g.day}</small></span>
     <span class="skipDay">Tap to skip ${icon('next')}</span>`;
+  localizeView(screen);
   app.inert=true;document.body.append(screen);
   function closeDawn(){
     clearTimeout(timer);

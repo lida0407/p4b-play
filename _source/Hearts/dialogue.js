@@ -73,7 +73,7 @@ function exercise(g){
   if(mode==='build'){
     const {w,order}=puzzleWords(g);
     body=`<div class="lineHead"><b>${en(m.focus)}</b><span class="audio">${inspectBtn(m.focus,s.id)}${playback()}</span></div>
-      <div class="chips built" lang="pl">${s.built.map((n,i)=>puzzleChip(w[n],i,true)).join('')||'<span>Tap the words below</span>'}</div>
+      <div class="chips built" lang="pl">${s.built.map((n,i)=>puzzleChip(w[n],i,true)).join('')||'<span lang="en">Tap the words below</span>'}</div>
       <div class="chips" lang="pl">${order.map(n=>puzzleChip(w[n],n,false,s.built.includes(n))).join('')}</div>
       ${selectedWord(g)||'<small>Tap a book to look up a word without moving it.</small>'}`;
   }else{

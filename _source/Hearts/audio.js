@@ -60,7 +60,7 @@ function toggleMute(value){
   else unlock();
   soundtrack();storeGame();
   const b=document.querySelector('[data-do="mute"]');
-  if(b){b.innerHTML=icon(value?'muted':'sound');b.title=value?'Sound on':'Mute sound';b.setAttribute('aria-label',b.title)}
+  if(b){b.innerHTML=icon(value?'muted':'sound');b.title=localText(value?'Sound on':'Mute sound');b.setAttribute('aria-label',b.title)}
 }
 
 // Keep playback position across outings. A single decoder performs one job at

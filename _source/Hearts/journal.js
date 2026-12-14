@@ -17,11 +17,11 @@ function closeSheet(){
 }
 function updateMusicLabel(){
   const el=sheet.querySelector('.playingTitle');
-  if(el)el.textContent=prefs.muted?'Sound muted':prefs.music?trackTitles[selectedTrack()]:'Music off';
+  if(el)el.textContent=localText(prefs.muted?'Sound muted':prefs.music?trackTitles[selectedTrack()]:'Music off');
 }
 function settings(){
   const controls=[['autoplay','Play Polish automatically'],['translations','English translations'],['mini','Use map figures during visits'],['plMap','Polish map labels'],['music','Background music'],['effects','Sound effects'],['motion','Weather and motion']];
-  modal('Settings',controls.map(([k,label])=>`<label class="toggle">${label}<input type="checkbox" data-pref="${k}" ${prefs[k]?'checked':''}></label>`).join('')+
+  modal('Settings',languageMenu()+controls.map(([k,label])=>`<label class="toggle">${label}<input type="checkbox" data-pref="${k}" ${prefs[k]?'checked':''}></label>`).join('')+
     `<div class="musicBox">
     <small>${icon('music')} <span class="playingTitle"></span></small>
     <label class="toggle">Track<select data-pref="track">${Object.entries({auto:'Follow the scene',...trackTitles}).map(([id,title])=>`<option value="${id}" ${id===prefs.track?'selected':''}>${title}</option>`).join('')}</select></label>
@@ -135,10 +135,11 @@ function showBook(){
     <div class="stack" id="phrases"></div>`:'<p>Try a lesson or start a shift to collect your first phrase.</p>'));
   if(total)phraseList('');
 }
-function plain(x){return x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll('ł','l')}
+function plain(x){return x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll('ł','l').replaceAll('đ','d').replaceAll('ı','i')}
 function phraseList(q){
-  const rows=game.lessons.slice().reverse().filter(t=>plain(t.line).includes(plain(q)));
+  const rows=game.lessons.slice().reverse().filter(t=>plain(t.line+' '+localText(en(t.line))).includes(plain(q)));
   document.getElementById('phrases').innerHTML=rows.map(t=>'<div class="practicePhrase">'+flash(t.id,t.line,' · '+recallLabel(t))+button('practice-repeat','Listen and repeat','sound','quiet','data-line="'+encodeURIComponent(t.line)+'"')+'</div>').join('')||'<p>No phrases found.</p>';
+  localizeView(document.getElementById('phrases'));
 }
 function practice(single=false){
   const rank=t=>t.rank*1000+Math.min(15,t.seen)-20*Math.min(10,t.misses);
