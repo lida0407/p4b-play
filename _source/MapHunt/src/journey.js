@@ -323,6 +323,7 @@ function tripScreen() {
       <span class="tripTotal">${saved?tripSize()+' of '+stages.length+' stages complete':'Progress cannot be saved'}</span>
     </div>
   </section>`;
+  linkPolish(app);
   if(position && !solved)zoomPicture($('.pictureZoom'),position);
   if (time && !solved) bindDial();
   if (animated && stillActions) syncMotion();

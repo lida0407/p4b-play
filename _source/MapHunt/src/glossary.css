@@ -1,0 +1,58 @@
+/* Inline lookups preserve the size and line breaks of the original clues. */
+.termLink{
+  cursor:pointer;text-decoration:underline dotted #30796d99;text-decoration-thickness:.065em;
+  text-underline-offset:.13em;text-decoration-skip-ink:auto;touch-action:manipulation;
+  border-radius:.17em;-webkit-tap-highlight-color:#ffdf75
+}
+.termLink:focus-visible{outline:3px solid #096aad;outline-offset:3px}
+.termLink:active,.termLink:focus-visible{background:#ffdf75;text-decoration:none}
+@media(hover:hover){.termLink:hover{background:#ffdf75;text-decoration:none}}
+.lineSpeaker{
+  display:inline-grid;place-items:center;min-height:44px;min-width:44px;
+  color:#155346;background:#e4edda;border-radius:50%;flex:none;align-self:center
+}
+.lineSpeaker svg,.termAudio svg{width:20px;height:20px}
+.dictListen .lineSpeaker,.dictExample .lineSpeaker{margin-left:-4px}
+#modal .wordBook .wordPlay{color:#443124;overflow-wrap:anywhere;min-width:0}
+#modal .wordPlay .i{width:16px;height:16px;color:#186354}
+#modal .wordBook .mapEntry{gap:6px}
+#modal .wordBook .wordSlow{flex-shrink:0}
+.wordBook .mapTabs button{line-height:1.15}
+#wordCard{
+  width:min(93vw,432px);max-height:90dvh;overflow-y:auto;overflow-wrap:anywhere;
+  padding:0 20px 16px;scroll-padding-top:62px;background:#fffbef;
+  --forest:#124f43;--line:#ead9b9
+}
+#wordCard .dhead{margin:0 -20px;display:flex;align-items:center;padding:8px 16px 8px 20px;color:var(--forest);background:#fffbef}
+#wordCard .dhead strong{font:900 18px/1.1 Nunito,sans-serif}
+#wordCard .circle{display:flex;align-items:center;min-width:44px;min-height:44px;font:700 29px/1 Nunito,sans-serif}
+#wordCard .termDetail{padding:14px 0 2px}
+#termTitle{color:var(--forest);font-size:clamp(28px,6.8vw,36px);line-height:1.12}
+.termDetail>strong{display:block;font-size:21px;line-height:1.25;color:#513117}
+.termBase{color:#705336;margin-top:8px;font-size:15px}
+.termBase b{color:var(--forest);font-size:17px;margin-left:5px}
+.termDetail p,#termStatus:not(:empty){font-size:15px;line-height:1.4;margin:8px 0 3px;color:#533c29}
+.termContext:not(:empty){border-top:1px solid var(--line);margin-top:12px;padding:13px 0 2px}
+.termContext p{margin:0;font:800 18px/1.45 Nunito,sans-serif;color:var(--forest)}
+.termContext .currentWord{text-decoration:none;background:#ffde79;border-radius:5px;color:#4b3316}
+.termAudio{display:flex;align-items:center;gap:8px;margin:12px 0 1px}
+.termAudio button{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;
+  border-radius:24px;padding:6px 14px;font-size:15px;line-height:1.15;
+  color:var(--forest);background:#fffaf0;border:1px solid #d5bd95
+}
+.termAudio svg{flex-shrink:0}
+.termAudio .hearTerm{color:#fffdf6;background:#17594c;border-color:#17594c}
+#wordCard button.voicing{background:#ffdf75;color:#422f1b}
+.termList:not(:empty){display:grid;gap:2px;margin-top:12px}
+.termList button{display:grid;align-items:center;text-align:left;line-height:1.25;grid-template-columns:42% 1fr;
+  min-height:44px;gap:10px;padding:6px 10px;border-bottom:1px solid var(--line);font-size:16px}
+.termList b{color:var(--forest)}
+.termList span{font-weight:700}
+.termList [aria-pressed=true]{border-radius:11px;background:#ffedb9;border-color:transparent}
+@media(max-width:360px),(max-height:420px){
+  #wordCard{padding:0 14px 12px;max-height:94dvh}
+  #wordCard .dhead{margin:0 -14px;padding:4px 10px 4px 14px}
+  .termAudio button{padding-inline:10px}
+  .termList button{font-size:15px}
+}

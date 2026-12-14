@@ -57,10 +57,10 @@ assert len(course["words"]) == 500
 manifest = json.loads((HERE / "audio/manifest.json").read_text())
 recordings = {text: [clip(f) for f in manifest[text]["files"]] for text in course["prompts"]}
 assert all(len(pair) == 2 and len(pair[0]) < len(pair[1]) for pair in recordings.values())
-scripts = ["pictures","words","actions","descriptions","time-lessons","mini-lessons","story-lessons","cases","dispatch","recipes","course","progress","speech","clocks","illustrations","description-art","motion","time","mini-art","mini","stories","shift-art","shifts","word-notes","dictionary","look","journey","menus"]
+scripts = ["pictures","words","actions","descriptions","time-lessons","mini-lessons","story-lessons","cases","dispatch","recipes","course","progress","speech","clocks","illustrations","description-art","motion","time","mini-art","mini","stories","shift-art","shifts","word-notes","dictionary","word-forms","glossary","look","journey","menus"]
 js = "\n".join(source(f + ".js") for f in scripts)
 js = insert(js, "__CLIPS__", json.dumps(recordings, ensure_ascii=False, separators=(",",":")))
-town = insert(source("base.html"), "/* MAP_STYLES */", source("journey.css") + "\n" + source("descriptions.css") + "\n" + source("time.css") + "\n" + source("mini.css") + "\n" + source("stories.css") + "\n" + source("shifts.css") + "\n" + source("phone.css"))
+town = insert(source("base.html"), "/* MAP_STYLES */", source("journey.css") + "\n" + source("descriptions.css") + "\n" + source("time.css") + "\n" + source("mini.css") + "\n" + source("stories.css") + "\n" + source("shifts.css") + "\n" + source("phone.css") + "\n" + source("glossary.css"))
 town = insert(town, "/* MAP_SCRIPT */", js)
 revision = build_web(OUT, source, insert, course, recordings, town)
 dashboard = insert(source("dashboard.html"), "__REVISION__", revision)

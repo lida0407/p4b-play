@@ -141,7 +141,7 @@ function miniClear(){
 }
 // A dashboard deep link starts with focus on the document itself.
 document.addEventListener('keydown',e=>{
-  if(modal.open || solved || e.altKey || e.ctrlKey || e.metaKey || e.repeat ||
+  if(modal.open || wordCard.open || solved || e.altKey || e.ctrlKey || e.metaKey || e.repeat ||
      clue?.mode!=='trails' || !$('.miniGame.trails'))return;
   const dir={ArrowUp:'U',ArrowRight:'R',ArrowDown:'D',ArrowLeft:'L'}[e.key];
   if(dir){e.preventDefault();miniPick(dir)}

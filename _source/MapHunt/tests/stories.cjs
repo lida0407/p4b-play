@@ -63,14 +63,14 @@ async function run(){
   await tap('.dictNext');assert.equal(await f.evaluate(()=>stage),111);
   await tap('.storyTitle .picnicLink');
   assert.equal(await f.locator('.picnicCard').count(),10);
-  await f.locator('.picnicCard').first().tap();assert.equal(await f.locator('#review3 b').innerText(),'Przy ławce.');
+  await f.locator('.picnicCard').first().tap();assert.equal(await f.locator('#review3 + span b').innerText(),'Przy ławce.');
   await tap('.dictNext');
   assert.match(await f.locator('.mapTabs [aria-pressed=true]').innerText(),/Town Stories/);
   await f.locator('.pictureList button').first().tap();
   await reply(0);await next();await reply(0);await next();
   assert.equal(await prompt(),'Co pływa w stawie?');
   await reply(0);await next();await reply(0);
-  assert.equal(await f.locator('#review3 b').innerText(),'Nad stawem.');
+  assert.equal(await f.locator('#review3 + span b').innerText(),'Nad stawem.');
   assert.match(await f.locator('.storyPrize').innerText(),/Pond/);
   await tap('.dictNext');
   console.log('Normal and slow Polish, reply preview, retry, hint, keyboard, listening, saved branch and replay dictionary passed');

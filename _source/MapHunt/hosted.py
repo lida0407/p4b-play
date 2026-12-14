@@ -64,7 +64,8 @@ function stageLink(i, thumbnail) {""")
     # Keep the mobile layout in the initial response, without indentation or standalone comments.
     web = "\n".join(line.strip() for line in web.split("\n") if line.strip() and not line.lstrip().startswith("//"))
     # Budget for the shared player including twelve game types and fonts.
-    assert len(web.encode()) < 560000
+    # Keep the dictionary inline so tapping a clue never waits for a network request.
+    assert len(web.encode()) < 595000
     store("game.html",web.encode())
     print("Dashboard player",len(web.encode()),"bytes,",len(banks),"voice packs,",len(images),"paintings and characters")
     return digest(web.encode())

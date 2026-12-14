@@ -60,36 +60,64 @@ function pickStage(tab = stageTab(stage)) {
     <button class="soft" onclick="startHunt()">Town hunt</button></div>`);
 }
 
-function openMapWords() {
+// Answer buttons must keep their original action. Collect only visible Polish,
+// including tiles and reply options, without revealing Listen first prompts.
+let visibleTerms=[],wordResults=[];
+function screenTerms(){
+  const seen=new Set(),rows=[];
+  for(const el of app.querySelectorAll('[lang="pl"]')){
+    if(!el.getClientRects().length||el.closest('.used')||el.matches('.blank'))continue;
+    const copy=el.cloneNode(true);
+    copy.querySelectorAll('small,.blank').forEach(x=>x.remove());
+    const line=copy.textContent.trim();
+    lineTerms(line).forEach((item,index)=>{
+      if(!item)return;
+      const key=item.word+'|'+item.en;
+      if(seen.has(key))return;
+      seen.add(key);
+      rows.push({...termBook.get(item.word),...item,line,position:index});
+    });
+  }
+  return rows;
+}
+function openMapWords(){
   stopLine();
-  dialog('Map Hunt words', `<div class="wordBook">
+  visibleTerms=screenTerms();
+  dialog('Map Hunt words',`<div class="wordBook">
     <div class="mapTabs">
-      <button id="wordAll" aria-pressed="true" onclick="filterMapWords(false)">All ${wordIndex.length}</button>
-      <button id="wordFound" aria-pressed="false" onclick="filterMapWords(true)">Found ${foundWords.size}</button>
+      <button id="wordAll" data-list="all" onclick="filterMapWords('all')">All words</button>
+      <button id="wordScreen" data-list="screen" onclick="filterMapWords('screen')">On screen</button>
+      <button id="wordFound" data-list="found" onclick="filterMapWords('found')">Found ${foundWords.size}</button>
     </div>
     <input id="wordSearch" type="search" enterkeyhint="search" autocapitalize="off" spellcheck="false" onkeydown="if(event.key==='Enter'){event.preventDefault();this.blur()}" autocomplete="off" placeholder="Search Polish or English" aria-label="Search Polish or English" oninput="filterMapWords()">
-    <p id="voiceStatus" role="status">Tap a word to listen. Try Slow for a slower recording.</p>
-    <div id="mapResults"></div></div>`);
-  filterMapWords(false);
+    <p id="voiceStatus" role="status"></p><div id="mapResults"></div></div>`);
+  filterMapWords('all');
 }
-function filterMapWords(onlyFound = $('#wordFound').getAttribute('aria-pressed') === 'true', limit = 30) {
+function openResult(i){
+  const t=wordResults[i];
+  openTerm(t.line||t.form,t.position||0);
+}
+function filterMapWords(tab=$('.wordBook [aria-pressed=true]').dataset.list,limit=30){
   stopLine();
-  $('#wordFound').setAttribute('aria-pressed',String(onlyFound));
-  $('#wordAll').setAttribute('aria-pressed',String(!onlyFound));
-  const query = norm(($('#wordSearch').value || '').trim());
-  const matches = [];
-  wordIndex.forEach(({pl, en}, i) => {
-    if ((!onlyFound || foundWords.has(pl)) && norm(pl+' '+en).includes(query)) matches.push(i);
-  });
-  const rows = matches.slice(0,limit).map(i => {
-    const {pl,en,index} = wordIndex[i];
-    return `<div class="mapEntry">
-      <button class="wordPlay" onclick="readPL(wordIndex[${i}].pl,this)" aria-label="Listen to ${pl}, ${en}">
-        ${soundIcon}<span><b lang="pl">${pl}</b> · ${en}
-        <small>Stage ${index+1} · ${stages[index].title}${foundWords.has(pl)?' · Found':''}</small></span></button>
-      <button class="wordSlow" onclick="readPL(wordIndex[${i}].pl,this,true)" aria-label="Slow pronunciation of ${pl}">Slow</button></div>`;
+  for(const el of modal.querySelectorAll('[data-list]'))el.setAttribute('aria-pressed',String(tab===el.dataset.list));
+  const query=norm($('#wordSearch').value.trim());
+  const source=tab==='screen'?visibleTerms:alphaTerms;
+  wordResults=source.filter(t=>(tab!=='found'||foundWords.has(t.form))&&
+    norm(t.form+' '+t.en+' '+t.lemma).includes(query));
+  // Prefer an exact spelling over related forms.
+  if(query)wordResults.sort((a,b)=>Number(norm(b.form)===query)-Number(norm(a.form)===query));
+  const rows=wordResults.slice(0,limit).map(({form,en,lemma,index},i)=>{
+    const text=spokenForms.get(form);
+    const audio=text?`<button class="lineSpeaker" onclick="readPL(spokenForms.get(wordResults[${i}].form),this)" aria-label="Listen to ${form}">${soundIcon}</button>
+      <button class="wordSlow" onclick="readPL(spokenForms.get(wordResults[${i}].form),this,true)" aria-label="Slow pronunciation of ${form}">Slow</button>`:'';
+    const meta=index!==undefined?'Stage '+(index+1)+' · '+stages[index].title+(foundWords.has(form)?' · Found':''):
+      lemma!==form?'Base form · '+lemma:'';
+    return `<div class="mapEntry"><button class="wordPlay" onclick="openResult(${i})" aria-haspopup="dialog">
+      <span><b lang="pl">${form}</b> · ${en}${meta?'<small>'+meta+'</small>':''}</span>${icon('arrow')}</button>${audio}</div>`;
   }).join('');
-  const more = matches.length > limit ? `<button class="soft" onclick="filterMapWords(${onlyFound},${limit+30})">Show more · ${matches.length-limit} left</button>` : '';
-  const empty = onlyFound && !foundWords.size ? 'Solve a word clue to add it here.' : 'Try a different spelling. Polish accents are optional.';
-  $('#mapResults').innerHTML = rows ? rows + more : `<p>${empty}</p>`;
+  const more=wordResults.length>limit?`<button class="soft" onclick="filterMapWords('${tab}',${limit+30})">Show more · ${wordResults.length-limit} left</button>`:'';
+  const empty=tab==='found'&&!foundWords.size?'Solve a word clue to add it here.':'Try a different spelling. Polish accents are optional.';
+  $('#voiceStatus').textContent=tab==='screen'?'Look up visible words without choosing an answer.':
+    tab==='found'?'Your finds from the 500 core words.':'Tap a word for its base form. On screen includes answer choices.';
+  $('#mapResults').innerHTML=rows?rows+more:`<p>${empty}</p>`;
 }

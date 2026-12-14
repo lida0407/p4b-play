@@ -177,7 +177,7 @@ function caseBoard(){
   const type=luggageNames[container];
   const opened=b.opened.length>0,show=translated||solved;
   const clue2=opened?`<div class="extraProof"><div>
-    <b lang="pl">${listenFirst&&!show?'Listen to clue two':clue.more}</b>
+    ${listenFirst&&!show?'<b>Listen to clue two</b>':`<b lang="pl">${clue.more}</b>`}
     ${show?`<small>${clue.translation}</small>`:''}</div>
     <div><button id="proofVoice" aria-label="Listen to clue two" onclick="listenEvidence(false)">${soundIcon}</button>
     <button id="proofSlow" onclick="listenEvidence(true)" aria-label="Slow pronunciation of clue two">Slow</button></div></div>`:

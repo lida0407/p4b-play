@@ -53,7 +53,9 @@ async function run(){
   await tap('#service0');await tap('#confirmService');await next();
   await tap('#earMode');assert.equal(await title(),'What do you hear?');
   await tap('#service0');assert.match(await f.locator('.extraProof').innerText(),/Listen to clue two/);
+  assert.equal(await f.locator('.extraProof .termLink').count(),0);
   await tap('.tripHelp button');assert.match(await f.locator('.extraProof').innerText(),/milk/);
+  assert((await f.locator('.extraProof .termLink').count())>0);
   await tap('#confirmService');await next();await tap('#service0');await tap('#confirmService');
   assert.equal(await f.locator('.stageBook .dictRow').count(),6);
   await tap('#review1');await play('W środku są dwie książki.');
@@ -110,7 +112,9 @@ async function run(){
         if(!nodes.length||document.body.scrollWidth>innerWidth+1)issues.push([stage,stepNo,'body']);
         if(innerWidth>=375&&innerHeight>=700&&!solved&&!translated&&!jobBoard.miss&&
           document.querySelector('#missionBoard').getBoundingClientRect().bottom>innerHeight+8)issues.push([stage,stepNo,'height']);
-        for(const node of nodes){
+        // At small heights, the prompt and help wrappers use display:contents.
+        // Measure the actual grid items in that layout.
+        for(const node of nodes.flatMap(n=>getComputedStyle(n).display==='contents'?[...n.children]:[n])){
           const r=node.getBoundingClientRect();
           if(r.left<0||r.right>innerWidth+1||node.offsetWidth<40||(node.tagName==='BUTTON'&&node.offsetHeight<40)||
              node.scrollWidth>node.clientWidth+2||r.bottom>document.documentElement.scrollHeight+1)

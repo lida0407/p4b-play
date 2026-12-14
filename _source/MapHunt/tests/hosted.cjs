@@ -19,7 +19,7 @@ async function run(){
   console.log('Initial player requested only',loaded.map(url=>new URL(url).pathname));
   await f.locator('.wordTally').click();
   await f.locator('#wordSearch').fill('żaglówka');
-  await f.locator('.wordPlay').click();
+  await f.locator('.mapEntry .lineSpeaker').click();
   assert(await f.evaluate(()=>nowSpeaking.pending));
   await f.locator('#wordSearch').fill('łóżko');
   await f.locator('.wordSlow').click();

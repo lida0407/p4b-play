@@ -47,7 +47,7 @@ const assert=require('node:assert/strict');
      modal.close();
     }
     for(const id of [false,true,'descriptions','time','trails','stories','detectives','kitchen']){pickStage(id);if(modal.scrollWidth>modal.clientWidth+1)dict.push(['menu',id]);modal.close()}
-    openMapWords();filterMapWords(false,500);if(modal.scrollWidth>modal.clientWidth+1)dict.push('words');modal.close();
+    openMapWords();filterMapWords('all',termBook.size);if(modal.scrollWidth>modal.clientWidth+1)dict.push('words');modal.close();
     return {n,width:innerWidth,height:innerHeight,wide:wide.slice(0,5),layout,dict:dict.slice(0,5),pins:pins.slice(0,6),small,tall};
    });
    const {wide,layout,dict,pins,small,tall}=report;

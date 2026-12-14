@@ -112,11 +112,11 @@ function dictionaryRow(c,j,explanation,example) {
   let extra='';
   if(example){
     const exampleIndex=dictionaryLines.push(example.pl)-1;
-    extra=`<button class="dictExample" onclick="reviewLine(${exampleIndex},false,this)">${soundIcon}<span>${polishTag(example.pl)} ${example.en}</span></button>`;
+    extra=`<div class="dictExample"><button class="lineSpeaker" onclick="reviewLine(${exampleIndex},false,this)" aria-label="Listen to ${example.pl}">${soundIcon}</button><span>${polishTag(example.pl)} ${example.en}</span></div>`;
   }
   return `<div class="dictRow">
-    <div><button id="review${j}" class="dictListen" onclick="reviewLine(${idx},false,this)" aria-label="Listen to ${c.pl}">
-      ${soundIcon}<span>${polishTag(c.pl)}<span>${c.en}</span></span></button>
+    <div><div class="dictListen"><button id="review${j}" class="lineSpeaker" onclick="reviewLine(${idx},false,this)" aria-label="Listen to ${c.pl}">${soundIcon}</button>
+      <span>${polishTag(c.pl)}<span>${c.en}</span></span></div>
       <button class="wordSlow" onclick="reviewLine(${idx},true,this)" aria-label="Slow pronunciation of ${c.pl}">Slow</button></div>
     ${explanation?' <p>'+explanation+'</p>':''}${extra}</div>`;
 }
@@ -142,9 +142,10 @@ function stageDictionary(index,win=false) {
   dialog(win?'Stage '+(index+1)+' complete!':'Stage '+(index+1)+' dictionary',
     `<div class="stageBook">
       <div class="bookTitle">${icon('book')} <span>${win?'Dictionary · ':''}${lesson.title}</span></div>
-      ${artwork}<div id="voiceStatus" role="status">Tap a line to listen, or choose Slow.</div>
+      ${artwork}<div id="voiceStatus" role="status">Tap a Polish word for its meaning. Use the speaker or Slow to hear the line.</div>
       ${rows.join('')}
       <div class="bookActions">${win?'<button class="dictBack" onclick="modal.close()">View answer</button>':''}${actions}</div></div>`);
+  linkPolish(modal);
   if(stillActions && artwork && !lesson.story && !lesson.shift) syncMotion();
   if(win && lesson.story) readPL(dictionaryLines.at(-1),$('#review'+(dictionaryLines.length-1)));
   if(win && (lesson.description || lesson.mini==='sentences')) readPL(lesson.clues[last].pl,$('#review'+last));
@@ -153,7 +154,8 @@ function townDictionary(){
   stopLine();
   dictionaryLines=[];
   dialog('Town hunt dictionary',`<div class="stageBook">
-    <p id="voiceStatus" role="status">Tap a landmark or its sentence to listen.</p>
+    <p id="voiceStatus" role="status">Tap a word for its meaning or the speaker to listen.</p>
     ${landmarks.map((w,j)=>dictionaryRow(w,j,'',{pl:w.phrase,en:w.meaning})).join('')}
     <div class="bookActions"><button class="dictNext" onclick="review(3)">Review map cards ${icon('arrow')}</button></div></div>`);
+  linkPolish(modal);
 }

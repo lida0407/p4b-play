@@ -1411,6 +1411,11 @@ button.railRow{min-height:44px;padding-block:2px;margin-top:3px}
 .orders .miniCaption{font-size:15px}
 .orders .goodsShelf{gap:4px;padding-block:4px}
 .orders .miniTools{margin:4px 0 0}
+.sentences .writingLine{min-height:46px;margin-block:4px;padding-block:4px}
+.sentences .tileBank{margin-top:5px}
+.sentences .miniCaption{min-height:51px}
+.sentences .storyPhoto{width:53px}
+.sentences .miniTools{margin-block:4px 0}
 .journey .tripAudio{gap:4px}
 .trails .miniFrame{max-width:316px}
 }
@@ -1658,8 +1663,73 @@ button.railRow{min-height:44px;padding-block:2px;margin-top:3px}
 .count4 .caseCard>b,.count4 .caseCard small,.count4 .caseContents{font-size:11px}
 .foodPick,.toolPick{font-size:11px}
 }
+/* Inline lookups preserve the size and line breaks of the original clues. */
+.termLink{
+cursor:pointer;text-decoration:underline dotted #30796d99;text-decoration-thickness:.065em;
+text-underline-offset:.13em;text-decoration-skip-ink:auto;touch-action:manipulation;
+border-radius:.17em;-webkit-tap-highlight-color:#ffdf75
+}
+.termLink:focus-visible{outline:3px solid #096aad;outline-offset:3px}
+.termLink:active,.termLink:focus-visible{background:#ffdf75;text-decoration:none}
+@media(hover:hover){.termLink:hover{background:#ffdf75;text-decoration:none}}
+.lineSpeaker{
+display:inline-grid;place-items:center;min-height:44px;min-width:44px;
+color:#155346;background:#e4edda;border-radius:50%;flex:none;align-self:center
+}
+.lineSpeaker svg,.termAudio svg{width:20px;height:20px}
+.dictListen .lineSpeaker,.dictExample .lineSpeaker{margin-left:-4px}
+#modal .wordBook .wordPlay{color:#443124;overflow-wrap:anywhere;min-width:0}
+#modal .wordPlay .i{width:16px;height:16px;color:#186354}
+#modal .wordBook .mapEntry{gap:6px}
+#modal .wordBook .wordSlow{flex-shrink:0}
+.wordBook .mapTabs button{line-height:1.15}
+#wordCard{
+width:min(93vw,432px);max-height:90dvh;overflow-y:auto;overflow-wrap:anywhere;
+padding:0 20px 16px;scroll-padding-top:62px;background:#fffbef;
+--forest:#124f43;--line:#ead9b9
+}
+#wordCard .dhead{margin:0 -20px;display:flex;align-items:center;padding:8px 16px 8px 20px;color:var(--forest);background:#fffbef}
+#wordCard .dhead strong{font:900 18px/1.1 Nunito,sans-serif}
+#wordCard .circle{display:flex;align-items:center;min-width:44px;min-height:44px;font:700 29px/1 Nunito,sans-serif}
+#wordCard .termDetail{padding:14px 0 2px}
+#termTitle{color:var(--forest);font-size:clamp(28px,6.8vw,36px);line-height:1.12}
+.termDetail>strong{display:block;font-size:21px;line-height:1.25;color:#513117}
+.termBase{color:#705336;margin-top:8px;font-size:15px}
+.termBase b{color:var(--forest);font-size:17px;margin-left:5px}
+.termDetail p,#termStatus:not(:empty){font-size:15px;line-height:1.4;margin:8px 0 3px;color:#533c29}
+.termContext:not(:empty){border-top:1px solid var(--line);margin-top:12px;padding:13px 0 2px}
+.termContext p{margin:0;font:800 18px/1.45 Nunito,sans-serif;color:var(--forest)}
+.termContext .currentWord{text-decoration:none;background:#ffde79;border-radius:5px;color:#4b3316}
+.termAudio{display:flex;align-items:center;gap:8px;margin:12px 0 1px}
+.termAudio button{
+display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;
+border-radius:24px;padding:6px 14px;font-size:15px;line-height:1.15;
+color:var(--forest);background:#fffaf0;border:1px solid #d5bd95
+}
+.termAudio svg{flex-shrink:0}
+.termAudio .hearTerm{color:#fffdf6;background:#17594c;border-color:#17594c}
+#wordCard button.voicing{background:#ffdf75;color:#422f1b}
+.termList:not(:empty){display:grid;gap:2px;margin-top:12px}
+.termList button{display:grid;align-items:center;text-align:left;line-height:1.25;grid-template-columns:42% 1fr;
+min-height:44px;gap:10px;padding:6px 10px;border-bottom:1px solid var(--line);font-size:16px}
+.termList b{color:var(--forest)}
+.termList span{font-weight:700}
+.termList [aria-pressed=true]{border-radius:11px;background:#ffedb9;border-color:transparent}
+@media(max-width:360px),(max-height:420px){
+#wordCard{padding:0 14px 12px;max-height:94dvh}
+#wordCard .dhead{margin:0 -14px;padding:4px 10px 4px 14px}
+.termAudio button{padding-inline:10px}
+.termList button{font-size:15px}
+}
 </style><script>const ART={"allotment":"allotment.webp?v=0c7674b198","bakery":"bakery.webp?v=2bfcdbae9c","balcony":"balcony.webp?v=4dab8f4317","bathroom":"bathroom.webp?v=ab47000534","beach":"beach.webp?v=2a5ee44ab5","bedroom":"bedroom.webp?v=bed0e5d039","cat":"cat.webp?v=5ec7d52017","christmas-market":"christmas-market.webp?v=474cfae2b8","cinema":"cinema.webp?v=8d68a18267","coffee":"coffee.webp?v=e61ffa567c","cover":"cover.webp?v=23d799bc2f","fox":"fox.webp?v=52f65adf74","kitchen":"kitchen.webp?v=2b357ce224","library":"library.webp?v=1c8dfb6272","living-room":"living-room.webp?v=a781b6285c","market":"market.webp?v=219afb70e1","mountain-hut":"mountain-hut.webp?v=428c0e2074","park":"park.webp?v=0031f3f1c7","playground":"playground.webp?v=1c7ad5eac2","restaurant":"restaurant.webp?v=f16a7f87f9","squirrel":"squirrel.webp?v=7836df604c","town":"town.webp?v=9b552ff58d","train":"train.webp?v=4208810629","tram":"tram.webp?v=d285b6dcfe","work-desk":"work-desk.webp?v=dbbfeeb06d"}</script></head><body>
-<header></header><main id="app"></main><dialog id="modal"></dialog><div id="announce" class="sr" role="status"></div>
+<header></header><main id="app"></main><dialog id="modal"></dialog>
+<dialog id="wordCard" aria-labelledby="termTitle">
+<div class="dhead"><strong>Word dictionary</strong><button class="circle" aria-label="Close word dictionary" onclick="closeTerm()" autofocus>×</button></div>
+<div class="termDetail" aria-live="polite"></div>
+<div id="termStatus" role="status"></div>
+<div class="termContext"></div>
+<div class="termList"></div>
+</dialog><div id="announce" class="sr" role="status"></div>
 <script>const rooms=[{"slug":"bedroom","target":4,"hint":"A tiny paw just pulled a wooden door shut.","lines":[["Kot jest w szafie.","The cat is in the wardrobe."],["Śpię do ósmej.","I sleep until eight."],["Wstaję rano.","I get up in the morning."]],"why":"When w tells us where someone is, the noun often changes. Szafa becomes w szafie, in the wardrobe.","words":[{"pl":"sypialnia","en":"bedroom","note":"A room mainly used for sleeping.","x":0,"y":0},{"pl":"łóżko","en":"bed","note":"The piece of furniture you sleep on. The first letter sounds like English w.","x":43.5,"y":64.2},{"pl":"poduszka","en":"pillow","note":"A soft support for your head in bed. It can also mean a cushion.","x":46,"y":43},{"pl":"budzik","en":"alarm clock","note":"A clock that wakes you up at a chosen time.","x":73,"y":39.8},{"pl":"szafa","en":"wardrobe","note":"A tall cupboard for hanging clothes.","x":88.4,"y":35.5},{"pl":"kapcie","en":"slippers","note":"Soft shoes worn indoors. This word is plural.","x":81.4,"y":83.5},{"pl":"sweter","en":"jumper","note":"A warm knitted top. Both a jumper and a sweater fit this word.","x":6.1,"y":59.2},{"pl":"dywan","en":"rug","note":"A floor covering. It can mean a rug or a carpet.","x":45.1,"y":88.5},{"pl":"spać","en":"to sleep","note":"The action of being asleep, whether at night or during a nap.","x":0,"y":0},{"pl":"wstawać","en":"to get up","note":"Use this for getting out of bed or standing up from a seat.","x":0,"y":0}]},{"slug":"kitchen","target":7,"hint":"I heard a purr between the chairs.","lines":[["Kot jest pod stolikiem.","The cat is under the little table."],["Gotuję obiad.","I’m cooking lunch."],["Myję kubek.","I’m washing a mug."]],"why":"Pod means under. For a fixed position, stolik becomes stolikiem. The ending belongs to the noun.","words":[{"pl":"kuchnia","en":"kitchen","note":"The room where you prepare meals. It can also mean a style of cooking.","x":0,"y":0},{"pl":"wazon","en":"vase","note":"A vase for flowers. W wazonie means in the vase.","x":49,"y":58},{"pl":"blat","en":"worktop","note":"The flat surface where you prepare food.","x":24,"y":42},{"pl":"zlew","en":"kitchen sink","note":"The basin where you wash dishes. A bathroom basin has a different name.","x":39,"y":39},{"pl":"garnek","en":"pot","note":"A deep container for cooking soup or boiling potatoes.","x":76,"y":34},{"pl":"kuchenka","en":"stove","note":"The appliance that heats your pots. Its name is related to the word for kitchen.","x":75.5,"y":52},{"pl":"lodówka","en":"fridge","note":"The appliance that keeps food cold. The ó sounds like oo in food.","x":92,"y":39},{"pl":"stolik","en":"small table","note":"The ending suggests a small table, such as a coffee table.","x":49,"y":66},{"pl":"gotować","en":"to cook","note":"This can mean preparing food in general or boiling it in water.","x":0,"y":0},{"pl":"myć","en":"to wash","note":"Use this when washing something, such as a mug or a piece of fruit.","x":0,"y":0}]},{"slug":"bathroom","target":2,"hint":"Look for a place to take a long, warm bath.","lines":[["Kot jest w wannie.","The cat is in the bathtub."],["Piorę ręczniki.","I’m washing towels."],["Suszę włosy.","I’m drying my hair."]],"why":"Myć is for washing things like hands. Prać is for laundry. The first person form of prać is piorę.","words":[{"pl":"łazienka","en":"bathroom","note":"The room with a shower or bath. The first letter sounds like English w.","x":0,"y":0},{"pl":"prysznic","en":"shower","note":"Water sprays down from above when you wash here.","x":16.8,"y":29.8},{"pl":"wanna","en":"bathtub","note":"A deep tub you fill with water. The first letter sounds like v.","x":24.1,"y":70.8},{"pl":"lustro","en":"mirror","note":"The glass that shows your reflection.","x":49.4,"y":28.9},{"pl":"umywalka","en":"washbasin","note":"The bathroom basin for washing hands or brushing teeth.","x":48.9,"y":63.5},{"pl":"ręcznik","en":"towel","note":"A cloth for drying your hands or body.","x":62.6,"y":37.2},{"pl":"pralka","en":"washing machine","note":"The appliance that washes clothes. Notice the beginning pra.","x":89.5,"y":65.8},{"pl":"mydło","en":"soap","note":"Use this with water to wash your hands.","x":89.7,"y":35.1},{"pl":"prać","en":"to do laundry","note":"This kind of washing is specifically for clothes and other fabrics.","x":0,"y":0},{"pl":"suszyć","en":"to dry","note":"You remove the water from something, such as a towel or your hair.","x":0,"y":0}]},{"slug":"living-room","target":6,"hint":"The fox and squirrel left a spot between them.","lines":[["Kot siedzi na stole.","The cat is sitting on the table."],["Siedzę na kanapie.","I’m sitting on the sofa."],["Rozmawiam z lisem.","I’m talking to the fox."]],"why":"Siedzę means I sit. Siedzi means he, she or it sits. The ending tells you who is doing it.","words":[{"pl":"salon","en":"living room","note":"The shared room where people relax together. In town this word can also mean a salon.","x":0,"y":0},{"pl":"kanapa","en":"sofa","note":"A wide soft seat with room for friends to sit together.","x":6,"y":55},{"pl":"telewizor","en":"television set","note":"The physical screen in the living room, as opposed to a TV programme.","x":26.8,"y":38.9},{"pl":"obraz","en":"painting","note":"A painting or picture. Here it is the framed artwork hanging on the wall.","x":17.9,"y":15.1},{"pl":"kaloryfer","en":"radiator","note":"A heater on the wall, often found below a window.","x":54.4,"y":53.2},{"pl":"lis","en":"fox","note":"An animal with a pointed nose and a bushy tail. Meet your orange explorer.","x":19,"y":71},{"pl":"kot","en":"cat","note":"The everyday word for a cat. Notice the short, clear o.","x":48,"y":69},{"pl":"wiewiórka","en":"squirrel","note":"The tree climbing animal with the curled tail. Polish w sounds like v in both places.","x":89,"y":71},{"pl":"siedzieć","en":"to sit","note":"This describes being seated on a chair or a sofa.","x":0,"y":0},{"pl":"rozmawiać","en":"to talk","note":"Use this for having a conversation with another person.","x":0,"y":0}]},{"slug":"balcony","target":5,"hint":"A tail brushed against the plant pot.","lines":[["Kot jest za doniczką.","The cat is behind the flowerpot."],["Podlewam kwiaty.","I’m watering the flowers."],["Wieszam pranie.","I’m hanging up the washing."]],"why":"Za means behind here. For a fixed position, the final a in doniczka changes to ą.","words":[{"pl":"balkon","en":"balcony","note":"A small outdoor space attached to a flat above ground level.","x":0,"y":0},{"pl":"koszulka","en":"T shirt","note":"A light top you might wear on a summer day.","x":40.8,"y":12.5},{"pl":"skarpetki","en":"socks","note":"A pair of these keeps your feet warm. This is a plural form.","x":52.5,"y":11.3},{"pl":"blok","en":"block of flats","note":"A large residential building with many homes inside.","x":16.2,"y":19.1},{"pl":"balustrada","en":"railing","note":"The protective barrier around the edge of a balcony.","x":45,"y":45.1},{"pl":"doniczka","en":"flowerpot","note":"The container filled with soil for a plant.","x":7.1,"y":64.9},{"pl":"konewka","en":"watering can","note":"A container with a handle and a long spout for watering plants.","x":10.2,"y":81.2},{"pl":"wycieraczka","en":"doormat","note":"Here it is the mat for wiping your shoes. In a car the word can mean a wiper.","x":91.2,"y":83.7},{"pl":"podlewać","en":"to water","note":"Use this for giving water to plants.","x":0,"y":0},{"pl":"wieszać","en":"to hang up","note":"You do this when putting clothes on a line to dry.","x":0,"y":0}]},{"slug":"allotment","target":4,"hint":"Something is rustling beneath the apples.","lines":[["Kot jest pod jabłonią.","The cat is under the apple tree."],["Sadzę kwiaty.","I’m planting flowers."],["Kopię dół.","I’m digging a hole."]],"why":"Jabłoń is the tree. Jabłko is the fruit. The ending in pod jabłonią helps describe a location.","words":[{"pl":"działka","en":"garden plot","note":"A small piece of land where families often grow vegetables and relax.","x":0,"y":0},{"pl":"altanka","en":"garden hut","note":"A little building on a garden plot where you can sit or store tools.","x":31.3,"y":28.9},{"pl":"słonecznik","en":"sunflower","note":"A tall plant with a big yellow flower and edible seeds.","x":7.8,"y":41.1},{"pl":"furtka","en":"garden gate","note":"A small gate for people to walk through.","x":56.4,"y":36.2},{"pl":"jabłoń","en":"apple tree","note":"The whole tree. Its fruit has a different word.","x":78.7,"y":17.8},{"pl":"kapusta","en":"cabbage","note":"A leafy vegetable that forms a round head. It is often used in Polish cooking.","x":22.3,"y":67.2},{"pl":"łopata","en":"spade","note":"A long handled tool for digging or moving soil.","x":72.8,"y":73.9},{"pl":"krasnal","en":"gnome","note":"A little fairy tale figure. This one is a garden ornament.","x":88,"y":73.7},{"pl":"sadzić","en":"to plant","note":"Use this when putting a seedling into the soil so it can grow.","x":0,"y":0},{"pl":"kopać","en":"to dig","note":"In the garden this means making a hole in the soil. With a ball it can mean to kick.","x":0,"y":0}]},{"slug":"park","target":6,"hint":"Two wheels, one bell and a pair of ears.","lines":[["Kot jest obok roweru.","The cat is next to the bicycle."],["Spaceruję po parku.","I’m walking in the park."],["Karmię kaczki.","I’m feeding the ducks."]],"why":"Obok means next to. It takes a form called the genitive, so rower becomes roweru.","words":[{"pl":"park","en":"park","note":"A green place in town for taking a walk. This word looks just like English.","x":0,"y":0},{"pl":"kaczka","en":"duck","note":"Look for the little bird floating on the water. A duckling is a baby duck.","x":84.2,"y":57},{"pl":"staw","en":"pond","note":"A small body of still water. This is where the ducks live.","x":68.2,"y":57.8},{"pl":"fontanna","en":"fountain","note":"Water sprays up from the middle. Notice the double n in the Polish word.","x":52.3,"y":43},{"pl":"pałac","en":"palace","note":"A grand home, often built for royalty. Polish ł sounds like English w.","x":42.2,"y":24.1},{"pl":"latarnia","en":"street lamp","note":"By the path it means a street lamp. Beside the sea it can mean a lighthouse.","x":7,"y":39.5},{"pl":"rower","en":"bicycle","note":"The word for a bike you pedal. Polish w sounds like English v.","x":75.9,"y":78},{"pl":"liść","en":"leaf","note":"One leaf from a tree. The final ś and ć are both soft sounds.","x":92.5,"y":92.4},{"pl":"spacerować","en":"to take a walk","note":"Use this for walking for pleasure, as you might do after lunch.","x":0,"y":0},{"pl":"karmić","en":"to feed","note":"This is what you do when you give food to an animal.","x":0,"y":0}]},{"slug":"playground","target":4,"hint":"Someone has left paw prints in the sand.","lines":[["Kot jest w piaskownicy.","The cat is in the sandpit."],["Gram w piłkę.","I’m playing ball."],["Biegam z kolegą.","I run with a friend."]],"why":"In gram w piłkę, the words gram w introduce a game or sport. Piłka becomes piłkę.","words":[{"pl":"plac zabaw","en":"playground","note":"These two words together name an outdoor place where children play.","x":0,"y":0},{"pl":"zjeżdżalnia","en":"slide","note":"You climb up and slide down. It is a long word for a very quick ride.","x":40.5,"y":47.5},{"pl":"huśtawka","en":"swing","note":"A seat that travels back and forth on chains or ropes.","x":63.2,"y":41},{"pl":"drabinki","en":"climbing frame","note":"A set of bars you climb on. The Polish word is plural.","x":87.2,"y":45},{"pl":"piaskownica","en":"sandpit","note":"A box or area filled with sand for playing.","x":72.2,"y":86.2},{"pl":"wiaderko","en":"little bucket","note":"The small kind of bucket you fill to build a sandcastle.","x":70.8,"y":71.2},{"pl":"piłka","en":"ball","note":"A round object for throwing, catching or kicking.","x":43,"y":81.8},{"pl":"słońce","en":"sun","note":"The bright star that gives us daylight. The letter ń is a soft n.","x":60.8,"y":7},{"pl":"grać","en":"to play a game","note":"Use this for a sport, a game or playing an instrument.","x":0,"y":0},{"pl":"biegać","en":"to run","note":"Use this for running around or going running as an activity.","x":0,"y":0}]},{"slug":"bakery","target":5,"hint":"The baker heard a sneeze behind the counter.","lines":[["Kot jest za ladą.","The cat is behind the counter."],["Piekę chleb.","I’m baking bread."],["Kupuję bułki.","I’m buying bread rolls."]],"why":"Bułka is one bread roll. Bułki can mean several. Polish has no separate words for a or the.","words":[{"pl":"piekarnia","en":"bakery","note":"A shop where people bake and sell fresh bread and rolls.","x":0,"y":0},{"pl":"chleb","en":"bread","note":"Use this for bread in general or a loaf. The final b sounds like p.","x":29.5,"y":9},{"pl":"bułka","en":"bread roll","note":"A small round bread for one person, often used to make a sandwich.","x":23.5,"y":49},{"pl":"pączek","en":"doughnut","note":"A round Polish doughnut, often filled with jam. The ą sounds like on here.","x":23.5,"y":62},{"pl":"kwiaty","en":"flowers","note":"This form means more than one flower. Look for the bright bunch by the window.","x":8,"y":28},{"pl":"lada","en":"counter","note":"The long surface between the baker and the customer.","x":62,"y":69},{"pl":"półka","en":"shelf","note":"One flat board that holds things. The ó sounds like oo in food.","x":29,"y":32.5},{"pl":"kasa","en":"cash register","note":"Przy kasie means at the checkout.","x":89,"y":58},{"pl":"piec","en":"to bake","note":"Use this for cooking bread or cake in an oven. Here it is an action.","x":0,"y":0},{"pl":"kupować","en":"to buy","note":"You give money and take an item home. This form is useful for regular shopping.","x":0,"y":0}]},{"slug":"market","target":6,"hint":"There’s a purr coming from the woven handles.","lines":[["Kot jest w koszyku.","The cat is in the basket."],["Ważę jabłka.","I’m weighing apples."],["Wybieram ogórki.","I’m choosing cucumbers."]],"why":"Koszyk means basket. W koszyku means in the basket. Many nouns ending in k take u here.","words":[{"pl":"targ","en":"market","note":"An open market with individual stalls where you can buy fresh produce.","x":0,"y":0},{"pl":"jabłko","en":"apple","note":"One apple. In everyday speech the middle of this word often sounds like pko.","x":50.2,"y":67.2},{"pl":"pomidor","en":"tomato","note":"The red fruit you might put in a salad or on a sandwich.","x":15.2,"y":67.2},{"pl":"ogórek","en":"cucumber","note":"This means cucumber. It can also refer to a pickle when the context is clear.","x":67.4,"y":68},{"pl":"ziemniak","en":"potato","note":"One potato. In some parts of Poland you will also hear regional names for it.","x":32.8,"y":67.5},{"pl":"marchewka","en":"carrot","note":"A familiar everyday word for one carrot. Look for the orange roots.","x":84.5,"y":66},{"pl":"koszyk","en":"basket","note":"A small basket, including the one you carry in a shop.","x":50.5,"y":46},{"pl":"waga","en":"scales","note":"The tool that tells you how heavy something is. It also means weight.","x":19,"y":41},{"pl":"ważyć","en":"to weigh","note":"Use this when you put vegetables on the scales to see how heavy they are.","x":0,"y":0},{"pl":"wybierać","en":"to choose","note":"When you pick one apple from a whole box, this is the action.","x":0,"y":0}]},{"slug":"coffee","target":7,"hint":"That leafy plant just meowed.","lines":[["Kot jest za rośliną.","The cat is behind the plant."],["Piję kawę.","I’m drinking coffee."],["Zamawiam ciasto.","I’m ordering cake."]],"why":"Kawa becomes kawę in piję kawę because it is the thing being drunk. Ciasto keeps its usual form.","words":[{"pl":"kawiarnia","en":"café","note":"A place to sit and have coffee, tea or cake. The first part sounds like coffee in Polish.","x":0,"y":0},{"pl":"kawa","en":"coffee","note":"The drink. Listen in your head for a v sound where you see w.","x":20.5,"y":72.2},{"pl":"mleko","en":"milk","note":"The white drink that goes into coffee or cereal.","x":30,"y":66.8},{"pl":"rogalik","en":"croissant","note":"A small crescent shaped pastry. It can be plain or have a sweet filling.","x":28.5,"y":75.5},{"pl":"ciasto","en":"cake","note":"Here it means cake. In the kitchen it can also mean dough or batter.","x":48.5,"y":44.8},{"pl":"filiżanka","en":"cup","note":"A small cup for coffee or tea, often served on a saucer.","x":91.5,"y":33},{"pl":"ekspres","en":"coffee machine","note":"At a café this is the machine that brews coffee. The same word can mean an express train.","x":72,"y":45.5},{"pl":"roślina","en":"plant","note":"A living plant, like the one growing in a pot here.","x":28.5,"y":41},{"pl":"pić","en":"to drink","note":"An action. You can do this with water, coffee or milk.","x":0,"y":0},{"pl":"zamawiać","en":"to order","note":"Use this for asking a waiter to bring food or a drink.","x":0,"y":0}]},{"slug":"library","target":6,"hint":"Find the softest seat in the room.","lines":[["Kot jest na fotelu.","The cat is on the armchair."],["Czytam książkę.","I’m reading a book."],["Szukam kota.","I’m looking for the cat."]],"why":"Szukać means to look for. The thing you seek takes the genitive form, so kot becomes kota.","words":[{"pl":"biblioteka","en":"library","note":"A place to borrow books and bring them back later.","x":0,"y":0},{"pl":"książka","en":"book","note":"One book. The two letters ks at the start are followed by a soft sound.","x":49.5,"y":65.5},{"pl":"globus","en":"globe","note":"A round model of the Earth. Turn it to see different countries.","x":49.8,"y":31.8},{"pl":"regał","en":"bookcase","note":"A whole unit with shelves for books and other things.","x":33.5,"y":26},{"pl":"drabina","en":"ladder","note":"You climb this to reach a high shelf. It has steps called rungs.","x":69.8,"y":37.2},{"pl":"pieczątka","en":"stamp","note":"The tool you press onto paper to leave an ink mark.","x":90,"y":40},{"pl":"fotel","en":"armchair","note":"A comfortable seat for one person, usually with arms.","x":12,"y":72.8},{"pl":"lampka","en":"small lamp","note":"A little light for a desk or bedside table. The ending can suggest small size.","x":59,"y":52},{"pl":"czytać","en":"to read","note":"Use this for reading a book, a sign or even a message on a phone.","x":0,"y":0},{"pl":"szukać","en":"to look for","note":"You are still trying to find something, such as a missing book.","x":0,"y":0}]},{"slug":"work-desk","target":2,"hint":"A fluffy tail is blocking the screen.","lines":[["Kot jest za monitorem.","The cat is behind the monitor."],["Piszę wiadomość.","I’m writing a message."],["Dzwonię do mamy.","I’m calling Mum."]],"why":"Dzwonić do means to call someone. Mama becomes mamy after do. You can learn do mamy as one chunk.","words":[{"pl":"biuro","en":"office","note":"A place where people work. The similar word for the desk is a little longer.","x":0,"y":0},{"pl":"biurko","en":"desk","note":"A table for working or studying, often with drawers.","x":57.5,"y":77},{"pl":"monitor","en":"monitor","note":"The screen on the desk that shows what the computer is doing.","x":51.8,"y":41.5},{"pl":"klawiatura","en":"keyboard","note":"The set of keys you press to type letters and numbers.","x":47.8,"y":59.6},{"pl":"myszka","en":"mouse","note":"A computer mouse here. The same word also means a little animal.","x":60.1,"y":59.8},{"pl":"telefon","en":"phone","note":"Use this for a mobile phone or a landline.","x":33,"y":52.5},{"pl":"kalendarz","en":"calendar","note":"A chart of days and months to help you plan a meeting.","x":73.6,"y":20.8},{"pl":"drukarka","en":"printer","note":"A machine that puts words and pictures onto paper.","x":91.1,"y":30.5},{"pl":"pisać","en":"to write","note":"Use this for writing with a pen or typing a message.","x":0,"y":0},{"pl":"dzwonić","en":"to call","note":"Use this for making a phone call. It can also mean to ring.","x":0,"y":0}]},{"slug":"restaurant","target":3,"hint":"The curtains are moving, but the window is shut.","lines":[["Kot jest za zasłoną.","The cat is behind the curtain."],["Jem pierogi.","I’m eating dumplings."],["Płacę kartą.","I’m paying by card."]],"why":"Kartą means by card. The ending ą shows what you use to pay. Gotówką means in cash.","words":[{"pl":"restauracja","en":"restaurant","note":"A place to sit down and order a meal.","x":0,"y":0},{"pl":"krzesło","en":"chair","note":"A seat for one person at a table. It usually has a back.","x":46,"y":75},{"pl":"talerz","en":"plate","note":"A flat dish for serving food. Polish rz at the end sounds like sh.","x":70,"y":12},{"pl":"zasłona","en":"curtain","note":"A fabric panel you draw across a window for shade or privacy.","x":22,"y":40},{"pl":"pierogi","en":"dumplings","note":"Polish filled dumplings. The word already means more than one.","x":37,"y":49},{"pl":"woda","en":"water","note":"The everyday name for water, including the water you drink.","x":53,"y":44},{"pl":"rachunek","en":"bill","note":"At a restaurant this is the list of what you ordered and how much to pay.","x":60,"y":57},{"pl":"stół","en":"table","note":"A full sized table for meals. Stolik is a smaller table.","x":41,"y":63},{"pl":"jeść","en":"to eat","note":"The action of having food, whether a snack or a whole dinner.","x":0,"y":0},{"pl":"płacić","en":"to pay","note":"Use this when handing over money or using a card to cover a bill.","x":0,"y":0}]},{"slug":"cinema","target":7,"hint":"Check the seat with the best view.","lines":[["Kot jest na miejscu.","The cat is in its seat."],["Oglądam film.","I’m watching a film."],["Śmieję się.","I’m laughing."]],"why":"Keep się with śmiać. Together they mean to laugh. You will also see się in many other everyday verbs.","words":[{"pl":"kino","en":"cinema","note":"The place you go to watch a film on a big screen.","x":0,"y":0},{"pl":"ekran","en":"screen","note":"The flat surface where the film appears.","x":24.8,"y":33.8},{"pl":"kurtyna","en":"stage curtain","note":"The large curtain across a stage or cinema screen.","x":46,"y":35.8},{"pl":"projektor","en":"projector","note":"The machine that shines the film onto the screen.","x":72.5,"y":26.8},{"pl":"popcorn","en":"popcorn","note":"A cinema snack with the same spelling as in English.","x":37.5,"y":74},{"pl":"napój","en":"drink","note":"A noun for a beverage. This means the drink itself.","x":64.1,"y":67.5},{"pl":"schody","en":"stairs","note":"Steps between different heights. This word is plural.","x":88.2,"y":66.5},{"pl":"miejsce","en":"place or seat","note":"In a cinema this usually means your place to sit, often with a number.","x":21.8,"y":74.5},{"pl":"oglądać","en":"to watch","note":"Use this for watching a film or looking at a series of pictures.","x":0,"y":0},{"pl":"śmiać się","en":"to laugh","note":"Keep the little word się with the verb. Together they describe laughing.","x":0,"y":0}]},{"slug":"tram","target":2,"hint":"Find a seat by the window.","lines":[["Kot jest na siedzeniu.","The cat is on the seat."],["Jadę tramwajem.","I’m going by tram."],["Wysiadam tutaj.","I’m getting off here."]],"why":"Jadę means I am travelling by vehicle. Idę means I am going on foot. Tramwajem tells you how.","words":[{"pl":"tramwaj","en":"tram","note":"An electric vehicle that runs on rails along city streets.","x":0,"y":0},{"pl":"biletomat","en":"ticket machine","note":"A machine that sells tickets. The first five letters mean ticket.","x":82,"y":42},{"pl":"siedzenie","en":"seat","note":"The part of a vehicle where one passenger can sit.","x":55,"y":72},{"pl":"poręcz","en":"handrail","note":"A solid rail for keeping your balance while standing.","x":34,"y":50},{"pl":"uchwyt","en":"handle","note":"Here it is the hanging grip you can hold when the tram moves.","x":58,"y":8},{"pl":"drzewo","en":"tree","note":"One tree. Look through the window for green branches.","x":44,"y":28},{"pl":"budynek","en":"building","note":"A general word for a structure like a block of flats or an office.","x":70,"y":22},{"pl":"podłoga","en":"floor","note":"The surface you stand on. Na podłodze means on the floor.","x":24,"y":77},{"pl":"jechać","en":"to go by vehicle","note":"Use this for a particular trip by tram, bike, car or train.","x":0,"y":0},{"pl":"wysiadać","en":"to get off","note":"Use this for leaving a tram or getting out of a car at your stop.","x":0,"y":0}]},{"slug":"train","target":2,"hint":"I heard a purr beneath the bench.","lines":[["Kot jest pod ławką.","The cat is under the bench."],["Czekam na pociąg.","I’m waiting for the train."],["Podróżuję z kotem.","I’m travelling with the cat."]],"why":"Use czekam na when you wait for something. Polish uses na here where English uses for.","words":[{"pl":"peron","en":"platform","note":"The part of the station where you wait beside the train.","x":0,"y":0},{"pl":"pociąg","en":"train","note":"A vehicle with carriages that travels between stations on rails.","x":67,"y":45},{"pl":"ławka","en":"bench","note":"A long seat shared by several people, often outdoors.","x":68,"y":75},{"pl":"zegar","en":"clock","note":"A clock on a wall or tower. This one tells you when to board.","x":80,"y":20},{"pl":"tory","en":"tracks","note":"The rails the train follows. This is a plural word.","x":8,"y":62},{"pl":"tablica","en":"board","note":"Here it is an information board. In a classroom it can be a blackboard.","x":62,"y":32},{"pl":"drzwi","en":"door","note":"Polish treats this as plural even when you mean one door.","x":83,"y":50},{"pl":"lampa","en":"lamp","note":"A light fitting, such as the tall one on the platform.","x":42,"y":13},{"pl":"czekać","en":"to wait","note":"Use this for the time you spend before a train or friend arrives.","x":0,"y":0},{"pl":"podróżować","en":"to travel","note":"A general word for making journeys, near or far.","x":0,"y":0}]},{"slug":"beach","target":4,"hint":"Who is enjoying the shade on the sand?","lines":[["Kot jest pod parasolem.","The cat is under the umbrella."],["Pływam w morzu.","I swim in the sea."],["Zbieram muszle.","I’m collecting seashells."]],"why":"Morze means sea. In the phrase w morzu, the last e changes to u. One shell is muszla.","words":[{"pl":"plaża","en":"beach","note":"The sandy or rocky shore beside the sea or a lake.","x":0,"y":0},{"pl":"morze","en":"sea","note":"A large area of salt water. The letters rz make one sound, like the s in pleasure.","x":61,"y":49.2},{"pl":"muszla","en":"seashell","note":"A hard shell left behind by a sea creature.","x":74.1,"y":86},{"pl":"piasek","en":"sand","note":"All those tiny grains under your feet. Use this word for the material.","x":53.9,"y":93.8},{"pl":"parasol","en":"umbrella","note":"It can shelter you from rain or, here, from the sun.","x":33.5,"y":41.8},{"pl":"żaglówka","en":"sailboat","note":"A boat moved by the wind blowing into a sail.","x":87.1,"y":27.5},{"pl":"molo","en":"pier","note":"A walkway that stretches out over the water.","x":58.3,"y":36.3},{"pl":"parawan","en":"windbreak","note":"A fabric screen that shelters a spot on a windy Polish beach.","x":15.2,"y":66.5},{"pl":"pływać","en":"to swim","note":"Use this for swimming as an activity. It can also describe sailing around.","x":0,"y":0},{"pl":"zbierać","en":"to collect","note":"You do this when you pick up several shells or gather leaves.","x":0,"y":0}]},{"slug":"mountain-hut","target":2,"hint":"My hiking bag feels unusually heavy.","lines":[["Kot jest w plecaku.","The cat is in the backpack."],["Idę w góry.","I’m going to the mountains."],["Odpoczywam w górach.","I’m resting in the mountains."]],"why":"W góry describes movement towards the mountains. W górach tells you where you already are.","words":[{"pl":"schronisko","en":"mountain hut","note":"A place where hikers can rest or stay overnight. In other settings it can mean a shelter.","x":0,"y":0},{"pl":"góry","en":"mountains","note":"A group of mountains. This is the plural form.","x":63,"y":14.4},{"pl":"plecak","en":"backpack","note":"A bag carried on your back for a hike or a school day.","x":48,"y":79.2},{"pl":"buty","en":"shoes","note":"This plural word covers footwear including the hiking boots here.","x":27.1,"y":86.4},{"pl":"herbata","en":"tea","note":"A warm drink made by steeping leaves. In Poland it is often served with lemon.","x":65.3,"y":47},{"pl":"komin","en":"chimney","note":"The part of the roof that lets smoke escape.","x":23.4,"y":18.1},{"pl":"drogowskaz","en":"signpost","note":"A sign that points the way to a place, often showing several directions.","x":88.8,"y":41.5},{"pl":"kijki","en":"walking poles","note":"Here these are the two poles that help a hiker balance.","x":70.3,"y":82.6},{"pl":"iść","en":"to go on foot","note":"Use this when you are walking somewhere on a particular trip.","x":0,"y":0},{"pl":"odpoczywać","en":"to rest","note":"Take a break and get your energy back after a long walk.","x":0,"y":0}]},{"slug":"christmas-market","target":6,"hint":"A present with whiskers is hiding under the tree.","lines":[["Kot jest pod choinką.","The cat is under the Christmas tree."],["Daję ci prezent.","I’m giving you a present."],["Świętujemy razem.","We’re celebrating together."]],"why":"In daję ci prezent, ci means to you. The ending my in świętujemy means we are celebrating.","words":[{"pl":"jarmark","en":"festive market","note":"A fair with stalls selling seasonal food, crafts and gifts.","x":0,"y":0},{"pl":"gwiazda","en":"star","note":"A star in the sky or the shape on top of a Christmas tree.","x":34,"y":11.5},{"pl":"piernik","en":"gingerbread","note":"A sweet spiced cake or biscuit. Toruń is famous for it.","x":18.8,"y":41.2},{"pl":"bombka","en":"bauble","note":"A round ornament hung on a Christmas tree.","x":39.2,"y":41.5},{"pl":"wieniec","en":"wreath","note":"A ring of greenery or flowers used as a decoration.","x":55,"y":43.5},{"pl":"zabawka","en":"toy","note":"Something to play with, such as a little wooden train.","x":47.5,"y":65.5},{"pl":"choinka","en":"Christmas tree","note":"An evergreen tree decorated for Christmas.","x":89.2,"y":31},{"pl":"śnieg","en":"snow","note":"Frozen white flakes that fall in winter. The last g sounds like k.","x":95.9,"y":79.5},{"pl":"dawać","en":"to give","note":"Use this when offering or handing something to another person.","x":0,"y":0},{"pl":"świętować","en":"to celebrate","note":"You do this together on a holiday or another special occasion.","x":0,"y":0}]}];
 </script><script>const food=`coffee|kawa|coffee|kawę|8|Kawę is the form you use after poproszę when ordering coffee.
 milk|mleko|milk|mleko|4|Z mlekiem means with milk. The ending changes after z.
@@ -1919,6 +1989,7 @@ app.innerHTML=`<section class="atlas hunt">
 <div class="pictureFrame"><div class="panorama" onclick="tapPainting(event)">${pic('town','townArt')}${prompts}</div></div>
 <div class="huntStatus">${pictureZoomButton()}${icon('cards')}${S.found.length} of 12 map cards <button onclick="home()">Leave hunt</button></div>
 </section>`;
+linkPolish(app);
 }
 function tapPainting(event){
 if(hit)return;
@@ -2077,7 +2148,7 @@ function journal(v='seen'){view=v;dialog('My words','<div class="filters"><butto
 function revisit(k){play(Math.floor(k/20),k%20);lesson()}
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll('ł','l');
 function filterWords(q){$('#results').innerHTML=words.map((w,i)=>((view==='all'||S.seen.includes(w.pl))&&norm(w.pl+' '+w.en).includes(norm(q)))?'<details ontoggle="if(this.open){learn(words['+i+']);save();bar()}"><summary>'+w.pl+' · '+w.en+'</summary><p>'+w.note+'</p></details>':'').join('')||'<p>'+(q?'Try another spelling. You can leave out Polish accent marks.':'Tap objects or open Words & sentences while playing. Your discoveries will appear here.')+'</p>'}
-function help(){dialog('How to play','<p>Choose a friend to play, or start a <b>Map hunt</b>. Tap a pin, clock, meaning or animated action that matches the Polish clue. Listen and Slow play two Polish recordings. Auto reads each new clue. Use Hint for the translation. To jump to a stage, open Stages and enter its number. On a phone, tap Zoom to explore a picture, then Fit to see the entire scene. Quick links opens the other hunts. Solve eight clues to unlock the next picture, or pick a word hunt or <b>Action Hunt</b> under Stages. In Action Hunt, watch the fox and listen for the verb. After you solve a clue, tap any scene to hear its sentence. Choose <b>Description Hunt</b> to match pictures, practise endings and dress the fox. In <b>Time Hunt</b>, drag the hands or use the hour and minute buttons, then tap Check. Choose AM or PM for 24-hour times. Open <b>Stages</b> to guide the fox in <b>Fox Trails</b>, fill baskets in <b>Market Day</b> or put Polish words in the order you hear in <b>Sentence Builder</b>. In <b>Town Stories</b>, plan a birthday picnic for Mela. Tap the speaker to hear a reply or tap its words to say it. Your choices change the picnic. Open <b>Missions</b> to solve a mystery, send passengers on a tram or cook with Felek. Every completed stage opens a dictionary. Tap the book beside a completed stage to review it later. Open Words to review all 500. In <b>Town hunt</b>, each of the 12 landmarks earns a card.</p>'+['Look for Mela’s ears. Tap the glowing dots to learn about objects. Use the clue button whenever you like.','Tap the highlighted foods to make the recipe. Explore any other ingredient for its meaning. Then serve your guest.','Fill the basket from the shelf. Two pictures of the same item mean two taps. Choose card or cash at checkout.'].map((t,i)=>'<h3>'+games[i]+'</h3><p>'+t+'</p>').join('')+'<p>Open <b>Words & sentences</b> for all the Polish in an activity. Each first completion earns one star and a phrase card. Open <b>My cards</b> to practise. Choose <b>Try again later</b> to put a card at the end of the practice queue. You can revisit activities in any order. Your stars stay with you when you replay.</p><button class="primary" onclick="modal.close()">Got it</button>')}
+function help(){dialog('How to play','<p>Choose a friend to play, or start a <b>Map hunt</b>. Tap an underlined Polish word to see its meaning and base form. Tap a pin, clock, meaning or animated action that matches the Polish clue. Listen and Slow play two Polish recordings. Auto reads each new clue. Use Hint for the translation. To jump to a stage, open Stages and enter its number. On a phone, tap Zoom to explore a picture, then Fit to see the entire scene. Quick links opens the other hunts. Solve eight clues to unlock the next picture, or pick a word hunt or <b>Action Hunt</b> under Stages. In Action Hunt, watch the fox and listen for the verb. After you solve a clue, tap any scene to hear its sentence. Choose <b>Description Hunt</b> to match pictures, practise endings and dress the fox. In <b>Time Hunt</b>, drag the hands or use the hour and minute buttons, then tap Check. Choose AM or PM for 24-hour times. Open <b>Stages</b> to guide the fox in <b>Fox Trails</b>, fill baskets in <b>Market Day</b> or put Polish words in the order you hear in <b>Sentence Builder</b>. In <b>Town Stories</b>, plan a birthday picnic for Mela. Tap the speaker to hear a reply or tap its words to say it. Your choices change the picnic. Open <b>Missions</b> to solve a mystery, send passengers on a tram or cook with Felek. Every completed stage opens a dictionary. Tap the book beside a completed stage to review it later. Open Words to review all 500. In <b>Town hunt</b>, each of the 12 landmarks earns a card.</p>'+['Look for Mela’s ears. Tap the glowing dots to learn about objects. Use the clue button whenever you like.','Tap the highlighted foods to make the recipe. Explore any other ingredient for its meaning. Then serve your guest.','Fill the basket from the shelf. Two pictures of the same item mean two taps. Choose card or cash at checkout.'].map((t,i)=>'<h3>'+games[i]+'</h3><p>'+t+'</p>').join('')+'<p>Open <b>Words & sentences</b> for all the Polish in an activity. Each first completion earns one star and a phrase card. Open <b>My cards</b> to practise. Choose <b>Try again later</b> to put a card at the end of the practice queue. You can revisit activities in any order. Your stars stay with you when you replay.</p><button class="primary" onclick="modal.close()">Got it</button>')}
 </script><script type="text/plain" id="font-licenses">﻿Copyright 2019 The Baloo 2 Project Authors (https://github.com/EkType/Baloo2)
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
@@ -3583,7 +3654,7 @@ synth.cancel();
 function playTake(text, el, slow = false) {
 stopLine();
 const clip = recordings[text]?.[slow ? 1 : 0];
-const status = (modal.open && $('#voiceStatus')) || $('#tripNote');
+const status = (wordCard.open && $('#termStatus')) || (modal.open && $('#voiceStatus')) || $('#tripNote');
 function unavailable() {
 if (status) status.textContent = 'Couldn’t play the recording. Try again or enable a Polish voice on this device.';
 }
@@ -4725,7 +4796,7 @@ function miniClear(){
 if(!solved){draft=[];miniRefresh(clue.mode==='trails'?'#trailMap':clue.mode==='orders'?'.goodsBtn':'#tile0')}
 }
 document.addEventListener('keydown',e=>{
-if(modal.open || solved || e.altKey || e.ctrlKey || e.metaKey || e.repeat ||
+if(modal.open || wordCard.open || solved || e.altKey || e.ctrlKey || e.metaKey || e.repeat ||
 clue?.mode!=='trails' || !$('.miniGame.trails'))return;
 const dir={ArrowUp:'U',ArrowRight:'R',ArrowDown:'D',ArrowLeft:'L'}[e.key];
 if(dir){e.preventDefault();miniPick(dir)}
@@ -5296,7 +5367,7 @@ const witness=[['squirrel','Ruda'],['fox','Felek'],['cat','Mela']][stepNo];
 const type=luggageNames[container];
 const opened=b.opened.length>0,show=translated||solved;
 const clue2=opened?`<div class="extraProof"><div>
-<b lang="pl">${listenFirst&&!show?'Listen to clue two':clue.more}</b>
+${listenFirst&&!show?'<b>Listen to clue two</b>':`<b lang="pl">${clue.more}</b>`}
 ${show?`<small>${clue.translation}</small>`:''}</div>
 <div><button id="proofVoice" aria-label="Listen to clue two" onclick="listenEvidence(false)">${soundIcon}</button>
 <button id="proofSlow" onclick="listenEvidence(true)" aria-label="Slow pronunciation of clue two">Slow</button></div></div>`:
@@ -5567,11 +5638,11 @@ const idx=dictionaryLines.push(c.pl)-1;
 let extra='';
 if(example){
 const exampleIndex=dictionaryLines.push(example.pl)-1;
-extra=`<button class="dictExample" onclick="reviewLine(${exampleIndex},false,this)">${soundIcon}<span>${polishTag(example.pl)} ${example.en}</span></button>`;
+extra=`<div class="dictExample"><button class="lineSpeaker" onclick="reviewLine(${exampleIndex},false,this)" aria-label="Listen to ${example.pl}">${soundIcon}</button><span>${polishTag(example.pl)} ${example.en}</span></div>`;
 }
 return `<div class="dictRow">
-<div><button id="review${j}" class="dictListen" onclick="reviewLine(${idx},false,this)" aria-label="Listen to ${c.pl}">
-${soundIcon}<span>${polishTag(c.pl)}<span>${c.en}</span></span></button>
+<div><div class="dictListen"><button id="review${j}" class="lineSpeaker" onclick="reviewLine(${idx},false,this)" aria-label="Listen to ${c.pl}">${soundIcon}</button>
+<span>${polishTag(c.pl)}<span>${c.en}</span></span></div>
 <button class="wordSlow" onclick="reviewLine(${idx},true,this)" aria-label="Slow pronunciation of ${c.pl}">Slow</button></div>
 ${explanation?' <p>'+explanation+'</p>':''}${extra}</div>`;
 }
@@ -5597,9 +5668,10 @@ const actions=win?
 dialog(win?'Stage '+(index+1)+' complete!':'Stage '+(index+1)+' dictionary',
 `<div class="stageBook">
 <div class="bookTitle">${icon('book')} <span>${win?'Dictionary · ':''}${lesson.title}</span></div>
-${artwork}<div id="voiceStatus" role="status">Tap a line to listen, or choose Slow.</div>
+${artwork}<div id="voiceStatus" role="status">Tap a Polish word for its meaning. Use the speaker or Slow to hear the line.</div>
 ${rows.join('')}
 <div class="bookActions">${win?'<button class="dictBack" onclick="modal.close()">View answer</button>':''}${actions}</div></div>`);
+linkPolish(modal);
 if(stillActions && artwork && !lesson.story && !lesson.shift) syncMotion();
 if(win && lesson.story) readPL(dictionaryLines.at(-1),$('#review'+(dictionaryLines.length-1)));
 if(win && (lesson.description || lesson.mini==='sentences')) readPL(lesson.clues[last].pl,$('#review'+last));
@@ -5608,10 +5680,858 @@ function townDictionary(){
 stopLine();
 dictionaryLines=[];
 dialog('Town hunt dictionary',`<div class="stageBook">
-<p id="voiceStatus" role="status">Tap a landmark or its sentence to listen.</p>
+<p id="voiceStatus" role="status">Tap a word for its meaning or the speaker to listen.</p>
 ${landmarks.map((w,j)=>dictionaryRow(w,j,'',{pl:w.phrase,en:w.meaning})).join('')}
 <div class="bookActions"><button class="dictNext" onclick="review(3)">Review map cards ${icon('arrow')}</button></div></div>`);
+linkPolish(modal);
 }
+const huntForms = `
+a|a|and / but
+ale|ale|but
+babci babcią|babcia|Grandma
+banana|banan|banana
+bardzo|bardzo|very
+bawi|bawić się|plays
+bawić|bawić się|to play
+bez|bez|without
+biała białe białego|biały|white
+biało|biało|in white
+bibliotece biblioteki|biblioteka|library
+biegam|biegać|I run
+bombkę|bombka|Christmas bauble
+brzeg|brzeg|bank / shore
+brązowa brązowe|brązowy|brown
+budzę|budzić się|I wake up
+bukietu|bukiet|bouquet
+butów|but|shoes
+bułkę|bułka|bread roll
+być|być|to be
+był było|być|was
+były|być|were
+będzie|być|will be
+będziesz|być|you will be
+chce|chcieć|wants
+chcesz|chcieć|you want
+chcę|chcieć|I want
+chleba chlebie|chleb|bread
+chodź|chodzić|come
+chodźmy|chodzić|let’s go
+chowanego|chowany|hide-and-seek
+ciast|ciasto|cakes
+ciasta|ciasto|cake / cakes
+ciastek ciastka|ciastko|biscuits
+ciebie cię|ty|you
+ciekawą|ciekawy|interesting
+ciemnych|ciemny|dark
+cieniu|cień|shade
+cienkie|cienki|thin
+ciepłą|ciepły|warm
+ciężka ciężkie|ciężki|heavy
+coś|coś|something
+cukru|cukier|sugar
+cytryny|cytryna|lemons
+cytrynę cytryną|cytryna|lemon
+czapkę|czapka|hat
+czarna czarne|czarny|black
+czas|czas|time
+czego czym|co|what
+czekolady czekoladę|czekolada|chocolate
+czerwona czerwone czerwonej czerwoną|czerwony|red
+czerwono|czerwono|in red
+czeszę|czesać|I comb
+czterdzieści|czterdzieści|forty
+czwarta czwartej|czwarty|four o’clock
+czy|czy|or
+czytam|czytać|I read
+daję|dawać|I give
+deserze|deser|dessert
+dla|dla|for
+do|do|to / into
+dobranoc|dobranoc|good night
+dodaj|dodać|add
+dodamy|dodać|we’ll add
+dolej|dolać|pour in
+domu|dom|home
+dostaję|dostawać|I receive
+dostawa|dostawa|delivery
+drabinę|drabina|ladder
+drodze|droga|way / road
+drugi|drugi|second
+drugiego|drugi|second
+drugiej|drugi|two o’clock
+drzewem|drzewo|tree
+drzwiach|drzwi|door
+duża duże|duży|big
+dużo|dużo|a lot
+dwadzieścia|dwadzieścia|twenty
+dwie|dwa|two
+dwudziesta dwudziestej|dwudziesty|twenty (24-hour clock)
+dwunasta dwunastej|dwunasty|twelve o’clock
+dyni|dynia|pumpkin
+dzbanka dzbanku|dzbanek|jug
+działa|działać|works
+dziesiąta dziesiątej dziesiątą|dziesiąty|ten o’clock
+dziewiąta dziewiątej dziewiątą|dziewiąty|nine o’clock
+dziś|dziś|today
+dół|dół|down
+długa długie|długi|long
+felek|Felek|Felek (the fox)
+felka|Felek|Felek / Felek’s
+filiżanki|filiżanka|cup
+fioletowa fioletową|fioletowy|purple
+fotelu|fotel|armchair
+go|on|him / it
+godziny godzinę|godzina|hour
+gorąca gorące gorącą|gorący|hot
+gorąco|gorąco|hot
+gotuję|gotować|I cook
+gotówką|gotówka|in cash
+gruszek gruszki|gruszka|pears
+gruszkę|gruszka|pear
+górach|góra|mountains
+górę|góra|up
+herbaty herbatę|herbata|tea
+i|i|and
+idziemy|iść|we go / walk
+idę|iść|I go / walk
+idź|iść|go / walk
+ile|ile|how many / how much
+innego|inny|other / different
+ja|ja|I
+jabłek|jabłko|apples
+jabłko|jabłko|apple
+jadę|jechać|I go by transport
+jajka|jajko|eggs
+jak|jak|how / like
+jakie jaką|jaki|what kind of / which
+jasno|jasno|light / bright
+jasny|jasny|light-coloured
+jedenasta jedenastej|jedenasty|eleven o’clock
+jedna jedno jedną|jeden|one
+jedzenie|jedzenie|food
+jedzie|jechać|goes / travels
+jem|jeść|I eat
+jemy|jeść|we eat
+jest|być|is
+jesteś|być|you are
+jeszcze|jeszcze|still / more
+jogurty|jogurt|yogurts
+już|już|already
+ją|ona|her / it
+kanapie kanapą|kanapa|sofa
+kanapkę|kanapka|sandwich
+kartą|karta|by card
+kawałek|kawałek|piece
+kawy kawę|kawa|coffee
+każdy|każdy|everyone / each
+kilka|kilka|a few
+kina kinie|kino|cinema
+koca kocem|koc|blanket
+kogo|kto|whom
+kokardą kokardę|kokarda|bow
+kolorowa|kolorowy|colourful
+koniec|koniec|end
+koszulkę|koszulka|T-shirt
+koszulę|koszula|shirt
+koszyka koszyku|koszyk|basket
+kroję|kroić|I slice
+krzesłem|krzesło|chair
+krótka|krótki|short
+książki|książka|books
+książkę|książka|book
+księgarni|księgarnia|bookshop
+która które której który|który|which
+kubki kubków|kubek|mugs
+kuchence|kuchenka|cooker
+kuchni|kuchnia|kitchen
+kupimy|kupić|we’ll buy
+kupujemy|kupować|we buy
+kupuję|kupować|I buy
+kurtkę|kurtka|jacket
+kwiat|kwiat|flower
+kwiatek|kwiatek|little flower
+ladzie|lada|counter
+lampki|lampka|lamp
+lekka lekkie|lekki|light (weight)
+lemoniadę|lemoniada|lemonade
+lesie|las|forest
+lewej|lewy|left
+leśną|Leśna|Leśna Street
+leżała|leżeć|was lying
+leży|leżeć|lies / is lying
+listków|listek|little leaves
+liście|liść|leaves
+lodem lodu|lód|ice
+lodówce lodówki|lodówka|fridge
+lubi|lubić|likes
+lubisz|lubić|you like
+lubię|lubić|I like
+lustrem|lustro|mirror
+ma|mieć|has
+mam|mieć|I have
+mamy|mieć|we have
+marchewek|marchewka|carrots
+marchewka marchewkę|marchewka|carrot
+masłem|masło|butter
+mała małe|mały|small
+mela meli melu|Mela|Mela (the cat)
+miała|mieć|was supposed to
+miejscu|miejsce|place / spot
+mieszam|mieszać|I mix
+minut minuty|minuta|minutes
+miodu|miód|honey
+misce miski|miska|bowl
+mizerię|mizeria|cucumber salad
+mięta mięty miętę|mięta|mint
+mleka|mleko|milk
+mnie|ja|me
+moja moje mój|mój|my / mine
+mokra|mokry|wet
+morzem morzu|morze|sea
+mostu moście|most|bridge
+możemy|móc|we can
+muszę|musieć|I must / need to
+myję|myć|I wash
+na|na|on / at / to
+nad|nad|above / by
+najlepszego|dobry|the best
+najpierw|najpierw|first
+nalej|nalać|pour
+napij|napić się|have a drink
+napiszemy|napisać|we’ll write
+narysujemy|narysować|we’ll draw
+narysujmy|narysować|let’s draw
+nałóż|nałożyć|put on / serve
+nie|nie|no / not
+niebieska niebieskie niebieską|niebieski|blue
+niej|ona|her / it
+niespodzianka|niespodzianka|surprise
+niespodzianki|niespodzianka|surprise
+nim|on|him / it
+niosę|nieść|I carry
+niska niskie|niski|low / short
+nocną|nocny|night-time
+nocy|noc|night
+numer|numer|number
+nurkuję|nurkować|I dive
+o|o|at / about
+oba obie obu|oba|both
+obejrzymy|obejrzeć|we’ll look at
+obiedzie|obiad|lunch / main meal
+obierz|obrać|peel
+odbiór|odbiór|collection / pick-up
+oddać|oddać|to give back
+odetnij|odciąć|cut off
+odjedzie|odjechać|will depart
+odjeżdża|odjeżdżać|departs
+odpocznij|odpocząć|rest
+odpoczywam|odpoczywać|I rest
+ogórek|ogórek|cucumber
+ogórkami|ogórek|cucumbers
+oknem|okno|window
+okrągły|okrągły|round
+opłucz|opłukać|rinse
+osiemnasta|osiemnasty|eighteen (6 pm)
+ostatni|ostatni|last
+otwarta|otwarty|open
+otwieram|otwierać|I open
+owoce owoców owocami|owoc|fruit
+paczce paczka|paczka|parcel
+padać|padać|to rain
+pamiątkę|pamiątka|souvenir
+para|para|pair
+parasolem|parasol|umbrella
+parku|park|park
+peronu|peron|platform
+piaskownicy|piaskownica|sandpit
+piasku|piasek|sand
+piekę|piec|I bake
+piernika|piernik|gingerbread
+pierwsza pierwszej|pierwszy|one o’clock
+pierwszego pierwszy|pierwszy|first
+piję|pić|I drink
+piknik|piknik|picnic
+piorę|prać|I do the laundry
+piszę|pisać|I write
+piąta piątej|piąty|five o’clock
+pięciu|pięć|five
+piętnasta|piętnasty|fifteen (3 pm)
+piętnaście|piętnaście|fifteen
+pięćdziesiąt|pięćdziesiąt|fifty
+piłki|piłka|ball
+piłką piłkę|piłka|ball
+plasterek|plasterek|slice
+plasterki|plasterek|slices
+plaży plażę|plaża|beach
+plecaki|plecak|backpacks
+plecaku|plecak|backpack
+po|po|after / past
+pobawimy|pobawić się|we’ll play
+pobawić|pobawić się|to play
+pociągiem|pociąg|by train
+pociągu|pociąg|train
+pod|pod|under
+podaj|podać|serve / pass
+podaję|podawać|I serve / hand over
+podać|podać|to serve / give
+podlej|podlać|water (a plant)
+podlewam|podlewać|I water
+poduszki|poduszka|pillows
+pokrusz|pokruszyć|crumble
+pokrój|pokroić|slice / cut up
+pola|pole|squares
+pole|pole|square on the map
+polną|Polna|Polna Street
+pomarańczę|pomarańcza|orange
+pomidor|pomidor|tomato
+poproszę|poprosić|I’d like / please
+posmaruj|posmarować|spread / butter
+postawimy|postawić|we’ll put / set down
+potem|potem|then / afterwards
+potrzebujemy|potrzebować|we need
+potrzebujesz|potrzebować|you need
+potrzebują|potrzebować|they need
+potrzebuję|potrzebować|I need
+południu|południe|noon
+połówki|połówka|halves
+połóż|położyć|put / lay down
+prasuję|prasować|I iron
+prawej|prawy|right
+prezentu|prezent|gift
+prostokątny|prostokątny|rectangular
+prowadzi|prowadzić|leads
+przecież|przecież|after all / but
+przejdź|przejść|cross / go across
+przekrój|przekroić|cut in two
+przesiadkę|przesiadka|transfer / change
+przez|przez|across / through
+przy|przy|by / next to
+przyjdziesz|przyjść|you’ll come
+pudełko pudełku|pudełko|box
+pół|pół|half
+płacisz|płacić|you pay
+płatki|płatek|petals
+płynie|płynąć|is swimming / floating
+pływa|pływać|swims / floats
+pływam|pływać|I swim
+razem|razem|together
+robimy|robić|we make / do
+rogalikami|rogalik|crescent rolls
+rowery|rower|bicycles
+rozłożymy|rozłożyć|we’ll spread out
+rośnie|rosnąć|grows
+ruda|Ruda|Ruda (the squirrel)
+rzece rzeką|rzeka|river
+róża|róża|rose
+różach róże|róża|roses
+różowa różowe różową|różowy|pink
+sadzę|sadzić|I plant
+sałatki sałatkę|sałatka|salad
+schowaj|schować|put away / hide
+schowasz|schować|you’ll hide
+schroniskiem|schronisko|mountain hut
+sera serem|ser|cheese
+sercem|serce|heart
+siadamy|siadać|we sit down
+siedzeniami|siedzenie|seats
+siódemce|siódemka|number seven (tram)
+siódma siódmej siódmą|siódmy|seven o’clock
+się|się|part of a reflexive verb
+skaczę|skakać|I jump
+skarpetek|skarpetka|socks
+skasuj|skasować|validate (a ticket)
+sklepu|sklep|shop
+składniki|składnik|ingredients
+sok soku|sok|juice
+spacer|spacer|walk
+spaceruję|spacerować|I go for a walk
+spotkamy|spotkać się|we’ll meet
+sprawdź|sprawdzić|check
+spróbuj|spróbować|try / taste
+spójrz|spojrzeć|look
+spóźnienie|spóźnienie|lateness / delay
+stawem stawie|staw|pond
+stoi|stać|stands / is standing
+stoją|stać|stand / are standing
+stole|stół|table
+stoliku|stolik|small table
+stronie|strona|side
+sucha suchą|suchy|dry
+suszę|suszyć|I dry
+szafce szafką|szafka|cabinet
+szafie szafy|szafa|wardrobe
+szarlotce szarlotkę|szarlotka|apple pie
+szesnasta|szesnasty|sixteen (4 pm)
+szkoda|szkoda|what a pity
+szkoły|szkoła|school
+szukam|szukać|I’m looking for
+szukasz|szukać|you’re looking for
+szóstej|szósty|six o’clock
+są|być|are
+słodkie słodkiego|słodki|sweet
+słonecznikach słoneczniki|słonecznik|sunflowers
+słonego|słony|salty
+słońcu|słońce|sun
+słucham|słuchać|I listen
+słupka|słupek|post
+ta ten|ten|this / that
+tajemnica|tajemnica|secret
+tak|tak|yes
+talerze|talerz|plates
+tam|tam|there
+targu|targ|market
+taty|tata|dad / dad’s
+teatru|teatr|theatre
+termosu|termos|thermos flask
+też|też|too / also
+to|to|this / that
+torach|tor|tracks
+torbie torby|torba|bag
+tramwajem|tramwaj|by tram
+tramwaju|tramwaj|tram
+trawie|trawa|grass
+trochę|trochę|a little / some
+truskawek truskawki|truskawka|strawberries
+trzeba|trzeba|one must / need to
+trzecia trzeciej|trzeci|three o’clock
+trzydzieści|trzydzieści|thirty
+trzynasta trzynastej|trzynasty|thirteen (1 pm)
+tu|tu|here
+turkusowa|turkusowy|turquoise
+ty|ty|you
+tylko|tylko|only
+ubrania|ubranie|clothes
+umyj|umyć|wash
+urodzinowy|urodzinowy|birthday (adjective)
+urodziny|urodziny|birthday
+usiądź|usiąść|sit down
+w|w|in / at
+walizce|walizka|suitcase
+warzyw warzywa warzywami|warzywo|vegetables
+wazonu|wazon|vase
+ważę|ważyć|I weigh
+wejdź|wejść|climb / go up
+wiadomości|wiadomość|messages
+widać|widać|you can see
+widzisz|widzieć|you see
+widzę|widzieć|I see
+wie|wiedzieć|knows
+wieczorem|wieczór|in the evening
+wieszam|wieszać|I hang up
+wisi|wisieć|hangs / is hanging
+wlać|wlać|to pour in
+wlej|wlać|pour in
+wlejemy|wlać|we’ll pour in
+wody wodzie wodę wodą|woda|water
+wolisz|woleć|you prefer
+wolę|woleć|I prefer
+wpół|wpół|halfway
+wracam|wracać|I return
+wrzuć|wrzucić|put / drop in
+wschód|wschód|east
+wsiadam|wsiadać|I get on
+wspaniały|wspaniały|wonderful
+wstaję|wstawać|I get up
+wszyscy|wszyscy|everyone
+wszystkiego|wszystko|everything
+wszystko|wszystko|everything
+wybierz|wybrać|choose
+wyciśnij|wycisnąć|squeeze out
+wykop|wykopać|dig
+wymieszaj|wymieszać|mix
+wynos|wynos|takeaway
+wypierz|wyprać|wash (laundry)
+wypić|wypić|to drink
+wypożyczymy|wypożyczyć|we’ll borrow
+wysiadam|wysiadać|I get off
+wysoka wysokie|wysoki|tall / high
+wzorzysty|wzorzysty|patterned
+własny|własny|own
+włącz|włączyć|turn on
+z|z|with / from
+zachód|zachód|west
+zaczynamy|zaczynać|we start
+zadzwoń|zadzwonić|call / ring
+zagramy|zagrać|we’ll play
+zajrzyj|zajrzeć|look inside
+zamiast|zamiast|instead of
+zamówienie|zamówienie|order
+zaproszeniu|zaproszenie|invitation
+zapłać|zapłacić|pay
+zasłoń|zasłonić|cover / draw closed
+zawiązać|zawiązać|to tie
+załóż|założyć|put on (clothes)
+zbieram|zbierać|I collect / pick
+zbieramy|zbierać|we collect / pick
+zbuduj|zbudować|build
+zdjęcie zdjęciu|zdjęcie|photo
+zdradzaj|zdradzać|reveal / give away
+zegara|zegar|clock
+zetrzyj|zetrzeć|grate
+zielona zielone zieloną|zielony|green
+ziemniak|ziemniak|potato
+ziemniakami ziemniaków|ziemniak|potatoes
+zimna zimne|zimny|cold
+zjedź|zjechać|slide down
+zjeść|zjeść|to eat
+został została|zostać|was left / remained
+zrobimy|zrobić|we’ll make / do
+zróbmy|zrobić|let’s make / do
+zupę|zupa|soup
+zważ|zważyć|weigh
+ósma ósmej ósmą|ósmy|eight o’clock
+łabędź|łabędź|swan
+ławce ławki ławką|ławka|bench
+łopatki|łopatka|little shovel
+łyżeczką|łyżeczka|with a teaspoon
+łyżeczkę|łyżeczka|teaspoon
+ścieżce|ścieżka|path
+śliwki|śliwka|plums
+śmietanę|śmietana|cream
+śpię|spać|I sleep
+średniego|średni|medium-sized
+środku|środek|inside
+świeży|świeży|fresh
+żaglówkę|żaglówka|sailboat
+żółta żółte żółtą|żółty|yellow
+balkon|balkon|balcony
+biblioteka|biblioteka|library
+biurku|biurko|desk
+biuro|biuro|office
+bułka|bułka|bread roll
+dnia|dzień|day
+dokąd|dokąd|where to
+dostawy|dostawa|deliveries
+dworcu|dworzec|station
+działka|działka|allotment / garden plot
+długość|długość|length
+festiwal|festiwal|festival
+gwiazdą|gwiazda|star
+górski|górski|mountain (adjective)
+jarmark|jarmark|fair / market
+jesz|jeść|you eat
+kawiarni|kawiarnia|café
+kino|kino|cinema
+kolory|kolor|colours
+kurs|kurs|trip / service
+kwiatem|kwiat|flower
+lemoniada|lemoniada|lemonade
+leśna|leśny|forest (adjective)
+linia linii|linia|line / route
+liskiem|lisek|little fox
+miasteczko miasteczku|miasteczko|small town
+mizeria|mizeria|cucumber salad
+myjesz|myć|you wash
+nijaki|nijaki|neuter
+od|od|from
+odjazdu|odjazd|departure
+ogrodzie|ogród|garden
+opóźnienie|opóźnienie|delay
+owocowa owocowy|owocowy|fruit (adjective)
+park|park|park
+pełne|pełny|full
+piekarni piekarnia|piekarnia|bakery
+plac placu|plac|square / open area
+planów|plan|plans
+podróży|podróż|journey
+polna|Polna|Polna Street
+poranek|poranek|morning
+poranne|poranny|morning (adjective)
+pory|pora|times
+prezenty|prezent|presents
+przesiadka|przesiadka|transfer / change
+przymierzalnia|przymierzalnia|fitting room
+rana|rano|morning
+restauracja|restauracja|restaurant
+robię|robić|I do / make
+rodzaj|rodzaj|grammatical gender
+ruchu|ruch|motion
+salonie|salon|living room
+schronisko|schronisko|mountain hut
+skarbów|skarb|treasures
+spotkaniu|spotkanie|meeting
+stoisko|stoisko|stall
+surówka|surówka|raw vegetable salad
+szklance|szklanka|drinking glass
+szkole|szkoła|school
+targ|targ|market
+teatr|teatr|theatre
+temperatura|temperatura|temperature
+u|u|at someone’s home
+ul|ulica|street (abbreviation)
+urzędowy|urzędowy|official
+warzywniak|warzywniak|greengrocer’s
+wieczora|wieczór|evening
+wielkość|wielkość|size
+wilgoć|wilgoć|moisture
+wizyta|wizyta|visit
+wysokość|wysokość|height
+wyspa|wyspa|island
+włos|włos|a hair
+zabaw|zabawa|games / play
+zamieszaj|zamieszać|stir
+zamówienia|zamówienie|orders
+zgubiona|zgubić|lost
+zmiana|zmiana|change
+łazienka|łazienka|bathroom
+ślady|ślad|tracks / clues
+średni|średni|medium-sized
+śmietana|śmietana|cream
+centrum|centrum|city centre
+kapeć|kapeć|slipper
+pączek|pączek|filled doughnut
+bagietka|bagietka|baguette
+kaczka|kaczka|duck
+huśtawka|huśtawka|swing
+tor|tor|railway track
+skarpetka|skarpetka|sock
+but|but|shoe
+ząb|ząb|tooth
+rogalik|rogalik|crescent roll
+pieniądz|pieniądz|money
+pieróg|pieróg|dumpling
+rodzic|rodzic|parent
+rękawiczka|rękawiczka|glove
+góra|góra|mountain
+kijek|kijek|walking pole
+życzenie|życzenie|wish
+święto|święto|holiday
+`;
+const termBook=new Map();
+const termTokens=text=>text.match(/\p{L}+/gu)||[];
+function addTerm(form,lemma,en){
+if(termBook.has(form))throw Error('Repeated Polish word: '+form);
+termBook.set(form,{form,lemma,en});
+}
+for(const {pl,en,index} of wordIndex){
+addTerm(pl,singularForms[pl]||pl,en);
+termBook.get(pl).index=index;
+}
+for(const row of huntForms.trim().split('\n')){
+const [forms,lemma,en]=row.split('|');
+for(const form of forms.split(' '))addTerm(form,lemma,en);
+}
+for(const [lemma,form] of Object.entries(firstPerson)){
+if(!termBook.has(form)){
+const gloss={pomóc:'will help',móc:'can'}[lemma]||mapWords.get(lemma).en.replace(/^to /,'');
+addTerm(form,lemma,'I '+gloss);
+}
+}
+for(const [base,kind] of entryClass){
+if(kind==='adjective')for(const gender of [1,2]){
+const form=adjectiveForm(base,gender);
+if(!termBook.has(form))addTerm(form,base,mapWords.get(base).en);
+}
+}
+const spokenForms=new Map();
+const speechLines=new Set([...stages.flatMap(s=>s.clues.flatMap(clueSpeech)),...landmarks.flatMap(l=>[l.pl,l.phrase])]);
+for(const line of speechLines){
+const tokens=termTokens(line);
+for(const token of tokens){
+const key=token.toLowerCase(),term=termBook.get(key);
+if(!term)continue;
+if(tokens.length===1)spokenForms.set(key,line);
+else if(!term.example)term.example=line;
+}
+}
+const alphaTerms=[...termBook.values()].sort((a,b)=>a.form.localeCompare(b.form,'pl'));
+function termSense(word,words,text,i){
+const prev=words[i-1],next=words[i+1];
+let {en,lemma}=termBook.get(word),note='';
+switch(word){
+case 'stoi':note='Stać means “to stand”. Stoi describes one person or thing.';break;
+case 'między':case 'a':
+if(words.includes('między')){
+en=word==='a'?'and':'between';
+note='Między … a … means “between … and …”. Both nouns take the instrumental case.';
+}else if(word==='a')en='and / but';
+break;
+case 'krzesłem':note='After między, krzesło becomes krzesłem.';break;
+case 'szafką':case 'nocną':
+if(text.includes('szafką nocną')){
+en=word==='szafką'?'cabinet / bedside table':'bedside / night-time';
+note='Szafka nocna means “bedside table”. Both words change after między … a … to szafką nocną.';
+}
+break;
+case 'dół':if(prev==='wykop')en='hole';break;
+case 'południe':if(prev==='na')en='south';break;
+case 'leśna':if(prev==='ul'){en='Leśna Street';lemma='Leśna'}break;
+case 'wiadomości':if(prev==='słucham')en='a message';break;
+case 'godziny':if(prev==='pełne')en='hours';break;
+case 'schowasz':if(prev==='się'){en='you’ll hide yourself';lemma='schować się'}break;
+case 'północ':if(prev==='na')en='north';break;
+case 'reszta':if(prev==='gdzie')en='the rest';break;
+case 'mamy':if(['do','dla'].includes(prev)){lemma='mama';en='mum'}break;
+case 'książki':if(['szukam','potrzebuję'].includes(prev))en='book';break;
+case 'ciasta':en=prev==='słodkie'?'cakes':'cake';break;
+case 'cytryny':if(['z','plasterek'].includes(prev))en='lemon';break;
+case 'drugi':if(next==='brzeg')en='other';break;
+case 'czy':if(!i)en='starts a yes/no question';break;
+case 'ma':if(['padać','być'].includes(next))en='is supposed to';else if(prev==='nie')en='there is (no)';break;
+case 'to':if(prev==='marchewki')en='are';else if(prev==='zamówienie')en='is';break;
+case 'przed':if(next?.endsWith('ą'))en='before';break;
+case 'pod':if(next==='numer')en='at';break;
+case 'nad':en=next==='siedzeniami'?'above':'by / beside';break;
+case 'o':
+en=['morzu','górach','czym'].includes(next)?'about':prev==='proszę'?'for':next?.startsWith('jedn')?'by':'at';
+break;
+case 'z':
+en=['piasku','dyni','czego','białego','ziemniaków','cytryny','obu','biblioteki','tramwaju','pociągu','pierwszego','godziny'].includes(next)?'from / out of':'with';
+break;
+case 'za':
+if(['kwadrans','pięć','dziesięć','dwadzieścia'].includes(next))en='to (the next hour)';
+else if(['dużo','późno','gorąco'].includes(next))en='too';
+else if(['dziękuję','przepraszam'].includes(prev))en='for';
+break;
+case 'po':
+if(['prawej','lewej'].includes(next))en='on';
+else if(['plaży','lesie','rzece','torach'].includes(next))en='along / through';
+else if(next==='południu')en='after';
+else if(['pięć','dziesięć','dwadzieścia','kwadrans'].includes(prev))en='past';
+break;
+case 'do':
+if(['kawy','bukietu'].includes(next))en='for';
+else if(prev==='wpół')en='to (the next hour)';
+else if(next==='mamy')en='to';
+break;
+case 'w':
+if(['prawo','lewo','górę','dół'].includes(next))en='towards';
+else if(['nocy','południe'].includes(next))en='at';
+else if(['cienkie','plasterki'].includes(next))en='into';
+else if(['piłkę','chowanego','co'].includes(next))en='introduces the game you play';
+else en='in';
+break;
+case 'na':
+if(['śniadanie','obiad','prezent','wynos','przesiadkę','pamiątkę','urodziny','spacer','odbiór'].includes(next))en='for';
+else if(next==='deser')en=prev==='czekoladę'?'onto':'for';
+else if(['północ','południe','wschód','zachód','dół'].includes(next))en='towards';
+else if(['dworzec','rynek','plażę','drabinę','drugi','most','leśną','polną'].includes(next))en='to';
+else if(next==='pół')en='in';
+else if(['miejscu','targu','koniec'].includes(next)||prev==='spójrz')en='at';
+else if(next==='zdjęciu')en='in';
+else en='on';
+break;
+case 'się':note='This belongs with the verb. In English it often needs no separate word.';break;
+}
+const half=words.indexOf('wpół');
+if(half>=0&&i>=half&&i<=half+2&&words[half+1]==='do'){
+const hour=hourAt.indexOf(words[half+2]);
+const previousHour=(hour+11)%12||12;
+note='Wpół do counts halfway to the next hour.'+(hour<0?'':' Here it means '+previousHour+':30.');
+}
+if(text.includes('białego sera'))note='Biały ser means “curd cheese” or “quark”.';
+if(text.includes('na wynos'))note='Na wynos means “to take away”.';
+if(text.includes('na miejscu'))note='Na miejscu means “to have here”.';
+if((word==='po'&&next==='południu')||word==='południu')note='Po południu means “in the afternoon”.';
+if((word==='w'&&next==='środku')||word==='środku')note='W środku means “inside”.';
+if(text.includes('nie ma za co'))note='Nie ma za co means “You’re welcome”.';
+if(text.includes('wszystkiego najlepszego'))note='Wszystkiego najlepszego means “Happy birthday!” here.';
+if(text.includes('plac zabaw')||text.includes('placu zabaw'))note='Plac zabaw means “playground”.';
+return {en,lemma,note};
+}
+function lineTerms(line){
+const labels=termTokens(line),words=labels.map(w=>w.toLowerCase()),text=words.join(' ');
+return labels.map((label,i)=>{
+const word=words[i];
+return termBook.has(word)?{label,word,...termSense(word,words,text,i)}:null;
+});
+}
+function linkPolish(root){
+for(const el of root.querySelectorAll?.('[lang="pl"]')||[]){
+if(el.closest('button')||el.querySelector('.termLink')||el.textContent.startsWith('-'))continue;
+for(const node of [...el.childNodes]){
+if(node.nodeType!==3)continue;
+const line=node.data,parts=[],terms=lineTerms(line);
+let offset=0,i=0;
+for(const match of line.matchAll(/\p{L}+/gu)){
+const index=i++;
+if(!terms[index])continue;
+const link=document.createElement('u');
+link.className='termLink';
+link.textContent=match[0];
+link.setAttribute('role','button');
+link.setAttribute('aria-haspopup','dialog');
+link.tabIndex=0;
+link.title='Look up '+match[0];
+link.dataset.index=index;
+link.onclick=()=>root.closest('#wordCard')&&line===cardLine?showTerm(index):openTerm(line,index);
+link.onkeydown=e=>{
+if(e.key==='Enter'||e.key===' '){e.preventDefault();link.click()}
+};
+parts.push(line.slice(offset,match.index),link);
+offset=match.index+match[0].length;
+}
+if(parts.length)node.replaceWith(...parts,line.slice(offset));
+}
+}
+}
+const wordCard=$('#wordCard');
+let cardLine='',cardTerms=[];
+function openTerm(line,index=0){
+cardLine=line;
+cardTerms=lineTerms(line);
+if(!cardTerms[index])return;
+showTerm(index,true);
+if(!wordCard.open)wordCard.showModal();
+wordCard.scrollTop=0;
+}
+function closeTerm(){
+stopLine();
+wordCard.close();
+}
+function showTerm(index,newLine=false){
+stopLine();
+const {word,label,lemma,en,note}=cardTerms[index];
+const single=spokenForms.get(word);
+const voice=window.speechSynthesis;
+const canSpeak=single||(voice&&window.SpeechSynthesisUtterance&&
+(!voice.getVoices().length||voice.getVoices().some(v=>/^pl([-_]|$)/i.test(v.lang))));
+const many=cardTerms.length>1;
+const line=many?cardLine:termBook.get(word).example;
+function playButtons(available,title){
+if(!available)return '';
+return `<div class="termAudio"><button type="button" class="hearTerm">${soundIcon}${title}</button>
+<button type="button" class="slowTerm" aria-label="Slow pronunciation · ${title}">Slow</button></div>`;
+}
+const heading=wordCard.querySelector('.termDetail');
+heading.innerHTML=`<h2 id="termTitle" lang="pl">${label}</h2><strong lang="en">${en}</strong>
+<div class="termBase">Base form <b lang="pl">${lemma}</b></div>
+${note?`<p>${note}</p>`:''}
+${playButtons(canSpeak,'Hear word')}`;
+function bindAudio(root,text){
+if(!root.querySelector('.hearTerm'))return;
+for(const button of root.querySelectorAll('.termAudio button')){
+button.onclick=()=>readPL(text,button,button.classList.contains('slowTerm'));
+}
+}
+bindAudio(heading,single||word);
+const context=wordCard.querySelector('.termContext');
+if(newLine){
+context.innerHTML=line?`<p lang="pl"></p>${playButtons(speechLines.has(line),'Hear sentence')}`:'';
+if(line){
+context.querySelector('p').textContent=line;
+bindAudio(context,line);
+linkPolish(context);
+}
+const list=wordCard.querySelector('.termList');
+list.innerHTML=many?cardTerms.map((t,i)=>!t?'':`<button data-index="${i}"><b lang="pl">${t.label}</b><span>${t.en}</span></button>`).join(''):'';
+for(const row of list.children)row.onclick=()=>showTerm(+row.dataset.index);
+}
+if(many){
+for(const link of context.querySelectorAll('.termLink')){
+link.classList.toggle('currentWord',+link.dataset.index===index);
+}
+for(const row of wordCard.querySelectorAll('.termList button'))row.setAttribute('aria-pressed',String(+row.dataset.index===index));
+}
+$('#termStatus').textContent='';
+wordCard.scrollTop=0;
+}
+wordCard.oncancel=()=>stopLine();
+wordCard.onclick=e=>{
+if(e.target!==wordCard)return;
+const b=wordCard.getBoundingClientRect();
+if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)closeTerm();
+};
 const descriptionIcon='<svg class="i" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11a10 10 0 1 0-10 11c4 0 2-3 2-5s2-2 4-2a4 4 0 0 0 4-4Z"/><circle cx="7" cy="12" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="16" cy="8" r="1"/></svg>';
 function startDescriptions() {
 const active=stages[trip.at]?.description && !completed(trip.at);
@@ -6082,6 +7002,7 @@ ${shift?'':`<button class="missionJump" onclick="openMissions()">${shiftIcon('de
 <span class="tripTotal">${saved?tripSize()+' of '+stages.length+' stages complete':'Progress cannot be saved'}</span>
 </div>
 </section>`;
+linkPolish(app);
 if(position && !solved)zoomPicture($('.pictureZoom'),position);
 if (time && !solved) bindDial();
 if (animated && stillActions) syncMotion();
@@ -6152,37 +7073,62 @@ ${tabs}<p>${lead}</p>${jump}${tab==='stories'?picnicLink():''}${bookHelp}
 <div class="${tab===true?'topicList':tab?'pictureList actionList':'pictureList'}">${list}</div>
 <button class="soft" onclick="startHunt()">Town hunt</button></div>`);
 }
-function openMapWords() {
+let visibleTerms=[],wordResults=[];
+function screenTerms(){
+const seen=new Set(),rows=[];
+for(const el of app.querySelectorAll('[lang="pl"]')){
+if(!el.getClientRects().length||el.closest('.used')||el.matches('.blank'))continue;
+const copy=el.cloneNode(true);
+copy.querySelectorAll('small,.blank').forEach(x=>x.remove());
+const line=copy.textContent.trim();
+lineTerms(line).forEach((item,index)=>{
+if(!item)return;
+const key=item.word+'|'+item.en;
+if(seen.has(key))return;
+seen.add(key);
+rows.push({...termBook.get(item.word),...item,line,position:index});
+});
+}
+return rows;
+}
+function openMapWords(){
 stopLine();
-dialog('Map Hunt words', `<div class="wordBook">
+visibleTerms=screenTerms();
+dialog('Map Hunt words',`<div class="wordBook">
 <div class="mapTabs">
-<button id="wordAll" aria-pressed="true" onclick="filterMapWords(false)">All ${wordIndex.length}</button>
-<button id="wordFound" aria-pressed="false" onclick="filterMapWords(true)">Found ${foundWords.size}</button>
+<button id="wordAll" data-list="all" onclick="filterMapWords('all')">All words</button>
+<button id="wordScreen" data-list="screen" onclick="filterMapWords('screen')">On screen</button>
+<button id="wordFound" data-list="found" onclick="filterMapWords('found')">Found ${foundWords.size}</button>
 </div>
 <input id="wordSearch" type="search" enterkeyhint="search" autocapitalize="off" spellcheck="false" onkeydown="if(event.key==='Enter'){event.preventDefault();this.blur()}" autocomplete="off" placeholder="Search Polish or English" aria-label="Search Polish or English" oninput="filterMapWords()">
-<p id="voiceStatus" role="status">Tap a word to listen. Try Slow for a slower recording.</p>
-<div id="mapResults"></div></div>`);
-filterMapWords(false);
+<p id="voiceStatus" role="status"></p><div id="mapResults"></div></div>`);
+filterMapWords('all');
 }
-function filterMapWords(onlyFound = $('#wordFound').getAttribute('aria-pressed') === 'true', limit = 30) {
+function openResult(i){
+const t=wordResults[i];
+openTerm(t.line||t.form,t.position||0);
+}
+function filterMapWords(tab=$('.wordBook [aria-pressed=true]').dataset.list,limit=30){
 stopLine();
-$('#wordFound').setAttribute('aria-pressed',String(onlyFound));
-$('#wordAll').setAttribute('aria-pressed',String(!onlyFound));
-const query = norm(($('#wordSearch').value || '').trim());
-const matches = [];
-wordIndex.forEach(({pl, en}, i) => {
-if ((!onlyFound || foundWords.has(pl)) && norm(pl+' '+en).includes(query)) matches.push(i);
-});
-const rows = matches.slice(0,limit).map(i => {
-const {pl,en,index} = wordIndex[i];
-return `<div class="mapEntry">
-<button class="wordPlay" onclick="readPL(wordIndex[${i}].pl,this)" aria-label="Listen to ${pl}, ${en}">
-${soundIcon}<span><b lang="pl">${pl}</b> · ${en}
-<small>Stage ${index+1} · ${stages[index].title}${foundWords.has(pl)?' · Found':''}</small></span></button>
-<button class="wordSlow" onclick="readPL(wordIndex[${i}].pl,this,true)" aria-label="Slow pronunciation of ${pl}">Slow</button></div>`;
+for(const el of modal.querySelectorAll('[data-list]'))el.setAttribute('aria-pressed',String(tab===el.dataset.list));
+const query=norm($('#wordSearch').value.trim());
+const source=tab==='screen'?visibleTerms:alphaTerms;
+wordResults=source.filter(t=>(tab!=='found'||foundWords.has(t.form))&&
+norm(t.form+' '+t.en+' '+t.lemma).includes(query));
+if(query)wordResults.sort((a,b)=>Number(norm(b.form)===query)-Number(norm(a.form)===query));
+const rows=wordResults.slice(0,limit).map(({form,en,lemma,index},i)=>{
+const text=spokenForms.get(form);
+const audio=text?`<button class="lineSpeaker" onclick="readPL(spokenForms.get(wordResults[${i}].form),this)" aria-label="Listen to ${form}">${soundIcon}</button>
+<button class="wordSlow" onclick="readPL(spokenForms.get(wordResults[${i}].form),this,true)" aria-label="Slow pronunciation of ${form}">Slow</button>`:'';
+const meta=index!==undefined?'Stage '+(index+1)+' · '+stages[index].title+(foundWords.has(form)?' · Found':''):
+lemma!==form?'Base form · '+lemma:'';
+return `<div class="mapEntry"><button class="wordPlay" onclick="openResult(${i})" aria-haspopup="dialog">
+<span><b lang="pl">${form}</b> · ${en}${meta?'<small>'+meta+'</small>':''}</span>${icon('arrow')}</button>${audio}</div>`;
 }).join('');
-const more = matches.length > limit ? `<button class="soft" onclick="filterMapWords(${onlyFound},${limit+30})">Show more · ${matches.length-limit} left</button>` : '';
-const empty = onlyFound && !foundWords.size ? 'Solve a word clue to add it here.' : 'Try a different spelling. Polish accents are optional.';
-$('#mapResults').innerHTML = rows ? rows + more : `<p>${empty}</p>`;
+const more=wordResults.length>limit?`<button class="soft" onclick="filterMapWords('${tab}',${limit+30})">Show more · ${wordResults.length-limit} left</button>`:'';
+const empty=tab==='found'&&!foundWords.size?'Solve a word clue to add it here.':'Try a different spelling. Polish accents are optional.';
+$('#voiceStatus').textContent=tab==='screen'?'Look up visible words without choosing an answer.':
+tab==='found'?'Your finds from the 500 core words.':'Tap a word for its base form. On screen includes answer choices.';
+$('#mapResults').innerHTML=rows?rows+more:`<p>${empty}</p>`;
 }
 save();</script><script>switch(location.hash.slice(1)){case "map": startStages();break;case "actions": startActions();break;case "descriptions": startDescriptions();break;case "dress": startStages(dressingRoom);break;case "time": startTimes();break;case "day": startStages(foxDay);break;case "stories":startStories();break;case "detectives":case "dispatcher":case "kitchen":startShift(location.hash.slice(1));break;case "trails":case "orders":case "sentences":startMini(location.hash.slice(1));break;case "cat": visitFriend(0);break;case "recipes": visitFriend(1);break;case "shop": visitFriend(2);break;default:home();}</script></body></html>

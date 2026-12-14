@@ -252,7 +252,7 @@ function route(){
   const player=townGame&&location.protocol!=='file:'?'town-media/game':game[3];
   if(game[3]==='friends')frame.src='friends.html?v=lantern-f6eb69fa60#'+(questLink?location.hash.slice(1):game[0]==='lantern'?'intro':game[0]);
   else if(game[0]==='heart')frame.src='heart/index.html?v=96b0e06c47f9';
-  else frame.src=game[3]==='lisek'?'../lisek-cafe/':player+'.html?v='+(townGame?'map500-9c72c9aae6':'1212d')+'#'+routeId;
+  else frame.src=game[3]==='lisek'?'../lisek-cafe/':player+'.html?v='+(townGame?'map500-4457d63438':'1212d')+'#'+routeId;
   const msg=document.createElement('span');msg.textContent='Opening '+game[1]+'…';frame.style.opacity='0';
   frame.onload=()=>{msg.remove();frame.style.opacity='1';frame.focus()};
   slot.replaceChildren(msg,frame)

@@ -20,7 +20,7 @@ function stopLine() {
 function readPL(text, el, slow = false) {
   stopLine();
   const clip = recordings[text]?.[slow ? 1 : 0];
-  const status = (modal.open && $('#voiceStatus')) || $('#tripNote');
+  const status = (wordCard.open && $('#termStatus')) || (modal.open && $('#voiceStatus')) || $('#tripNote');
   function unavailable() {
     if (status) status.textContent = 'Couldn’t play the recording. Try again or enable a Polish voice on this device.';
   }

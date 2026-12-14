@@ -268,6 +268,11 @@ button:active:enabled{filter:brightness(.93)}
  .orders .miniCaption{font-size:15px}
  .orders .goodsShelf{gap:4px;padding-block:4px}
  .orders .miniTools{margin:4px 0 0}
+ .sentences .writingLine{min-height:46px;margin-block:4px;padding-block:4px}
+ .sentences .tileBank{margin-top:5px}
+ .sentences .miniCaption{min-height:51px}
+ .sentences .storyPhoto{width:53px}
+ .sentences .miniTools{margin-block:4px 0}
  .journey .tripAudio{gap:4px}
  .trails .miniFrame{max-width:316px}
 }
