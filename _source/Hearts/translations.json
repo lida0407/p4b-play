@@ -5404,5 +5404,18 @@
   "…? is an invitation. Try it with": ["…? ist eine Einladung. Versuch es mit", "…? bir davettir. Şununla dene:", "…? là một lời mời. Hãy thử dùng với", "……？是一种邀请。试着搭配"],
   "…? means Do you have…? A falling tone turns it into You have…": ["…? bedeutet Hast du…? Eine fallende Intonation macht daraus Du hast…", "…? Var mı…? anlamına gelir. Düşen bir tonlama onu Sende var… cümlesine dönüştürür.", "…? nghĩa là Bạn có… không? Xuống giọng ở cuối câu sẽ biến nó thành Bạn có…", "……？的意思是“你有……吗？”。降调则会变成“你有……”。"],
   "…? means Will you help me…?": ["…? bedeutet: Hilfst du mir …?", "…? \"Bana yardım eder misin…?\" anlamına gelir.", "…? có nghĩa là Bạn giúp tôi… nhé?", "……？意思是“你能帮我……吗？”"],
-  "✦ Four seasons": ["✦ Vier Jahreszeiten", "✦ Dört mevsim", "✦ Bốn mùa", "✦ 四季"]
+  "✦ Four seasons": ["✦ Vier Jahreszeiten", "✦ Dört mevsim", "✦ Bốn mùa", "✦ 四季"],
+  "Save profiles": ["Spielprofile", "Kayıt profilleri", "Hồ sơ lưu", "存档管理"],
+  "Profiles": ["Profile", "Profiller", "Hồ sơ", "存档"],
+  "Current": ["Aktiv", "Etkin", "Đang dùng", "当前"],
+  "Choose a character": ["Figur auswählen", "Karakter seç", "Chọn nhân vật", "选择角色"],
+  "Each profile saves every character separately. You can play the same character in more than one profile.": ["Jedes Profil speichert die Figuren einzeln. Du kannst dieselbe Figur in mehreren Profilen spielen.", "Her profil, her karakteri ayrı kaydeder. Aynı karakterle birden fazla profilde oynayabilirsin.", "Mỗi hồ sơ lưu riêng từng nhân vật. Bạn có thể chơi cùng một nhân vật trong nhiều hồ sơ.", "每个存档都会分别保存各个角色的进度。你可以在多个存档中扮演同一个角色。"],
+  "Progress saves automatically. Settings are shared.": ["Der Fortschritt wird automatisch gespeichert. Die Einstellungen gelten für alle Profile.", "İlerleme otomatik kaydedilir. Ayarlar tüm profillerde ortaktır.", "Tiến độ được lưu tự động. Các hồ sơ dùng chung cài đặt.", "进度自动保存，设置由所有存档共享。"],
+  "Could not switch profiles": ["Profilwechsel fehlgeschlagen", "Profil değiştirilemedi", "Không thể đổi hồ sơ", "无法切换存档"],
+  "Your current progress could not be saved. Stay in this story and try again after freeing browser storage.": ["Dein Fortschritt konnte nicht gespeichert werden. Bleib in dieser Geschichte, gib Speicherplatz im Browser frei und versuche es erneut.", "İlerleme kaydedilemedi. Bu hikâyede kal ve tarayıcıda yer açtıktan sonra tekrar dene.", "Không lưu được tiến độ. Hãy ở lại câu chuyện này, giải phóng bộ nhớ trình duyệt rồi thử lại.", "进度未能保存。请留在当前故事，释放浏览器存储空间后重试。"],
+  "This save is too large for account sync. It is saved in this browser.": ["Der Spielstand ist für die Synchronisierung zu groß und wird in diesem Browser gespeichert.", "Kayıt hesapla eşitlemek için fazla büyük. Bu tarayıcıya kaydedildi.", "Bản lưu quá lớn để đồng bộ với tài khoản. Dữ liệu đã được lưu trong trình duyệt này.", "存档过大，无法同步至账号，已保存在此浏览器中。"],
+  "Saved in this browser only. This save is too large for account sync.": ["Nur in diesem Browser gespeichert. Für die Synchronisierung ist der Spielstand zu groß.", "Yalnızca bu tarayıcıya kaydedildi. Kayıt eşitlemek için fazla büyük.", "Chỉ lưu trong trình duyệt này. Bản lưu quá lớn để đồng bộ với tài khoản.", "仅保存在此浏览器中。存档过大，无法同步至账号。"],
+  "Profile 1": ["Profil 1", "Profil 1", "Hồ sơ 1", "存档 1"],
+  "Profile 2": ["Profil 2", "Profil 2", "Hồ sơ 2", "存档 2"],
+  "Profile 3": ["Profil 3", "Profil 3", "Hồ sơ 3", "存档 3"]
 }

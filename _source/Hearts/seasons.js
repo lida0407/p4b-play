@@ -130,7 +130,7 @@ const season=g=>SEASONS[quarter(g)];
 const wetDay=g=>g.day%7===4||g.day%13===6;
 const weather=g=>season(g)[wetDay(g)?4:3];
 const weatherClass=g=>wetDay(g)?(quarter(g)===3?'frost':'rain'):season(g)[0];
-const seasonalWear=g=>[5,3,1,0][quarter(g)];
+const seasonalWear=(g,id=g.me)=>(CITIZENS[id]?.arrival?[0,1,0,5]:[5,3,1,0])[quarter(g)];
 const playerWearFor=g=>g.autoWear?seasonalWear(g):g.wear;
 const OUTDOORS=['park','warsaw','river','tram','market','cafe'];
 function seasonalArt(g,art){
@@ -314,5 +314,5 @@ function yearMemory(g,id=null,ball=false){
     return 'You kept your first pay slip from the '+PLACES[k][0].toLowerCase()+'. Day '+(job+1)+', '+slip.wage+' zł. You worked '+shifts+(shifts===1?' shift':' shifts')+' there this year.';
   }
   if(g.flat?.display)return 'On your wall, “'+g.flat.display.caption+'” catches the last light of the year.';
-  return {alex:'You set the camera timer on the windowsill. This time you step into the picture.',ola:'You fold the last page of the calendar into a boat and set it on the windowsill.',bruno:'You cut the smallest loaf while it’s still warm. The crust crackles in the quiet kitchen.',kasia:'You open the window and play eight bars for the city. A light comes on across the street.',leon:'A tram chimes twice below your window. You write the last line of the year on the back of a ticket.',maja:'You plant a single bulb in a cup by the window. It will be the first to flower next year.'}[g.me];
+  return {alex:'You set the camera timer on the windowsill. This time you step into the picture.',ola:'You fold the last page of the calendar into a boat and set it on the windowsill.',bruno:'You cut the smallest loaf while it’s still warm. The crust crackles in the quiet kitchen.',kasia:'You open the window and play eight bars for the city. A light comes on across the street.',leon:'A tram chimes twice below your window. You write the last line of the year on the back of a ticket.',maja:'You plant a single bulb in a cup by the window. It will be the first to flower next year.'}[g.me]||CAST[g.me].role;
 }

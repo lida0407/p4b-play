@@ -42,8 +42,8 @@ function actors(g,ending=false){
     else if(mood===2)playerMood=2;
   }
   return `<div class="actors ${ending?'finalPair':''}" aria-hidden="true">
-    <div class="actor player ${playerSpeaking?'active':''}"><img data-art="${g.me+outfitPose(playerWear,playerMood)}" alt=""></div>
-    <div class="actor partner ${!playerSpeaking?'active':''}"><img data-art="${s.id+outfitPose(partnerWear,mood)}" alt=""></div>
+    <div class="actor player ${playerSpeaking?'active':''}"><img data-art="${storyPack.actorArt?.(g,g.me,playerMood)||g.me+outfitPose(playerWear,playerMood)}" alt=""></div>
+    <div class="actor partner ${!playerSpeaking?'active':''}"><img data-art="${storyPack.actorArt?.(g,s.id,mood)||s.id+outfitPose(partnerWear,mood)}" alt=""></div>
   </div>`;
 }
 function playback(){

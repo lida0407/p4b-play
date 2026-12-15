@@ -3,7 +3,7 @@
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const {chromium,webkit,devices}=require('playwright');
 const address=process.argv[2]||'http://127.0.0.1:58643/';
-const dir=path.resolve(__dirname,'../../.qa/hearts/lively');
+const dir=process.env.HEARTS_QA_DIR||path.resolve(__dirname,'../../.qa/hearts/lively');
 const previous=process.argv.includes('--previous')?process.argv[process.argv.indexOf('--previous')+1]:null;
 const live=address.startsWith('https://');
 fs.mkdirSync(dir,{recursive:true});
@@ -37,13 +37,16 @@ async function run(phone){
     if(previous){
       assert.deepEqual(await f.evaluate(()=>[game.me,game.day,game.coins,game.friends.ola.n,game.savedWords[0]]),['alex',6,147,2,'kot']);
     }else{
+      assert.equal(await f.locator('[data-do=pick]').count(),14);
+      await act('profile-switch','[data-n="2"]');
+      await act('pick','[data-id="witek"]');
       await act('greet');
       await f.waitForFunction(()=>speech.currentTime>0);
       await act('begin');
     }
     await f.waitForFunction(()=>typeof dailySlots==='function'&&!!app.querySelector('.district'));
     const info=await f.evaluate(()=>[Object.keys(ASSETS).length,Object.keys(AUDIO).length,Object.keys(DICT).length,document.querySelectorAll('.landmark').length]);
-    assert.deepEqual(info,[266,5644,1897,16]);
+    assert.deepEqual(info,[636,7239,2069,16]);
     await f.evaluate(async()=>{
       await document.fonts.ready;
       await Promise.all([...document.images].filter(el=>el.offsetWidth).map(el=>el.decode()));
@@ -71,6 +74,8 @@ async function run(phone){
     await p.frameLocator('iframe[title="Heart of Warsaw"]').locator('.district').waitFor();
     const again=p.frames().find(fr=>fr.url().includes('/heart/index.html'));
     assert.deepEqual(await again.evaluate(()=>[game.day,game.coins,game.diary.at(-1).evening.activity,nightStock(game,'beer')]),[previous?7:2,previous?141:14,'beer',0]);
+    assert.deepEqual(await again.evaluate(()=>[profileNumber,game.me,IDS.length,PAL_IDS.length,Object.keys(PAIRS).length]),
+      [previous?1:2,previous?'alex':'witek',14,14,91]);
     assert.ok(mp3.length);assert.deepEqual(failures,[]);
     console.log(label,again.url(),info,seasonMaps,'speech, music, shop, quiz, sleep and reload passed',previous?'from previous save':'from new game');
   }catch(e){

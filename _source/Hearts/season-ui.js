@@ -91,7 +91,7 @@ function festivalView(g){
   return `${topbar(g)}<main class="outingStage">
     <div class="festivalCast ${a.id?'':'alone'}">
       <img data-art="${art(g.me,outfit)}" alt="${CAST[g.me].name}">
-      ${a.id?'<img data-art="'+art(a.id,f.venue==='hall'?2:seasonalWear(g))+'" alt="'+CITIZENS[a.id].name+'">':''}
+      ${a.id?'<img data-art="'+art(a.id,f.venue==='hall'?2:seasonalWear(g,a.id))+'" alt="'+CITIZENS[a.id].name+'">':''}
     </div>
     <section class="festivalPanel" aria-live="polite">
       <small class="eventPlace">${icon('pin')} ${PLACES[f.venue][0]} · ${outingCompany(a)}</small>

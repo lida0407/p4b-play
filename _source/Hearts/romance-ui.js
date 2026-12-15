@@ -28,6 +28,14 @@ const PAIR_DETAILS={
 function momentDetails(m){
   const pair=pairKey(m.me,m.id),k=ROMANCE_KINDS.indexOf(m.kind),story=PAIRS[pair];
   if(MOMENT_FRAMES[pair])return [MOMENT_TITLES[pair][k],MOMENT_FRAMES[pair][k]];
+  if(!PAIR_DETAILS[pair]){
+    const seasons=['Under the new leaves','By the water','An unexpected shower','Between snowflakes','The lights at home'];
+    const frames=['You take the long way home under the first green leaves.',story.frame,
+      'Rain drums on the awning. You wait together for the street to empty.',
+      'In the fresh snow you trace a little picture of your day together.',
+      'You leave the city lights outside and put the kettle on.'];
+    return [k===1?story.title:seasons[k]+' · '+story.title,frames[k]];
+  }
   const [first,second]=PAIR_DETAILS[pair];
   const frames=[`On the way back you stop at a bench. Between you sits ${first}. Neither of you is ready to leave.`,
     SUMMER_LINES[pair][0],`The wind whips round the corner. You duck into a doorway, carefully sheltering ${first}.`,
@@ -59,13 +67,15 @@ function momentPicture(m,thumb=false){
   const place=kind==='home'?'salon':seasonalArt(m,kind==='summer'?PLACES[PAIRS[pairKey(me,id)].place][2]:{spring:'park',autumn:'tram',winter:'warsaw'}[kind]);
   const look=kind==='winter'?0:kind==='summer'?2:1;
   const pose=outfitPose(look,choice===undefined||choice===2?0:choice===1&&look===2?1:3);
+  const portrait=who=>CAST[who].arrival?bodyArt(who,kind==='summer'?1:kind==='winter'?5:0):who+pose;
   return `<span class="momentCast" role="img" aria-label="${names}">
-    <img data-art="${place}" alt=""><img data-art="${me+pose}" alt="">
-    <img data-art="${id+pose}" alt=""></span>`;
+    <img data-art="${place}" alt=""><img data-art="${portrait(me)}" alt="">
+    <img data-art="${portrait(id)}" alt=""></span>`;
 }
 function momentButton(g){
   const m=dateMoment(g);
-  return m?button('moment',m.kind==='home'?'Just us at home':MOMENT_LABELS[m.kind]+' moment','heart','soft momentInvite'):'';
+  const extra=storyPack.offer?.(g)||'';
+  return extra+(m?button('moment',m.kind==='home'?'Just us at home':MOMENT_LABELS[m.kind]+' moment','heart','soft momentInvite'):'');
 }
 function momentChoices(m,script){
   return script.choices.map(([line],i)=>`<div class="homeAnswer" data-selectable>
@@ -99,7 +109,7 @@ function showMoment(m,replay=false,n=-1){
   if(!replay)say(id,done?script.choices[choice][1]:script.question,false,true);
 }
 function momentAlbumLink(book,n=-1){
-  const count=collectedMoments(book).length;
+  const count=collectedMoments(book).length+(storyPack.count?.(book)||0);
   return count||n===-1?button('moment-album','Moments together · '+count,'camera','soft momentLink','data-n="'+n+'"'):'';
 }
 function momentAlbum(n){
@@ -116,7 +126,8 @@ function momentAlbum(n){
         <span class="momentThumb">${momentPicture(m,true)}</span><b>${MOMENT_LABELS[m.kind]}</b>
         <small>Day ${m.day} · ${m.kind==='summer'?['Kiss','Hug','Quiet'][m.choice]:momentDetails(m)[0]}</small></button>`).join('')}</div></section>`;
   }).join('');
-  modal('Moments together',`<div class="momentShelf">${groups||'<p>Your first memory starts with a date. Look for the heart before leaving.</p>'}
+  const extra=storyPack.shelf?.(book,n)||'';
+  modal('Moments together',`<div class="momentShelf">${extra}${groups}${groups||extra?'':'<p>Your first memory starts with a date. Look for the heart before leaving.</p>'}
     ${n===-1?'<p>Spring opens when you’re dating, summer from your second date, autumn as partners and winter once you’re in love. Try a date at home after saying “I love you”.</p>':''}
     ${n===-1?button('relationships','Friends in Warsaw','people','quiet'):button('yearbook','Year album','back','quiet','data-n="'+n+'"')}</div>`);
 }

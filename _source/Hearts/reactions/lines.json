@@ -1,0 +1,82 @@
+{
+  "reactions": [
+    [
+      "Shock",
+      "Serio?!|Seriously?!"
+    ],
+    [
+      "Panic",
+      "O nie!|Oh no!"
+    ],
+    [
+      "Embarrassment",
+      "Ale wstyd!|How embarrassing!"
+    ],
+    [
+      "Laughter",
+      "Ale numer!|That’s hilarious!"
+    ]
+  ],
+  "jokes": {
+    "ola": [
+      [
+        0,
+        "Kto zamówił kawę z ogórkiem?!|Who ordered coffee with a pickle?!"
+      ],
+      [
+        2,
+        "Na kawie miało być serce. Wyszła cebula.|It was meant to be a heart on the coffee. It came out looking like an onion."
+      ]
+    ],
+    "alex": [
+      [
+        1,
+        "Mój aparat jedzie do Krakowa. Beze mnie!|My camera is on its way to Kraków. Without me!"
+      ],
+      [
+        3,
+        "Mam sto zdjęć własnego ucha.|I have a hundred photos of my own ear."
+      ]
+    ],
+    "bruno": [
+      [
+        0,
+        "Ciasto rośnie. Już otwiera piekarnik!|The dough is rising. It’s already opening the oven!"
+      ],
+      [
+        1,
+        "Gdzie jest tort? Za chwilę wesele!|Where’s the cake? The wedding starts any minute!"
+      ]
+    ],
+    "kasia": [
+      [
+        2,
+        "Kłaniam się, a to dopiero próba.|I’m taking a bow and it’s only rehearsal."
+      ],
+      [
+        3,
+        "Gram walca, a sąsiad odkurza do rytmu!|I’m playing a waltz and my neighbour is vacuuming in time!"
+      ]
+    ],
+    "leon": [
+      [
+        1,
+        "Mój tramwaj ma pasażera bez biletu. To koza!|My tram has a passenger without a ticket. It’s a goat!"
+      ],
+      [
+        2,
+        "Zamiast nazwy przystanku mówię do mikrofonu „mamo”.|Instead of the stop name, I say “Mum” into the microphone."
+      ]
+    ],
+    "maja": [
+      [
+        3,
+        "Ktoś kupił bukiet dla kaktusa!|Someone bought a bouquet for a cactus!"
+      ],
+      [
+        0,
+        "Ten tulipan kosztuje więcej niż mój rower!|That tulip costs more than my bike!"
+      ]
+    ]
+  }
+}

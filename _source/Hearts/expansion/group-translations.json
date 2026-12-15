@@ -1,0 +1,698 @@
+{
+ "This music is too fast!": [
+  "Die Musik ist zu schnell!",
+  "Bu müzik çok hızlı!",
+  "Nhạc này nhanh quá!",
+  "音乐太快了！"
+ ],
+ "Shall we slow down or change the song?": [
+  "Werden wir langsamer oder wechseln wir das Lied?",
+  "Yavaşlayalım mı, şarkıyı mı değiştirelim?",
+  "Mình chậm lại hay đổi bài hát?",
+  "放慢速度还是换首歌？"
+ ],
+ "Now I can keep up!": [
+  "Jetzt komme ich mit!",
+  "Şimdi yetişebiliyorum!",
+  "Giờ mình theo kịp rồi!",
+  "现在跟得上了！"
+ ],
+ "Tango at the gym? Why not!": [
+  "Tango im Fitnessstudio? Warum nicht!",
+  "Spor salonunda tango mu? Neden olmasın!",
+  "Nhảy tango ở phòng tập à? Sao lại không!",
+  "在健身房跳探戈？好啊！"
+ ],
+ "A little slower, please.": [
+  "Etwas langsamer, bitte.",
+  "Biraz daha yavaş, lütfen.",
+  "Chậm hơn chút nhé.",
+  "请慢一点。"
+ ],
+ "How about a tango?": [
+  "Wie wäre es mit Tango?",
+  "Tangoya ne dersiniz?",
+  "Tango nhé?",
+  "探戈怎么样？"
+ ],
+ "Now we can hear the footsteps. Who’s counting?": [
+  "Jetzt hört man die Schritte. Wer zählt?",
+  "Şimdi adımlar duyuluyor. Kim sayıyor?",
+  "Giờ nghe thấy tiếng bước chân rồi. Ai đếm đây?",
+  "现在能听见脚步声了。谁来数拍？"
+ ],
+ "Good, and I’ll dance!": [
+  "Gut, dann tanze ich!",
+  "İyi, ben de dans ederim!",
+  "Được, còn mình nhảy!",
+  "好，那我来跳！"
+ ],
+ "One, two, three, four!": [
+  "Eins, zwei, drei, vier!",
+  "Bir, iki, üç, dört!",
+  "Một, hai, ba, bốn!",
+  "一、二、三、四！"
+ ],
+ "I’ll count.": [
+  "Ich zähle.",
+  "Ben sayarım.",
+  "Mình đếm.",
+  "我来数。"
+ ],
+ "One, two… Wait, that’s my foot!": [
+  "Eins, zwei… Moment, das ist mein Fuß!",
+  "Bir, iki… Dur, o benim ayağım!",
+  "Một, hai… Khoan, chân mình đấy!",
+  "一、二……等等，那是我的脚！"
+ ],
+ "We’ve finally found our rhythm.": [
+  "Endlich haben wir unseren Rhythmus gefunden.",
+  "Sonunda ritmimizi bulduk.",
+  "Cuối cùng cũng bắt nhịp được rồi.",
+  "终于合拍了。"
+ ],
+ "There are three mats and four of us.": [
+  "Es gibt drei Matten und wir sind zu viert.",
+  "Üç mat var, biz dört kişiyiz.",
+  "Có ba tấm thảm mà mình có bốn người.",
+  "只有三张垫子，我们有四个人。"
+ ],
+ "Where’s another mat?": [
+  "Wo ist noch eine Matte?",
+  "Başka mat nerede var?",
+  "Còn tấm thảm nào nữa ở đâu nhỉ?",
+  "哪里还有垫子？"
+ ],
+ "Found it! But it’s soaking wet.": [
+  "Da ist sie! Aber sie ist klatschnass.",
+  "Buldum! Ama sırılsıklam.",
+  "Thấy rồi! Nhưng ướt sũng.",
+  "找到了！可是湿透了。"
+ ],
+ "Unfortunately, they’re all taken.": [
+  "Leider sind alle belegt.",
+  "Maalesef hepsi dolu.",
+  "Tiếc là hết chỗ rồi.",
+  "可惜全都有人用了。"
+ ],
+ "Behind the bench.": [
+  "Hinter der Bank.",
+  "Bankın arkasında.",
+  "Sau ghế dài.",
+  "在长凳后面。"
+ ],
+ "Let’s ask at reception.": [
+  "Fragen wir an der Rezeption.",
+  "Resepsiyona soralım.",
+  "Hỏi lễ tân đi.",
+  "去前台问问吧。"
+ ],
+ "I have an idea. Who’ll start without a mat?": [
+  "Ich habe eine Idee. Wer fängt ohne Matte an?",
+  "Bir fikrim var. Kim matsız başlar?",
+  "Mình có ý này. Ai tập trước không cần thảm?",
+  "我有主意。谁先不用垫子？"
+ ],
+ "Thanks! We’ll swap later.": [
+  "Danke! Wir wechseln später.",
+  "Sağ ol! Sonra değişiriz.",
+  "Cảm ơn! Lát nữa mình đổi nhé.",
+  "谢谢！待会儿换。"
+ ],
+ "Okay, two people on each mat.": [
+  "Gut, zwei Personen pro Matte.",
+  "Tamam, her matta iki kişi.",
+  "Được, mỗi thảm hai người.",
+  "好，每张垫子两个人。"
+ ],
+ "I can.": [
+  "Ich kann das machen.",
+  "Ben yapabilirim.",
+  "Mình được.",
+  "我可以。"
+ ],
+ "Let’s start in pairs.": [
+  "Fangen wir zu zweit an.",
+  "İkişerli başlayalım.",
+  "Chia cặp bắt đầu nhé.",
+  "两人一组开始吧。"
+ ],
+ "And what shall we do standing up?": [
+  "Und was machen wir im Stehen?",
+  "Peki ayakta ne yapalım?",
+  "Thế mình đứng tập gì?",
+  "站着做什么呢？"
+ ],
+ "Left or right?": [
+  "Links oder rechts?",
+  "Sola mı sağa mı?",
+  "Trái hay phải?",
+  "往左还是往右？"
+ ],
+ "I’ll put some music on.": [
+  "Ich mache die Musik an.",
+  "Müziği ben açarım.",
+  "Mình bật nhạc nhé.",
+  "我来放音乐。"
+ ],
+ "How about a few steps sideways?": [
+  "Wie wäre es mit ein paar Schritten zur Seite?",
+  "Birkaç adım yana atalım mı?",
+  "Bước ngang vài bước nhé?",
+  "往旁边走几步怎么样？"
+ ],
+ "Left! Watch out for the bench!": [
+  "Nach links! Achtung, die Bank!",
+  "Sola! Banka dikkat!",
+  "Sang trái! Cẩn thận ghế!",
+  "往左！当心长凳！"
+ ],
+ "Let’s dance!": [
+  "Tanzen wir!",
+  "Dans edelim!",
+  "Nhảy đi!",
+  "跳舞吧！"
+ ],
+ "So what did we need the mats for?": [
+  "Wozu brauchten wir dann Matten?",
+  "O zaman matlara ne gerek vardı?",
+  "Vậy cần thảm làm gì nhỉ?",
+  "那我们还要垫子干什么？"
+ ],
+ "It’s so crowded here today!": [
+  "Heute ist es hier so voll!",
+  "Burası bugün çok kalabalık!",
+  "Hôm nay ở đây đông quá!",
+  "今天人真多！"
+ ],
+ "Which lane shall we choose?": [
+  "Welche Bahn nehmen wir?",
+  "Hangi kulvarı seçelim?",
+  "Mình chọn làn nào?",
+  "选哪条泳道？"
+ ],
+ "Great, it’s quiet here.": [
+  "Toll, hier ist es ruhig.",
+  "Harika, burası sakin.",
+  "Tuyệt, ở đây yên tĩnh.",
+  "太好了，这里很安静。"
+ ],
+ "It’s clearing up already!": [
+  "Sie wird schon frei!",
+  "Boşalıyor bile!",
+  "Sắp trống rồi!",
+  "已经有人游完了！"
+ ],
+ "The one by the wall.": [
+  "Die an der Wand.",
+  "Duvarın yanındaki.",
+  "Làn sát tường.",
+  "靠墙那条。"
+ ],
+ "How about the one in the middle?": [
+  "Wie wäre es mit der in der Mitte?",
+  "Ortadakine ne dersin?",
+  "Làn ở giữa thì sao?",
+  "中间那条怎么样？"
+ ],
+ "We have the whole lane! Who’s going first?": [
+  "Wir haben die ganze Bahn! Wer schwimmt zuerst?",
+  "Tüm kulvar bizim! İlk kim yüzecek?",
+  "Cả làn là của mình! Ai bơi trước?",
+  "整条泳道都是我们的！谁先游？"
+ ],
+ "I’ll wait by the steps.": [
+  "Ich warte an der Treppe.",
+  "Basamaklarda beklerim.",
+  "Mình đợi ở bậc thang.",
+  "我在台阶旁等。"
+ ],
+ "Thanks! I’m going slowly.": [
+  "Danke! Ich schwimme langsam.",
+  "Teşekkürler! Yavaş yüzüyorum.",
+  "Cảm ơn! Mình bơi chậm thôi.",
+  "谢谢！我游得慢。"
+ ],
+ "I’ll start.": [
+  "Ich fange an.",
+  "Ben başlarım.",
+  "Mình bắt đầu nhé.",
+  "我先来。"
+ ],
+ "You go ahead, please.": [
+  "Schwimm du bitte vor.",
+  "Lütfen önce sen yüz.",
+  "Bạn bơi trước nhé.",
+  "你先游吧。"
+ ],
+ "How many lengths shall we swim?": [
+  "Wie viele Bahnen schwimmen wir?",
+  "Kaç boy yüzelim?",
+  "Mình bơi mấy lượt?",
+  "我们游几个单程？"
+ ],
+ "There and back. Got it!": [
+  "Hin und zurück. Klar!",
+  "Gidiş dönüş. Tamam!",
+  "Một lượt đi một lượt về. Rõ rồi!",
+  "一来一回。明白！"
+ ],
+ "That suits me.": [
+  "Das passt mir.",
+  "Bana uyar.",
+  "Mình thấy được.",
+  "这样正好。"
+ ],
+ "Two to start with.": [
+  "Erst mal zwei.",
+  "Başlangıç için iki.",
+  "Trước tiên hai lượt.",
+  "先游两个单程。"
+ ],
+ "Meet you by the steps!": [
+  "Wir treffen uns an der Treppe!",
+  "Basamaklarda buluşalım!",
+  "Gặp nhau ở bậc thang nhé!",
+  "台阶旁见！"
+ ],
+ "One, then a break.": [
+  "Eine, dann eine Pause.",
+  "Bir boy, sonra mola.",
+  "Một lượt, rồi nghỉ.",
+  "游一个单程就休息。"
+ ],
+ "After the break we’ll swap places.": [
+  "Nach der Pause tauschen wir die Plätze.",
+  "Moladan sonra yer değiştiririz.",
+  "Nghỉ xong mình đổi chỗ.",
+  "休息后换位置。"
+ ],
+ "I think there’s something on the bottom.": [
+  "Ich glaube, da liegt etwas auf dem Grund.",
+  "Sanırım dipte bir şey var.",
+  "Hình như có gì ở đáy hồ.",
+  "池底好像有东西。"
+ ],
+ "Can you see those blue goggles?": [
+  "Siehst du die blaue Schwimmbrille?",
+  "Şu mavi yüzücü gözlüğünü görüyor musun?",
+  "Bạn thấy kính bơi màu xanh lam kia không?",
+  "看到那副蓝色泳镜了吗？"
+ ],
+ "You’re right. I’ve got them!": [
+  "Du hast recht. Ich hab sie!",
+  "Haklısın. Aldım!",
+  "Đúng rồi. Mình lấy được rồi!",
+  "你说得对。我拿到了！"
+ ],
+ "Here, underwater. I’ve got them!": [
+  "Hier unter Wasser. Ich hab sie!",
+  "Burada, suyun altında. Aldım!",
+  "Đây, dưới nước. Mình lấy được rồi!",
+  "这里，水下。我拿到了！"
+ ],
+ "Yes, by the ladder.": [
+  "Ja, an der Leiter.",
+  "Evet, merdivenin yanında.",
+  "Có, cạnh thang.",
+  "看见了，在梯子旁。"
+ ],
+ "No, where are they?": [
+  "Nein, wo ist sie?",
+  "Hayır, nerede?",
+  "Không, ở đâu?",
+  "没看到，在哪儿？"
+ ],
+ "Wait, they’re not mine. What now?": [
+  "Moment, das ist nicht meine. Was jetzt?",
+  "Dur, bu benim değil. Şimdi ne yapalım?",
+  "Khoan, không phải của mình. Giờ sao?",
+  "等等，这不是我的。现在怎么办？"
+ ],
+ "Good, he’s coming over.": [
+  "Gut, er kommt schon.",
+  "İyi, buraya geliyor.",
+  "Tốt, anh ấy đang đến.",
+  "好，他正过来。"
+ ],
+ "Let’s go, I know where it is.": [
+  "Los, ich weiß, wo es ist.",
+  "Gidelim, yerini biliyorum.",
+  "Đi thôi, mình biết chỗ.",
+  "走吧，我知道在哪儿。"
+ ],
+ "Let’s ask the lifeguard.": [
+  "Fragen wir den Bademeister.",
+  "Cankurtarana soralım.",
+  "Hỏi nhân viên cứu hộ đi.",
+  "问问救生员吧。"
+ ],
+ "Look, he has an identical pair!": [
+  "Schaut mal, er hat die gleiche!",
+  "Bakın, onda da aynısı var!",
+  "Nhìn kìa, anh ấy có một cái y hệt!",
+  "快看，他有一副一样的！"
+ ],
+ "Let’s take them to reception.": [
+  "Bringen wir sie zur Rezeption.",
+  "Resepsiyona götürelim.",
+  "Mang đến quầy lễ tân đi.",
+  "送去前台吧。"
+ ],
+ "Someone’s already waiting for them there!": [
+  "Da wartet schon jemand darauf!",
+  "Orada biri onu bekliyor bile!",
+  "Có người đang đợi ở đó rồi!",
+  "已经有人在那儿等着领了！"
+ ],
+ "fast": [
+  "schnell",
+  "hızlı",
+  "nhanh",
+  "快的"
+ ],
+ "shall we slow down": [
+  "sollen wir langsamer werden",
+  "yavaşlayalım mı",
+  "mình chậm lại nhé",
+  "要放慢速度吗"
+ ],
+ "shall we change": [
+  "sollen wir wechseln",
+  "değiştirelim mi",
+  "mình đổi nhé",
+  "要换吗"
+ ],
+ "I can keep up": [
+  "ich komme mit",
+  "yetişebiliyorum",
+  "tôi theo kịp",
+  "我跟得上"
+ ],
+ "tango": [
+  "Tango",
+  "tango",
+  "tango",
+  "探戈"
+ ],
+ "counts": [
+  "zählt",
+  "sayıyor",
+  "đếm",
+  "数数"
+ ],
+ "I dance": [
+  "ich tanze",
+  "dans ediyorum",
+  "tôi nhảy",
+  "我跳舞"
+ ],
+ "I count": [
+  "ich zähle",
+  "sayıyorum",
+  "tôi đếm",
+  "我数"
+ ],
+ "mats": [
+  "Matten",
+  "matlar",
+  "thảm",
+  "垫子"
+ ],
+ "four people": [
+  "vier Personen",
+  "dört kişi",
+  "bốn người",
+  "四个人"
+ ],
+ "mat": [
+  "Matte",
+  "mat",
+  "thảm",
+  "垫子"
+ ],
+ "unfortunately": [
+  "leider",
+  "maalesef",
+  "tiếc là",
+  "可惜"
+ ],
+ "taken": [
+  "belegt",
+  "dolu",
+  "đã có người dùng",
+  "被占用的"
+ ],
+ "reception": [
+  "Rezeption",
+  "resepsiyon",
+  "quầy lễ tân",
+  "前台"
+ ],
+ "we’ll swap": [
+  "wir tauschen",
+  "değişeceğiz",
+  "mình sẽ đổi",
+  "我们会交换"
+ ],
+ "people": [
+  "Personen",
+  "kişiler",
+  "người",
+  "人"
+ ],
+ "each": [
+  "jede",
+  "her",
+  "mỗi",
+  "每个"
+ ],
+ "standing up": [
+  "im Stehen",
+  "ayakta",
+  "đứng",
+  "站着"
+ ],
+ "right": [
+  "rechts",
+  "sağ",
+  "phải",
+  "右边"
+ ],
+ "side": [
+  "Seite",
+  "yan",
+  "bên",
+  "侧面"
+ ],
+ "crowded": [
+  "voll",
+  "kalabalık",
+  "đông đúc",
+  "拥挤"
+ ],
+ "lane": [
+  "Bahn",
+  "kulvar",
+  "làn bơi",
+  "泳道"
+ ],
+ "we choose": [
+  "wir wählen",
+  "seçiyoruz",
+  "chúng tôi chọn",
+  "我们选择"
+ ],
+ "becomes free": [
+  "wird frei",
+  "boşalıyor",
+  "trở nên trống",
+  "空出来"
+ ],
+ "wall": [
+  "Wand",
+  "duvar",
+  "tường",
+  "墙"
+ ],
+ "swims": [
+  "schwimmt",
+  "yüzüyor",
+  "bơi",
+  "游泳"
+ ],
+ "swim": [
+  "schwimm",
+  "yüz",
+  "bơi đi",
+  "游吧"
+ ],
+ "lengths": [
+  "Bahnen",
+  "boy",
+  "lượt bơi",
+  "游泳单程"
+ ],
+ "back (z powrotem)": [
+  "zurück (z powrotem)",
+  "geri (z powrotem)",
+  "trở lại (z powrotem)",
+  "返回（z powrotem）"
+ ],
+ "we meet": [
+  "wir treffen uns",
+  "buluşuyoruz",
+  "chúng ta gặp nhau",
+  "我们见面"
+ ],
+ "break": [
+  "Pause",
+  "mola",
+  "giờ nghỉ",
+  "休息"
+ ],
+ "places": [
+  "Plätze",
+  "yerler",
+  "vị trí",
+  "位置"
+ ],
+ "lies": [
+  "liegt",
+  "duruyor",
+  "nằm",
+  "位于"
+ ],
+ "bottom": [
+  "Grund",
+  "dip",
+  "đáy",
+  "底部"
+ ],
+ "blue": [
+  "blau",
+  "mavi",
+  "xanh lam",
+  "蓝色的"
+ ],
+ "goggles": [
+  "Schwimmbrille",
+  "yüzücü gözlüğü",
+  "kính bơi",
+  "泳镜"
+ ],
+ "right (masz rację)": [
+  "recht (masz rację)",
+  "haklı (masz rację)",
+  "đúng (masz rację)",
+  "对（masz rację）"
+ ],
+ "ladder": [
+  "Leiter",
+  "merdiven",
+  "thang",
+  "梯子"
+ ],
+ "lifeguard": [
+  "Rettungsschwimmer",
+  "cankurtaran",
+  "nhân viên cứu hộ",
+  "救生员"
+ ],
+ "look, everyone": [
+  "schaut mal alle",
+  "herkes baksın",
+  "mọi người nhìn kìa",
+  "大家看"
+ ],
+ "let’s take them": [
+  "bringen wir sie",
+  "onları götürelim",
+  "mang chúng đi nhé",
+  "我们把它们送去吧"
+ ],
+ "Group chat": [
+  "Gruppengespräch",
+  "Grup sohbeti",
+  "Trò chuyện nhóm",
+  "小组对话"
+ ],
+ "Resume group chat": [
+  "Gespräch fortsetzen",
+  "Sohbete devam et",
+  "Tiếp tục trò chuyện",
+  "继续小组对话"
+ ],
+ "Review group chat": [
+  "Gespräch nachlesen",
+  "Sohbeti incele",
+  "Xem lại cuộc trò chuyện",
+  "回顾小组对话"
+ ],
+ "Conversation so far": [
+  "Bisheriges Gespräch",
+  "Şimdiye kadar",
+  "Hội thoại trước đó",
+  "对话记录"
+ ],
+ "Reply to": [
+  "Antworte",
+  "Yanıtla",
+  "Trả lời",
+  "回复"
+ ],
+ "The runaway beat": [
+  "Zu schnell im Takt",
+  "Hızlanan ritim",
+  "Nhịp quá nhanh",
+  "跟不上的节拍"
+ ],
+ "One mat short": [
+  "Eine Matte fehlt",
+  "Bir mat eksik",
+  "Thiếu một tấm thảm",
+  "少一张垫子"
+ ],
+ "The quiet lane": [
+  "Die ruhige Bahn",
+  "Sakin kulvar",
+  "Làn bơi yên tĩnh",
+  "安静的泳道"
+ ],
+ "The blue goggles": [
+  "Die blaue Schwimmbrille",
+  "Mavi yüzücü gözlüğü",
+  "Kính bơi màu xanh",
+  "蓝色泳镜"
+ ],
+ "replies": [
+  "Antworten",
+  "yanıt",
+  "câu trả lời",
+  "次回复"
+ ],
+ "Complete": [
+  "Abgeschlossen",
+  "Tamamlandı",
+  "Hoàn tất",
+  "已完成"
+ ],
+ "Back to Gym": [
+  "Zurück ins Fitnessstudio",
+  "Spor salonuna dön",
+  "Về phòng tập",
+  "返回健身房"
+ ],
+ "Back to Pool": [
+  "Zurück ins Schwimmbad",
+  "Havuza dön",
+  "Về hồ bơi",
+  "返回泳池"
+ ],
+ "Reply to {name}": [
+  "{name} antworten",
+  "Yanıtla · {name}",
+  "Trả lời {name}",
+  "回复 {name}"
+ ]
+}

@@ -68,7 +68,16 @@ async function run(engine){
     assert.deepEqual(await writes(),[current]);
     assert.equal(await get(current),fixture);
     assert.equal(await get(legacy),fixture);
-    assert.deepEqual(await p.evaluate(()=>slots),original.slots);
+    // An expanded build adds only fresh contacts. Compare every released
+    // field, including the complete state of every pre-existing relationship.
+    const expected=await p.evaluate(old=>{
+      for(const saved of Object.values(old)){
+        const fresh=newGame(saved.me,saved.wear,saved.seed);
+        for(const key of ['friends','pals'])saved[key]={...fresh[key],...saved[key]};
+      }
+      return old;
+    },original.slots);
+    assert.deepEqual(await p.evaluate(()=>slots),expected);
     assert.deepEqual(await p.evaluate(()=>[game.me,game.stage,game.day,game.morning.job,game.shift.task,
       game.friends.ola.n,game.savedWords[0].key,game.coins]),['alex','work',6,'market',1,1,'kawę',99]);
     await click('work-help');
@@ -91,7 +100,7 @@ async function run(engine){
     for(const action of ['settings','home','reset','fresh'])await click(action);
     const fresh=JSON.parse(await get(current));
     assert.deepEqual(fresh.future,{badge:'river'});
-    assert.deepEqual(fresh.slots.alex,original.slots.alex);
+    assert.deepEqual(fresh.slots.alex,expected.alex);
     assert.equal(fresh.slots.maja.day,1);
     assert.equal(fresh.slots.maja.diary.length,0);
     assert.equal(await get(legacy),fixture);

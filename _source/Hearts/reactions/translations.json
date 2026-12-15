@@ -1,0 +1,320 @@
+{
+  "Shock": [
+    "Schock",
+    "Şaşkınlık",
+    "Sửng sốt",
+    "震惊"
+  ],
+  "Panic": [
+    "Panik",
+    "Panik",
+    "Hoảng hốt",
+    "慌张"
+  ],
+  "Embarrassment": [
+    "Verlegenheit",
+    "Mahcubiyet",
+    "Ngượng ngùng",
+    "尴尬"
+  ],
+  "Laughter": [
+    "Lachen",
+    "Kahkaha",
+    "Cười lớn",
+    "大笑"
+  ],
+  "Seriously?!": [
+    "Im Ernst?!",
+    "Cidden mi?!",
+    "Thật á?!",
+    "真的假的？！"
+  ],
+  "Oh no!": [
+    "Oh nein!",
+    "Eyvah!",
+    "Ôi không!",
+    "糟了！"
+  ],
+  "How embarrassing!": [
+    "Wie peinlich!",
+    "Ne utanç verici!",
+    "Ngại quá!",
+    "好尴尬！"
+  ],
+  "That’s hilarious!": [
+    "Das ist ja zum Schießen!",
+    "Çok komik!",
+    "Buồn cười quá!",
+    "笑死我了！"
+  ],
+  "Who ordered coffee with a pickle?!": [
+    "Wer hat Kaffee mit Gewürzgurke bestellt?!",
+    "Turşulu kahveyi kim sipariş etti?!",
+    "Ai gọi cà phê với dưa chuột muối thế?!",
+    "谁点了酸黄瓜咖啡？！"
+  ],
+  "It was meant to be a heart on the coffee. It came out looking like an onion.": [
+    "Auf dem Kaffee sollte ein Herz sein. Es wurde eine Zwiebel.",
+    "Kahvenin üstüne kalp çizecektim. Soğana benzedi.",
+    "Định vẽ trái tim trên cà phê. Ai ngờ lại ra củ hành.",
+    "本来想在咖啡上拉个爱心，结果拉成了洋葱。"
+  ],
+  "My camera is on its way to Kraków. Without me!": [
+    "Meine Kamera ist unterwegs nach Krakau. Ohne mich!",
+    "Fotoğraf makinem Kraków’a gidiyor. Bensiz!",
+    "Máy ảnh của tôi đang trên đường đến Kraków. Mà không có tôi!",
+    "我的相机正前往克拉科夫。我却没上车！"
+  ],
+  "I have a hundred photos of my own ear.": [
+    "Ich habe hundert Fotos von meinem eigenen Ohr.",
+    "Kendi kulağımın yüz fotoğrafı var.",
+    "Tôi có cả trăm tấm ảnh chụp tai mình.",
+    "我拍了一百张自己耳朵的照片。"
+  ],
+  "The dough is rising. It’s already opening the oven!": [
+    "Der Teig geht auf. Er drückt schon die Ofentür auf!",
+    "Hamur kabarıyor. Fırının kapağını bile açıyor!",
+    "Bột đang nở. Nó đẩy cả cửa lò ra rồi!",
+    "面团在膨胀，已经把烤箱门顶开了！"
+  ],
+  "Where’s the cake? The wedding starts any minute!": [
+    "Wo ist die Torte? Gleich geht die Hochzeitsfeier los!",
+    "Pasta nerede? Düğün başlamak üzere!",
+    "Bánh kem đâu rồi? Tiệc cưới sắp bắt đầu rồi!",
+    "蛋糕呢？婚宴马上就开始了！"
+  ],
+  "I’m taking a bow and it’s only rehearsal.": [
+    "Ich verbeuge mich schon, dabei ist es erst die Probe.",
+    "Selam veriyorum, oysa daha provadayız.",
+    "Tôi cúi chào khán giả mà mới chỉ đang tập thôi.",
+    "才排练呢，我就鞠躬谢幕了。"
+  ],
+  "I’m playing a waltz and my neighbour is vacuuming in time!": [
+    "Ich spiele einen Walzer und mein Nachbar saugt im Takt!",
+    "Ben vals çalıyorum, komşum da ritme göre evi süpürüyor!",
+    "Tôi chơi điệu van, còn anh hàng xóm hút bụi đúng nhịp luôn!",
+    "我在拉圆舞曲，邻居跟着节拍吸地！"
+  ],
+  "My tram has a passenger without a ticket. It’s a goat!": [
+    "In meiner Straßenbahn fährt jemand ohne Ticket. Eine Ziege!",
+    "Tramvayımda biletsiz bir yolcu var. Bir keçi!",
+    "Trên xe điện của tôi có hành khách trốn vé. Một con dê!",
+    "我的电车上有位逃票的乘客。是一只山羊！"
+  ],
+  "Instead of the stop name, I say “Mum” into the microphone.": [
+    "Statt des Haltestellennamens sage ich „Mama“ ins Mikrofon.",
+    "Mikrofona durak adını söyleyeceğime “Anne” diyorum.",
+    "Đáng lẽ phải đọc tên trạm, tôi lại gọi “Mẹ ơi” vào mic.",
+    "我对着麦克风喊了声“妈”，忘了报站名。"
+  ],
+  "Someone bought a bouquet for a cactus!": [
+    "Jemand hat einen Strauß für einen Kaktus gekauft!",
+    "Biri kaktüse çiçek buketi almış!",
+    "Có người mua một bó hoa tặng cây xương rồng!",
+    "有人买了一束花送给仙人掌！"
+  ],
+  "That tulip costs more than my bike!": [
+    "Die Tulpe kostet mehr als mein Fahrrad!",
+    "O lale bisikletimden daha pahalı!",
+    "Bông tulip đó còn đắt hơn cả xe đạp của tôi!",
+    "那朵郁金香比我的自行车还贵！"
+  ],
+  "Sticker chat": [
+    "Sticker-Chat",
+    "Çıkartma sohbeti",
+    "Trò chuyện bằng nhãn dán",
+    "表情包聊天"
+  ],
+  "Try a Polish reaction": [
+    "Auf Polnisch reagieren",
+    "Lehçe tepki ver",
+    "Thử đáp lại bằng tiếng Ba Lan",
+    "试试用波兰语回应"
+  ],
+  "Pick a sticker": [
+    "Sticker auswählen",
+    "Çıkartma seç",
+    "Chọn nhãn dán",
+    "选择表情"
+  ],
+  "Practice only · No time or hearts spent": [
+    "Zum Üben · Kostet weder Zeit noch Herzen",
+    "Alıştırma · Zaman veya kalp harcamaz",
+    "Luyện tập · Không tốn thời gian hay tim",
+    "仅供练习 · 不消耗时间或爱心"
+  ],
+  "Next joke": [
+    "Nächster Witz",
+    "Sonraki şaka",
+    "Câu đùa tiếp theo",
+    "下一个笑话"
+  ],
+  "Try another reply": [
+    "Andere Antwort ausprobieren",
+    "Başka bir yanıt dene",
+    "Thử câu trả lời khác",
+    "换个回答"
+  ],
+  "Send sticker": [
+    "Sticker senden",
+    "Çıkartmayı gönder",
+    "Gửi nhãn dán",
+    "发送表情"
+  ],
+  "Practice with": [
+    "Üben mit",
+    "Birlikte çalış",
+    "Luyện tập với",
+    "练习对象"
+  ],
+  "Back to messages": [
+    "Zurück zu den Nachrichten",
+    "Mesajlara dön",
+    "Quay lại tin nhắn",
+    "返回消息"
+  ],
+  "Sticker sent": [
+    "Sticker gesendet",
+    "Çıkartma gönderildi",
+    "Đã gửi nhãn dán",
+    "表情已发送"
+  ],
+  "onion": [
+    "Zwiebel",
+    "soğan",
+    "hành tây",
+    "洋葱"
+  ],
+  "only, just": [
+    "erst, gerade",
+    "henüz, daha",
+    "mới, chỉ",
+    "才，刚刚"
+  ],
+  "cactus": [
+    "Kaktus",
+    "kaktüs",
+    "xương rồng",
+    "仙人掌"
+  ],
+  "goat": [
+    "Ziege",
+    "keçi",
+    "dê",
+    "山羊"
+  ],
+  "Kraków": [
+    "Krakau",
+    "Kraków",
+    "Kraków",
+    "克拉科夫"
+  ],
+  "he bought": [
+    "er kaufte",
+    "satın aldı",
+    "anh ấy đã mua",
+    "他买了"
+  ],
+  "I bow": [
+    "ich verbeuge mich",
+    "eğilerek selam veriyorum",
+    "tôi cúi chào",
+    "我鞠躬"
+  ],
+  "Mum": [
+    "Mama",
+    "anne",
+    "mẹ ơi",
+    "妈妈"
+  ],
+  "I say": [
+    "ich sage",
+    "söylüyorum",
+    "tôi nói",
+    "我说"
+  ],
+  "name": [
+    "Name",
+    "ad",
+    "tên",
+    "名字"
+  ],
+  "vacuums": [
+    "staubsaugt",
+    "elektrikli süpürgeyle süpürüyor",
+    "hút bụi",
+    "用吸尘器打扫"
+  ],
+  "cucumber or pickle": [
+    "Gurke oder Gewürzgurke",
+    "salatalık veya salatalık turşusu",
+    "dưa chuột hoặc dưa chuột muối",
+    "黄瓜或酸黄瓜"
+  ],
+  "opens": [
+    "öffnet",
+    "açıyor",
+    "mở",
+    "打开"
+  ],
+  "passenger": [
+    "Fahrgast",
+    "yolcu",
+    "hành khách",
+    "乘客"
+  ],
+  "oven": [
+    "Backofen",
+    "fırın",
+    "lò nướng",
+    "烤箱"
+  ],
+  "bicycle": [
+    "Fahrrad",
+    "bisiklet",
+    "xe đạp",
+    "自行车"
+  ],
+  "seriously": [
+    "im Ernst",
+    "cidden",
+    "nghiêm túc",
+    "真的"
+  ],
+  "neighbour": [
+    "Nachbar",
+    "komşu",
+    "hàng xóm",
+    "邻居"
+  ],
+  "tulip": [
+    "Tulpe",
+    "lale",
+    "hoa tulip",
+    "郁金香"
+  ],
+  "wedding reception": [
+    "Hochzeitsfeier",
+    "düğün eğlencesi",
+    "tiệc cưới",
+    "婚宴"
+  ],
+  "embarrassment": [
+    "Verlegenheit",
+    "utanç",
+    "sự ngượng ngùng",
+    "尴尬"
+  ],
+  "she or it turned out": [
+    "sie oder es wurde",
+    "öyle çıktı",
+    "hóa ra là",
+    "结果成了"
+  ],
+  "he ordered": [
+    "er bestellte",
+    "sipariş etti",
+    "anh ấy đã gọi món",
+    "他点了"
+  ]
+}

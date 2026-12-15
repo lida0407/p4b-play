@@ -1,6 +1,6 @@
 # Hearts in Warsaw · A year together
 
-[Play Heart of Warsaw](https://polishforbeginners.com/play/#heart) on a phone or computer. For offline play, open **HeartsInWarsawYear.html** in a browser. Everything needed to play is inside the file, including 266 standard images, 5,644 Polish voice clips, two fonts and three pieces of original music. The game works offline. Sound begins after your first interaction. If you have the year edition open, reload that tab in the same browser profile. Your existing stories keep their place. The website and the downloaded file store progress separately. The file size depends on the illustration pack.
+[Play Heart of Warsaw](https://polishforbeginners.com/play/#heart) on a phone or computer. For offline play, open **HeartsInWarsawYear.html** in a browser. Everything needed to play is inside the file, including 636 images, 7,239 Polish voice clips, two fonts and three pieces of original music. The game works offline. Sound begins after your first interaction. If you have the year edition open, reload that tab in the same browser profile. Your existing stories keep their place. The website and the downloaded file store progress separately. The file size depends on the illustration pack.
 
 ## Play on your phone
 
@@ -27,23 +27,31 @@ A thank-you or a memory of last night offers three optional Polish replies. Open
 
 These messages never book plans or spend an activity. For an invitation, reply at home before starting an evening activity. Friend-only neighbours stay friends.
 
+## Sticker chat
+
+Open **Phone → Sticker chat**. Pick a practice partner and send a reaction to practise Polish without spending time, money or hearts.
+
 ## Music and speech
 
 Open the gear and use **Track → Follow the scene**. *Morning Tram* accompanies daytime, *Two Cups at Home* plays in the apartment and *Lanterns on the Vistula* accompanies dates and the ball. Choose one piece to keep it playing across scenes. **Music volume** offers Quiet, Soft and Full. Turn **Background music** off to keep practising Polish without accompaniment. The score fades under each spoken word and pauses in the background. The [soundtrack notes](music/README.md) include all three in-game recordings and their production details.
 
 ## Start a story
 
-Choose Alex the fox, Ola the tabby, Bruno the bear, Kasia the rabbit, Leon the tuxedo cat or Maja the deer. All six are adults. Tap the portrait to change expressions. The hanger switches to a head-to-toe view and the arrows cycle through six outfits. You can reopen your wardrobe by tapping your portrait during play.
+Choose **Profiles** on the opening screen or **Settings → Save profiles** during play. Existing stories open in Profile 1. Pick 2 or 3 for a separate playthrough, even with the same character. Each profile keeps its own stories and albums. Sound and language settings are shared.
+
+Visit the gym or pool and choose **Group chat** to practise a conversation with two other characters. You can return to the venue lesson after the conversation.
+
+Choose from 14 adult characters. Witek, Pola, Anka, Felek, Róża, Nika, Daria and Jagna join Alex, Ola, Bruno, Kasia, Leon and Maja. Tap the portrait to change expressions. The hanger switches to a head-to-toe view and the arrows cycle through six outfits. You can reopen your wardrobe by tapping your portrait during play.
 
 Each round lasts **one day**. You have **52 weeks, or 364 days**. Monday through Friday have one daytime activity each. Saturday and Sunday have two each. After the first weekend visit, shift or seasonal event, tap **Afternoon · 2/2** to return to the map. You can play up to 468 daytime activities a year. You still have one optional evening and at most one date per day. **End day** skips the evening. **Go to sleep** finishes a day at home. You can pause indefinitely. Looking up words and reviewing saved material take no game time.
 
 - Tap a building, or use the arrow keys or WASD to walk between stops and press Enter or E to visit. On a phone, swipe across the map or open **Places**. The map is an illustrated interpretation of Warsaw.
-- You choose a place. A saved random draw determines whom you meet. The first draw introduces a potential partner. Only a completed visit advances the draw. Working or resting leaves your place in the sequence intact. Encounters rotate through the other five main characters and six neighbours. After you become exclusive, one random day each week brings you together with your partner.
-- People have 42 different everyday questions between them. The game shuffles each person's questions separately and uses every one before repeating. The two replies have distinct reactions. The arrow confirms your choice and individual words still open the dictionary. Look in a profile to replay the last chat.
+- You choose a place. A saved random draw determines whom you meet. The first draw introduces a potential partner. Only a completed visit advances the draw. Working or resting leaves your place in the sequence intact. Encounters rotate through the other 13 main characters and 14 neighbours. After you become exclusive, one random day each week brings you together with your partner.
+- Each person has a set of everyday questions. The game shuffles each person's questions separately and uses every one before repeating. The two replies have distinct reactions. The arrow confirms your choice and individual words still open the dictionary. Look in a profile to replay the last chat.
 - On a first date at each new venue, you get that venue's scene. Return dates mix in two personal conversations per main character. Chapter choices and gifts keep their usual effects.
 - Finish the daily exercise for 6 zł. A story, outing or local date earns another 4 zł. Many places sell gifts. Open **Shop** while visiting and give one present to the person you meet after the lesson. The purse on the map lists every shop and your inventory. Wedding bands add a detail to the ending and are optional.
-- Pani Zofia, Iga, Franek, Bolek, Ewa and Tadek are friends only. Their first four completed visits tell their stories and earn keepsakes. Visit again or bring a gift to grow the friendship.
-- The six main characters have separate portrait, full-length and miniature map artwork. The gym, pool and winter garden have special outfits. In Settings you can choose miniature figures for visits as well. Neighbours always use the miniature style.
+- Nina, Lila, Radek, Maks, Tola, Mila, Klara and Olek join Pani Zofia, Iga, Franek, Bolek, Ewa and Tadek as friends only. Their first four completed visits tell their stories and earn keepsakes. Visit again or bring a gift to grow the friendship.
+- The 14 main characters have separate portrait, full-length and miniature map artwork. The gym, pool and winter garden have special outfits. In Settings you can choose miniature figures for visits as well.
 
 ## Backpack
 
@@ -136,7 +144,7 @@ After a shared evening, tap **One more talk** for a personal Polish question. Li
 2. **Daytime.** Visit a place or work a shift. Choose **Evening** afterwards. To go straight to the kitchen, choose **Home → Start evening** on the map. The Home building opens the same menu, including a daytime visit and a quick rest.
 3. **Messages.** Open a message at home before you start cooking. Tap any word in *Masz dziś czas?* (Do you have time today?) to look it up. Use the arrow beside *Wpadnij na kakao* for hot cocoa or choose the dinner invitation for a meal. *Może jutro?* postpones the visit and *Dziś nie mogę* declines it. There is no penalty for saying no. On day 364 there is no postponement.
 4. **In the kitchen.** Make hot cocoa alone or for two. Use the milk and cocoa from your free pantry. Follow three illustrated instructions, then decide whether you want sugar. Use the speakers for normal or slow Polish, **Help** to see a translation, and retry freely.
-5. **At the window.** Ask about your guest’s day. Someone you are already dating can also share a date at home if you have not had a date that day. Choose the date explicitly. All six neighbours stay friends.
+5. **At the window.** Ask about your guest’s day. Someone you are already dating can also share a date at home if you have not had a date that day. Choose the date explicitly. All 14 neighbours stay friends.
 6. **Bedtime.** Go to sleep. Open **Goals** to see the day and evening together in the calendar. A guest will remember your drink in a message the next morning. A postponed invitation also gets a follow-up. The final night leads to the ball or independent ending.
 
 You can reload during a recipe or after answering a message. Your room, sender, reply, cooking progress and paid wages stay in the same character slot.
@@ -194,7 +202,7 @@ Dates are cumulative. Choosing a partner keeps other connections friendly for th
 
 ### Moments together
 
-Any two of the six protagonists can date. Play either side of all 15 pairings. Neighbours remain friends. A heart button appears after eligible dates, before you leave. You can skip the moment, choose a Polish reply or ask for a quiet minute. Summer offers a kiss or a hug as well. Every word opens the dictionary. Use the speaker or the slow playback button to listen.
+Any two of the 14 protagonists can date. Play either side of all 91 pairings. Neighbours remain friends. A heart button appears after eligible dates, before you leave. You can skip the moment, choose a Polish reply or ask for a quiet minute. Summer offers a kiss or a hug as well. Every word opens the dictionary. Use the speaker or the slow playback button to listen.
 
 | Moment | When to look for it |
 | --- | --- |
@@ -251,7 +259,11 @@ At the end of day 364, choose **Year album**. Independent years earn albums too.
 
 The game loads `p4b.hearts.1` on each visit. If it’s missing, the game copies `hearts-in-warsaw-year-v1` exactly once, leaving the old value intact. An existing account save takes priority. Starting a new story replaces only the selected character in the current save. The site handles account copying for signed-in players, up to 900,000 characters for this key. An older save on a different website or browser stays on that origin.
 
-The year edition keeps one autosave per player character in the browser, separate from the earlier weekly edition. Use **Settings → Switch character** to change stories. A new story replaces that character’s slot while keeping ending memories. Keep the game file in one location and use the same browser profile. Moving the file or clearing browser storage can make progress unavailable. Neither edition needs an account or microphone. There is no analytics service. The standalone file needs no connection.
+Each profile keeps one autosave per player character in the browser, separate from the earlier weekly edition. Use **Settings → Switch character** to change stories. A new story replaces that character’s slot while keeping ending memories. Keep the game file in one location and use the same browser profile. Moving the file or clearing browser storage can make progress unavailable. Neither edition needs an account or microphone. There is no analytics service. The standalone file needs no connection.
+
+## Testing the expanded cast
+
+Run `node tests/cast-routes.cjs` to simulate all 182 player and partner combinations. After `node tools/build.cjs --phone`, run `node tests/profiles.cjs`, `node tests/cast-ui.cjs`, `node tests/groups.cjs`, `node tests/album.cjs`, `node tests/sports.cjs` and `node tests/stickers.cjs`. Each browser test also accepts a path to the hosted game HTML.
 
 ## Development roadmap
 

@@ -19,8 +19,12 @@ lookup.addEventListener('click',e=>{
   if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)lookup.close();
 });
 const vocabulary=Object.keys(DICT).sort((a,b)=>a.localeCompare(b,'pl'));
-const walkArt=(id,outfit=0)=>'walk-'+id+(NEIGHBOURS[id]?'':outfit);
-const bodyArt=(id,outfit=0)=>NEIGHBOURS[id]?walkArt(id):'body-'+id+outfit;
+const walkArt=(id,outfit=0)=>NEIGHBOURS[id]?.arrival&&[1,4].includes(outfit)?'map-'+id+'-summer':'walk-'+id+(NEIGHBOURS[id]?'':outfit);
+function bodyArt(id,outfit=0){
+  if(!NEIGHBOURS[id])return 'body-'+id+outfit;
+  if(!NEIGHBOURS[id].arrival)return walkArt(id,outfit);
+  return outfit===5?'seasonal-'+id+'-winter':[1,4].includes(outfit)?'seasonal-'+id+'-summer':id+'-fullBody';
+}
 const LABELS=['Home','Café','Old Town','Winter garden','Florist','Market','Bakery','Library','Boutique','Park','Cinema','Bistro','Gym','Pool','Tram','Riverbank'];
 function marker(i){
   const [x,y]=points(i);
@@ -31,7 +35,7 @@ function townsfolk(g){
   const corners=shuffle([0,2,4,5,6,7,9,10,11,12,13,14],g.seed+17*g.day).filter(x=>x!==g.pos);
   return list.map((id,i)=>{
     const [x,y]=heroPosition(corners[i]);
-    return `<div class="pedestrian" style="left:${x}%;top:${y}%;--delay:-${1+i*3.4}s"><img data-art="${walkArt(id,seasonalWear(g))}" alt=""></div>`;
+    return `<div class="pedestrian" style="left:${x}%;top:${y}%;--delay:-${1+i*3.4}s"><img data-art="${walkArt(id,seasonalWear(g,id))}" alt=""></div>`;
   }).join('');
 }
 function town(g){
@@ -61,7 +65,7 @@ function town(g){
       <div class="purse">${button('inventory',g.coins+' zł','pack','soft')}${button('calendar','Goals','calendar','soft')}</div>
       ${seasonEntry(g)}
       <div class="mapInfo">
-        <div class="routeArt"><img data-art="${walkArt(g.me,playerWearFor(g))}" alt="">${f?'<img data-art="'+walkArt(g.partner,seasonalWear(g))+'" alt="">':''}</div>
+        <div class="routeArt"><img data-art="${walkArt(g.me,playerWearFor(g))}" alt="">${f?'<img data-art="'+walkArt(g.partner,seasonalWear(g,g.partner))+'" alt="">':''}</div>
         <h3>${g.partner?CAST[g.partner].name+' · '+status(f):districtFor(g.pos)}</h3>
         <p>${f?next?next[3]+' from week '+next[1]+'. '+Math.min(f.dates,next[2])+' of '+next[2]+' dates.':readyForVows(g)?'Choose engagement or marriage at the final ball.':'Reach 8 dates before the ball.':'Pick a place to visit. Who you meet is a surprise.'}</p>
       </div>
@@ -72,7 +76,7 @@ function town(g){
         ${button('rest','Home','house','soft homeBtn')}
       </div>
     </aside>
-    <div class="mapGuide">${mapMessage(g)}<span class="wideHelp">Click a place to visit &nbsp; · &nbsp; Move with arrows or WASD &nbsp; · &nbsp; Enter to go in</span><span class="panHelp">Swipe to explore · Tap a place to visit</span><span class="overviewHelp">Tap a neighbourhood to zoom in</span></div>
+    <div class="mapGuide">${storyPack.offer?.(g)||''}${mapMessage(g)}<span class="wideHelp">Click a place to visit &nbsp; · &nbsp; Move with arrows or WASD &nbsp; · &nbsp; Enter to go in</span><span class="panHelp">Swipe to explore · Tap a place to visit</span><span class="overviewHelp">Tap a neighbourhood to zoom in</span></div>
   </main>`;
 }
 let travelling=false;
@@ -213,7 +217,9 @@ function visitView(g){
     ${visitors(g,outfit)}
     <section class="textbox" aria-live="polite">
       <div class="sceneMeta"><button class="met" data-do="person" data-id="${id}"><b>${c.name}</b><span>${pal?'Friend only · '+palStatus(pal):status(f)}</span></button>
+      ${storyPack.sportLink?.(g.me,v.key)||''}
       ${button(shop?'shop':'inventory',(shop?'Shop · ':'Bag · ')+g.coins+' zł','gift','soft slim')}</div>
+      ${storyPack.groupLink?.(g)||''}
       ${projectsAt(g,v.key).map(id=>projectPlaque(id)).join('')}${v.done?lessonReward(g):dailyExercise(g)}
     </section>
   </main>`;
@@ -277,10 +283,12 @@ function accepted(key){
 
 function visitors(g,outfit,dating=false){
   const id=g.visit.id,c=CITIZENS[id];
-  const art=prefs.mini||NEIGHBOURS[id]?walkArt:bodyArt;
+  const art=prefs.mini||NEIGHBOURS[id]&&!c.arrival?walkArt:bodyArt;
+  const outfitArt=(who,wear)=>storyPack.venueArt?.(who,g.visit.key)||
+    art(who,dating&&outfit===5&&CITIZENS[who].arrival?seasonalWear(g,who):wear);
   return `<div class="visitors ${art===bodyArt?'tall':''} ${g.visit.key==='pool'?'poolside':''}" aria-label="You met ${c.name}">
-    <img data-art="${art(g.me,outfit??playerWearFor(g))}" alt="${CAST[g.me].name}">
-    <img data-art="${art(id,outfit??(dating?2:seasonalWear(g)))}" alt="${c.name}">
+    <img data-art="${outfitArt(g.me,outfit??playerWearFor(g))}" alt="${CAST[g.me].name}">
+    <img data-art="${outfitArt(id,outfit??(dating?2:seasonalWear(g,id)))}" alt="${c.name}">
   </div>`;
 }
 function dateLine(g){

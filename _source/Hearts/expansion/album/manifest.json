@@ -1,0 +1,418 @@
+{
+  "witek": {
+    "name": "Witek",
+    "job": "Record shop owner",
+    "role": "playable",
+    "portraits": {
+      "neutral": "portraits/witek-neutral.webp",
+      "laugh": "portraits/witek-laugh.webp",
+      "blush": "portraits/witek-blush.webp",
+      "thinking": "portraits/witek-thinking.webp",
+      "sad": "portraits/witek-sad.webp",
+      "annoyed": "portraits/witek-annoyed.webp",
+      "affectionate": "portraits/witek-affectionate.webp",
+      "surprised": "portraits/witek-surprised.webp"
+    },
+    "scenes": {
+      "work": "scenes/witek-work.webp",
+      "warsaw": "scenes/witek-warsaw.webp",
+      "after-hours": "scenes/witek-after-hours.webp"
+    },
+    "map": {
+      "day": "map/witek-day.webp",
+      "summer": "map/witek-summer.webp",
+      "ball": "map/witek-ball.webp"
+    },
+    "seasonal": {
+      "winter": "seasonal/witek-winter.webp",
+      "ball": "seasonal/witek-ball.webp",
+      "summer": "seasonal/witek-summer.webp"
+    }
+  },
+  "pola": {
+    "name": "Pola",
+    "job": "Planetarium guide",
+    "role": "playable",
+    "portraits": {
+      "neutral": "portraits/pola-neutral.webp",
+      "laugh": "portraits/pola-laugh.webp",
+      "blush": "portraits/pola-blush.webp",
+      "thinking": "portraits/pola-thinking.webp",
+      "sad": "portraits/pola-sad.webp",
+      "annoyed": "portraits/pola-annoyed.webp",
+      "affectionate": "portraits/pola-affectionate.webp",
+      "surprised": "portraits/pola-surprised.webp"
+    },
+    "scenes": {
+      "work": "scenes/pola-work.webp",
+      "warsaw": "scenes/pola-warsaw.webp",
+      "after-hours": "scenes/pola-after-hours.webp"
+    },
+    "map": {
+      "day": "map/pola-day.webp",
+      "summer": "map/pola-summer.webp",
+      "ball": "map/pola-ball.webp"
+    },
+    "seasonal": {
+      "winter": "seasonal/pola-winter.webp",
+      "ball": "seasonal/pola-ball.webp",
+      "summer": "seasonal/pola-summer.webp"
+    }
+  },
+  "anka": {
+    "name": "Anka",
+    "job": "Skating instructor",
+    "role": "playable",
+    "portraits": {
+      "neutral": "portraits/anka-neutral.webp",
+      "laugh": "portraits/anka-laugh.webp",
+      "blush": "portraits/anka-blush.webp",
+      "thinking": "portraits/anka-thinking.webp",
+      "sad": "portraits/anka-sad.webp",
+      "annoyed": "portraits/anka-annoyed.webp",
+      "affectionate": "portraits/anka-affectionate.webp",
+      "surprised": "portraits/anka-surprised.webp"
+    },
+    "scenes": {
+      "work": "scenes/anka-work.webp",
+      "warsaw": "scenes/anka-warsaw.webp",
+      "after-hours": "scenes/anka-after-hours.webp"
+    },
+    "map": {
+      "day": "map/anka-day.webp",
+      "summer": "map/anka-summer.webp",
+      "ball": "map/anka-ball.webp"
+    },
+    "seasonal": {
+      "winter": "seasonal/anka-winter.webp",
+      "ball": "seasonal/anka-ball.webp",
+      "summer": "seasonal/anka-summer.webp"
+    }
+  },
+  "felek": {
+    "name": "Felek",
+    "job": "Pierogi chef",
+    "role": "playable",
+    "portraits": {
+      "neutral": "portraits/felek-neutral.webp",
+      "laugh": "portraits/felek-laugh.webp",
+      "blush": "portraits/felek-blush.webp",
+      "thinking": "portraits/felek-thinking.webp",
+      "sad": "portraits/felek-sad.webp",
+      "annoyed": "portraits/felek-annoyed.webp",
+      "affectionate": "portraits/felek-affectionate.webp",
+      "surprised": "portraits/felek-surprised.webp"
+    },
+    "scenes": {
+      "work": "scenes/felek-work.webp",
+      "warsaw": "scenes/felek-warsaw.webp",
+      "after-hours": "scenes/felek-after-hours.webp"
+    },
+    "map": {
+      "day": "map/felek-day.webp",
+      "summer": "map/felek-summer.webp",
+      "ball": "map/felek-ball.webp"
+    },
+    "seasonal": {
+      "winter": "seasonal/felek-winter.webp",
+      "ball": "seasonal/felek-ball.webp",
+      "summer": "seasonal/felek-summer.webp"
+    }
+  },
+  "roza": {
+    "name": "Róża",
+    "job": "Tango teacher",
+    "role": "playable",
+    "portraits": {
+      "neutral": "portraits/roza-neutral.webp",
+      "laugh": "portraits/roza-laugh.webp",
+      "blush": "portraits/roza-blush.webp",
+      "thinking": "portraits/roza-thinking.webp",
+      "sad": "portraits/roza-sad.webp",
+      "annoyed": "portraits/roza-annoyed.webp",
+      "affectionate": "portraits/roza-affectionate.webp",
+      "surprised": "portraits/roza-surprised.webp"
+    },
+    "scenes": {
+      "work": "scenes/roza-work.webp",
+      "warsaw": "scenes/roza-warsaw.webp",
+      "after-hours": "scenes/roza-after-hours.webp"
+    },
+    "map": {
+      "day": "map/roza-day.webp",
+      "summer": "map/roza-summer.webp",
+      "ball": "map/roza-ball.webp"
+    },
+    "seasonal": {
+      "winter": "seasonal/roza-winter.webp"
+    }
+  },
+  "nika": {
+    "name": "Nika",
+    "job": "Synth musician",
+    "role": "playable",
+    "portraits": {
+      "neutral": "portraits/nika-neutral.webp",
+      "laugh": "portraits/nika-laugh.webp",
+      "blush": "portraits/nika-blush.webp",
+      "thinking": "portraits/nika-thinking.webp",
+      "sad": "portraits/nika-sad.webp",
+      "annoyed": "portraits/nika-annoyed.webp",
+      "affectionate": "portraits/nika-affectionate.webp",
+      "surprised": "portraits/nika-surprised.webp"
+    },
+    "scenes": {
+      "work": "scenes/nika-work.webp",
+      "warsaw": "scenes/nika-warsaw.webp",
+      "after-hours": "scenes/nika-after-hours.webp"
+    },
+    "map": {
+      "day": "map/nika-day.webp",
+      "summer": "map/nika-summer.webp",
+      "ball": "map/nika-ball.webp"
+    },
+    "seasonal": {
+      "winter": "seasonal/nika-winter.webp"
+    }
+  },
+  "daria": {
+    "name": "Daria",
+    "job": "Boat skipper",
+    "role": "playable",
+    "portraits": {
+      "neutral": "portraits/daria-neutral.webp",
+      "laugh": "portraits/daria-laugh.webp",
+      "blush": "portraits/daria-blush.webp",
+      "thinking": "portraits/daria-thinking.webp",
+      "sad": "portraits/daria-sad.webp",
+      "annoyed": "portraits/daria-annoyed.webp",
+      "affectionate": "portraits/daria-affectionate.webp",
+      "surprised": "portraits/daria-surprised.webp"
+    },
+    "scenes": {
+      "work": "scenes/daria-work.webp",
+      "warsaw": "scenes/daria-warsaw.webp",
+      "after-hours": "scenes/daria-after-hours.webp"
+    },
+    "map": {
+      "day": "map/daria-day.webp",
+      "summer": "map/daria-summer.webp",
+      "ball": "map/daria-ball.webp"
+    },
+    "seasonal": {
+      "winter": "seasonal/daria-winter.webp"
+    }
+  },
+  "jagna": {
+    "name": "Jagna",
+    "job": "Perfumer",
+    "role": "playable",
+    "portraits": {
+      "neutral": "portraits/jagna-neutral.webp",
+      "laugh": "portraits/jagna-laugh.webp",
+      "blush": "portraits/jagna-blush.webp",
+      "thinking": "portraits/jagna-thinking.webp",
+      "sad": "portraits/jagna-sad.webp",
+      "annoyed": "portraits/jagna-annoyed.webp",
+      "affectionate": "portraits/jagna-affectionate.webp",
+      "surprised": "portraits/jagna-surprised.webp"
+    },
+    "scenes": {
+      "work": "scenes/jagna-work.webp",
+      "warsaw": "scenes/jagna-warsaw.webp",
+      "after-hours": "scenes/jagna-after-hours.webp"
+    },
+    "map": {
+      "day": "map/jagna-day.webp",
+      "summer": "map/jagna-summer.webp",
+      "ball": "map/jagna-ball.webp"
+    },
+    "seasonal": {
+      "winter": "seasonal/jagna-winter.webp"
+    }
+  },
+  "nina": {
+    "name": "Nina",
+    "job": "Bicycle courier",
+    "role": "neighbour",
+    "portraits": {
+      "neutral": "portraits/nina-neutral.webp",
+      "laugh": "portraits/nina-laugh.webp",
+      "thinking": "portraits/nina-thinking.webp",
+      "surprised": "portraits/nina-surprised.webp"
+    },
+    "scenes": {
+      "work": "scenes/nina-work.webp",
+      "warsaw": "scenes/nina-warsaw.webp"
+    },
+    "map": {
+      "day": "map/nina-day.webp",
+      "summer": "map/nina-summer.webp"
+    },
+    "seasonal": {
+      "winter": "seasonal/nina-winter.webp",
+      "summer": "seasonal/nina-summer.webp"
+    }
+  },
+  "lila": {
+    "name": "Lila",
+    "job": "Ceramicist",
+    "role": "neighbour",
+    "portraits": {
+      "neutral": "portraits/lila-neutral.webp",
+      "laugh": "portraits/lila-laugh.webp",
+      "thinking": "portraits/lila-thinking.webp",
+      "surprised": "portraits/lila-surprised.webp"
+    },
+    "scenes": {
+      "work": "scenes/lila-work.webp",
+      "warsaw": "scenes/lila-warsaw.webp"
+    },
+    "map": {
+      "day": "map/lila-day.webp",
+      "summer": "map/lila-summer.webp"
+    },
+    "seasonal": {
+      "winter": "seasonal/lila-winter.webp",
+      "summer": "seasonal/lila-summer.webp"
+    }
+  },
+  "radek": {
+    "name": "Radek",
+    "job": "Ferry skipper",
+    "role": "neighbour",
+    "portraits": {
+      "neutral": "portraits/radek-neutral.webp",
+      "laugh": "portraits/radek-laugh.webp",
+      "thinking": "portraits/radek-thinking.webp",
+      "surprised": "portraits/radek-surprised.webp"
+    },
+    "scenes": {
+      "work": "scenes/radek-work.webp",
+      "warsaw": "scenes/radek-warsaw.webp"
+    },
+    "map": {
+      "day": "map/radek-day.webp",
+      "summer": "map/radek-summer.webp"
+    },
+    "seasonal": {
+      "winter": "seasonal/radek-winter.webp",
+      "summer": "seasonal/radek-summer.webp"
+    }
+  },
+  "maks": {
+    "name": "Maks",
+    "job": "Ice cream maker",
+    "role": "neighbour",
+    "portraits": {
+      "neutral": "portraits/maks-neutral.webp",
+      "laugh": "portraits/maks-laugh.webp",
+      "thinking": "portraits/maks-thinking.webp",
+      "surprised": "portraits/maks-surprised.webp"
+    },
+    "scenes": {
+      "work": "scenes/maks-work.webp",
+      "warsaw": "scenes/maks-warsaw.webp"
+    },
+    "map": {
+      "day": "map/maks-day.webp",
+      "summer": "map/maks-summer.webp"
+    },
+    "seasonal": {
+      "winter": "seasonal/maks-winter.webp",
+      "summer": "seasonal/maks-summer.webp"
+    }
+  },
+  "tola": {
+    "name": "Tola",
+    "job": "Jazz saxophonist",
+    "role": "neighbour",
+    "portraits": {
+      "neutral": "portraits/tola-neutral.webp",
+      "laugh": "portraits/tola-laugh.webp",
+      "thinking": "portraits/tola-thinking.webp",
+      "surprised": "portraits/tola-surprised.webp"
+    },
+    "scenes": {
+      "work": "scenes/tola-work.webp",
+      "warsaw": "scenes/tola-warsaw.webp"
+    },
+    "map": {
+      "day": "map/tola-day.webp",
+      "summer": "map/tola-summer.webp"
+    },
+    "seasonal": {
+      "winter": "seasonal/tola-winter.webp",
+      "summer": "seasonal/tola-summer.webp"
+    }
+  },
+  "mila": {
+    "name": "Mila",
+    "job": "Street painter",
+    "role": "neighbour",
+    "portraits": {
+      "neutral": "portraits/mila-neutral.webp",
+      "laugh": "portraits/mila-laugh.webp",
+      "thinking": "portraits/mila-thinking.webp",
+      "surprised": "portraits/mila-surprised.webp"
+    },
+    "scenes": {
+      "work": "scenes/mila-work.webp",
+      "warsaw": "scenes/mila-warsaw.webp"
+    },
+    "map": {
+      "day": "map/mila-day.webp",
+      "summer": "map/mila-summer.webp"
+    },
+    "seasonal": {
+      "winter": "seasonal/mila-winter.webp",
+      "summer": "seasonal/mila-summer.webp"
+    }
+  },
+  "klara": {
+    "name": "Klara",
+    "job": "Architect",
+    "role": "neighbour",
+    "portraits": {
+      "neutral": "portraits/klara-neutral.webp",
+      "laugh": "portraits/klara-laugh.webp",
+      "thinking": "portraits/klara-thinking.webp",
+      "surprised": "portraits/klara-surprised.webp"
+    },
+    "scenes": {
+      "work": "scenes/klara-work.webp",
+      "warsaw": "scenes/klara-warsaw.webp"
+    },
+    "map": {
+      "day": "map/klara-day.webp",
+      "summer": "map/klara-summer.webp"
+    },
+    "seasonal": {
+      "winter": "seasonal/klara-winter.webp",
+      "summer": "seasonal/klara-summer.webp"
+    }
+  },
+  "olek": {
+    "name": "Olek",
+    "job": "Street guitarist",
+    "role": "neighbour",
+    "portraits": {
+      "neutral": "portraits/olek-neutral.webp",
+      "laugh": "portraits/olek-laugh.webp",
+      "thinking": "portraits/olek-thinking.webp",
+      "surprised": "portraits/olek-surprised.webp"
+    },
+    "scenes": {
+      "work": "scenes/olek-work.webp",
+      "warsaw": "scenes/olek-warsaw.webp"
+    },
+    "map": {
+      "day": "map/olek-day.webp",
+      "summer": "map/olek-summer.webp"
+    },
+    "seasonal": {
+      "winter": "seasonal/olek-winter.webp",
+      "summer": "seasonal/olek-summer.webp"
+    }
+  }
+}

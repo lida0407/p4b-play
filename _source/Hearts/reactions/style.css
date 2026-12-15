@@ -1,0 +1,53 @@
+/* One 2 x 2 sheet per cast member. Inset the seam by 1.5% on each side. */
+.comicFace{display:block;position:relative;overflow:hidden;flex:none;width:100%;aspect-ratio:1;border:2px solid #fff0cf;border-radius:17%;box-shadow:0 3px 0 #16162b}
+.comicFace img{display:block;position:absolute;max-width:none;width:206%;height:206%;left:-1.5%;top:-1.5%}
+.comicFace:is(.pose1,.pose3) img{left:-104.5%}
+.comicFace:is(.pose2,.pose3) img{top:-104.5%}
+.comicEntry{padding:9px 14px 9px 10px;display:flex;gap:14px;border:1px solid #77d7d593;border-radius:17px;background:linear-gradient(120deg,#1d515f,#2a304b);text-align:left}
+.comicEntry .comicFace{width:53px;transform:rotate(-6deg)}
+.comicEntry b{color:#ffdc98;font:var(--title);font-size:1.15rem}
+.comicEntry small{display:block;font-weight:650;margin-top:3px;color:#dcf7f7}
+.comicEntry svg{margin-left:auto}
+.comicEntry:hover{border-color:var(--cream)}
+#sheet:has(.comicRoom){width:min(510px,96vw)}
+#sheet:has(.comicRoom) .modalBody{padding:14px clamp(12px,4vw,23px) 18px;grid-template-columns:minmax(0,1fr)}
+#sheet:has(.comicRoom) .modalTitle{padding:10px 18px}
+#sheet:has(.comicRoom) .modalTitle h2{font-size:1.44rem}
+.comicRoom{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.comicRoom>small{text-align:center;color:var(--faint);font-weight:650}
+.comicRoom button.round{width:42px;height:42px;font-size:1rem}
+.comicCast,.comicPicker>div{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;align-items:start}
+.comicContact{flex-direction:column;gap:4px;font-size:.81rem;color:var(--faint)}
+.comicContact .avatar{width:clamp(39px,12vw,52px);height:auto;aspect-ratio:1}
+.comicContact[aria-pressed=true]{color:var(--gold)}
+.comicContact[aria-pressed=true] .avatar{outline:2px solid var(--gold);outline-offset:2px}
+.comicBubble{display:flex;gap:15px;align-items:center;padding:11px 14px 11px 11px;background:#423651;border:1px solid #78607a;border-radius:18px 18px 18px 4px;line-height:1.27}
+.comicBubble .comicFace{width:min(35%,144px);transform:rotate(-3deg)}
+.comicBubble b,.comicPicker>b{color:var(--gold);font-size:.87rem}
+.comicBubble [lang=pl]:not(.term){font:var(--title);font-size:1.18rem;line-height:1.27;margin-top:4px}
+.comicBubble small{display:block;color:#ede4ee;margin-top:5px;font-weight:600;line-height:1.35}
+.comicBubble .audio{display:flex;gap:6px;margin-top:8px}
+.comicPicker>div{margin-top:7px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.comicTile{flex-direction:column;gap:6px;font-size:clamp(.76rem,3.3vw,.93rem);padding:3px 1px}
+.comicTile:hover .comicFace,.comicTile[aria-pressed=true] .comicFace{outline:3px solid #74ecdf;outline-offset:1px}
+.comicTile[aria-pressed=true]{color:#87fff3}
+.comicAnswer .comicBubble{background:#1b4653;border-color:#487b84;border-radius:18px 18px 4px 18px;flex-direction:row-reverse;justify-content:space-between;padding-left:17px}
+.comicAnswer .comicFace{transform:rotate(3deg);width:min(34%,118px)}
+.comicButtons{display:flex;gap:8px}
+.comicButtons button{flex:1;padding:8px;font-size:.94rem}
+.comicCards{display:flex;gap:11px;align-items:center}
+.comicCards .comicFace{width:clamp(60px,16vw,86px);transform:rotate(-4deg)}
+.comicCards .homeLine{flex:1;min-width:0;flex-wrap:wrap}
+.comicCards .homeLine>div{flex:1 1 125px}
+@media (prefers-reduced-motion:no-preference){
+  body:not(.still) :is(.comicAnswer,.comicCards) .comicFace{animation:comicBounce .32s ease-out}
+}
+@keyframes comicBounce{0%{scale:.68;rotate:-12deg}68%{scale:1.06;rotate:4deg}}
+@media(max-width:440px){
+  .comicRoom{gap:11px}
+  .comicBubble{gap:11px;padding:10px}
+  .comicBubble [lang=pl]:not(.term){font-size:1.07rem}
+  .comicRoom button.round{width:44px;height:44px}
+  .comicRoom .comicButtons button{min-height:44px;font-size:.88rem}
+  .comicBubble small{font-size:.85rem}
+}

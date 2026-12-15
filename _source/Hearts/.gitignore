@@ -4,3 +4,4 @@ __pycache__/
 /art/
 /voices/
 /music/*.mp3
+*.webp

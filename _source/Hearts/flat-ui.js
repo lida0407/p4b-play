@@ -4,7 +4,7 @@ function roomPicture(g,tab){
   const a=apartment(g),partner=housemate(g),photo=a.display,wall=a.wall;
   const furnishing=key=>onShow(g,key)?`<button class="placed ${key}" data-do="furniture" data-id="${key}" title="${en(FURNITURE[key][0])}">
       <img data-art="decor-${key}" alt="${en(FURNITURE[key][0])}"></button>`:'';
-  const character=(id,other=false)=>`<img class="resident ${other?'other':''}" data-art="${bodyArt(id,other?seasonalWear(g):playerWearFor(g))}" alt="${CAST[id].name}">`;
+  const character=(id,other=false)=>`<img class="resident ${other?'other':''}" data-art="${bodyArt(id,other?seasonalWear(g,id):playerWearFor(g))}" alt="${CAST[id].name}">`;
   return `<div class="homeWorld ${tab==='decor'?'fitting':''}">
     <img class="roomImage" data-art="salon" alt="Living room overlooking Warsaw">
     ${wall?'<button class="wallPrint" data-do="shared" title="Choose a view together"><img data-art="'+PLACES[wall.key][2]+'" alt="'+PLACES[wall.key][0]+'"></button>':''}

@@ -17,6 +17,7 @@ try{
   const src=path.join(temp,'HeartsInWarsawPhone');
   const html=fs.readFileSync(path.join(src,'index.html'),'utf8');
   if(fs.readFileSync(path.join(temp,'HeartsMedia.json'),'utf8').includes('art/romance-'))throw Error('Local illustration found');
+  if(html.includes('const PRIVATE_STORIES=')||!html.includes('const ARRIVALS=')||!html.includes('profile-switch'))throw Error('Incorrect public edition');
   const digest=data=>crypto.createHash('sha256').update(data).digest('hex');
   const assets=new Set(html.match(/media\/[\da-f]{24}\.(?:webp|mp3)/g));
   if(!assets.size||!html.includes('city-spring')||!html.includes("const SAVE='p4b.hearts.1'")||!html.includes("const LEGACY_SAVE='hearts-in-warsaw-year-v1'"))throw Error('Unexpected game bundle');

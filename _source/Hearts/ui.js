@@ -1,7 +1,9 @@
+// Extra illustration packs register only in an explicitly illustrated build.
+const storyPack={};
 const app=document.getElementById('app'),sheet=document.getElementById('sheet');
 const SAVE='p4b.hearts.1';
 const LEGACY_SAVE='hearts-in-warsaw-year-v1';
-let memory={},noSave=false,toastTimer,focusBefore=null;
+let memory={},noSave=false,tooLargeForSync=false,toastTimer,focusBefore=null;
 try{
   // Account restoration may have populated the current key before this load.
   let raw=localStorage.getItem(SAVE);
@@ -12,18 +14,119 @@ try{
       try{localStorage.setItem(SAVE,raw)}catch{noSave=true}
     }
   }
-  if(raw!==null)memory=JSON.parse(raw)||{};
+  if(raw!==null){
+    memory=JSON.parse(raw)||{};
+    tooLargeForSync=raw.length>900000;
+  }
 }catch{noSave=true}
 const prefs={plMap:false,mini:false,muted:false,autoplay:true,music:true,musicLevel:.32,track:'auto',effects:true,rate:1,translations:true,motion:!matchMedia('(prefers-reduced-motion: reduce)').matches,...memory.prefs};
-const slots=memory.slots||{},album=memory.album||[];
-const yearbooks=memory.yearbooks||[];
-for(const saved of Object.values(slots))archiveYear(yearbooks,saved);
-let game=slots[memory.active]||null,picked=game?.me||'alex',wear=slots[picked]?.wear||0,pose=0,chosenVisit=0,fullLook=false;
-function storeGame(){
-  if(game)slots[game.me]=game;
+// Profile 1 stays at the released top-level paths. Profiles 2 and 3
+// are independent, sparse additions in the same cloud-synced JSON value.
+const PROFILE_NUMBERS=[1,2,3];
+let profileNumber=PROFILE_NUMBERS.includes(memory.selectedProfile)?memory.selectedProfile:1;
+let slots,album,yearbooks,game,picked,wear,pose=0,chosenVisit=0,fullLook=false;
+function profileData(n){
+  return n===1?memory:memory.extraProfiles?.[n];
+}
+function recentStory(data){
+  const saves=data?.slots;
+  if(!saves)return null;
+  const id=[data.active,data.lastPlayed,...Object.keys(saves)].find(id=>IDS.includes(id)&&saves[id]?.me===id);
+  return id?saves[id]:null;
+}
+function loadProfile(n){
+  profileNumber=n;
+  if(n!==1){
+    memory.extraProfiles??={};
+    memory.extraProfiles[n]??={};
+  }
+  const data=profileData(n);
+  slots=data.slots??={};
+  album=data.album??=[];
+  yearbooks=data.yearbooks??=[];
+  for(const saved of Object.values(slots)){
+    if(!saved||!IDS.includes(saved.me))continue;
+    if(typeof restoreContacts==='function')restoreContacts(saved);
+    archiveYear(yearbooks,saved);
+  }
+  game=IDS.includes(data.active)?slots[data.active]||null:null;
+  picked=game?.me||recentStory(data)?.me||'alex';
+  wear=slots[picked]?.wear||0;
+  pose=chosenVisit=0;fullLook=false;
+}
+loadProfile(profileNumber);
+function storeGame(next=profileNumber){
+  const data=profileData(profileNumber);
+  if(game){
+    slots[game.me]=game;
+    data.lastPlayed=game.me;
+  }
+  data.active=game?.me||null;
   archiveYear(yearbooks,game);
-  try{localStorage.setItem(SAVE,JSON.stringify({...memory,prefs,slots,active:game?.me||null,album,yearbooks}))}
-  catch{noSave=true;}
+  // Commit the source story and destination in a single write. A failed
+  // switch must leave the current player in control of their live story.
+  const destination=next===profileNumber?null:profileData(next);
+  const oldActive=destination?.active;
+  if(destination)destination.active=recentStory(destination)?.me||null;
+  try{
+    const value=JSON.stringify({...memory,prefs,selectedProfile:next});
+    localStorage.setItem(SAVE,value);
+    if(value.length>900000&&!tooLargeForSync)notice('This save is too large for account sync. It is saved in this browser.');
+    tooLargeForSync=value.length>900000;
+    noSave=false;
+    return true;
+  }catch{
+    if(destination)destination.active=oldActive;
+    noSave=true;
+    return false;
+  }
+}
+function selectProfile(n){
+  if(!PROFILE_NUMBERS.includes(n))return;
+  if(n===profileNumber){
+    if(game)closeSheet();
+    else if(recentStory(profileData(n))){
+      picked=recentStory(profileData(n)).me;wear=slots[picked].wear;
+      launch(false);
+    }else closeSheet();
+    return;
+  }
+  if(!storeGame(n)){
+    modal('Could not switch profiles','<p>Your current progress could not be saved. Stay in this story and try again after freeing browser storage.</p>'+button('close','Back'));
+    return;
+  }
+  closeSheet();
+  loadProfile(n);
+  review=null;savedOnly=false;activeStudy='daily';selectedCourse=-1;journalWeek=0;
+  redraw(false,{save:false});window.scrollTo(0,0);
+}
+function profileStrip(){
+  return `<div class="saveStrip" role="group" aria-label="Save profiles">
+    ${button('profiles','Profiles','next','profileMenu')}
+    ${PROFILE_NUMBERS.map(n=>{
+      const g=recentStory(profileData(n)),name=g?CAST[g.me].name:'New';
+      return button('profile-switch','<b>'+n+'</b><span>'+name+'</span>',null,'profileTab',
+        'data-n="'+n+'" aria-pressed="'+(n===profileNumber)+'" aria-label="Profile '+n+' · '+name+(g?' · Day '+g.day:'')+'"');
+    }).join('')}
+  </div>`;
+}
+function profileLink(){
+  return button('profiles',icon('people')+'<span>Save profiles</span><strong>Profile '+profileNumber+'</strong>','next','profileLink');
+}
+function profileMenu(){
+  const cards=PROFILE_NUMBERS.map(n=>{
+    const current=n===profileNumber;
+    const g=current&&game?game:recentStory(profileData(n));
+    const label='Profile '+n;
+    const detail=g?CAST[g.me].name+' · Day '+g.day+' · '+g.coins+' zł':'Choose a character';
+    const portrait=g?avatar(g.me):'<span class="blankPortrait">'+icon('people')+'</span>';
+    return button('profile-switch',portrait+'<span><strong>'+label+'</strong><small>'+detail+'</small></span>'+
+      (current?'<b>Current</b>':''),current?'check':'next','saveCard','data-n="'+n+'" aria-pressed="'+current+'"');
+  });
+  modal('Save profiles',`<div class="saveCards">${cards.join('')}</div>
+    <p>Each profile saves every character separately. You can play the same character in more than one profile.</p>
+    ${game?button('home','Switch character','people'):button('close','Back to characters')}
+    <small>${noSave?'Storage unavailable in this browser.':tooLargeForSync?'Saved in this browser only. This save is too large for account sync.':'Progress saves automatically. Settings are shared.'}</small>`);
 }
 function notice(msg){
   const area=document.getElementById('message');
@@ -38,7 +141,7 @@ function button(doWhat,label,glyph='arrow',cl='primary',extra=''){
   return `<button class="${cl}" data-do="${doWhat}" ${extra}>${label}${glyph?icon(glyph):''}</button>`;
 }
 function avatar(id,pose=0){
-  return `<span class="avatar ${id} ${NEIGHBOURS[id]?'palFace':''}" style="--base:${CITIZENS[id].color}"><img data-art="${NEIGHBOURS[id]?'walk-'+id:id+pose}" alt=""></span>`;
+  return `<span class="avatar ${id} ${CITIZENS[id].arrival?'arrival':''} ${NEIGHBOURS[id]?'palFace':''}" style="--base:${CITIZENS[id].color}"><img data-art="${CITIZENS[id].arrival?'portraits-'+id+'-neutral':NEIGHBOURS[id]?'walk-'+id:id+pose}" alt=""></span>`;
 }
 const star=()=>icon('sparkle');
 function kicker(text){
@@ -49,27 +152,27 @@ function meter(f){
   return `<span class="meter bond" aria-label="${hearts(f)} hearts">${icon('heart','full')}${hearts(f)}</span>`;
 }
 function topbar(g){
-  return `<header>${g?`<button class="profileTop" data-do="me" aria-label="Your profile and outfits">${avatar(g.me,outfitPose(g.wear,0))}<span><b>${CAST[g.me].name}</b><small>Day ${g.day}<span class="weekDay"> · ${DAY[weekday(g)]}</span><span class="shortDay"> · ${DAY[weekday(g)].slice(0,3)}</span></small></span>${icon('coat')}</button>`:signature()}
+  return `<header>${g?`<button class="profileTop" data-do="me" aria-label="Your profile and outfits · Profile ${profileNumber}">${avatar(g.me,outfitPose(g.wear,0))}<span class="playerLabel"><b>${CAST[g.me].name}<i class="profileNumber" aria-hidden="true">${profileNumber}</i></b><small>Day ${g.day}<span class="weekDay"> · ${DAY[weekday(g)]}</span><span class="shortDay"> · ${DAY[weekday(g)].slice(0,3)}</span></small></span>${icon('coat')}</button>`:signature()}
     <nav>${g?'':languageMenu(true)}${phoneButton(g)}${g?`${round('inventory','Backpack (B)','pack')}<button class="navBtn" data-do="relationships" aria-label="Relationships">${icon('people')}<span>Friends</span></button>
     <button class="navBtn" data-do="journal" aria-label="Polish phrasebook">${icon('book')}<span>Polish</span></button>`:(album.length||yearbooks.length)?button('album','<span>Memories</span>','heart','navBtn','aria-label="Memories"'):''}
     ${round('mute',prefs.muted?'Sound on':'Mute sound',prefs.muted?'muted':'sound')}${round('settings','Settings','gear')}</nav></header>`;
 }
 function intro(){
   const p=CAST[picked],existing=slots[picked];
-  const showFull=fullLook||wear>=3;
+  const showFull=p.arrival||fullLook||wear>=3;
   return `${topbar(null)}
   <main class="picker">
     <section class="showcase" aria-label="${p.name} in ${looks(picked)[wear]}">
       <button class="portrait ${showFull?'fullBody':''}" data-do="${showFull?'wear-next':'pose'}" aria-label="${showFull?'Next outfit':'See another expression'}"><img data-art="${showFull?bodyArt(picked,wear):picked+outfitPose(wear,pose)}" alt="${p.name} the ${p.animal.toLowerCase()}"></button>
       <div class="wardrobe">
-        ${round('full-look',showFull?'Show portrait':'Show full body',showFull?'people':'coat','aria-pressed="'+showFull+'"')}
+        ${p.arrival?'':round('full-look',showFull?'Show portrait':'Show full body',showFull?'people':'coat','aria-pressed="'+showFull+'"')}
         ${round('wear-prev','Previous outfit','back')}
         <button data-do="wear-next" class="coatName">${icon('coat')}${looks(picked)[wear]}</button>
         ${round('wear-next','Next outfit','next')}
       </div>
     </section>
     <section class="selection">
-      <div class="pickerTitle">${kicker('A year in Warsaw')}<h1>Choose your character</h1></div>
+      <div class="pickerTitle">${profileStrip()}<h1>Choose your character</h1></div>
       <div class="roster" aria-label="Choose who to play">
         ${IDS.map(id=>`<button class="pick ${picked===id?'selected':''}" data-do="pick" data-id="${id}" aria-pressed="${picked===id}">${avatar(id)}${id===picked?'<b>'+icon('check')+'</b>':''}<span>${CAST[id].name}</span></button>`).join('')}
       </div>

@@ -54,7 +54,7 @@ sheet.addEventListener('input',e=>{
 sheet.addEventListener('change',e=>{
   const k=e.target.dataset.pref;
   if(!k)return;
-  prefs[k]=k==='track'?e.target.value:['rate','musicLevel'].includes(k)?Number(e.target.value):e.target.checked;
+  prefs[k]=k==='track'||k==='sceneArt'?e.target.value:['rate','musicLevel'].includes(k)?Number(e.target.value):e.target.checked;
   if(['music','track','musicLevel'].includes(k)){
     unlock();soundtrack();storeGame();updateMusicLabel();return;
   }
@@ -63,6 +63,7 @@ sheet.addEventListener('change',e=>{
 function handle(el){
   const {do:act,id,item,line,slow}=el.dataset,n=Number(el.dataset.n),g=game,s=g?.scene;
   unlock();
+  if(storyPack.handle?.(el)||storyPack.stickerAction?.(el)||storyPack.sportAction?.(el)||storyPack.groupAction?.(el)||storyPack.photoAction?.(el))return;
   switch(act){
     case 'moment':showMoment(dateMoment(g));break;
     case 'moment-choose':{
@@ -77,10 +78,12 @@ function handle(el){
       el.setAttribute('aria-expanded',zoom);
       sheet.scrollTop=0;break;
     }
+    case 'profiles':profileMenu();break;
+    case 'profile-switch':selectProfile(n);break;
     case 'pick':picked=id;pose=0;wear=slots[picked]?.wear||0;redraw();chime();break;
     case 'full-look':fullLook=!(fullLook||wear>=3);if(!fullLook)wear=wear%3;redraw(false);break;
     case 'pose':pose=(pose+1)%4;redraw(false);break;
-    case 'wear-next':case 'wear-prev':wear=(wear+(act==='wear-next'?1:5))%6;pose=0;redraw();chime();break;
+    case 'wear-next':case 'wear-prev':{const count=looks(picked).length;wear=(wear+count+(act==='wear-next'?1:-1))%count;}pose=0;redraw();chime();break;
     case 'greet':{
       const greet=STORIES[picked][0].start;
       say(picked,greet,false,false,el);
@@ -236,7 +239,7 @@ document.addEventListener('keydown',e=>{
   if(game?.stage==='town'&&moveKey(e))return;
   if(!game&&['ArrowLeft','ArrowRight'].includes(e.key)){
     e.preventDefault();
-    app.querySelector('[data-do="pick"][data-id="'+IDS[(IDS.indexOf(picked)+(e.key==='ArrowRight'?1:5))%6]+'"]').click();
+    app.querySelector('[data-do="pick"][data-id="'+IDS[(IDS.indexOf(picked)+IDS.length+(e.key==='ArrowRight'?1:-1))%IDS.length]+'"]').click();
     app.querySelector('.pick.selected').focus();return;
   }
   if(e.key==='Escape'){settings();return;}

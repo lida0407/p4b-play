@@ -21,7 +21,7 @@ function updateMusicLabel(){
 }
 function settings(){
   const controls=[['autoplay','Play Polish automatically'],['translations','English translations'],['mini','Use map figures during visits'],['plMap','Polish map labels'],['music','Background music'],['effects','Sound effects'],['motion','Weather and motion']];
-  modal('Settings',languageMenu()+controls.map(([k,label])=>`<label class="toggle">${label}<input type="checkbox" data-pref="${k}" ${prefs[k]?'checked':''}></label>`).join('')+
+  modal('Settings',profileLink()+languageMenu()+(storyPack.settings?.()||'')+controls.map(([k,label])=>`<label class="toggle">${label}<input type="checkbox" data-pref="${k}" ${prefs[k]?'checked':''}></label>`).join('')+
     `<div class="musicBox">
     <small>${icon('music')} <span class="playingTitle"></span></small>
     <label class="toggle">Track<select data-pref="track">${Object.entries({auto:'Follow the scene',...trackTitles}).map(([id,title])=>`<option value="${id}" ${id===prefs.track?'selected':''}>${title}</option>`).join('')}</select></label>
@@ -48,17 +48,19 @@ function help(){
     <h3>Solo work</h3><p>Choose Work on the map for a day on your own. Read orders, label products, fill a two-item order and check the total. The base wage rises after three shifts and again after eight at the same place. Each first try adds 1 zł. Promoted workers can earn another 3 zł by completing a special order on the payslip. Try an optional application and interview on the Work screen.</p>
     <h3>Learning journal</h3><p>Open Polish → Learning journal for four weeks of everyday situations. Try both settings or build a sentence. Revisit up to five suggestions a day without spending time or coins.</p><h3>Everyday Polish</h3><p>Tap an underlined word or a book on a word tile for its meaning, base form and pronunciation. Save it to My words for review. The book beside an answer lets you inspect words before you commit. Use the speaker or the slow button to listen. Retry as often as you like. Visit a place six times to collect all six phrases, then try the listening and missing-word exercises.</p>
     <h3>Speak and replay</h3><p>In Polish, try Listen and repeat or answer three new conversations. No microphone is needed. After day 364 open your Year album to see your photos, friends, work and Polish. Replay lets you start as someone new or return to an existing story.</p>
-    <h3>Who’s who</h3><p>The other five main characters can become friends or romantic partners. Six neighbours have friendship stories and keepsakes. Buy gifts in shops and give one to today’s visitor after the lesson.</p>
+    <h3>Who’s who</h3><p>${IDS.length===6?'The other five main characters can become friends or romantic partners. Six neighbours have friendship stories and keepsakes.':'You can befriend or date any of the other '+(IDS.length-1)+' main characters. The '+PAL_IDS.length+' neighbours have friendship stories and keepsakes.'} Buy gifts in shops and give one to today’s visitor after the lesson.</p>
     <h3>Dating and vows</h3><p>Flirt or give a favourite gift to open a date in chapter four. After chapter five, you can ask for dates on outings. Once dating, try Date here to discover a short story in each of the 16 places. Share two dates and become partners from week 13. When you meet again, watch for the next step. Check Goals to track your path to a proposal or a wedding on day 364.</p>
     ${button('close','Got it','check')}`);
 }
 function ownProfile(){
   const c=CAST[game.me];
-  modal(c.name+' · Your story',`<p class="plot">${c.wish}</p>${tags(game.me)}
+  modal(c.name+' · Your story',`${profileLink()}<p class="plot">${c.wish}</p>${tags(game.me)}
   ${buildLink(game,game.me)}
   <h3>Wardrobe</h3><div class="dress">${looks(game.me).map((a,i)=>button('change','<img data-art="'+bodyArt(game.me,i)+'" alt="">'+a,null,'','data-n="'+i+'" aria-pressed="'+(!game.autoWear&&game.wear===i)+'"')).join('')}</div>
+  ${storyPack.sportLink?.(game.me,'gym','Gym & pool outfits')||''}
   ${wardrobeSeason(game)}
-  <small>Your map outfit changes here. The gym, pool and ballroom have their own dress codes. Story close-ups use the three portrait outfits.</small>
+  <small>${c.arrival?'Your outfit changes in town. The map shows a miniature day, summer or ballroom look. The gym and pool have their own outfits.':'Your map outfit changes here. The gym, pool and ballroom have their own dress codes. Story close-ups use the three portrait outfits.'}</small>
+  ${storyPack.storyPhotos?.(game.me)||''}
   <h3>Keepsakes</h3><p>${game.discoveries.length?game.discoveries.join(' · '):'Complete someone’s story to collect a keepsake.'}</p>
   <div class="actions">${button('calendar','Goals','calendar','soft')}${button('inventory','Backpack','pack','soft')}${button('album','Memories','heart','soft')}</div>`);
 }
@@ -72,11 +74,12 @@ function profile(id){
   const history=pal?c.arc.slice(0,f.n).map((text,i)=>`<details><summary>${en(c.lines[i])}</summary>${flash(id,c.lines[i])}<p>${text}</p></details>`).join(''):
     f.history.map(h=>`<details><summary>Day ${h.day} · ${h.title}</summary>
     ${h.festival?flash(COACH,h.reply)+flash(game.me,h.line):h.local||h.homeVisit?flash(id,h.reply)+flash(game.me,h.line):flash(game.me,h.line)+flash(id,h.reply)}<p>${h.detail}</p>${h.echo?flash(id,h.echo):''}</details>`).reverse().join('');
-  modal(c.name+' · '+(pal?palStatus(f):status(f)),`<img class="whole" data-art="${bodyArt(id,pal?0:f.dating?2:1)}" alt="${c.name}">
+  modal(c.name+' · '+(pal?palStatus(f):status(f)),`<img class="whole" data-art="${bodyArt(id,c.arrival?seasonalWear(game,id):pal?0:f.dating?2:1)}" alt="${c.name}">
     <div class="byline">${c.animal} · ${pal?'Friend only':c.age} · ${c.job}</div>
     ${pal?'':tags(id)}<p>${c.bio}</p>
     ${pal?meter(f)+'<b>'+Math.min(4,f.n)+' / 4 chapters · '+f.n+' visits</b>':(f.n>=2?'<p class="plot">'+c.secret+'</p>':'')+'<div class="layoutRow">'+meter(f)+'<small>'+f.n+' / 5 chapters · '+f.dates+' dates</small></div>'}
     ${buildLink(game,id)}
+    ${storyPack.storyPhotos?.(id)||''}
     ${talkMemories(id,f)}
     ${f.given?'<p>Last gift · '+GOODS[f.given][0]+'</p>':''}
     ${f.n>=(pal?4:5)?'<p class="keepsake">Keepsake · '+(c.keepsake||c.reward)+'</p>':''}

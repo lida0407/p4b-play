@@ -14,7 +14,7 @@ function chatBox(g){
   const talk=chatEntry(v.id,c.key);
   return `<div class="shortChat ${c.choice===null?'':'answered'}">
     ${c.choice===null?'':'<div class="said">'+star()+'<b>You</b> '+sentence(g.me,talk.answers[c.choice][0])+'</div>'}
-    ${homeLine(v.id,chatSpeech(v))}
+    ${storyPack.chatJoke?.(v)||storyPack.portraitLine?.(v.id,chatSpeech(v),c.choice===null?'thinking':c.choice?'surprised':'laugh')||homeLine(v.id,chatSpeech(v))}
     ${c.choice===null?'<div class="quickPair">'+talk.answers.map(([line],i)=>quickReply('chat-answer',i,line)).join('')+'</div>':''}
     </div>`;
 }
@@ -105,19 +105,19 @@ function pastimePanel(g){
   return `${head}${moment}${a.room?homeLine(id,a.room.line):''}
     ${e.date?homeLine(id,DATE_YES):''}
     ${a.favourite?'<b class="fond">'+star()+' One of '+name+'’s favourites</b>':''}
-    ${id?homeLine(id,a.reply):homeLine(COACH,KITCHEN.night)}
+    ${storyPack.cardJoke?.(id,a)||(id?homeLine(id,a.reply):homeLine(COACH,KITCHEN.night))}
     <div class="nightActions"><small>${e.stay?name+' is staying over':id?(e.date?'Date with ':'With ')+name:'A night to yourself'}</small>${bedtime(g)}</div>`;
 }
 function latePanel(g){
   const e=g.evening,id=e.guest,l=e.late,f=g.friends[id]||g.pals[id],row=LATE_TALKS[id][l.index],name=CITIZENS[id].name;
   const header=homeHeader(g,name+' · '+(g.pals[id]?'Friend only':status(f)),'One more talk');
-  if(!l.delta)return `${header}${homeLine(id,row[1])}
+  if(!l.delta)return `${header}${storyPack.portraitLine?.(id,row[1],'thinking')||homeLine(id,row[1])}
     <div class="atStake">${meter(f)}<small>Listen for what ${name} needs. Your reply is worth +2 or −2 hearts.</small></div>
     ${l.order.map((n,i)=>quickReply('late-answer',i,LATE_OPTIONS[row[0]][n])).join('')}`;
   return `${header}<div class="nightResult ${l.delta>0?'warm':'hurt'}" role="status">
     ${avatar(id,l.delta>0?1:6)}<b>${heartLabel(l.delta)}</b><span>${hearts(f)} total</span>${icon('heart','full')}</div>
     <small>You</small>${homeLine(g.me,LATE_OPTIONS[row[0]][l.choice])}
-    <small>${name}</small>${homeLine(id,row[2+l.choice])}
+    <small>${name}</small>${storyPack.portraitLine?.(id,row[2+l.choice],l.delta>0?(f.dating?'affectionate':'laugh'):g.pals[id]?'surprised':l.index?'annoyed':'sad')||homeLine(id,row[2+l.choice])}
     <p>${e.stay?'You leave a blanket on the sofa for '+name+'.':l.delta>0?'You sit a little closer as the city goes quiet.':'The room goes quiet for a moment.'}</p>
     <div class="nightActions">${button('person',name+'’s profile','heart','quiet')+bedtime(g)}</div>`;
 }

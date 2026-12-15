@@ -25,7 +25,7 @@ function homeLine(id,line,show=prefs.translations){
     ${show?'<small>'+en(line)+'</small>':''}</div>${homeSound(id,line)}</div>`;
 }
 function homeAnswer(g,action,key,title='',line=SEND[key]){
-  return `<div class="homeAnswer ${key==='date'?'roseAnswer':''}" ${action==='text-back'||action==='text-follow-up'?'':'data-selectable'}>
+  return `<div class="homeAnswer ${key==='date'?'roseAnswer':''}" ${action==='text-back'||action==='text-follow-up'||action.startsWith('interlude-')?'':'data-selectable'}>
     <div>${title?'<small class="intent">'+title+'</small>':''}<strong lang="pl">${sentence(g.me,line)}</strong>
       ${prefs.translations?'<small>'+en(line)+'</small>':''}</div>
     ${homeSound(g.me,line)}${button(action,icon('arrow'),null,'answerArrow','data-id="'+key+'" aria-label="'+en(line)+'"')}
@@ -36,7 +36,7 @@ function phoneView(play=true){
   if(!t){
     modal('Messages',`<div class="noMail">${icon('phone')}<h3>A quiet moment</h3></div>
       <p>${Object.values({...g.friends,...g.pals}).some(f=>f.n)?'No new plans today. Enjoy a little time to yourself.':'Finish a chapter or meet a neighbour in town. Someone you know may text you about coming over.'}</p>
-      ${scrapbookLink(g)}${button('close','Back','back','soft')}`);
+      ${storyPack.stickers?.(g)||''}${scrapbookLink(g)}${button('close','Back','back','soft')}`);
     return;
   }
   storeGame();
@@ -81,7 +81,7 @@ function phoneView(play=true){
       <small>${g.pals[id]?'Friend only':status(g.friends[id])}</small></div>
       <span>Day ${g.day}<br>${e?'Evening':g.morning?'Afternoon':g.stage==='town'?'Morning':'Daytime'}</span>
     </div><div class="bubbles">${rows}</div>
-    ${planTeaser(g,t)}${foot}${scrapbookLink(g)}</div>`);
+    ${planTeaser(g,t)}${foot}${storyPack.stickers?.(g)||''}${scrapbookLink(g)}</div>`);
   if(play&&e?.plan)say(...planRows(g)[0],false,true);
   else if(play)say(id,e?.reply?acknowledgement(e.reply):lines[0],false,true);
 }
@@ -93,7 +93,7 @@ function nightPortrait(g){
     <div class="roomLabel">${marker} <div><small>My apartment</small>
       <strong>${sentence(COACH,room)}</strong></div>${speakBtn(COACH,room)}</div>
     <img data-art="${hero}" alt="${CAST[g.me].name}">
-    ${company?'<img data-art="'+art(id,e.date?2:e.meal?['alex','kasia'].includes(id)?1:5:0)+'" alt="'+CITIZENS[id].name+'">':''}
+    ${company?'<img data-art="'+art(id,e.date?2:CITIZENS[id].arrival?0:e.meal?['alex','kasia'].includes(id)?1:5:0)+'" alt="'+CITIZENS[id].name+'">':''}
   </div>`;
 }
 function recipePicture(i,cl=''){
@@ -166,7 +166,7 @@ function cocoaConversation(g){
   }
   const lines=id?visitLines(g):null;
   const drawing={alex:'a camera',ola:'a paper boat',bruno:'a loaf of bread',kasia:'a treble clef',leon:'a tram',maja:'a tulip',zofia:'a postage stamp',iga:'an open book',franek:'a wave',bolek:'a little train',ewa:'a film reel',tadek:'a scarf'};
-  const copy=id?(e.date?'You hold hands while the last tram disappears around the corner.':'You talk until the windows steam up. '+name+' draws '+drawing[id]+' in the mist.'):'You sit by the window until the last lights go out across the street.';
+  const copy=id?(e.date?'You hold hands while the last tram disappears around the corner.':'You talk until the windows steam up. '+name+' draws '+(drawing[id]||CITIZENS[id].drawing)+' in the mist.'):'You sit by the window until the last lights go out across the street.';
   return `${homeHeader(g,'Day '+g.day+' · Night',!id?'Sweet dreams':e.date?'A date at home':'One last sip')}
     ${id?'':recipePicture(3,'cupPicture')}<p>${e.room?e.room.text+' ':''}${copy}</p>
     ${e.room?homeLine(id,e.room.line):''}

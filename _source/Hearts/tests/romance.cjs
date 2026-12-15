@@ -35,6 +35,9 @@ async function run(engine){
     const load=()=>p.evaluate(()=>localStorage.getItem('p4b.hearts.1'));
     const illustrated=await p.evaluate(()=>Object.hasOwn(ASSETS,'romance-bruno-kasia-summer'));
     assert.equal(illustrated,process.argv.includes('--local-art'));
+    const pack=illustrated?fs.readdirSync(path.join(__dirname,'../art'))
+      .filter(f=>/^romance-[a-z0-9-]+\.webp$/.test(f)).map(f=>f.slice(0,-5)).sort():[];
+    assert.deepEqual(await p.evaluate(()=>Object.keys(ASSETS).filter(k=>k.startsWith('romance-')).sort()),pack);
     assert.equal(await load(),released);
     await act('moment');
     await tap('[data-word="pocałuj"]');
@@ -52,7 +55,9 @@ async function run(engine){
     const chosen=await load();
     const before=JSON.parse(released).slots.bruno,after=JSON.parse(chosen).slots.bruno;
     assert.deepEqual(after.romance,{'kasia-summer':[92,1]});
-    for(const k of ['friends','day','diary','festival','stage','coins','partner','bag'])assert.deepEqual(before[k],after[k]);
+    for(const [id,f] of Object.entries(before.friends))assert.deepEqual(after.friends[id],f);
+    assert.equal(Object.keys(after.friends).length,13);
+    for(const k of ['day','diary','festival','stage','coins','partner','bag'])assert.deepEqual(before[k],after[k]);
     assert.ok(after.lessons.length>before.lessons.length);
     assert.ok(chosen.length<900000);
     await p.reload();
@@ -69,12 +74,21 @@ async function run(engine){
       let total=0;
       const checkArt=m=>{
         const pair=pairKey(m.me,m.id),pic=momentArt(m);
+        if(m.kind==='summer'){
+          const scene=m.choice===undefined?'summer':['kiss','hug','quiet'][m.choice];
+          const key='romance-'+pair+'-'+scene;
+          require(pic===(m.choice!==2&&Object.hasOwn(ASSETS,key)?key:''),'wrong summer scene '+key);
+        }
         if(pic){
           require(art&&pic.startsWith('romance-'+pair+'-')&&m.choice!==2,pic);
           images.add(pic);
         }else{
           const view=momentPicture(m);
-          require(view.includes('data-art="'+m.me)&&view.includes('data-art="'+m.id),'wrong sprites');
+          const sprites=[...view.matchAll(/data-art="([^"]+)"/g)].slice(1).map(match=>match[1]);
+          for(const [i,id] of [m.me,m.id].entries()){
+            const key=CAST[id].arrival?bodyArt(id,m.kind==='summer'?1:m.kind==='winter'?5:0):id;
+            require(sprites[i]?.startsWith(key),'wrong sprite for '+id);
+          }
           for(const [,key] of view.matchAll(/data-art="([^"]+)"/g))require(Object.hasOwn(ASSETS,key),'missing '+key);
         }
       };
@@ -123,9 +137,13 @@ async function run(engine){
       g.festival.id='bruno';g.festival.step='choose';require(!dateMoment(g),'unfinished');
       g.romance={'bruno-summer':[92,17]};g.festival.step='done';require(dateMoment(g),'invalid memory');
       g.stage='result';delete g.festival;g.scene={date:true,id:'bruno'};require(dateMoment(g),'outing');
-      return [total,pairs.size,images.size];
+      return [total,pairs.size,[...images].sort()];
     },illustrated);
-    assert.deepEqual(checks,[450,15,illustrated?21:0]);
+    // Standalone invitations are covered by phase8.cjs. None of their images
+    // should be reached through a seasonal or legacy home choice.
+    const extra=illustrated?require('../phase8/scenes.json').map(s=>s.art):[];
+    assert.deepEqual(pack.filter(k=>extra.includes(k)),[...extra].sort());
+    assert.deepEqual(checks,[2730,91,pack.filter(k=>!extra.includes(k))]);
     for(const [width,height] of [[320,568],[844,390],[1280,760]]){
       await p.setViewportSize({width,height});
       await p.evaluate(()=>{
@@ -152,7 +170,7 @@ async function run(engine){
     assert.match(await p.locator('#modalHeading').innerText(),/Maja & Ola/);
     assert.equal(await load(),archive);
     assert.deepEqual(errors,[]);
-    console.log(engine.name(),illustrated?'local illustrations':'public sprites','released concert, 450 choices, all 30 roles, album, vows, home & late talk, phone and replay passed');
+    console.log(engine.name(),illustrated?'local illustrations':'public sprites','released concert, 2730 choices, all 182 roles, album, vows, home & late talk, phone and replay passed');
   }finally{await b.close()}
 }
 (async()=>{for(const engine of [chromium,webkit])await run(engine)})().catch(err=>{console.error(err);process.exitCode=1});

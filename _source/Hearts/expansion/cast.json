@@ -1,0 +1,646 @@
+{
+  "witek": {
+    "id": "witek",
+    "role": "playable",
+    "species": "cat",
+    "gender": "he",
+    "name": "Witek",
+    "age": 32,
+    "job": "Record shop owner",
+    "animal": "British Shorthair",
+    "title": "Side B",
+    "bio": "At his shop in Żoliborz, Witek can find a song from three hummed notes. The one tune he can’t place is the waltz his parents danced to in the kitchen.",
+    "alt": "A round blue-grey cat with brass spectacles hugs a vinyl record in a plum sleeve.",
+    "question": {
+      "pl": "Znasz tę melodię?",
+      "en": "Do you know this tune?"
+    },
+    "choices": [
+      {
+        "answer": {
+          "pl": "Tak, to walc.",
+          "en": "Yes, it’s a waltz."
+        },
+        "reply": {
+          "pl": "Raz, dwa, trzy… Zatańczymy?",
+          "en": "One, two, three… Shall we dance?"
+        }
+      },
+      {
+        "answer": {
+          "pl": "Zagraj jeszcze raz.",
+          "en": "Play it again."
+        },
+        "reply": {
+          "pl": "Tylko poczekaj na fortepian.",
+          "en": "Just wait for the piano."
+        }
+      }
+    ],
+    "voice": "M2"
+  },
+  "pola": {
+    "id": "pola",
+    "role": "playable",
+    "species": "cat",
+    "gender": "she",
+    "name": "Pola",
+    "age": 25,
+    "job": "Planetarium guide",
+    "animal": "White shorthair",
+    "title": "A hole in the clouds",
+    "bio": "Pola can put a thousand stars on the planetarium ceiling. After work she takes a folding chair down to the river to find just one. Tonight she’s brought a second chair.",
+    "alt": "A white cat with mismatched eyes and a starry blue cape points up from her star chart.",
+    "question": {
+      "pl": "Widzisz tę jasną gwiazdę?",
+      "en": "Can you see that bright star?"
+    },
+    "choices": [
+      {
+        "answer": {
+          "pl": "Tuż nad mostem?",
+          "en": "Just above the bridge?"
+        },
+        "reply": {
+          "pl": "Tak! Pomyśl życzenie.",
+          "en": "Yes! Make a wish."
+        }
+      },
+      {
+        "answer": {
+          "pl": "Tę, która miga?",
+          "en": "The one that’s blinking?"
+        },
+        "reply": {
+          "pl": "To samolot. Lecimy?",
+          "en": "That’s a plane. Shall we go?"
+        }
+      }
+    ],
+    "voice": "F1"
+  },
+  "anka": {
+    "id": "anka",
+    "role": "playable",
+    "species": "squirrel",
+    "gender": "she",
+    "name": "Anka",
+    "age": 25,
+    "job": "Skating instructor",
+    "animal": "Red squirrel",
+    "title": "The first lap",
+    "bio": "Anka teaches beginners to skate on the Vistula promenade. She knows every crack in the pavement. Ask her how she learned to stop and she’ll point to a particularly sturdy bench.",
+    "alt": "A red squirrel with a coral bow waves as she glides on roller skates.",
+    "question": {
+      "pl": "Jedziemy razem?",
+      "en": "Shall we skate together?"
+    },
+    "choices": [
+      {
+        "answer": {
+          "pl": "Tak, ale powoli.",
+          "en": "Yes, but slowly."
+        },
+        "reply": {
+          "pl": "Daj mi łapkę. Mamy czas.",
+          "en": "Give me your paw. We’ve got time."
+        }
+      },
+      {
+        "answer": {
+          "pl": "A jak się zatrzymać?",
+          "en": "How do I stop?"
+        },
+        "reply": {
+          "pl": "Najpierw ugnij kolana.",
+          "en": "Bend your knees first."
+        }
+      }
+    ],
+    "voice": "F4"
+  },
+  "felek": {
+    "id": "felek",
+    "role": "playable",
+    "species": "dog",
+    "gender": "he",
+    "name": "Felek",
+    "age": 31,
+    "job": "Pierogi chef",
+    "animal": "Corgi",
+    "title": "The odd one out",
+    "bio": "At his little kitchen in Praga, Felek folds each flavour of pierogi a different way. His niece helped out this morning. Now every single one looks like a tiny sun.",
+    "alt": "A smiling red and white corgi in a green apron offers three pierogi on a blue floral plate.",
+    "question": {
+      "pl": "Z czym są te pierogi?",
+      "en": "What’s in these pierogi?"
+    },
+    "choices": [
+      {
+        "answer": {
+          "pl": "Chyba z kapustą.",
+          "en": "Cabbage, I think."
+        },
+        "reply": {
+          "pl": "Ojej, to jagody! Schowaj cebulę!",
+          "en": "Oh dear, it’s blueberries! Put the onions away!"
+        }
+      },
+      {
+        "answer": {
+          "pl": "Spróbujemy?",
+          "en": "Shall we try them?"
+        },
+        "reply": {
+          "pl": "Jasne! Ten największy jest dla ciebie.",
+          "en": "Of course! The biggest one is yours."
+        }
+      }
+    ],
+    "voice": "M1"
+  },
+  "nina": {
+    "id": "nina",
+    "role": "neighbour",
+    "species": "cat",
+    "gender": "she",
+    "name": "Nina",
+    "age": 26,
+    "job": "Bicycle courier",
+    "animal": "Calico",
+    "title": "The letter with no number",
+    "bio": "Nina can cross Praga faster than the tram. Today she’s on her third lap of the same street. The address on her last letter reads “the blue gate with the singing canary.”",
+    "alt": "A calico in a yellow raincoat holds out an envelope sealed with a heart.",
+    "question": {
+      "pl": "Słyszysz tego ptaka?",
+      "en": "Can you hear that bird?"
+    },
+    "choices": [
+      {
+        "answer": {
+          "pl": "Tak, za bramą.",
+          "en": "Yes, behind the gate."
+        },
+        "reply": {
+          "pl": "To tutaj! Zadzwonisz?",
+          "en": "This is it! Will you ring the bell?"
+        }
+      },
+      {
+        "answer": {
+          "pl": "To mój telefon.",
+          "en": "That’s my phone."
+        },
+        "reply": {
+          "pl": "O nie! Jadę za tobą od mostu!",
+          "en": "Oh no! I’ve been following you since the bridge!"
+        }
+      }
+    ],
+    "voice": "F5"
+  },
+  "lila": {
+    "id": "lila",
+    "role": "neighbour",
+    "species": "cat",
+    "gender": "she",
+    "name": "Lila",
+    "age": 28,
+    "job": "Ceramicist",
+    "animal": "Seal-point Siamese",
+    "title": "The spare cup",
+    "bio": "Lila paints a different flower on every cup in her Mokotów studio. She’s kept the first two for herself. Tonight she sets both on the table by the window.",
+    "alt": "A blue-eyed Siamese cat in a lilac coat offers a cobalt teapot painted with daisies.",
+    "question": {
+      "pl": "Napijesz się herbaty?",
+      "en": "Would you like some tea?"
+    },
+    "choices": [
+      {
+        "answer": {
+          "pl": "Tak, z cytryną.",
+          "en": "Yes, with lemon."
+        },
+        "reply": {
+          "pl": "Jeden plasterek czy dwa?",
+          "en": "One slice or two?"
+        }
+      },
+      {
+        "answer": {
+          "pl": "A masz kawę?",
+          "en": "Do you have coffee?"
+        },
+        "reply": {
+          "pl": "Mam. Wybierz sobie filiżankę.",
+          "en": "I do. Pick a cup."
+        }
+      }
+    ],
+    "voice": "F3"
+  },
+  "radek": {
+    "id": "radek",
+    "role": "neighbour",
+    "species": "cat",
+    "gender": "he",
+    "name": "Radek",
+    "age": 30,
+    "job": "Ferry skipper",
+    "animal": "Silver Maine Coon",
+    "title": "The passenger who flies",
+    "bio": "Radek counts everyone aboard his Vistula ferry, including a grey heron that rides on the rail. The bird missed the morning crossing. Radek has his binoculars out.",
+    "alt": "A silver striped cat with a huge plumed tail and brass binoculars scans the river.",
+    "question": {
+      "pl": "Gdzie jest czapla?",
+      "en": "Where’s the heron?"
+    },
+    "choices": [
+      {
+        "answer": {
+          "pl": "Tam, pod mostem!",
+          "en": "There, under the bridge!"
+        },
+        "reply": {
+          "pl": "Widzę ją! Ma rybę!",
+          "en": "I see her! She’s got a fish!"
+        }
+      },
+      {
+        "answer": {
+          "pl": "Za tobą!",
+          "en": "Behind you!"
+        },
+        "reply": {
+          "pl": "A ja tu na nią czekam!",
+          "en": "And here I am waiting for her!"
+        }
+      }
+    ],
+    "voice": "M4"
+  },
+  "maks": {
+    "id": "maks",
+    "role": "neighbour",
+    "species": "squirrel",
+    "gender": "he",
+    "name": "Maks",
+    "age": 31,
+    "job": "Ice cream maker",
+    "animal": "Grey squirrel",
+    "title": "One last scoop",
+    "bio": "Maks closes his ice cream cart in Łazienki Park at six. At five to six, a little queue forms. That’s when he lets the last customer invent tomorrow’s flavour.",
+    "alt": "A plump grey squirrel in a pistachio cap presents a strawberry and mint ice cream cone.",
+    "question": {
+      "pl": "Co dodamy do lodów?",
+      "en": "What shall we add to the ice cream?"
+    },
+    "choices": [
+      {
+        "answer": {
+          "pl": "Garść malin.",
+          "en": "A handful of raspberries."
+        },
+        "reply": {
+          "pl": "Świetnie! A może jeszcze mięta?",
+          "en": "Great! How about some mint too?"
+        }
+      },
+      {
+        "answer": {
+          "pl": "Orzechy laskowe!",
+          "en": "Hazelnuts!"
+        },
+        "reply": {
+          "pl": "Chwileczkę… Gdzie ja je schowałem?",
+          "en": "One moment… Where did I hide them?"
+        }
+      }
+    ],
+    "voice": "M3"
+  },
+  "tola": {
+    "id": "tola",
+    "role": "neighbour",
+    "species": "squirrel",
+    "gender": "she",
+    "name": "Tola",
+    "age": 28,
+    "job": "Jazz saxophonist",
+    "animal": "Dark squirrel",
+    "title": "Three notes from Praga",
+    "bio": "Tola ends every set in Praga with three notes she once heard through an open window. Tonight, someone in the back row whistles the next three. She pulls up a chair.",
+    "alt": "A dark squirrel in a raspberry jacket and gold hoops holds a brass alto saxophone.",
+    "question": {
+      "pl": "Skąd znasz tę melodię?",
+      "en": "How do you know that tune?"
+    },
+    "choices": [
+      {
+        "answer": {
+          "pl": "Z radia.",
+          "en": "From the radio."
+        },
+        "reply": {
+          "pl": "To chyba muszę częściej słuchać radia!",
+          "en": "I guess I should listen to the radio more often!"
+        }
+      },
+      {
+        "answer": {
+          "pl": "Babcia mi ją śpiewała.",
+          "en": "My grandma used to sing it to me."
+        },
+        "reply": {
+          "pl": "Zaśpiewasz mi kawałek?",
+          "en": "Will you sing me a little of it?"
+        }
+      }
+    ],
+    "voice": "F5"
+  },
+  "mila": {
+    "id": "mila",
+    "role": "neighbour",
+    "species": "dog",
+    "gender": "she",
+    "name": "Mila",
+    "age": 26,
+    "job": "Street painter",
+    "animal": "Dachshund",
+    "title": "The blue window",
+    "bio": "Mila has painted the same Old Town square eleven times. Every time, someone behind a blue window waves at her. Today the window is open and there’s a little easel on the sill.",
+    "alt": "A chocolate dachshund in a raspberry beret holds a palette and paintbrush.",
+    "question": {
+      "pl": "Jak myślisz, kto tam mieszka?",
+      "en": "Who do you think lives there?"
+    },
+    "choices": [
+      {
+        "answer": {
+          "pl": "Może malarka?",
+          "en": "Maybe a painter?"
+        },
+        "reply": {
+          "pl": "Ciekawe, czy też mnie maluje!",
+          "en": "I wonder if she’s painting me too!"
+        }
+      },
+      {
+        "answer": {
+          "pl": "Chodźmy zapytać.",
+          "en": "Let’s go and ask."
+        },
+        "reply": {
+          "pl": "Dobrze. Wezmę jeden z obrazów.",
+          "en": "All right. I’ll bring one of the paintings."
+        }
+      }
+    ],
+    "voice": "F1"
+  },
+  "klara": {
+    "id": "klara",
+    "role": "neighbour",
+    "species": "dog",
+    "gender": "she",
+    "name": "Klara",
+    "age": 29,
+    "job": "Architect",
+    "animal": "Dalmatian",
+    "title": "Room for one more",
+    "bio": "Klara is redesigning a courtyard in Muranów. Every neighbour has asked for something different. She rolls out the plans and points to one last patch of sunshine.",
+    "alt": "A Dalmatian architect wears red glasses and a rust coat and carries rolled plans.",
+    "question": {
+      "pl": "Co tu postawimy?",
+      "en": "What shall we put here?"
+    },
+    "choices": [
+      {
+        "answer": {
+          "pl": "Długą ławkę.",
+          "en": "A long bench."
+        },
+        "reply": {
+          "pl": "Na ile osób? Zmieści się osiem!",
+          "en": "For how many people? We can fit eight!"
+        }
+      },
+      {
+        "answer": {
+          "pl": "Stół do szachów.",
+          "en": "A chess table."
+        },
+        "reply": {
+          "pl": "Świetnie! Grasz białymi czy czarnymi?",
+          "en": "Great! Do you play white or black?"
+        }
+      }
+    ],
+    "voice": "F4"
+  },
+  "olek": {
+    "id": "olek",
+    "role": "neighbour",
+    "species": "dog",
+    "gender": "he",
+    "name": "Olek",
+    "age": 28,
+    "job": "Street guitarist",
+    "animal": "Golden retriever",
+    "title": "A song for the last ferry",
+    "bio": "Olek plays on the Vistula steps until the last ferry leaves. The skipper always sounds the horn on the final beat. Tonight Olek needs someone to sing the chorus.",
+    "alt": "A golden retriever in a teal beanie strums an acoustic guitar.",
+    "question": {
+      "pl": "Zaśpiewasz ze mną?",
+      "en": "Will you sing with me?"
+    },
+    "choices": [
+      {
+        "answer": {
+          "pl": "Tak, ale nie znam słów.",
+          "en": "Yes, but I don’t know the words."
+        },
+        "reply": {
+          "pl": "Są tylko dwa. „Wracaj jutro!”",
+          "en": "There are only two. “Come back tomorrow!”"
+        }
+      },
+      {
+        "answer": {
+          "pl": "Wolę klaskać.",
+          "en": "I’d rather clap."
+        },
+        "reply": {
+          "pl": "To zaczynamy! Raz, dwa, trzy!",
+          "en": "Here we go! One, two, three!"
+        }
+      }
+    ],
+    "voice": "M1"
+  },
+  "roza": {
+    "id": "roza",
+    "role": "playable",
+    "species": "fox",
+    "gender": "she",
+    "name": "Róża",
+    "age": 29,
+    "job": "Tango teacher",
+    "animal": "Red fox",
+    "title": "The empty beat",
+    "bio": "Róża runs a tango night in Praga. She can lead a room of strangers through a difficult turn. Asking one person to stay for the last dance is harder.",
+    "alt": "A red fox with a rose hair clip, red belted coat and cream scarf.",
+    "question": {
+      "pl": "Zatańczysz ze mną?",
+      "en": "Will you dance with me?"
+    },
+    "choices": [
+      {
+        "answer": {
+          "pl": "Tak, ale powoli.",
+          "en": "Yes, but slowly."
+        },
+        "reply": {
+          "pl": "Mamy całą noc.",
+          "en": "We have all night."
+        }
+      },
+      {
+        "answer": {
+          "pl": "Ty prowadzisz.",
+          "en": "You lead."
+        },
+        "reply": {
+          "pl": "Daj mi rękę.",
+          "en": "Give me your hand."
+        }
+      }
+    ],
+    "voice": "F1",
+    "ball": true
+  },
+  "nika": {
+    "id": "nika",
+    "role": "playable",
+    "species": "leopard",
+    "gender": "she",
+    "name": "Nika",
+    "age": 27,
+    "job": "Synth musician",
+    "animal": "Snow leopard",
+    "title": "Track zero",
+    "bio": "Nika makes dance music from sounds she records on the night tram. One mystery chord has her riding the same loop every Friday.",
+    "alt": "A snow leopard with teal headphones and a dark teal jacket.",
+    "question": {
+      "pl": "Słyszysz ten dźwięk?",
+      "en": "Can you hear that sound?"
+    },
+    "choices": [
+      {
+        "answer": {
+          "pl": "Tak, jeszcze raz!",
+          "en": "Yes, one more time!"
+        },
+        "reply": {
+          "pl": "Załóż słuchawki.",
+          "en": "Put on the headphones."
+        }
+      },
+      {
+        "answer": {
+          "pl": "Trochę ciszej.",
+          "en": "A little quieter."
+        },
+        "reply": {
+          "pl": "Tak lepiej?",
+          "en": "Is that better?"
+        }
+      }
+    ],
+    "voice": "F4",
+    "ball": true
+  },
+  "daria": {
+    "id": "daria",
+    "role": "playable",
+    "species": "otter",
+    "gender": "she",
+    "name": "Daria",
+    "age": 31,
+    "job": "Boat skipper",
+    "animal": "River otter",
+    "title": "Two tickets upstream",
+    "bio": "Daria knows the sandbanks of the Vistula by heart. In her jacket she keeps two unused tickets for a trip she has never taken as a passenger.",
+    "alt": "A river otter with a golden scarf and a navy sailor coat.",
+    "question": {
+      "pl": "Płyniesz ze mną?",
+      "en": "Are you coming with me by boat?"
+    },
+    "choices": [
+      {
+        "answer": {
+          "pl": "Dokąd płyniemy?",
+          "en": "Where are we sailing?"
+        },
+        "reply": {
+          "pl": "Pod most.",
+          "en": "Under the bridge."
+        }
+      },
+      {
+        "answer": {
+          "pl": "Mam dwa bilety.",
+          "en": "I have two tickets."
+        },
+        "reply": {
+          "pl": "Jeden dla mnie?",
+          "en": "One for me?"
+        }
+      }
+    ],
+    "voice": "F3",
+    "ball": true
+  },
+  "jagna": {
+    "id": "jagna",
+    "role": "playable",
+    "species": "deer",
+    "gender": "she",
+    "name": "Jagna",
+    "age": 30,
+    "job": "Perfumer",
+    "animal": "Fallow deer",
+    "title": "Rain under glass",
+    "bio": "Jagna blends perfume in a tiny studio in Mokotów. People bring her memories in place of orders. This summer she has finally brought one of her own.",
+    "alt": "A spotted doe in a green embroidered coat and a lilac scarf.",
+    "question": {
+      "pl": "Czym tu pachnie?",
+      "en": "What does it smell like here?"
+    },
+    "choices": [
+      {
+        "answer": {
+          "pl": "Deszczem.",
+          "en": "Like rain."
+        },
+        "reply": {
+          "pl": "Też tak myślę.",
+          "en": "I think so too."
+        }
+      },
+      {
+        "answer": {
+          "pl": "Twoimi perfumami.",
+          "en": "Like your perfume."
+        },
+        "reply": {
+          "pl": "Podejdź bliżej.",
+          "en": "Come closer."
+        }
+      }
+    ],
+    "voice": "F5",
+    "ball": true
+  }
+}

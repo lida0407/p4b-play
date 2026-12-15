@@ -165,7 +165,7 @@ const PAL_IDS=Object.keys(NEIGHBOURS);
 const CITIZENS={...CAST,...NEIGHBOURS};
 const YEAR_END=52*7;
 const EXTRA_LOOKS=['Gym kit','Swim kit','Weekend'];
-const looks=id=>CAST[id].coats.concat(EXTRA_LOOKS);
+const looks=id=>CAST[id].arrival?CAST[id].coats:CAST[id].coats.concat(EXTRA_LOOKS);
 const roundName=g=>Math.ceil(g.day/7);
 const PLACE_WORDS=VENUES.map(k=>PLACES[k][1]+'|'+PLACES[k][0]);
 const GOODS={
