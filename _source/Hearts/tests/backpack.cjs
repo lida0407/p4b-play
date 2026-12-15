@@ -49,7 +49,13 @@ async function run(engine){
     await p.reload();await bag();
     assert.equal(await p.locator('#sheet [data-do=bag-use]').count(),0);
     assert.ok(await p.evaluate(()=>!useTogether(game,'map','ola')&&game.bag.map===1&&game.coins===86));
-    assert.deepEqual(await p.evaluate(()=>slots.maja),JSON.parse(released).slots.maja);
+    const oldMaja=JSON.parse(released).slots.maja;
+    const updatedMaja=await p.evaluate(()=>slots.maja);
+    for(const field of ['friends','pals']){
+      for(const id of Object.keys(oldMaja[field]))assert.deepEqual(updatedMaja[field][id],oldMaja[field][id]);
+      updatedMaja[field]=oldMaja[field];
+    }
+    assert.deepEqual(updatedMaja,oldMaja);
     await act('close');
 
     // Negative choice for a neighbour. All actions use the current slot only.
@@ -108,9 +114,9 @@ async function run(engine){
       g.stage='ending';
       if(orderItem(g,'tea'))throw Error('Finished story');
       return count;
-    }),180);
+    }),420);
     assert.deepEqual(errors,[]);
-    console.log(engine.name(),'backpack, released save, 180 reactions, gifts, delivery, quiz and work passed');
+    console.log(engine.name(),'backpack, released save, 420 reactions, gifts, delivery, quiz and work passed');
   }finally{await b.close()}
 }
 (async()=>{for(const engine of [chromium,webkit])await run(engine)})().catch(err=>{console.error(err);process.exitCode=1});

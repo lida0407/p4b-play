@@ -94,3 +94,53 @@ function drinkWater(g){
   if(!canDrink(g)||!takeGood(g,'bottle'))return false;
   g.shift.water=true;return true;
 }
+
+// The delivery pays the shelf price plus a fee. The one daily payout is
+// independent of friendship, daytime slots and the daily shared item.
+const ERRANDS={
+  postcard:'street',film:'river',ink:'library',cake:'bakery',honey:'market',
+  tea:'cafe',dinner:'bistro',ribbon:'shop',roses:'florist'
+};
+const errandPay=k=>GOODS[k][3]+5;
+const errandDone=g=>g.errands?.day===g.day&&!!g.errands.paid;
+function errandTask(g,k){
+  if(!Object.hasOwn(ERRANDS,k)||!bagOpen(g)||!(g.bag?.[k]>0)||errandDone(g))return null;
+  const state=g.errands?.day===g.day?g.errands.tasks?.[k]:null;
+  const step=state?.step===1?1:0,wrong=Array.isArray(state?.wrong)?state.wrong:[];
+  const place=ERRANDS[k],bank=CITY_LINES[place],seed=drawSeed(g,'errand-'+k+'-'+g.day);
+  const line=shuffle(bank,seed)[step],list=alternatives(line,seed+step,bank);
+  return {place,step,wrong,line,list,answer:list.indexOf(line)};
+}
+function answerErrand(g,k,day,step,n){
+  const task=errandTask(g,k);
+  if(!task||g.day!==day||task.step!==step||![0,1,2].includes(n)||task.wrong.includes(n))return null;
+  const ok=task.answer===n;
+  if(ok&&step===1&&!takeGood(g,k))return null;
+  if(g.errands?.day!==day)g.errands={day,tasks:{}};
+  const e=g.errands;
+  (e.tasks??={})[k]={step,wrong:task.wrong};
+  recallRecord(g,learn(g,COACH,task.line),ok,task.wrong.length>0,task.place);
+  if(!ok)e.tasks[k].wrong.push(n);
+  else if(step===0)e.tasks[k]={step:1,wrong:[]};
+  else{
+    e.paid=k;e.tasks={};
+    g.coins+=errandPay(k);
+  }
+  return ok;
+}
+const canPlant=g=>bagOpen(g)&&g.bag?.seeds>0&&g.day<=YEAR_END-2&&!(g.harvestDay>g.day);
+function plantSeeds(g){
+  if(!canPlant(g)||!takeGood(g,'seeds'))return false;
+  g.harvestDay=g.day+2;
+  return true;
+}
+function harvestGarden(g){
+  if(g.harvestDay!==g.day)return;
+  const a=apartment(g);
+  for(const [k,n] of [['tomato',3],['carrot',2]]){
+    a.stock[k]=foodCount(g,k)+n;
+    learn(g,COACH,GROCERIES[k][0]);
+  }
+  delete g.harvestDay;
+  g.lastHarvest=g.day;
+}

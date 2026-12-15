@@ -177,7 +177,8 @@ function tryDaily(g,i){
   if(list[i]!==answer){v.wrong.push(i);recallRecord(g,t,false,false,v.key);return false}
   recallRecord(g,t,true,v.usedHint||v.wrong.length,v.key);
   v.done=true;
-  g.coins+=6;
+  if(v.key==='pool'&&g.bag?.goggles>0)v.gogglesBonus=3;
+  g.coins+=6+(v.gogglesBonus||0);
   g.progress[v.key]=(g.progress[v.key]||0)+1;
   const p=g.pals[v.id];
   if(!p||!v.greeting)openChat(g);
@@ -294,7 +295,11 @@ function endDay(g){
   delete g.festival;
   delete g.inbox;
   g.scene=null;g.visit=null;g.shift=null;
-  if(g.day<YEAR_END){g.day++;g.stage='town';return true}
+  if(g.day<YEAR_END){
+    g.day++;g.stage='town';
+    if(g.harvestDay===g.day)harvestGarden(g);
+    return true;
+  }
   // The final day is played in full. Only a mutually chosen partner can propose.
   const id=g.partner||Object.keys(g.friends).filter(id=>g.friends[id].n).sort((a,b)=>g.friends[b].history.length-g.friends[a].history.length)[0];
   if(!id){g.stage='ending';return true}

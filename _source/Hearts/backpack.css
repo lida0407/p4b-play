@@ -72,3 +72,21 @@
   .packPeople .listRow{padding-inline:6px}
   .packPeople .listRow .avatar{width:36px}
 }
+
+.catalog:has(.shopBenefit){display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;row-gap:5px}
+.shopBenefit{grid-column:1/-1;color:#a6e4cc;line-height:1.35}
+.packBonus{color:var(--gold)}
+.errandTicket,.errandPrompt{display:flex;align-items:center;gap:10px}
+.errandTicket{padding:10px 12px;border:1px dashed #ffc88677;border-radius:14px;background:#42334c}
+.errandTicket small{display:block;color:var(--faint)}
+.errandTicket b{color:var(--gold)}
+.errandTicket .packArt,.errandPrompt .round{flex:none}
+.errandPrompt{margin-top:8px;font-size:1.12em}
+.errandPrompt strong{flex:1}
+.errand .multi{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.errand .choice{width:100%;min-height:44px}
+@media(max-width:490px){
+  .catalog:has(.shopBenefit){display:grid;grid-template-columns:minmax(0,1fr) auto auto}
+  .catalog:has(.shopBenefit)>.icon{display:none}
+  .errandPrompt{gap:5px}
+}

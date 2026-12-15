@@ -21,14 +21,23 @@ function bagArt(k){
 }
 const bagData=(k,id='')=>'data-item="'+k+'" data-id="'+id+'"';
 const bagTab=(id,k='')=>bagData(k,id);
+const ERRAND_TITLES={
+  postcard:'Mail a postcard',film:'Photograph the river',ink:'Label library shelves',
+  cake:'Deliver a birthday cake',honey:'Stock the honey stall',tea:'Serve afternoon tea',
+  dinner:'Cater a dinner for two',ribbon:'Wrap a parcel',roses:'Deliver a bouquet'
+};
 function bagBenefit(g,k){
   switch(k){
     case 'book':return g.bookDay===g.day?'Book hint used today. Try again tomorrow.':'Rule out a wrong answer once a day. Open your bag before answering a visit quiz.';
     case 'map':return g.mapDeliveryDay===g.day?'Free delivery used today. It returns tomorrow.':'Keep for one free delivery per day, starting with your next order.';
     case 'bottle':return 'Drink before task 1 at work for +2 zł per first-try task this shift.';
-    case 'cake':case 'honey':return TOGETHER[k][0]+' or have a night snack after an evening activity.';
+    case 'seeds':return 'Plant one packet. In two days the kitchen gets 3 tomatoes and 2 carrots.';
+    case 'goggles':return 'Keep for an extra 3 zł on every pool lesson.';
+    case 'record':return 'Keep for an extra 4 zł on every vinyl night. Requires a record player.';
     case 'rings':return 'Keep for the final dance. Wedding bands are optional for vows.';
-    default:return TOGETHER[k][0]+'. Pick someone to try it with for +1 or −1 heart.';
+    default:return ERRAND_TITLES[k]+' · +'+errandPay(k)+' zł · '+
+      (errandDone(g)?'Next errand tomorrow.':'One delivery a day. No activity slot needed.')+
+      (helpingItems.includes(k)?' '+TOGETHER[k][0]+' or have a night snack after an evening activity.':'');
   }
 }
 function bagHome(g){
@@ -47,11 +56,14 @@ function bagDetail(g,k,shop){
     actions=button('bag-order',owned?'Owned':g.coins<price?'Need '+(price-g.coins)+' zł more':'Buy · '+price+' zł',null,'primary slim',bagData(k)+(owned||g.coins<price?' disabled':''));
   }else if(bagOpen(g)&&k!=='rings'){
     const id=g.visit?.id;
+    if(errandTask(g,k))actions+=button('bag-errand','Paid errand · +'+errandPay(k)+' zł','briefcase','primary slim',bagData(k));
+    if(canPlant(g)&&k==='seeds')actions+=button('bag-plant','Plant 1 packet','leaf','primary slim',bagData(k));
+    if(k==='seeds'&&g.day>YEAR_END-2)note='Too late to harvest this year.';
     if(helpingItems.includes(k)&&canHaveExtra(g))actions+=button('extra-menu','Night snack','cup','primary slim');
     if(k==='book'&&canReadBook(g))actions+=button('bag-book','Use hint','book','primary slim',bagData(k));
     if(k==='bottle'&&canDrink(g))actions+=button('bag-water','Drink','cup','primary slim',bagData(k));
     if(g.bagMoment?.day!==g.day)actions+=button('bag-use','Use with…','people','soft',bagData(k));
-    else note='Shared an item today. Try again tomorrow.';
+    else note+=' Shared an item today. Try again tomorrow.';
     if(canGive(g,id))actions+=button('give','Gift to '+CITIZENS[id].name,'gift','soft',bagData(k,id));
   }
   return `<div class="packDetail">
@@ -86,6 +98,8 @@ function inventory(tab='bag',selected='',message=''){
   modal('Backpack <small class="packCoins">'+g.coins+' zł</small>',`<div class="pack">
     <div class="packTabs">${tabs.map(([id,label])=>button('bag-view',label,null,'',bagTab(id,k||'')+' aria-pressed="'+(tab===id)+'"')).join('')}</div>
     ${message?'<div role="status" class="packReceipt">'+icon('check')+message+'</div>':''}
+    ${g.harvestDay>g.day?'<div class="packReceipt">'+icon('leaf')+'Harvest · Day '+g.harvestDay+'</div>':
+        g.lastHarvest===g.day?'<div class="packReceipt">'+icon('leaf')+'In the kitchen · 3 tomatoes and 2 carrots</div>':''}
     ${content}
     ${tab==='bag'&&m&&TOGETHER[m.k]&&CITIZENS[m.id]?'<small class="packLast">Day '+m.day+' · '+CITIZENS[m.id].name+' · '+GOODS[m.k][0]+' · '+bagDelta(m.delta)+'</small>':''}
     ${tab==='bag'&&active?'<small>Use one item with a friend per day for +1 or −1 heart. You can also give a gift after a visit lesson.</small>':''}
@@ -141,4 +155,41 @@ function bagAction(act,k,id){
     const delta=g.bagMoment.delta;
     redraw(false);bagScene(k,id,delta);chime(delta>0?1:3);
   }
+}
+
+function showErrand(k,miss=false){
+  const g=game,t=errandTask(g,k);
+  if(!t)return;
+  const line=t.line;
+  const choices=t.list.map((l,i)=>choiceWithWords('errand-answer',i,l,!!t.step,t.wrong.includes(i),COACH)).join('');
+  modal('Paid errand · '+PLACES[t.place][0],`<div class="pack errand" data-item="${k}" data-day="${g.day}" data-step="${t.step}">
+    <div class="errandTicket"><div class="packArt">${bagArt(k)}</div>
+      <div><b>${ERRAND_TITLES[k]}</b><small>−1 × ${GOODS[k][0]} · +${errandPay(k)} zł</small><small>Only spent on delivery. Free retries.</small></div></div>
+    <div><b>${t.step+1}/2 · ${t.step?'Choose the Polish translation':'What does this mean?'}</b>
+      <div class="errandPrompt">${t.step?'<strong>'+en(line)+'</strong>':'<strong lang="pl">'+sentence(COACH,line)+'</strong>'+speakBtn(COACH,line)+speakBtn(COACH,line,true)}</div>
+    </div>
+    ${miss?'<small role="status" class="try">Try again. Tap a word for help.</small>':''}
+    <div class="multi">${choices}</div>
+    ${button('bag-view','Back to bag','back','soft',bagTab('bag',k))}
+  </div>`);
+  if(!t.step&&!miss)say(COACH,line,false,true);
+}
+function submitErrand(el,n){
+  const row=el.closest('.errand');
+  if(!row||!sheet.contains(row))return;
+  const {item:k,day,step}=row.dataset,t=errandTask(game,k);
+  const ok=answerErrand(game,k,+day,+step,n);
+  if(ok===null)return;
+  if(!errandDone(game)){
+    storeGame();showErrand(k,!ok);chime(ok?1:3);
+    return;
+  }
+  redraw(false);
+  modal('Delivered · +'+errandPay(k)+' zł',`<div class="pack">
+    <div class="packReceipt" role="status">${icon('check')}−1 × ${GOODS[k][0]} · ${game.coins} zł</div>
+    ${flash(COACH,t.line)}
+    <small>Next errand tomorrow.</small>
+    ${button('bag-view','Back to bag','pack','primary slim',bagTab('bag',k))}
+  </div>`);
+  chime(2);say(COACH,t.line,false,true);
 }

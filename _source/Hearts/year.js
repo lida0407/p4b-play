@@ -191,7 +191,7 @@ function lessonReward(g){
     next=button('outing',canGoOut(g)?'Outings':openHeart(g,id)&&!g.morning?.date?'Hang out or date':'Hang out','arrow',canGoOut(g)?'soft':'primary slim','data-id="'+id+'"')+
       (canGoOut(g)?button('local-date','Date here','heart','primary slim'):'');
   }
-  return `<div class="success">${icon('check')} +6 zł <span>${sentence(COACH,v.line)} &nbsp;·&nbsp; ${en(v.line)}</span>${speakBtn(COACH,v.line)}</div>
+  return `<div class="success">${icon('check')} ${v.gogglesBonus?'+6 zł + 3 zł · Swim goggles':'+6 zł'} <span>${sentence(COACH,v.line)} &nbsp;·&nbsp; ${en(v.line)}</span>${speakBtn(COACH,v.line)}</div>
   ${detail}${chatBox(g)}<div class="actions">${giftAction(g)}${milestoneAction(g)}${eveningButtons(g)}${next}</div>`;
 }
 function recurringMoment(place,id,n){
@@ -230,15 +230,15 @@ function product(item,action,id){
   const [name,polish,iconName,cost,venue]=GOODS[item],line=polish+'|'+name,qty=game.bag?.[item]||0;
   return `<div class="catalog">${icon(iconName)}<span><b>${name}${qty?' × '+qty:''}</b><small>${sentence(COACH,line)}</small>
     ${action==='buy'?'':'<small>'+PLACES[venue][0]+'</small>'}</span>${speakBtn(COACH,line)}
-    ${action?button(action,action==='give'?'Give':cost+' zł',null,'soft','data-item="'+item+'" data-id="'+(id||'')+'" '+(action==='buy'&&(cost>game.coins||item==='rings'&&qty)?'disabled':'')):''}</div>`;
+    ${action?button(action,action==='give'?'Give':cost+' zł',null,'soft','data-item="'+item+'" data-id="'+(id||'')+'" '+(action==='buy'&&(cost>game.coins||item==='rings'&&qty)?'disabled':'')):''}
+    ${action==='buy'?'<small class="shopBenefit">'+bagBenefit(game,item)+'</small>':''}</div>`;
 }
 function shop(last='',night=''){
   const v=game.visit;
-  modal(PLACES[v.key][0]+' · '+game.coins+' zł',`<p>${night?PASTIMES[night].title+' · Delivered home':last?GOODS[last][0]+' added to your bag.':'Pick up a gift. You can give one present per visit.'}</p>
+  modal(PLACES[v.key][0]+' · '+game.coins+' zł',`<p>${night?PASTIMES[night].title+' · Delivered home':last?GOODS[last][0]+' added to your bag.':'Use purchases from your bag or give a gift.'}</p>
     ${nightProducts(game,nightStore(v.key))}
     ${itemsHere(v.key).map(item=>product(item,'buy')).join('')}
-    ${v.key==='shop'?'<small>Wedding bands add a detail to the final scene. You can exchange vows without buying them.</small>':''}
-    <div class="actions">${button('inventory','Your bag','pack','soft')}${button('close','Back','arrow','primary slim')}</div>`);
+    <div class="actions">${last?button('bag-view','Your bag','pack','soft',bagTab('bag',last)):button('inventory','Your bag','pack','soft')}${button('close','Back','arrow','primary slim')}</div>`);
 }
 function giftAction(g){
   if(g.visit.gifted)return '';

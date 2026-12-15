@@ -89,7 +89,8 @@ function stayCard(g){
 function pastimePanel(g){
   const e=g.evening,a=e.activity,item=PASTIMES[a.key],id=e.guest,name=id?CITIZENS[id].name:'';
   const head=homeHeader(g,(name||'At home')+' · '+(e.step==='done'?'Night':'Evening'),item.title);
-  const moment=`<div class="nightMoment">${nightPhoto(a.key)}<p>${item.moments[a.index]}</p></div>`;
+  const moment=`<div class="nightMoment">${nightPhoto(a.key)}<p>${item.moments[a.index]}
+    ${a.recordBonus?'<b class="packBonus"> · Vinyl record · +4 zł</b>':''}</p></div>`;
   if(e.step==='pastime'){
     const q=nightQuestion(g);
     return `${head}<div class="nightScene">${nightPhoto(a.key)}</div>

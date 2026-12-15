@@ -234,6 +234,7 @@ function tryPastime(g,n){
   const t=nightQuestion(g),ok=n===t.answer;
   recallRecord(g,learn(g,COACH,t.line),ok,!!(a.usedHint||a.wrong.length),'kitchen');
   if(!ok){a.wrong.push(n);e.mistakes++;return false}
+  if(a.key==='vinyl'&&g.bag?.record>0){a.recordBonus=4;g.coins+=a.recordBonus}
   e.step='share';
   if(!e.guest)finishPastime(g,'solo');
   return true;

@@ -61,6 +61,9 @@ Open the backpack beside the phone or press **B** during play. Every character k
 - **Book** rules out one incorrect option per day. Use it before answering a visit quiz. The book stays in your bag.
 - **City map** covers the first delivery each day while you carry it.
 - **Water bottle** gives another 2 zł for each first-try task in a shift. Drink one before the first task.
+- **Paid errands** are available from the bag for tea, cake, honey, dinner, postcards, film, ink, ribbons and roses. Answer two Polish questions. The first asks for the meaning and the second asks for the Polish line. You can listen, look up words, retry or come back later that day. Success uses one item and pays its shelf price plus 5 zł. A delivery fee on the original purchase reduces your profit by 1 zł. You can complete one errand per day, including weekends. This leaves your normal activities, gift and shared item available.
+- **Seeds** grow into 3 tomatoes and 2 carrots. Plant one packet from your bag and check the pantry two days later. The last planting day is 362.
+- **Swim goggles** add 3 zł every time you complete a pool lesson. A **vinyl record** adds 4 zł when you finish the vinyl night quiz at home with a record player. Keep them in your bag to repeat the bonuses. Extra copies do not increase the payout.
 - **Wedding bands** stay in your bag for the finale.
 
 ## Build & habits
@@ -263,7 +266,7 @@ Each profile keeps one autosave per player character in the browser, separate fr
 
 ## Testing the expanded cast
 
-Run `node tests/cast-routes.cjs` to simulate all 182 player and partner combinations. After `node tools/build.cjs --phone`, run `node tests/profiles.cjs`, `node tests/cast-ui.cjs`, `node tests/groups.cjs`, `node tests/album.cjs`, `node tests/sports.cjs` and `node tests/stickers.cjs`. Each browser test also accepts a path to the hosted game HTML.
+Run `node tests/shop.cjs` against the phone build to check the released 6fd601f save, deliveries and item bonuses. Run `node tests/cast-routes.cjs` to simulate all 182 player and partner combinations. After `node tools/build.cjs --phone`, run `node tests/profiles.cjs`, `node tests/cast-ui.cjs`, `node tests/groups.cjs`, `node tests/album.cjs`, `node tests/sports.cjs` and `node tests/stickers.cjs`. Each browser test also accepts a path to the hosted game HTML.
 
 ## Development roadmap
 

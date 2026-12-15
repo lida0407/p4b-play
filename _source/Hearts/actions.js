@@ -129,6 +129,11 @@ function handle(el){
     case 'shop':shop();break;
     case 'buy':if(buy(g,item)){redraw(false);shop(item);chime(1)}break;
     case 'inventory':inventory();break;
+    case 'bag-errand':showErrand(item);break;
+    case 'errand-answer':submitErrand(el,n);break;
+    case 'bag-plant':
+      if(plantSeeds(g)){redraw(false);inventory('bag');chime(1)}
+      break;
     case 'bag-view':inventory(id,item);break;
     case 'bag-order':case 'bag-use':case 'bag-pick':case 'bag-confirm':
     case 'bag-book':case 'bag-water':bagAction(act,item,id);break;
