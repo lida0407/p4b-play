@@ -1,6 +1,6 @@
 # Hearts in Warsaw · A year together
 
-[Play Heart of Warsaw](https://polishforbeginners.com/play/#heart) on a phone or computer. For offline play, open **HeartsInWarsawYear.html** in a browser. Everything needed to play is inside the file, including 636 images, 7,239 Polish voice clips, two fonts and three pieces of original music. The game works offline. Sound begins after your first interaction. If you have the year edition open, reload that tab in the same browser profile. Your existing stories keep their place. The website and the downloaded file store progress separately. The file size depends on the illustration pack.
+[Play Heart of Warsaw](https://polishforbeginners.com/play/#heart) on a phone or computer. For offline play, open **HeartsInWarsawYear.html** in a browser. Everything needed to play is inside the file, including 655 images, 7,355 Polish voice clips, two fonts and three pieces of original music. The game works offline. Sound begins after your first interaction. If you have the year edition open, reload that tab in the same browser profile. Your existing stories keep their place. The website and the downloaded file store progress separately. The file size depends on the illustration pack.
 
 ## Play on your phone
 
@@ -202,6 +202,14 @@ Each milestone is a choice. Watch for its button during a visit or after a story
 | End of day 364 | 8 | Choose engagement, marriage or friendship at the final ball |
 
 Dates are cumulative. Choosing a partner keeps other connections friendly for the rest of the year. If you miss a milestone you can still accept it at a later encounter. If you finish the year without all the milestones, you can celebrate a friendship or end your year independently.
+
+### Halfway Love
+
+Open **Friends → Halfway Love** to browse the 19 illustrated scenes from the start of a story. Tap a picture to enlarge it, tap a Polish word for its meaning or use the speaker buttons for normal and slow audio. The arrows move between previews. Browsing leaves your story unchanged.
+
+To keep a moment, finish five chapters with a featured character. On a later visit, choose the shared outing marked **Halfway Love**, then choose the date option. For example, play as Pola or Witek and select **The orbit of a record** with the other character. After the outing, tap **Halfway Love → Keep this moment**. This adds the lines to your phrasebook and the scene to **Friends → Moments together**. Leaving the scene without saving it changes no choices or hearts. You can try again on a later shared date.
+
+Run `node tests/halfway.cjs` against the phone build to cover both roles in each outing and a two-profile save from release 2e359aa.
 
 ### Moments together
 

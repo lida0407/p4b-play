@@ -52,6 +52,7 @@ function archiveYear(books,g){
   const promise=g.friends[id]?.decisions?.home;
   return books.push({key,me:g.me,id,ending,people,jobs,pictures,memory,study,promise,
     ...(g.romance?{romance:{...g.romance}}:{}),
+    ...(g.halfway?{halfway:{...g.halfway}}:{}),
     keepsakes:[...(g.discoveries||[])],meals:Object.values(g.flat?.cooked||{}).reduce((a,b)=>a+b,0),
     furnishings:Object.keys(g.flat?.owned||{}),places:Object.keys(g.progress||{}).length})-1;
 }

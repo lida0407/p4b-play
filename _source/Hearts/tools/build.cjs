@@ -52,8 +52,15 @@ for(const id of IDS)speak(id,[...DATE_REPLIES,...Object.values(LOCAL_DATES).map(
 speak('guide',WORK_LINES);talkLines(speak);pastimeLines(speak);lateLines(speak);
 eveningLines(speak);
 pathLines(speak);personalLines(speak);responseLines(speak);domesticLines(speak);careerLines(speak);seasonLines(speak);practiceLines(speak);romanceLines(speak);
-// The optional scenes and their vocabulary belong to the private edition.
-
+const halfway=JSON.parse(read('halfway/scenes.json'));
+if(Object.keys(halfway).length!==19)throw Error('Incomplete Halfway Love gallery');
+for(const [key,s] of Object.entries(halfway)){
+  const speakers=s.dialogue.map(([id])=>id);
+  if(!PAIRS[key]||PAIRS[key].title!==s.outing||speakers.sort().join('-')!==key)
+    throw Error('Halfway Love outing or speakers do not match '+key);
+  speak('guide',s.title);
+  for(const [id,line] of s.dialogue)speak(id,line);
+}
 const extraScenes=localArt?JSON.parse(read('phase8/scenes.json')):[];
 const comics=JSON.parse(read('reactions/lines.json'));
 for(const id of IDS){
@@ -90,7 +97,7 @@ const out=path.resolve(process.env.HEARTS_BUILD_DIR||path.join(root,'../outputs'
 const phoneRoot=path.join(out,'HeartsInWarsawPhone');
 if(phone)fs.mkdirSync(path.join(phoneRoot,'media'),{recursive:true});
 const dict={};
-const words=read('words.txt').trim()+(localArt?'\n'+read('phase8/words.txt').trim():'')+'\n'+read('reactions/words.txt').trim()+'\n'+read('expansion/words.txt').trim();
+const words=read('words.txt').trim()+(localArt?'\n'+read('phase8/words.txt').trim():'')+'\n'+read('reactions/words.txt').trim()+'\n'+read('expansion/words.txt').trim()+'\n'+read('halfway/words.txt').trim();
 for(const entry of words.split(/\r?\n/)){
   const [,word,base,gloss]=entry.match(/^(\p{L}+)(?:\(([^)]+)\))? (.+)$/u)||[];
   if(!word||dict[word])throw Error('Invalid or duplicate definition '+entry);
@@ -118,7 +125,8 @@ const artFiles=new Set(Object.keys(released).filter(f=>f.startsWith('art/')).map
 if(fs.existsSync(path.join(root,'art')))for(const f of fs.readdirSync(path.join(root,'art')))artFiles.add(f);
 for(const file of [...artFiles].sort())if(file.endsWith('.webp')&&file!=='town.webp'&&!file.startsWith('romance-'))
   art[file.slice(0,-5)]=encode('art/'+file,'image/webp');
-// The private illustration pack is opt-in. Pages always builds from the public sprite bank.
+// Publish only the named gallery illustrations. Private packs stay opt-in.
+for(const key of Object.keys(halfway))art['halfway-'+key]=encode('halfway/'+key+'.webp','image/webp');
 {
   const album=JSON.parse(read('expansion/album/manifest.json'));
   for(const [id,person] of Object.entries(arrivals)){
@@ -173,7 +181,7 @@ if(dev)for(const [key,source] of Object.entries(voiceRefs))if(!voices[source])de
 let html=read('index.html');
 if(phone)html=html.replace('  <!--MEDIA-->\n','');
 const licenses=['Nunito','Fraunces'].map(name=>'/* '+read('fonts/OFL-'+name+'.txt')+' */').join('\n');
-const css=licenses+'\n'+(read('game.css')+'\n'+read('year.css')+'\n'+read('work.css')+'\n'+read('evening.css')+'\n'+read('year2.css')+'\n'+read('home.css')+'\n'+read('seasons.css')+'\n'+read('practice.css')+'\n'+read('yearbook.css')+'\n'+read('phone.css')+'\n'+read('phone-story.css')+'\n'+read('phone-life.css')+'\n'+read('phone-study.css')+'\n'+read('lively.css')+'\n'+read('backpack.css')+'\n'+read('habits.css')+'\n'+read('romance.css')+'\n'+read('localize.css')+(localArt?'\n'+read('phase8/style.css'):'')+'\n'+read('reactions/style.css')+'\n'+read('expansion/style.css')).replace(/file\((\w+)\)/g,(_,name)=>'url('+encode('fonts/'+name+'.woff2','font/woff2')+')');
+const css=licenses+'\n'+(read('game.css')+'\n'+read('year.css')+'\n'+read('work.css')+'\n'+read('evening.css')+'\n'+read('year2.css')+'\n'+read('home.css')+'\n'+read('seasons.css')+'\n'+read('practice.css')+'\n'+read('yearbook.css')+'\n'+read('phone.css')+'\n'+read('phone-story.css')+'\n'+read('phone-life.css')+'\n'+read('phone-study.css')+'\n'+read('lively.css')+'\n'+read('backpack.css')+'\n'+read('habits.css')+'\n'+read('romance.css')+'\n'+read('localize.css')+(localArt?'\n'+read('phase8/style.css'):'')+'\n'+read('reactions/style.css')+'\n'+read('expansion/style.css')+'\n'+read('halfway/style.css')).replace(/file\((\w+)\)/g,(_,name)=>'url('+encode('fonts/'+name+'.woff2','font/woff2')+')');
 // Keep the large ASCII recordings outside the executable JavaScript. Only
 // referenced image and audio chunks become strings on a phone's JS heap.
 const blocks=[];
@@ -190,7 +198,7 @@ function pack(entries){
 const bank=object=>phone?JSON.stringify(object):'mediaIndex('+pack(object)+')';
 const translations=JSON.parse(read('translations.json'));
 if(localArt)Object.assign(translations,JSON.parse(read('phase8/translations.json')));
-Object.assign(translations,JSON.parse(read('reactions/translations.json')),JSON.parse(read('expansion/translations.json')),JSON.parse(read('expansion/group-translations.json')));
+Object.assign(translations,JSON.parse(read('reactions/translations.json')),JSON.parse(read('expansion/translations.json')),JSON.parse(read('expansion/group-translations.json')),JSON.parse(read('halfway/translations.json')));
 const names=new Set([...Object.values(CAST),...Object.values(NEIGHBOURS)].map(c=>c.name));
 for(const [,gloss] of Object.values(dict))meanings.add(gloss);
 for(const key of meanings){
@@ -204,7 +212,8 @@ for(const [key,values] of Object.entries(translations)){
 const code=['const TRANSLATIONS='+JSON.stringify(translations)+';','const DICT='+JSON.stringify(dict)+';',read('media.js'),
   'const ASSETS='+bank(art)+', AUDIO='+bank(voices)+', SCORE='+bank(score)+';',scripts,...['icons.js','audio.js','ui.js','localize.js','dialogue.js','journal.js','year.js','wordbook.js','work-ui.js','evening-ui.js','lessons-ui.js','plans-ui.js','flat-ui.js','career-ui.js','season-ui.js','practice-ui.js','yearbook-ui.js','phone.js','pastimes-ui.js','backpack.js','backpack-ui.js','habits.js','sketch.js','habits-ui.js','dawn.js','romance-ui.js'].map(read),
   ...(localArt?['const PRIVATE_STORIES='+JSON.stringify(extraScenes)+';',read('phase8/ui.js')]:[]),
-  'const COMICS='+JSON.stringify(comics)+';',read('reactions/ui.js'),'const VOICE_REFS='+JSON.stringify(voiceRefs)+';',read('expansion/ui.js'),read('expansion/album-ui.js'),read('expansion/groups-ui.js'),read('actions.js')].join('\n');
+  'const COMICS='+JSON.stringify(comics)+';',read('reactions/ui.js'),'const VOICE_REFS='+JSON.stringify(voiceRefs)+';',read('expansion/ui.js'),read('expansion/album-ui.js'),read('expansion/groups-ui.js'),
+  'const HALFWAY='+JSON.stringify(halfway)+';',read('halfway/ui.js'),read('actions.js')].join('\n');
 new vm.Script(code);
 html=html.replace('<!--MEDIA-->',()=>blocks.map((text,i)=>'<script id="media-'+i+'" type="application/octet-stream">'+text+'</script>').join('\n'));
 html=html.replace('/*CSS*/',()=>css).replace('/*JS*/',()=>code.replace(/<\/script/gi,'<\\/script'));

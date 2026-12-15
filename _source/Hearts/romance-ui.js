@@ -75,7 +75,7 @@ function momentPicture(m,thumb=false){
 function momentButton(g){
   const m=dateMoment(g);
   const extra=storyPack.offer?.(g)||'';
-  return extra+(m?button('moment',m.kind==='home'?'Just us at home':MOMENT_LABELS[m.kind]+' moment','heart','soft momentInvite'):'');
+  return halfwayInvite(g)+extra+(m?button('moment',m.kind==='home'?'Just us at home':MOMENT_LABELS[m.kind]+' moment','heart','soft momentInvite'):'');
 }
 function momentChoices(m,script){
   return script.choices.map(([line],i)=>`<div class="homeAnswer" data-selectable>
@@ -109,7 +109,7 @@ function showMoment(m,replay=false,n=-1){
   if(!replay)say(id,done?script.choices[choice][1]:script.question,false,true);
 }
 function momentAlbumLink(book,n=-1){
-  const count=collectedMoments(book).length+(storyPack.count?.(book)||0);
+  const count=halfwayCollected(book).length+collectedMoments(book).length+(storyPack.count?.(book)||0);
   return count||n===-1?button('moment-album','Moments together · '+count,'camera','soft momentLink','data-n="'+n+'"'):'';
 }
 function momentAlbum(n){
@@ -126,7 +126,7 @@ function momentAlbum(n){
         <span class="momentThumb">${momentPicture(m,true)}</span><b>${MOMENT_LABELS[m.kind]}</b>
         <small>Day ${m.day} · ${m.kind==='summer'?['Kiss','Hug','Quiet'][m.choice]:momentDetails(m)[0]}</small></button>`).join('')}</div></section>`;
   }).join('');
-  const extra=storyPack.shelf?.(book,n)||'';
+  const extra=halfwayRoll(book,n)+(storyPack.shelf?.(book,n)||'');
   modal('Moments together',`<div class="momentShelf">${extra}${groups}${groups||extra?'':'<p>Your first memory starts with a date. Look for the heart before leaving.</p>'}
     ${n===-1?'<p>Spring opens when you’re dating, summer from your second date, autumn as partners and winter once you’re in love. Try a date at home after saying “I love you”.</p>':''}
     ${n===-1?button('relationships','Friends in Warsaw','people','quiet'):button('yearbook','Year album','back','quiet','data-n="'+n+'"')}</div>`);

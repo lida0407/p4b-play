@@ -1,0 +1,33 @@
+.halfGallery{display:grid;gap:12px}
+#sheet:has(.halfGallery){width:min(890px,96vw)}
+.halfGallery p{margin:0;line-height:1.4}
+.halfGallery p+p{color:var(--gold);font-size:.92em}
+.halfGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(150px,100%),1fr));gap:12px}
+.halfTile{position:relative;display:grid;align-content:start;overflow:hidden;text-align:left;background:#342b47;border:1px solid var(--edge);border-radius:14px;padding:0}
+.halfTile:is(:hover,:focus-visible){border-color:var(--gold)}
+.halfTile img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 35%}
+.halfTile>span{display:grid;gap:4px;padding:9px 10px 12px}
+.halfTile b{color:#ffe0a6;font:700 1.04rem/1.2 Fraunces,serif}
+.halfTile small{font-size:.82rem;line-height:1.25}
+.halfTile em{position:absolute;top:8px;left:8px;color:#ffddbe;background:#21182ddb;padding:4px 8px;border-radius:20px;font-size:.8rem;font-style:normal}
+.halfTile .icon{color:#ffadb4;vertical-align:middle}
+.halfView .momentTitle .round{vertical-align:middle;width:40px;height:40px;font-size:16px}
+.halfView .momentTitle p{margin-top:5px;color:var(--faint)}
+.halfView .momentFoot{justify-content:center;gap:7px}
+.halfView .momentFoot button{min-width:44px;min-height:44px}
+.halfView .momentSpeech{min-width:0}
+.halfView .momentTitle{overflow-wrap:anywhere}
+.halfView .momentImage{background:radial-gradient(ellipse at center,#5c384b,#1d172b)}
+@media(max-width:500px){
+  .halfGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .halfTile>span{padding:8px}
+  .halfTile b{font-size:1rem}
+  .halfView:not(.zoom) .momentImage{height:clamp(195px,38dvh,352px)}
+  .halfView .momentFoot button{font-size:.9rem;padding-inline:.6rem}
+}
+@media(min-width:741px){
+  .halfView:not(.zoom){grid-template-columns:minmax(0,1fr) minmax(0,1.22fr)}
+}
+.halfView .momentTitle h3{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.halfView .momentTitle h3 .round{flex:none}
+.halfView .momentTitle h3 .term{font:inherit}

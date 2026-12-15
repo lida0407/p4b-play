@@ -32,12 +32,12 @@ const url=pathToFileURL(path.resolve(process.argv[2]||path.join(__dirname,'../..
     const pack=await p.evaluate(()=>Object.keys(ASSETS).filter(key=>key.startsWith('romance-')).sort());
     const stickers=await p.evaluate(()=>Object.keys(ASSETS).filter(k=>k.startsWith('sticker-')).sort());
     const arrivals=await p.evaluate(()=>typeof ARRIVALS==='undefined'?0:Object.keys(ARRIVALS).length);
-    assert.equal(media.images-pack.length-stickers.length,266+arrivals*6+(arrivals?60+208:0));
+    assert.equal(media.images-pack.length-stickers.length,266+arrivals*6+(arrivals?60+208+19:0));
     if(arrivals||pack.some(k=>k.endsWith('-phase8')))assert.deepEqual(stickers,['alex','bruno','kasia','leon','maja','ola'].map(id=>'sticker-'+id));
     else assert.deepEqual(stickers,[]);
     if(pack.length)assert.deepEqual(pack,require('node:fs').readdirSync(path.join(__dirname,'../art'))
       .filter(f=>/^romance-[a-z0-9-]+\.webp$/.test(f)).map(f=>f.slice(0,-5)).sort());
-    assert.equal(media.voices,arrivals?(pack.length?7267:7239):stickers.length?5738:5644);
+    assert.equal(media.voices,arrivals?(pack.length?7383:7355):stickers.length?5738:5644);
     await p.evaluate(()=>{
       prefs.motion=false;prefs.muted=true;
       if(Object.keys(DICT).length<1897)throw Error('Dictionary incomplete');

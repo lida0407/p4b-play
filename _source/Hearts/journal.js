@@ -67,7 +67,8 @@ function ownProfile(){
 function relationships(){
   const group=(list,pal)=>'<div class="stack">'+Object.entries(list).map(([id,f])=>
     button('person',avatar(id)+'<span><strong>'+CITIZENS[id].name+'</strong><small>'+(pal?palStatus(f):status(f)+(f.dates?' · '+f.dates+' dates':''))+'</small></span>'+meter(f),'next','listRow','data-id="'+id+'"')).join('')+'</div>';
-  modal('Friends in Warsaw',momentAlbumLink(game)+scrapbookLink(game)+'<h3>Friends or dates</h3>'+group(game.friends,false)+'<h3>Neighbours · Friends only</h3>'+group(game.pals,true));
+  modal('Friends in Warsaw',button('half-gallery','Halfway Love · 19','heart','soft momentLink')+
+    momentAlbumLink(game)+scrapbookLink(game)+'<h3>Friends or dates</h3>'+group(game.friends,false)+'<h3>Neighbours · Friends only</h3>'+group(game.pals,true));
 }
 function profile(id){
   const c=CITIZENS[id],pal=game.pals[id],f=pal||game.friends[id];
@@ -111,7 +112,7 @@ function outing(id){
   const f=game.friends[id],choices=outings(game.me,id);
   modal('Time with '+CAST[id].name,`<p>Choose an outing for ${CAST[game.me].name} and ${CAST[id].name}.</p><div class="stack">${[4,0,1,2,3].map(i=>{
     const m=choices[i];
-    return button('visit',icon(i===4?'sparkle':'pin')+'<span><strong>'+m.title+'</strong><small>'+(i===4?'Your shared story · ':'')+PLACES[m.place][0]+(f.outings.includes(i)?' · Revisit':'')+'</small></span>',chosenVisit===i?'check':null,'listRow '+(chosenVisit===i?'activeTab':''),'data-id="'+id+'" data-n="'+i+'"');
+    return button('visit',icon(i===4?'sparkle':'pin')+'<span><strong>'+m.title+'</strong><small>'+(i===4?'Your shared story · '+(HALFWAY[pairKey(game.me,id)]?'Halfway Love · On a date · ':''):'')+PLACES[m.place][0]+(f.outings.includes(i)?' · Revisit':'')+'</small></span>',chosenVisit===i?'check':null,'listRow '+(chosenVisit===i?'activeTab':''),'data-id="'+id+'" data-n="'+i+'"');
   }).join('')}</div>
     ${!game.morning?.date&&openHeart(game,id)?button('plan-date',f.dating?'Go on a date':'Ask them on a date','heart','primary','data-id="'+id+'"'):''}
     ${button('plan','Hang out as friends','people','soft','data-id="'+id+'"')}`);

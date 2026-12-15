@@ -1,0 +1,268 @@
+{
+  "pola-witek": {
+    "outing": "The orbit of a record",
+    "title": "Mała planeta|A little planet",
+    "dialogue": [
+      [
+        "pola",
+        "Nie ruszaj się. Masz na policzku małą planetę.|Hold still. There’s a little planet on your cheek."
+      ],
+      [
+        "witek",
+        "A długo potrwa ta obserwacja?|How long do you think you’ll need to study it?"
+      ]
+    ]
+  },
+  "leon-nika": {
+    "outing": "The quiet carriage",
+    "title": "Wciąż nagrywam|Still recording",
+    "dialogue": [
+      [
+        "nika",
+        "Leon, to się cały czas nagrywa.|Leon, I’m still recording."
+      ],
+      [
+        "leon",
+        "Wiem. Ten wiersz jest dla ciebie.|I know. That poem’s for you."
+      ]
+    ]
+  },
+  "alex-anka": {
+    "outing": "Motion blur",
+    "title": "Nieostre zdjęcie|Out of focus",
+    "dialogue": [
+      [
+        "anka",
+        "Czemu na tym zdjęciu tylko mój szalik jest ostry?|Why is my scarf the only thing in focus?"
+      ],
+      [
+        "alex",
+        "Bo patrzyłem na ciebie. Zapomniałem o aparacie.|I was watching you. I forgot about the camera."
+      ]
+    ]
+  },
+  "kasia-roza": {
+    "outing": "The bow and the heel",
+    "title": "Zaproszenie|An invitation",
+    "dialogue": [
+      [
+        "roza",
+        "Odłożysz na chwilę skrzypce?|Could you put the violin down for a minute?"
+      ],
+      [
+        "kasia",
+        "Już leżą na fortepianie. Czekam, aż mnie poprosisz.|They’re on the piano. I’ve been waiting for you to ask."
+      ]
+    ]
+  },
+  "daria-ola": {
+    "outing": "Coffee afloat",
+    "title": "Trzymam cię|Steady now",
+    "dialogue": [
+      [
+        "daria",
+        "Obie kawy całe. Mogę już puścić?|Both coffees made it. Can I let go now?"
+      ],
+      [
+        "ola",
+        "Poczekaj. Może jeszcze zakołysze.|Wait. There might be another wave."
+      ]
+    ]
+  },
+  "bruno-jagna": {
+    "outing": "Warm crust",
+    "title": "Odrobina miodu|A hint of honey",
+    "dialogue": [
+      [
+        "jagna",
+        "Co czujesz?|What do you smell?"
+      ],
+      [
+        "bruno",
+        "Miód, ciepły chleb… i te kwiaty, które nosisz we włosach.|Honey, warm bread… and those flowers you wear in your hair."
+      ]
+    ]
+  },
+  "felek-pola": {
+    "outing": "A constellation of flour",
+    "title": "Gwiazdy z mąki|Flour and starlight",
+    "dialogue": [
+      [
+        "pola",
+        "Jeszcze jedna gwiazdka i mamy Wielki Wóz.|One more star and we’ve got the Big Dipper."
+      ],
+      [
+        "felek",
+        "Na fartuchu czy na moim nosie?|On the apron or on my nose?"
+      ]
+    ]
+  },
+  "maja-nika": {
+    "outing": "A record in bloom",
+    "title": "Jak brzmią tulipany|The sound of tulips",
+    "dialogue": [
+      [
+        "maja",
+        "Słyszysz, jak się otwiera?|Can you hear it opening?"
+      ],
+      [
+        "nika",
+        "Tylko bicie serca. Chyba mojego.|Just a heartbeat. I think it’s mine."
+      ]
+    ]
+  },
+  "felek-witek": {
+    "outing": "A song for the kitchen",
+    "title": "Po zamknięciu|After closing",
+    "dialogue": [
+      [
+        "felek",
+        "Mamy tylko jedną płytę.|We’ve only got one record."
+      ],
+      [
+        "witek",
+        "To dobrze. Znam już kroki do pierwszej strony.|Good. I’ve got the steps down for side one."
+      ]
+    ]
+  },
+  "daria-roza": {
+    "outing": "A shifting floor",
+    "title": "Po fali|A passing wave",
+    "dialogue": [
+      [
+        "roza",
+        "To był krok tanga czy fala?|Was that a tango step or a wave?"
+      ],
+      [
+        "daria",
+        "Fala. Ale ten następny krok jest mój.|A wave. But the next move is mine."
+      ]
+    ]
+  },
+  "jagna-leon": {
+    "outing": "The lilac stop",
+    "title": "Przystanek pod bzem|The lilac stop",
+    "dialogue": [
+      [
+        "jagna",
+        "Skąd wiedziałeś, że tu wysiadam?|How did you know this was my stop?"
+      ],
+      [
+        "leon",
+        "Tylko tutaj otwierasz okno, nawet kiedy pada.|It’s the only place you open the window, even in the rain."
+      ]
+    ]
+  },
+  "alex-nika": {
+    "outing": "Light meter",
+    "title": "Jeszcze jedno zdjęcie|One more picture",
+    "dialogue": [
+      [
+        "nika",
+        "Teraz ty. Daj mi aparat.|Your turn. Hand me the camera."
+      ],
+      [
+        "alex",
+        "Pod jednym warunkiem. Zrobimy sobie wspólne zdjęcie.|On one condition. We take one together."
+      ]
+    ]
+  },
+  "bruno-pola": {
+    "outing": "A dozen moons",
+    "title": "Rogalik|The crescent",
+    "dialogue": [
+      [
+        "pola",
+        "Może na pół?|Shall we split it?"
+      ],
+      [
+        "bruno",
+        "Tę większą połowę zostawiłem dla ciebie.|I saved the bigger half for you."
+      ]
+    ]
+  },
+  "nika-witek": {
+    "outing": "Hidden groove",
+    "title": "Trzy nuty|Three notes",
+    "dialogue": [
+      [
+        "witek",
+        "Płyta się zacięła. Przestawić igłę?|The record’s stuck. Should I move the needle?"
+      ],
+      [
+        "nika",
+        "Jeszcze nie. Lubię ten kawałek.|Not yet. I like this part."
+      ]
+    ]
+  },
+  "ola-roza": {
+    "outing": "A lesson in foam",
+    "title": "Mały obrót|One small turn",
+    "dialogue": [
+      [
+        "roza",
+        "Zawsze rysujesz dwa serca?|Do you always draw two hearts?"
+      ],
+      [
+        "ola",
+        "Tylko kiedy siedzisz po tej stronie stolika.|Only when you sit on that side of the table."
+      ]
+    ]
+  },
+  "alex-jagna": {
+    "outing": "A picture of rain",
+    "title": "Miejsce dla dwojga|Room for two",
+    "dialogue": [
+      [
+        "jagna",
+        "Alex, masz całe ramię mokre.|Alex, your shoulder’s soaked."
+      ],
+      [
+        "alex",
+        "To może podejdziesz odrobinkę bliżej?|Maybe you could come a little closer?"
+      ]
+    ]
+  },
+  "daria-kasia": {
+    "outing": "The arch replies",
+    "title": "Jeszcze jedno echo|One more echo",
+    "dialogue": [
+      [
+        "kasia",
+        "Już dawno minęłyśmy most.|We passed the bridge a while ago."
+      ],
+      [
+        "daria",
+        "Wiem. Dalej chcesz mnie trzymać za rękę?|I know. Still want to hold my hand?"
+      ]
+    ]
+  },
+  "anka-maja": {
+    "outing": "A trail of petals",
+    "title": "Za uchem|Behind one ear",
+    "dialogue": [
+      [
+        "anka",
+        "A ten kwiatek dla kogo?|Who’s that flower for?"
+      ],
+      [
+        "maja",
+        "Dla tej, która pierwszy raz stoi w miejscu.|For the one who’s standing still for the first time."
+      ]
+    ]
+  },
+  "felek-leon": {
+    "outing": "The rhyming menu",
+    "title": "Ostatni rym|The last rhyme",
+    "dialogue": [
+      [
+        "felek",
+        "Brakuje ci ostatniego wersu.|You’re missing the last line."
+      ],
+      [
+        "leon",
+        "Dopiszesz go ze mną po pracy?|Will you help me write it after work?"
+      ]
+    ]
+  }
+}

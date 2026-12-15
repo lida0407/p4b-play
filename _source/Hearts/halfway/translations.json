@@ -1,0 +1,638 @@
+{
+ "beating": [
+  "Schlagen",
+  "atış",
+  "nhịp đập",
+  "跳动"
+ ],
+ "they sound": [
+  "sie klingen",
+  "kulağa geliyorlar",
+  "nghe có vẻ",
+  "听起来"
+ ],
+ "lilac": [
+  "Flieder",
+  "leylak",
+  "hoa tử đinh hương",
+  "丁香"
+ ],
+ "will you add in writing": [
+  "schreibst du dazu",
+  "yazarak ekler misin",
+  "bạn sẽ viết thêm chứ",
+  "你会补写吗"
+ ],
+ "for a long time": [
+  "lange",
+  "uzun süre",
+  "lâu",
+  "很久"
+ ],
+ "echo": [
+  "Echo",
+  "yankı",
+  "tiếng vọng",
+  "回声"
+ ],
+ "wave": [
+  "Welle",
+  "dalga",
+  "sóng",
+  "波浪"
+ ],
+ "little star": [
+  "Sternchen",
+  "küçük yıldız",
+  "ngôi sao nhỏ",
+  "小星星"
+ ],
+ "little flower": [
+  "Blümchen",
+  "küçük çiçek",
+  "bông hoa nhỏ",
+  "小花"
+ ],
+ "they are lying": [
+  "sie liegen",
+  "duruyorlar",
+  "chúng đang nằm",
+  "放着"
+ ],
+ "we passed (women speaking)": [
+  "wir sind vorbeigegangen (Frauen)",
+  "geçtik (kadınlar)",
+  "chúng tôi đã đi qua (nhóm nữ)",
+  "我们经过了（女性群体）"
+ ],
+ "wet": [
+  "nass",
+  "ıslak",
+  "ướt",
+  "湿的"
+ ],
+ "is recording": [
+  "nimmt auf",
+  "kaydediyor",
+  "đang ghi âm",
+  "正在录音"
+ ],
+ "I am recording": [
+  "ich nehme auf",
+  "kaydediyorum",
+  "tôi đang ghi âm",
+  "我在录音"
+ ],
+ "out of focus": [
+  "unscharf",
+  "bulanık",
+  "mờ nét",
+  "失焦的"
+ ],
+ "you wear": [
+  "du trägst",
+  "takıyorsun",
+  "bạn đeo",
+  "你戴着"
+ ],
+ "observation": [
+  "Beobachtung",
+  "gözlem",
+  "sự quan sát",
+  "观察"
+ ],
+ "a tiny bit": [
+  "ein kleines bisschen",
+  "minicik bir parça",
+  "một tí xíu",
+  "一点点"
+ ],
+ "in focus": [
+  "scharf",
+  "net",
+  "rõ nét",
+  "清晰的"
+ ],
+ "you open": [
+  "du öffnest",
+  "açıyorsun",
+  "bạn mở",
+  "你打开"
+ ],
+ "I was looking (male speaker)": [
+  "ich schaute (Mann)",
+  "bakıyordum (erkek)",
+  "tôi đang nhìn (nam nói)",
+  "我当时在看（男性说）"
+ ],
+ "planet": [
+  "Planet",
+  "gezegen",
+  "hành tinh",
+  "行星"
+ ],
+ "will you come closer": [
+  "kommst du näher",
+  "yaklaşır mısın",
+  "bạn sẽ lại gần chứ",
+  "你会靠近吗"
+ ],
+ "you will ask": [
+  "du wirst bitten",
+  "rica edeceksin",
+  "bạn sẽ đề nghị",
+  "你会请求"
+ ],
+ "will last": [
+  "wird dauern",
+  "sürecek",
+  "sẽ kéo dài",
+  "将持续"
+ ],
+ "move to another position": [
+  "versetzen",
+  "yerini değiştirmek",
+  "di chuyển sang chỗ khác",
+  "移动位置"
+ ],
+ "shoulder": [
+  "Schulter",
+  "omuz",
+  "vai",
+  "肩膀"
+ ],
+ "move (command)": [
+  "beweg dich",
+  "hareket et",
+  "cử động đi",
+  "动（命令）"
+ ],
+ "rhyme": [
+  "Reim",
+  "kafiye",
+  "vần",
+  "韵脚"
+ ],
+ "you draw": [
+  "du zeichnest",
+  "çiziyorsun",
+  "bạn vẽ",
+  "你画"
+ ],
+ "you are sitting": [
+  "du sitzt",
+  "oturuyorsun",
+  "bạn đang ngồi",
+  "你坐着"
+ ],
+ "small table": [
+  "kleiner Tisch",
+  "küçük masa",
+  "bàn nhỏ",
+  "小桌子"
+ ],
+ "to hold": [
+  "halten",
+  "tutmak",
+  "nắm",
+  "握住"
+ ],
+ "condition": [
+  "Bedingung",
+  "koşul",
+  "điều kiện",
+  "条件"
+ ],
+ "in": [
+  "in",
+  "içinde",
+  "trong",
+  "在……里"
+ ],
+ "you knew (to a man)": [
+  "du wusstest (zu einem Mann)",
+  "biliyordun (erkeğe)",
+  "bạn đã biết (nói với nam)",
+  "你知道（对男性说）"
+ ],
+ "great (Wielki Wóz means Big Dipper)": [
+  "groß (Wielki Wóz bedeutet Großer Wagen)",
+  "büyük (Wielki Wóz, Büyük Kepçe demektir)",
+  "lớn (Wielki Wóz là Bắc Đẩu)",
+  "大的（Wielki Wóz 指北斗七星）"
+ ],
+ "I get off": [
+  "ich steige aus",
+  "iniyorum",
+  "tôi xuống xe",
+  "我下车"
+ ],
+ "wagon": [
+  "Wagen",
+  "araba",
+  "xe kéo",
+  "车"
+ ],
+ "hair": [
+  "Haare",
+  "saç",
+  "tóc",
+  "头发"
+ ],
+ "got stuck": [
+  "blieb hängen",
+  "takıldı",
+  "bị kẹt",
+  "卡住了"
+ ],
+ "will rock or sway": [
+  "wird schaukeln",
+  "sallanacak",
+  "sẽ đung đưa",
+  "会摇晃"
+ ],
+ "closing": [
+  "Schließung",
+  "kapanış",
+  "lúc đóng cửa",
+  "打烊"
+ ],
+ "I forgot (male speaker)": [
+  "ich vergaß (Mann)",
+  "unuttum (erkek)",
+  "tôi đã quên (nam nói)",
+  "我忘了（男性说）"
+ ],
+ "A little planet": [
+  "Ein kleiner Planet",
+  "Küçük bir gezegen",
+  "Một hành tinh nhỏ",
+  "小行星"
+ ],
+ "Hold still. There’s a little planet on your cheek.": [
+  "Halt still. Du hast einen kleinen Planeten auf der Wange.",
+  "Kıpırdama. Yanağında küçük bir gezegen var.",
+  "Đứng yên nhé. Có một hành tinh nhỏ trên má cậu.",
+  "别动。你脸颊上有颗小行星。"
+ ],
+ "How long do you think you’ll need to study it?": [
+  "Wie lange musst du ihn wohl noch beobachten?",
+  "Sence onu ne kadar incelemen gerekecek?",
+  "Cậu định quan sát nó bao lâu nữa?",
+  "你还要观察多久呀？"
+ ],
+ "Still recording": [
+  "Ich nehme noch auf",
+  "Hâlâ kayıttayım",
+  "Vẫn đang ghi âm",
+  "还在录音"
+ ],
+ "Leon, I’m still recording.": [
+  "Leon, ich nehme immer noch auf.",
+  "Leon, hâlâ kaydediyorum.",
+  "Leon, mình vẫn đang ghi âm đấy.",
+  "莱昂，我还在录音呢。"
+ ],
+ "I know. That poem’s for you.": [
+  "Ich weiß. Das Gedicht ist für dich.",
+  "Biliyorum. O şiir senin için.",
+  "Mình biết. Bài thơ ấy dành cho cậu.",
+  "我知道。那首诗是写给你的。"
+ ],
+ "Out of focus": [
+  "Unscharf",
+  "Bulanık kare",
+  "Bức ảnh mờ",
+  "失焦"
+ ],
+ "Why is my scarf the only thing in focus?": [
+  "Warum ist auf dem Foto nur mein Schal scharf?",
+  "Fotoğrafta neden sadece atkım net?",
+  "Sao trong ảnh chỉ có khăn của mình là rõ nét thế?",
+  "怎么照片里只有我的围巾是清楚的？"
+ ],
+ "I was watching you. I forgot about the camera.": [
+  "Ich habe dich angeschaut. Die Kamera hatte ich ganz vergessen.",
+  "Sana bakıyordum. Fotoğraf makinesini unuttum.",
+  "Mình mải nhìn cậu nên quên cả máy ảnh.",
+  "我光顾着看你，忘了相机。"
+ ],
+ "Could you put the violin down for a minute?": [
+  "Legst du die Geige kurz weg?",
+  "Kemanı bir dakikalığına bırakır mısın?",
+  "Cậu đặt đàn vĩ cầm xuống một lát được không?",
+  "能先把小提琴放下吗？"
+ ],
+ "They’re on the piano. I’ve been waiting for you to ask.": [
+  "Sie liegt schon auf dem Flügel. Ich warte darauf, dass du mich fragst.",
+  "Çoktan piyanonun üstüne bıraktım. Bana teklif etmeni bekliyorum.",
+  "Mình đặt lên đàn piano rồi. Mình đang đợi cậu ngỏ lời.",
+  "早就放在钢琴上了。我一直在等你开口。"
+ ],
+ "Steady now": [
+  "Ich halte dich",
+  "Seni tutuyorum",
+  "Mình giữ cậu đây",
+  "我扶着你"
+ ],
+ "Both coffees made it. Can I let go now?": [
+  "Beide Kaffees sind heil geblieben. Kann ich jetzt loslassen?",
+  "İki kahve de dökülmedi. Artık bırakabilir miyim?",
+  "Cả hai cốc cà phê đều còn nguyên. Giờ mình buông tay nhé?",
+  "两杯咖啡都没洒。可以松手了吗？"
+ ],
+ "Wait. There might be another wave.": [
+  "Warte. Vielleicht kommt noch eine Welle.",
+  "Bekle. Belki bir dalga daha gelir.",
+  "Khoan đã. Biết đâu lại có sóng.",
+  "等等。说不定还有浪呢。"
+ ],
+ "A hint of honey": [
+  "Ein Hauch Honig",
+  "Biraz bal",
+  "Một chút mật ong",
+  "一点蜂蜜"
+ ],
+ "What do you smell?": [
+  "Was riechst du?",
+  "Ne kokusu alıyorsun?",
+  "Cậu ngửi thấy mùi gì?",
+  "你闻到什么了？"
+ ],
+ "Honey, warm bread… and those flowers you wear in your hair.": [
+  "Honig, warmes Brot … und die Blumen in deinem Haar.",
+  "Bal, sıcak ekmek… bir de saçına taktığın çiçekler.",
+  "Mật ong, bánh mì nóng… và những bông hoa cậu cài trên tóc.",
+  "蜂蜜、热面包……还有你发间的花。"
+ ],
+ "Flour and starlight": [
+  "Sterne aus Mehl",
+  "Undan yıldızlar",
+  "Những ngôi sao bằng bột",
+  "面粉星光"
+ ],
+ "One more star and we’ve got the Big Dipper.": [
+  "Noch ein Stern und der Große Wagen ist fertig.",
+  "Bir yıldız daha eklersek Büyük Kepçe tamam.",
+  "Thêm một ngôi sao nữa là đủ bộ Bắc Đẩu rồi.",
+  "再添一颗星，就凑齐北斗七星了。"
+ ],
+ "On the apron or on my nose?": [
+  "Auf der Schürze oder auf meiner Nase?",
+  "Önlükte mi, burnumun üstünde mi?",
+  "Trên tạp dề hay trên mũi mình?",
+  "在围裙上，还是在我鼻子上？"
+ ],
+ "The sound of tulips": [
+  "Wie Tulpen klingen",
+  "Lalelerin sesi",
+  "Âm thanh của hoa tulip",
+  "郁金香的声音"
+ ],
+ "Can you hear it opening?": [
+  "Hörst du, wie sie sich öffnet?",
+  "Açıldığını duyuyor musun?",
+  "Cậu nghe thấy tiếng hoa nở không?",
+  "听见它开放的声音了吗？"
+ ],
+ "Just a heartbeat. I think it’s mine.": [
+  "Nur einen Herzschlag. Ich glaube, es ist meiner.",
+  "Sadece bir kalp atışı. Galiba benimki.",
+  "Chỉ nghe tiếng tim đập. Chắc là tim mình.",
+  "只听得见心跳。好像是我的。"
+ ],
+ "After closing": [
+  "Nach Ladenschluss",
+  "Kapandıktan sonra",
+  "Sau giờ đóng cửa",
+  "打烊后"
+ ],
+ "We’ve only got one record.": [
+  "Wir haben nur eine Platte.",
+  "Sadece bir plağımız var.",
+  "Mình chỉ có một đĩa nhạc thôi.",
+  "我们只有一张唱片。"
+ ],
+ "Good. I’ve got the steps down for side one.": [
+  "Gut. Die Schritte für die erste Seite kann ich schon.",
+  "İyi. İlk yüzün adımlarını çoktan öğrendim.",
+  "Tốt rồi. Mình thuộc các bước nhảy của mặt đầu rồi.",
+  "正好。第一面的舞步我已经学会了。"
+ ],
+ "A passing wave": [
+  "Nach der Welle",
+  "Dalganın ardından",
+  "Sau con sóng",
+  "浪过之后"
+ ],
+ "Was that a tango step or a wave?": [
+  "War das ein Tangoschritt oder eine Welle?",
+  "Bu bir tango adımı mıydı, yoksa dalga mı?",
+  "Đó là một bước tango hay một con sóng?",
+  "那是探戈舞步，还是浪？"
+ ],
+ "A wave. But the next move is mine.": [
+  "Eine Welle. Aber der nächste Schritt ist meiner.",
+  "Dalga. Ama sıradaki adım benim.",
+  "Là sóng. Nhưng bước tiếp theo là của mình.",
+  "是浪。不过下一步由我来。"
+ ],
+ "The lilac stop": [
+  "Die Haltestelle am Flieder",
+  "Leylak durağı",
+  "Trạm hoa tử đinh hương",
+  "丁香花下的车站"
+ ],
+ "How did you know this was my stop?": [
+  "Woher wusstest du, dass ich hier aussteige?",
+  "Burada indiğimi nereden bildin?",
+  "Sao cậu biết mình xuống ở đây?",
+  "你怎么知道我在这站下车？"
+ ],
+ "It’s the only place you open the window, even in the rain.": [
+  "Nur hier machst du das Fenster auf, sogar bei Regen.",
+  "Sadece burada pencereyi açıyorsun, yağmurda bile.",
+  "Chỉ ở đây cậu mới mở cửa sổ, kể cả lúc trời mưa.",
+  "只有到这儿你才会开窗，连下雨也开。"
+ ],
+ "One more picture": [
+  "Noch ein Foto",
+  "Bir fotoğraf daha",
+  "Thêm một tấm ảnh",
+  "再拍一张"
+ ],
+ "Your turn. Hand me the camera.": [
+  "Jetzt du. Gib mir die Kamera.",
+  "Sıra sende. Fotoğraf makinesini bana ver.",
+  "Đến lượt cậu. Đưa máy ảnh cho mình.",
+  "轮到你了。把相机给我。"
+ ],
+ "On one condition. We take one together.": [
+  "Unter einer Bedingung. Wir machen eins zusammen.",
+  "Bir şartla. Bir tane birlikte çekeceğiz.",
+  "Với một điều kiện. Mình chụp chung một tấm nhé.",
+  "有个条件。我们得合拍一张。"
+ ],
+ "The crescent": [
+  "Das Hörnchen",
+  "Ay çöreği",
+  "Chiếc bánh sừng bò",
+  "月牙面包"
+ ],
+ "Shall we split it?": [
+  "Wollen wir es teilen?",
+  "Yarı yarıya paylaşalım mı?",
+  "Chia đôi nhé?",
+  "一人一半好吗？"
+ ],
+ "I saved the bigger half for you.": [
+  "Die größere Hälfte habe ich für dich aufgehoben.",
+  "Büyük yarısını sana ayırdım.",
+  "Mình để dành nửa lớn hơn cho cậu.",
+  "我给你留了大一点的那半。"
+ ],
+ "Three notes": [
+  "Drei Töne",
+  "Üç nota",
+  "Ba nốt nhạc",
+  "三个音符"
+ ],
+ "The record’s stuck. Should I move the needle?": [
+  "Die Platte hängt. Soll ich die Nadel versetzen?",
+  "Plak takıldı. İğneyi kaydırayım mı?",
+  "Đĩa bị kẹt rồi. Mình dịch kim nhé?",
+  "唱片卡住了。要挪一下唱针吗？"
+ ],
+ "Not yet. I like this part.": [
+  "Noch nicht. Ich mag diese Stelle.",
+  "Henüz değil. Bu kısmı seviyorum.",
+  "Khoan đã. Mình thích đoạn này.",
+  "先别动。我喜欢这一段。"
+ ],
+ "One small turn": [
+  "Eine kleine Drehung",
+  "Küçük bir dönüş",
+  "Một vòng xoay nhỏ",
+  "轻轻一转"
+ ],
+ "Do you always draw two hearts?": [
+  "Malst du immer zwei Herzen?",
+  "Hep iki kalp mi çiziyorsun?",
+  "Cậu luôn vẽ hai trái tim à?",
+  "你总是画两颗心吗？"
+ ],
+ "Only when you sit on that side of the table.": [
+  "Nur wenn du auf der Seite des Tisches sitzt.",
+  "Sadece masanın o tarafında sen otururken.",
+  "Chỉ khi cậu ngồi phía đó của bàn thôi.",
+  "只有你坐在桌子那边的时候。"
+ ],
+ "Room for two": [
+  "Platz für zwei",
+  "İki kişilik yer",
+  "Chỗ cho hai người",
+  "两个人的位置"
+ ],
+ "Alex, your shoulder’s soaked.": [
+  "Alex, deine Schulter ist ganz nass.",
+  "Alex, omzun sırılsıklam olmuş.",
+  "Alex, vai cậu ướt sũng rồi.",
+  "亚历克斯，你肩膀都湿透了。"
+ ],
+ "Maybe you could come a little closer?": [
+  "Vielleicht rückst du ein bisschen näher?",
+  "Belki biraz daha yaklaşabilirsin?",
+  "Hay là cậu lại gần hơn một chút nhé?",
+  "那你要不要再靠近一点？"
+ ],
+ "One more echo": [
+  "Noch ein Echo",
+  "Bir yankı daha",
+  "Thêm một tiếng vọng",
+  "再一次回声"
+ ],
+ "We passed the bridge a while ago.": [
+  "Wir sind schon längst an der Brücke vorbei.",
+  "Köprüyü geçeli epey oldu.",
+  "Mình đã đi qua cầu được một lúc rồi.",
+  "我们早就走过桥了。"
+ ],
+ "I know. Still want to hold my hand?": [
+  "Ich weiß. Willst du immer noch meine Hand halten?",
+  "Biliyorum. Hâlâ elimi tutmak istiyor musun?",
+  "Mình biết. Cậu vẫn muốn nắm tay mình chứ?",
+  "我知道。你还想牵着我的手吗？"
+ ],
+ "Behind one ear": [
+  "Hinterm Ohr",
+  "Kulak arkasında",
+  "Sau tai",
+  "耳后"
+ ],
+ "Who’s that flower for?": [
+  "Für wen ist die Blume?",
+  "O çiçek kimin için?",
+  "Bông hoa đó dành cho ai thế?",
+  "这朵花是给谁的？"
+ ],
+ "For the one who’s standing still for the first time.": [
+  "Für die, die zum ersten Mal stillsteht.",
+  "İlk kez yerinde duran kişiye.",
+  "Cho người lần đầu tiên chịu đứng yên.",
+  "给那个第一次肯停下脚步的人。"
+ ],
+ "The last rhyme": [
+  "Der letzte Reim",
+  "Son kafiye",
+  "Vần thơ cuối",
+  "最后一个韵脚"
+ ],
+ "You’re missing the last line.": [
+  "Dir fehlt die letzte Zeile.",
+  "Son dizen eksik.",
+  "Cậu còn thiếu câu thơ cuối.",
+  "你还缺最后一句。"
+ ],
+ "Will you help me write it after work?": [
+  "Schreibst du sie nach der Arbeit mit mir?",
+  "İşten sonra birlikte yazar mıyız?",
+  "Tan làm rồi cậu viết cùng mình nhé?",
+  "下班后陪我一起写，好吗？"
+ ],
+ "Browse all 19 scenes. Previews leave your story unchanged.": [
+  "Alle 19 Szenen ansehen. Die Vorschau ändert deine Geschichte nicht.",
+  "19 sahnenin tümüne göz at. Ön izlemeler hikâyeni değiştirmez.",
+  "Xem cả 19 cảnh. Xem trước không làm thay đổi câu chuyện.",
+  "可预览全部19个场景，不影响你的故事。"
+ ],
+ "To keep a scene, choose the shared outing as a date after five chapters.": [
+  "Wähle nach fünf Kapiteln den gemeinsamen Ausflug als Date, um eine Szene zu behalten.",
+  "Bir sahneyi saklamak için beş bölümden sonra ortak gezintiyi randevu olarak seç.",
+  "Sau năm chương, hãy chọn đi chơi chung dưới dạng hẹn hò để lưu cảnh.",
+  "完成五章后，以约会形式参加专属出游，即可收藏这一幕。"
+ ],
+ "Keep this moment": [
+  "Moment festhalten",
+  "Bu anı sakla",
+  "Lưu khoảnh khắc này",
+  "收藏这一刻"
+ ],
+ "All scenes": [
+  "Alle Szenen",
+  "Tüm sahneler",
+  "Tất cả cảnh",
+  "全部场景"
+ ],
+ "On a date": [
+  "Bei einem Date",
+  "Randevuda",
+  "Khi hẹn hò",
+  "约会时"
+ ],
+ "Preview": [
+  "Vorschau",
+  "Ön izleme",
+  "Xem trước",
+  "预览"
+ ]
+}

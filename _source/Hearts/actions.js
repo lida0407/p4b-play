@@ -65,6 +65,11 @@ function handle(el){
   unlock();
   if(storyPack.handle?.(el)||storyPack.stickerAction?.(el)||storyPack.sportAction?.(el)||storyPack.groupAction?.(el)||storyPack.photoAction?.(el))return;
   switch(act){
+    case 'half-gallery':halfwayGallery();break;
+    case 'half-preview':showHalfway(id,'preview');break;
+    case 'half-date':showHalfway(id,'date');break;
+    case 'half-keep':if(keepHalfway(g,id)){redraw(false);showHalfway(id,'date');chime(1)}break;
+    case 'half-replay':showHalfway(id,'replay',n);break;
     case 'moment':showMoment(dateMoment(g));break;
     case 'moment-choose':{
       const m=keepMoment(g,id,n);
