@@ -181,7 +181,7 @@ if(dev)for(const [key,source] of Object.entries(voiceRefs))if(!voices[source])de
 let html=read('index.html');
 if(phone)html=html.replace('  <!--MEDIA-->\n','');
 const licenses=['Nunito','Fraunces'].map(name=>'/* '+read('fonts/OFL-'+name+'.txt')+' */').join('\n');
-const css=licenses+'\n'+(read('game.css')+'\n'+read('year.css')+'\n'+read('work.css')+'\n'+read('evening.css')+'\n'+read('year2.css')+'\n'+read('home.css')+'\n'+read('seasons.css')+'\n'+read('practice.css')+'\n'+read('yearbook.css')+'\n'+read('phone.css')+'\n'+read('phone-story.css')+'\n'+read('phone-life.css')+'\n'+read('phone-study.css')+'\n'+read('lively.css')+'\n'+read('backpack.css')+'\n'+read('habits.css')+'\n'+read('romance.css')+'\n'+read('localize.css')+(localArt?'\n'+read('phase8/style.css'):'')+'\n'+read('reactions/style.css')+'\n'+read('expansion/style.css')+'\n'+read('halfway/style.css')).replace(/file\((\w+)\)/g,(_,name)=>'url('+encode('fonts/'+name+'.woff2','font/woff2')+')');
+const css=licenses+'\n'+(read('game.css')+'\n'+read('year.css')+'\n'+read('work.css')+'\n'+read('evening.css')+'\n'+read('year2.css')+'\n'+read('home.css')+'\n'+read('seasons.css')+'\n'+read('practice.css')+'\n'+read('yearbook.css')+'\n'+read('phone.css')+'\n'+read('phone-story.css')+'\n'+read('phone-life.css')+'\n'+read('phone-study.css')+'\n'+read('lively.css')+'\n'+read('backpack.css')+'\n'+read('habits.css')+'\n'+read('romance.css')+'\n'+read('localize.css')+(localArt?'\n'+read('phase8/style.css'):'')+'\n'+read('reactions/style.css')+'\n'+read('expansion/style.css')+'\n'+read('halfway/style.css')+'\n'+read('speaking/style.css')).replace(/file\((\w+)\)/g,(_,name)=>'url('+encode('fonts/'+name+'.woff2','font/woff2')+')');
 // Keep the large ASCII recordings outside the executable JavaScript. Only
 // referenced image and audio chunks become strings on a phone's JS heap.
 const blocks=[];
@@ -198,7 +198,7 @@ function pack(entries){
 const bank=object=>phone?JSON.stringify(object):'mediaIndex('+pack(object)+')';
 const translations=JSON.parse(read('translations.json'));
 if(localArt)Object.assign(translations,JSON.parse(read('phase8/translations.json')));
-Object.assign(translations,JSON.parse(read('reactions/translations.json')),JSON.parse(read('expansion/translations.json')),JSON.parse(read('expansion/group-translations.json')),JSON.parse(read('halfway/translations.json')));
+Object.assign(translations,JSON.parse(read('reactions/translations.json')),JSON.parse(read('expansion/translations.json')),JSON.parse(read('expansion/group-translations.json')),JSON.parse(read('halfway/translations.json')),JSON.parse(read('speaking/translations.json')));
 const names=new Set([...Object.values(CAST),...Object.values(NEIGHBOURS)].map(c=>c.name));
 for(const [,gloss] of Object.values(dict))meanings.add(gloss);
 for(const key of meanings){
@@ -213,7 +213,9 @@ const code=['const TRANSLATIONS='+JSON.stringify(translations)+';','const DICT='
   'const ASSETS='+bank(art)+', AUDIO='+bank(voices)+', SCORE='+bank(score)+';',scripts,...['icons.js','audio.js','ui.js','localize.js','dialogue.js','journal.js','year.js','wordbook.js','work-ui.js','evening-ui.js','lessons-ui.js','plans-ui.js','flat-ui.js','career-ui.js','season-ui.js','practice-ui.js','yearbook-ui.js','phone.js','pastimes-ui.js','backpack.js','backpack-ui.js','habits.js','sketch.js','habits-ui.js','dawn.js','romance-ui.js'].map(read),
   ...(localArt?['const PRIVATE_STORIES='+JSON.stringify(extraScenes)+';',read('phase8/ui.js')]:[]),
   'const COMICS='+JSON.stringify(comics)+';',read('reactions/ui.js'),'const VOICE_REFS='+JSON.stringify(voiceRefs)+';',read('expansion/ui.js'),read('expansion/album-ui.js'),read('expansion/groups-ui.js'),
-  'const HALFWAY='+JSON.stringify(halfway)+';',read('halfway/ui.js'),read('actions.js')].join('\n');
+  'const HALFWAY='+JSON.stringify(halfway)+';',read('halfway/ui.js'),
+  'const SOUND_TEMPLATES='+JSON.stringify(JSON.parse(read('speaking/bank.json')))+';',
+  read('speaking/match.js'),read('speaking/capture.js'),read('speaking/ui.js'),read('actions.js')].join('\n');
 new vm.Script(code);
 html=html.replace('<!--MEDIA-->',()=>blocks.map((text,i)=>'<script id="media-'+i+'" type="application/octet-stream">'+text+'</script>').join('\n'));
 html=html.replace('/*CSS*/',()=>css).replace('/*JS*/',()=>code.replace(/<\/script/gi,'<\\/script'));

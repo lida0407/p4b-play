@@ -130,7 +130,7 @@ async function loadTrack(){
 }
 function soundtrack(){
   if(!context)return;
-  const key=prefs.music&&!prefs.muted&&!document.hidden?selectedTrack():'';
+  const key=prefs.music&&!prefs.muted&&!document.hidden&&!document.getElementById('voiceLab').open?selectedTrack():'';
   mixVoice(ducking);
   if(key===requestedTrack)return;
   clearTimeout(musicDelay);

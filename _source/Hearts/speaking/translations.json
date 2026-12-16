@@ -1,0 +1,116 @@
+{
+ "Speak Polish": [
+  "Polnisch sprechen",
+  "Lehçe konuş",
+  "Nói tiếng Ba Lan",
+  "开口说波兰语"
+ ],
+ "Daily words": [
+  "Tageswörter",
+  "Günün kelimeleri",
+  "Từ hôm nay",
+  "今日词汇"
+ ],
+ "All 24 words": [
+  "Alle 24 Wörter",
+  "24 kelime",
+  "Cả 24 từ",
+  "全部24个词"
+ ],
+ "Hear yourself": [
+  "Anhören",
+  "Kendini dinle",
+  "Nghe lại",
+  "听回放"
+ ],
+ "Listening… Say the word once.": [
+  "Ich höre zu. Sag das Wort einmal.",
+  "Dinliyorum. Kelimeyi bir kez söyle.",
+  "Đang nghe… Hãy nói từ đó một lần.",
+  "正在聆听……请说一遍这个词。"
+ ],
+ "Listen, then say one word.": [
+  "Hör zu und sprich das Wort nach.",
+  "Dinle ve kelimeyi söyle.",
+  "Nghe rồi nói một từ.",
+  "先听，再说一个词。"
+ ],
+ "Waiting for the microphone…": [
+  "Warte auf das Mikrofon…",
+  "Mikrofon bekleniyor…",
+  "Đang chờ micrô…",
+  "正在等待麦克风……"
+ ],
+ "Microphone unavailable. Use the secure game website.": [
+  "Mikrofon nicht verfügbar. Öffne das Spiel auf der sicheren Website.",
+  "Mikrofon kullanılamıyor. Oyunun güvenli web sitesini aç.",
+  "Không dùng được micrô. Hãy mở trang web an toàn của trò chơi.",
+  "麦克风不可用。请打开游戏的安全网页。"
+ ],
+ "Microphone blocked. Allow it in your browser or continue without it.": [
+  "Mikrofon gesperrt. Erlaube es im Browser oder spiele ohne weiter.",
+  "Mikrofon engellendi. Tarayıcıdan izin ver veya mikrofonsuz devam et.",
+  "Micrô bị chặn. Cho phép trong trình duyệt hoặc tiếp tục mà không dùng micrô.",
+  "麦克风被阻止。可在浏览器中允许，也可跳过。"
+ ],
+ "Could not start the microphone. Check your device and try again.": [
+  "Mikrofon konnte nicht starten. Prüfe dein Gerät und versuche es erneut.",
+  "Mikrofon başlatılamadı. Cihazını kontrol edip tekrar dene.",
+  "Không bật được micrô. Hãy kiểm tra thiết bị rồi thử lại.",
+  "麦克风启动失败。请检查设备后重试。"
+ ],
+ "Great match!": [
+  "Das passt super!",
+  "Çok iyi eşleşti!",
+  "Khớp rất tốt!",
+  "非常接近示范！"
+ ],
+ "Close! Listen slowly and try again.": [
+  "Fast! Hör es dir langsam an und versuche es erneut.",
+  "Çok yaklaştın! Yavaş dinleyip tekrar dene.",
+  "Gần đúng rồi! Nghe chậm và thử lại.",
+  "很接近！听慢速示范，再试一次。"
+ ],
+ "That sounded more like…": [
+  "Das klang eher wie…",
+  "Daha çok şu kelimeye benzedi…",
+  "Nghe giống từ này hơn…",
+  "听起来更像……"
+ ],
+ "No clear match. Try a quieter spot.": [
+  "Nicht klar erkannt. Versuche es an einem ruhigeren Ort.",
+  "Net bir eşleşme yok. Daha sessiz bir yerde dene.",
+  "Chưa nghe rõ. Hãy thử ở nơi yên tĩnh hơn.",
+  "没听清。请换个安静的地方试试。"
+ ],
+ "Best match per daily word · 3 zł for a strong match, 1 zł for close.": [
+  "Pro Tageswort zählt der beste Versuch · 3 zł für einen guten Treffer, 1 zł für fast richtig.",
+  "Her günlük kelimede en iyi sonuç sayılır · İyi eşleşme 3 zł, yakın eşleşme 1 zł.",
+  "Lấy kết quả tốt nhất cho mỗi từ hôm nay · Khớp tốt được 3 zł, gần đúng được 1 zł.",
+  "今日每词取最佳成绩 · 高度匹配得3兹罗提，接近得1兹罗提。"
+ ],
+ "Practice only. Choose a daily word to earn money.": [
+  "Nur zum Üben. Mit Tageswörtern verdienst du Geld.",
+  "Sadece alıştırma. Para kazanmak için günün kelimelerinden birini seç.",
+  "Chỉ luyện tập. Chọn từ hôm nay để kiếm tiền.",
+  "仅供练习。选择今日词汇即可赚钱。"
+ ],
+ "Sound matching is approximate. Audio stays on this device and clears when you retry, change words or close.": [
+  "Der Klangvergleich ist eine Schätzung. Die Aufnahme bleibt auf diesem Gerät und wird beim Wiederholen, Wortwechsel oder Schließen gelöscht.",
+  "Ses eşleştirmesi yaklaşık bir sonuç verir. Ses cihazında kalır. Tekrar deneyince, kelime değiştirince veya kapatınca silinir.",
+  "So khớp âm thanh chỉ là ước tính. Bản ghi chỉ ở trên thiết bị và bị xóa khi thử lại, đổi từ hoặc đóng.",
+  "语音匹配仅供参考。录音仅在本机处理，重试、换词或关闭时清除。"
+ ],
+ "Could not save your bonus. Free up space and try again.": [
+  "Bonus nicht gespeichert. Schaffe Platz und versuche es erneut.",
+  "Ödül kaydedilemedi. Yer açıp tekrar dene.",
+  "Không thể lưu thưởng. Hãy giải phóng dung lượng rồi thử lại.",
+  "奖励未能保存。请释放空间后重试。"
+ ],
+ "Stop": [
+  "Stopp",
+  "Durdur",
+  "Dừng",
+  "停止"
+ ]
+}

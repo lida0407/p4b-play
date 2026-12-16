@@ -63,6 +63,7 @@ sheet.addEventListener('change',e=>{
 function handle(el){
   const {do:act,id,item,line,slow}=el.dataset,n=Number(el.dataset.n),g=game,s=g?.scene;
   unlock();
+  if(act.startsWith('speak-'))return speakingAction(act,id,el);
   if(storyPack.handle?.(el)||storyPack.stickerAction?.(el)||storyPack.sportAction?.(el)||storyPack.groupAction?.(el)||storyPack.photoAction?.(el))return;
   switch(act){
     case 'half-gallery':halfwayGallery();break;
@@ -244,7 +245,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('keydown',e=>{
   if(e.repeat||e.metaKey||e.altKey||e.ctrlKey)return;
   if(e.target.matches('[data-word]')&&['Enter',' '].includes(e.key)){e.preventDefault();openWord(e.target);return}
-  if(sheet.open||lookup.open)return;
+  if(sheet.open||lookup.open||voiceLab.open)return;
   if(game&&e.key.toLowerCase()==='b'&&!e.target.closest('input,select,textarea')){e.preventDefault();inventory();return}
   if(game?.stage==='town'&&moveKey(e))return;
   if(!game&&['ArrowLeft','ArrowRight'].includes(e.key)){

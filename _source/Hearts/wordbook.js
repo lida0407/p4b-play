@@ -24,6 +24,7 @@ function showDefinition(w,label=w,line='',id=''){
         <span class="audio">${wordAudio(w)}${wordAudio(w,true)}</span></div>
       ${w==='w'||w==='z'?'<small>On its own you hear the letter name. Hear the sentence below for how it joins the next word.</small>':''}
       ${game?button('save-term',saved?'Saved to My words':'Save to My words',saved?'check':'book','soft','data-id="'+w+'" aria-pressed="'+!!saved+'"'):''}
+      ${speakingLive(game)&&Object.hasOwn(SOUND_TEMPLATES,w)?button('speak-open','Speak Polish','speak','soft','data-id="'+w+'"'):''}
       ${wordFamily(w,lemma)}
       ${line?flash(id,line,' · In context'):''}
     </div>`;

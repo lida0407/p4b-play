@@ -31,6 +31,16 @@ These messages never book plans or spend an activity. For an invitation, reply a
 
 Open **Phone → Sticker chat**. Pick a practice partner and send a reaction to practise Polish without spending time, money or hearts.
 
+## Speak Polish
+
+During a story, open **Work → Speak Polish** or the Polish phrasebook. Tap one of the three pictures, listen at normal or slow speed and tap **Record**. Allow microphone access if you want to try it. Say just the word once. Tap **Stop** or wait 3.5 seconds. **Hear yourself** plays your last attempt. **All 24 words** includes items from the café, bakery, flower shop and market. You can also open a supported word in the dictionary.
+
+Your best result for each daily word is worth 3 zł for a strong match, 1 zł for a close match and 0 zł otherwise. Improve a 1 zł result to 3 zł to earn the remaining 2 zł. The daily maximum of 9 zł covers both weekend slots. You can practise as much as you want. Shifts, hearts and activity slots are unaffected. Every eight in-game days cover all 24 words.
+
+The microphone is optional. Use the secure public site on phones. A plain HTTP Wi-Fi link on a home network may only allow listening. Sound comparison runs on the device and is approximate. It compares a short recording against reference sounds for the 24 words. It cannot reliably identify individual sound errors or assess an accent. Only the day and best scores enter the save. The game never uploads or saves your audio. Changing words, recording again, closing practice or hiding the game releases the recording.
+
+Run `node tests/speaking.cjs` after the phone build. The test uses simulated microphone input and a two-profile save captured from release 4f0529a. To regenerate the sound templates after changing the reference audio, run `node tools/speaking-bank.cjs path/to/HeartsInWarsawPhone/index.html` with FFmpeg installed, then rebuild. The website can reuse `speaking/match.js`, `speaking/capture.js` and `speaking/bank.json` independently of the game.
+
 ## Music and speech
 
 Open the gear and use **Track → Follow the scene**. *Morning Tram* accompanies daytime, *Two Cups at Home* plays in the apartment and *Lanterns on the Vistula* accompanies dates and the ball. Choose one piece to keep it playing across scenes. **Music volume** offers Quiet, Soft and Full. Turn **Background music** off to keep practising Polish without accompaniment. The score fades under each spoken word and pauses in the background. The [soundtrack notes](music/README.md) include all three in-game recordings and their production details.

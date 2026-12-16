@@ -133,7 +133,7 @@ function flash(id,line,detail=''){
 }
 function showBook(){
   const g=game,total=g.lessons.length,known=g.lessons.filter(t=>recallLabel(t)==='Mastered').length;
-  modal('Polish phrasebook',studyEntry(g)+practiceEntry(g)+button('dictionary','Dictionary · '+vocabulary.length+' words','book','soft')+(total?`<p>${total} ${total===1?'phrase':'phrases'} · ${known} mastered. Recall on later days builds mastery.</p>
+  modal('Polish phrasebook',speakingLink(g)+studyEntry(g)+practiceEntry(g)+button('dictionary','Dictionary · '+vocabulary.length+' words','book','soft')+(total?`<p>${total} ${total===1?'phrase':'phrases'} · ${known} mastered. Recall on later days builds mastery.</p>
     ${button('review','Practice '+Math.min(5,total)+(total===1?' phrase':' phrases'),'book')}
     <input class="search" autocapitalize="off" autocomplete="off" autocorrect="off" enterkeyhint="search" aria-label="Find a phrase" placeholder="Search Polish or English…" type="search">
     <div class="stack" id="phrases"></div>`:'<p>Try a lesson or start a shift to collect your first phrase.</p>'));

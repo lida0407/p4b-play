@@ -16,7 +16,7 @@ function workBoard(){
     </button>`;
   }).join('');
   modal('Solo work',`<p>Each shift uses one activity. Work alone and earn 1 zł extra for each task you get right on the first try.</p>
-    <div class="jobs">${rows}</div>
+    ${speakingLink(g)}<div class="jobs">${rows}</div>
     ${button('careers','Applications & interviews','pen','soft')}
     <small>Each workplace raises your base pay after 3 and 8 shifts. Promoted shifts offer an optional special order worth 3 zł.</small>
     <div class="layoutRow"><b>${history.length} shifts completed</b><strong>${history.reduce((s,d)=>s+d.wage,0)} zł earned</strong></div>`);
