@@ -37,7 +37,34 @@ async function run(engine){
         const x=raw.getChannelData(0);
         const r=PolishSounds.check(x,word,speakingBank);
         check(r.kind==='strong',id+' '+word+' '+r.kind);
-        check(PolishSounds.check(x,'other',speakingBank).kind==='different','wrong word');
+        const other=word==='ciasto'?'ciastko':'ciasto';
+        check(PolishSounds.check(x,other,speakingBank).kind==='different','wrong word '+word);
+        if(id!=='word')continue;
+        // Quiet input and a short tap at the end of a full microphone buffer.
+        const quiet=new Float32Array(56000);
+        const scale=.008/x.reduce((m,s)=>Math.max(m,Math.abs(s)),0);
+        quiet.set(x.map(s=>s*scale),4800);
+        quiet.fill(.04,54500,54700);
+        check(PolishSounds.check(quiet,word,speakingBank).kind==='strong','quiet '+word);
+        if(word==='rogalik'){
+          // Near ties can earn partial credit for either candidate, never full pay.
+          const refs=speakingBank.find(([w])=>w===word)[1];
+          const tie=[['other',refs],[word,refs]];
+          check(PolishSounds.check(x,word,tie).kind==='close','near tie');
+          check(PolishSounds.check(x,'kawa',tie).kind==='unclear','unrelated tie');
+          let seed=123;
+          const noisy=Float32Array.from({length:56000},()=>{
+            seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+            return .04*(seed/4294967296-.5);
+          });
+          check(!PolishSounds.features(noisy),'background noise');
+          const hiss=noisy.map((v,i)=>i>10000&&i<21000?v:0);
+          check(!PolishSounds.features(hiss),'isolated hiss');
+          const tone=hiss.map((v,i)=>v ? .2*Math.sin(i*.18) : 0);
+          check(!PolishSounds.features(tone),'isolated tone');
+          for(let i=0;i<x.length/.8;i++)noisy[i+4800]+=x[Math.floor(i*.8)]*scale*40;
+          check(['strong','close'].includes(PolishSounds.check(noisy,word,speakingBank).kind),'lower, slower voice with noise');
+        }
       }
       for(const x of [new Float32Array(40000),Float32Array.from({length:16000},(_,i)=>.3*Math.sin(i/5))])
         check(PolishSounds.check(x,'kawa',speakingBank).kind==='unclear','noise');
@@ -133,7 +160,7 @@ async function run(engine){
     assert.equal(await p.evaluate(()=>voiceSession.target.word),'kawa');
     await click('speak-close');assert.equal(await load(),saved);
     assert.deepEqual(errors,[]);
-    console.log(engine.name(),'48 word clips, mic denial, delayed permission, silence, wrong word, retry, playback, daily bonus, old save, profiles and five languages passed');
+    console.log(engine.name(),'48 word clips, quiet and noisy speech, near ties, mic denial, delayed permission, silence, wrong word, retry, playback, daily bonus, old save, profiles and five languages passed');
   }finally{await b.close()}
 }
 (async()=>{for(const engine of [chromium,webkit])await run(engine)})().catch(err=>{console.error(err);process.exitCode=1});

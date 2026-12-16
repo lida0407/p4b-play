@@ -29,13 +29,25 @@ const PolishSounds=(()=>{
       for(let j=i;j<i+400;j++)e+=samples[j]**2;
       power.push(e/400);
     }
-    const peak=Math.max(0,...power);
-    if(!(peak>0.00005))return null;
-    const start=power.findIndex(e=>e>peak*.006);
-    let end=power.length-1;
-    while(end>start&&power[end]<=peak*.006)end--;
-    if(end-start<10||end-start>195)return null;
-    const x=new Float32Array(N);
+    // Estimate the room level from quiet frames. Use a sustained peak so
+    // a tap on Stop cannot drown out quiet speech or extend its duration.
+    if(power.length<11)return null;
+    const sorted=power.slice().sort((a,b)=>a-b);
+    const floor=sorted[Math.floor(sorted.length*.15)],peak=sorted[sorted.length-6];
+    if(!(peak>Math.max(.000001,3*floor)))return null;
+    const gate=Math.max(peak*.006,2.6*floor);
+    let best=null,span=null;
+    for(let i=0;i<power.length;i++){
+      if(power[i]<=gate)continue;
+      if(!span||i-span.end>45)span={start:i,end:i,count:0};
+      span.end=i;span.count++;
+      if(!best||span.count>best.count)best=span;
+    }
+    if(!best||best.count<9)return null;
+    const {start,end}=best;
+    if(end-start<10||end-start>235)return null;
+    const x=new Float32Array(N),active=[];
+    let broad=0;
     for(let i=Math.max(0,start-3);i<=Math.min(power.length-1,end+3);i++){
       x.fill(0);
       for(let j=0;j<400;j++){
@@ -52,7 +64,25 @@ const PolishSounds=(()=>{
       }
       const v=cosine.map(row=>row.reduce((sum,c,j)=>sum+c*log[j],0));
       frames.push(v);
+      if(power[i]>.09*peak){
+        active.push(v);
+        let bandPeak=0,total=0;
+        for(let k=0;k<N/2;k++){
+          total+=x[k];
+          if(k>=2)bandPeak=Math.max(bandPeak,x[k]+x[k-1]+x[k-2]);
+        }
+        if(bandPeak<.9*total)broad++;
+      }
     }
+    // A steady tone concentrates its energy in one frequency. A burst
+    // of hiss spans many frequencies but its spectral shape barely moves.
+    if(broad<active.length*.25)return null;
+    let movement=0;
+    for(let j=0;j<coeffs;j++){
+      const avg=active.reduce((a,v)=>a+v[j],0)/active.length;
+      for(const v of active)movement+=(v[j]-avg)**2;
+    }
+    if(movement<90*active.length)return null;
     const mean=frames[0].map((_,j)=>frames.reduce((s,v)=>s+v[j],0)/frames.length);
     return frames.map((v,i)=>{
       const vec=v.map((x,j)=>(x-mean[j]*.8)/(j<2?1.6:1));
@@ -92,13 +122,33 @@ const PolishSounds=(()=>{
   function check(samples,word,bank){
     const query=features(samples);
     if(!query)return {kind:'unclear'};
-    const ranked=bank.map(([key,refs])=>({key,d:Math.min(...refs.map(ref=>distance(query,ref)))}))
-      .sort((a,b)=>a.d-b.d);
+    const ranked=bank.map(([key,refs])=>({key,refs,d:Infinity}));
+    function compare(frames,penalty){
+      if(!frames)return;
+      for(const row of ranked)for(const ref of row.refs)
+        row.d=Math.min(row.d,distance(frames,ref)+penalty);
+      ranked.sort((a,b)=>a.d-b.d);
+    }
+    compare(query,0);
+    // For less familiar voices try a slightly higher and lower register.
+    // Compare every word equally and prefer the original signal on ties.
+    if(ranked[0]?.d>.34){
+      for(const rate of [.88,1.14]){
+        const shifted=new Float32Array(Math.floor((samples.length-1)/rate));
+        for(let i=0;i<shifted.length;i++){
+          const pos=i*rate,j=Math.floor(pos);
+          shifted[i]=samples[j]+(samples[j+1]-samples[j])*(pos-j);
+        }
+        compare(features(shifted),.012);
+      }
+    }
     const [first,second]=ranked;
-    if(!first||!second||!(first.d<.575))return {kind:'unclear'};
+    if(!first||!second||!(first.d<.625))return {kind:'unclear'};
     const clear=first.d<.49&&second.d-first.d>=.025;
     if(first.key===word)return {kind:clear?'strong':'close'};
-    // Never pay for a confident match to a different word.
+    // Give partial credit for a near tie, never for a clear different word.
+    if(!clear&&second.key===word&&second.d<.59&&second.d-first.d<.025)
+      return {kind:'close'};
     return clear?{kind:'different',heard:first.key}:{kind:'unclear'};
   }
   return {features,distance,unpack,check};
