@@ -22,7 +22,7 @@ const PolishSounds=(()=>{
     }
     for(let i=0;i<N/2;i++)x[i]=x[i]*x[i]+y[i]*y[i];
   }
-  function features(samples){
+  function features(samples,phrase=false){
     const frames=[],power=[];
     for(let i=0;i+400<=samples.length;i+=hop){
       let e=0;
@@ -39,13 +39,13 @@ const PolishSounds=(()=>{
     let best=null,span=null;
     for(let i=0;i<power.length;i++){
       if(power[i]<=gate)continue;
-      if(!span||i-span.end>45)span={start:i,end:i,count:0};
+      if(!span||i-span.end>(phrase?91:45))span={start:i,end:i,count:0};
       span.end=i;span.count++;
       if(!best||span.count>best.count)best=span;
     }
     if(!best||best.count<9)return null;
     const {start,end}=best;
-    if(end-start<10||end-start>235)return null;
+    if(end-start<10||end-start>(phrase?660:235))return null;
     const x=new Float32Array(N),active=[];
     let broad=0;
     for(let i=Math.max(0,start-3);i<=Math.min(power.length-1,end+3);i++){
@@ -151,5 +151,58 @@ const PolishSounds=(()=>{
       return {kind:'close'};
     return clear?{kind:'different',heard:first.key}:{kind:'unclear'};
   }
-  return {features,distance,unpack,check};
+  // Match a whole reply against three recordings. Averaging neighbouring frames
+  // lets us compare long phrases on a phone without storing a learner recording.
+  function phraseFrames(samples){
+    const a=features(samples,true)
+    if(!a||a.length<30)return null
+    const frames=[]
+    for(let i=0;i<a.length;i+=3){
+      const triple=a.slice(i,i+3)
+      const row=triple[0].map((_,k)=>triple.reduce((sum,v)=>sum+v[k],0))
+      const norm=Math.hypot(...row)||1
+      frames.push(row.map(v=>v/norm))
+    }
+    return frames
+  }
+  function phrase(samples,{options,others}){
+    const frames=phraseFrames(samples)
+    if(!frames||options.length!==3)return {kind:'unclear'}
+    const scores=options.map(([text,refs])=>({text,refs,score:Infinity}))
+    const variations=[]
+    function take(a,penalty){
+      if(!a)return
+      variations.push([a,penalty])
+      for(const row of scores)for(const r of row.refs){
+        const ratio=a.length/r.length
+        if(ratio<.46||ratio>2.65)continue
+        row.score=Math.min(row.score,distance(a,r)+penalty)
+      }
+      scores.sort((a,b)=>a.score-b.score)
+    }
+    take(frames,0)
+    if(scores[0].score>.29){
+      for(const factor of [.91,1.10,.82,1.21]){
+        const alt=new Float32Array(Math.floor((samples.length-1)/factor))
+        for(let i=0;i<alt.length;i++){
+          const pos=i*factor,a=Math.floor(pos)
+          alt[i]=samples[a]+(samples[a+1]-samples[a])*(pos-a)
+        }
+        take(phraseFrames(alt),.012)
+      }
+    }
+    const [first,second]=scores,margin=second.score-first.score
+    if(first.score>=.485||margin<(first.score>.39?.075:.034))return {kind:'unclear'}
+    // A best-of-three guess is misleading if a *different* sentence fits much better.
+    // Reject unrelated speech without forcing a tight threshold on slower speakers.
+    if(first.score>.235){
+      for(const [,refs] of others)for(const r of refs)for(const [v,penalty] of variations){
+        const ratio=v.length/r.length
+        if(ratio<.46||ratio>2.65)continue
+        if(distance(v,r)+penalty<first.score+(first.score>.425?.012:-.032))return {kind:'unclear'}
+      }
+    }
+    return {heard:first.text,kind:first.score<.35&&margin>=.073?'strong':'close'}
+  }
+  return {features,distance,unpack,check,phraseFrames,phrase};
 })();

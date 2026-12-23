@@ -1,5 +1,6 @@
 let review=null;
 function modal(title,content){
+  stopSentence();
   hush();
   const open=sheet.open;
   if(open)window.warsawWalk?.leaveRoom();
@@ -12,7 +13,7 @@ function modal(title,content){
 }
 function closeSheet(){
   if(!sheet.open)return;
-  hush();sheet.close();soundtrack();
+  stopSentence();hush();sheet.close();soundtrack();
   if(focusBefore?.isConnected)focusBefore.focus({preventScroll:true});
   focusBefore=null;
 }
@@ -37,6 +38,7 @@ function settings(){
 function help(){
   modal('A year in Warsaw',`<h3>One round, one day</h3>
     <p>Pick any character. Tap a building to walk in, or use the arrow keys and Enter. The game decides who you meet. Monday to Friday you have one activity. On Saturday and Sunday, finish your first activity and tap Afternoon for a second. Choose work, a visit or a seasonal event. You can have one date per day.</p>
+    <h3>Warsaw today</h3><p>Tap the clock or open Places. Follow a mission, meet a friend or practise two Polish replies. You can tap or speak. Free practice leaves your activity slots open.</p>
     <h3>Shops and errands</h3><p>Choose 3D to walk around, or tap the shop sign on either map. Try Find it, open Street words to review an order, or take a delivery. After work, practise giving change. At home, move your furniture in 3D. After a date, choose Walk together.</p>
     <h3>Backpack</h3><p>Tap the backpack or press B. Order items anywhere for 1 zł delivery, or buy at the local shop for the shelf price. Keep a map for one free delivery per day. Use a book before answering a visit question, or drink water before your first work task.</p>
     <p>Once per day, choose Use with and pick someone you’ve met. Read the clue first. This spends one item and changes their hearts by +1 or −1. You can still give your visitor a gift. Neither action takes an activity slot.</p>

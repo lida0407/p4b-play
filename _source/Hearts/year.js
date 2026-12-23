@@ -31,15 +31,15 @@ function marker(i){
   return 'left:'+x+'%;top:'+y+'%';
 }
 function townsfolk(g){
-  const list=shuffle(Object.keys(g.friends).concat(PAL_IDS),g.seed+g.day).slice(0,5);
-  const corners=shuffle([0,2,4,5,6,7,9,10,11,12,13,14],g.seed+17*g.day).filter(x=>x!==g.pos);
-  return list.map((id,i)=>{
-    const [x,y]=heroPosition(corners[i]);
+  const locals=citySchedule(g).slice(0,VENUES.length);
+  const corners=shuffle([0,2,4,5,6,7,9,10,11,12,13,14],g.seed+17*g.day+cityHour(g)).filter(x=>x!==g.pos).slice(0,5);
+  return corners.map(i=>{
+    const id=locals[i].id,[x,y]=heroPosition(i);
     return `<div class="pedestrian" style="left:${x}%;top:${y}%;--delay:-${1+i*3.4}s"><img data-art="${walkArt(id,seasonalWear(g,id))}" alt=""></div>`;
   }).join('');
 }
 function town(g){
-  const [x,y]=heroPosition(g.pos),f=g.partner&&g.friends[g.partner];
+  const [x,y]=heroPosition(g.pos),f=g.partner&&g.friends[g.partner],companion=walkingBuddy(g);
   const next=GOALS.find(([k])=>!f?.[k]),[key,name,polish]=season(g);
   return `${topbar(g)}
   <main class="district" data-season="${key}">
@@ -47,12 +47,12 @@ function town(g){
       ${cityEntry(g)}
       <div class="atlasTitle"><strong>Warszawa</strong><small>${words(districtFor(g.pos))} · ${LABELS[g.pos]}</small></div>
       <div class="mapWindow">
-        <div class="cityMap">
+        <div class="cityMap" data-hour="${cityHour(g)}">
           <img class="townPainting" data-art="${seasonalArt(g,'town')}" alt="Warsaw in ${name.toLowerCase()}. Old Town, Śródmieście and Łazienki west of the Vistula, with Praga, the stadium and Saska Kępa across the bridges.">
           <div class="cartography" aria-hidden="true"><i>Wola</i><i>Praga</i><i>Wisła</i><i>Śródmieście</i><i>Saska Kępa</i></div>
           ${VENUES.map((k,i)=>`<button data-do="walk" data-n="${i}" class="landmark ${i===g.pos?'here':''}" style="${marker(i)}" title="Visit ${PLACES[k][0]} · ${districtFor(i)}"><span lang="${prefs.plMap?'pl':'en'}">${prefs.plMap?PLACES[k][1]:language()!=='en'&&k==='florist'?'Flower shop':LABELS[i]}${projectsAt(g,k).length?'<i class="projectStar" aria-label="Neighbourhood project">'+star()+'</i>':''}</span></button>`).join('')}
           ${townsfolk(g)}
-          <div class="walker" style="left:${x}%;top:${y}%"><b>${icon('heart','full')}</b><img data-art="${walkArt(g.me,playerWearFor(g))}" alt="${CAST[g.me].name} on the map"></div>
+          <div class="walker" style="left:${x}%;top:${y}%"><b>${icon('heart','full')}</b><img data-art="${walkArt(g.me,playerWearFor(g))}" alt="${CAST[g.me].name} on the map">${companion?'<img class="mapBuddy" data-art="'+walkArt(companion.id,seasonalWear(g,companion.id))+'" alt="'+CITIZENS[companion.id].name+'">':''}</div>
           ${mapWeather(g)}
         </div>
       </div>
@@ -60,7 +60,7 @@ function town(g){
       <button class="mapScale" aria-pressed="false" data-do="map-scale" aria-label="Show entire city">${icon('map')}<span>Overview</span></button>
     </div>
     <aside class="mapPaper">
-      <div class="dayStamp">${kicker('Week '+roundName(g)+(dailySlots(g)===2?(g.morning?' · PM 2/2':' · AM 1/2'):' of 52'))}<h1>${prefs.plMap?words('Warszawa'):'Warsaw'}</h1>
+      <div class="dayStamp">${kicker('Week '+roundName(g)+(slotCaption(g)||' of 52'))}<h1>${prefs.plMap?words('Warszawa'):'Warsaw'}</h1>
         <p class="forecast"><strong>${words(polish,polish+'|'+name,COACH)}</strong> · ${weather(g)}</p>
       </div>
       <div class="purse">${button('inventory',g.coins+' zł','pack','soft')}${button('calendar','Goals','calendar','soft')}</div>
@@ -124,6 +124,7 @@ async function walk(i,inside=true){
     g.pos=i;
     const apartment=inside&&VENUES[i]==='home';
     if(inside&&!apartment)enter(g,VENUES[i]);
+    if(!inside)snapCityWalk(g);
     redraw(inside);chime();
     if(apartment)stayHome();
     window.scrollTo(0,0);
@@ -142,7 +143,7 @@ function moveKey(e){
   return false;
 }
 function directory(){
-  modal('Places in Warsaw','<label class="toggle">Polish map labels<input type="checkbox" data-pref="plMap" '+(prefs.plMap?'checked':'')+'></label><p>A weekday has one activity. Saturday and Sunday have two each. The person you meet is a surprise.</p><div class="stack">'+VENUES.map((k,i)=>`<div class="catalog"><img data-art="${seasonalArt(game,PLACES[k][2])}" alt=""><span><b>${PLACES[k][0]}</b><small>${sentence(COACH,PLACE_WORDS[i])} · ${words(districtFor(i))}</small></span>${speakBtn(COACH,PLACE_WORDS[i])}${round('walk','Visit '+LABELS[i],'arrow','data-n="'+i+'"')}</div>`).join('')+'</div>');
+  modal('Places in Warsaw',todayDirectory(game)+'<label class="toggle">Polish map labels<input type="checkbox" data-pref="plMap" '+(prefs.plMap?'checked':'')+'></label><p>A weekday has one activity. Saturday and Sunday have two each. The person you meet is a surprise.</p><div class="stack">'+VENUES.map((k,i)=>`<div class="catalog"><img data-art="${seasonalArt(game,PLACES[k][2])}" alt=""><span><b>${PLACES[k][0]}</b><small>${sentence(COACH,PLACE_WORDS[i])} · ${words(districtFor(i))}</small></span>${speakBtn(COACH,PLACE_WORDS[i])}${round('walk','Visit '+LABELS[i],'arrow','data-n="'+i+'"')}</div>`).join('')+'</div>');
 }
 
 // A visit starts with a short exercise. The rest of the day stays open for

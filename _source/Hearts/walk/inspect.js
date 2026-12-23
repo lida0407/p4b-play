@@ -207,6 +207,11 @@ function inspect(s) {
   searchMode(false)
   inspection = s
   noteSight(game, w, found)
+  const trail = progressTrail(game, 'sight', w)
+  if (trail) {
+    storeGame()
+    syncCityBalance(game)
+  }
   const count = sightCount(game) + '/' + CITY_SIGHTS.length
   q('.cw-sightbook span').textContent = count
   const card = document.createElement('aside')
@@ -244,8 +249,7 @@ function inspect(s) {
       'soft slim',
       'data-id="' + w + '" aria-pressed="' + !!save + '"',
     ) +
-    go +
-    ride +
+    (trail ? lifeButton('trails', localText('City missions'), 'map') : go + ride) +
     '</div>'
   host.appendChild(card)
   host.classList.add('cw-inspected')
@@ -402,20 +406,28 @@ function choosePlatform() {
       '</div>',
   )
 }
-function boardLine(i) {
+function boardLine(i, done) {
   if (!railTimetable[i] || !inCity()) return
   closeSheet()
   stopFeet()
   const id = VENUES.indexOf(railTimetable[i].key)
+  const boardKey = railTimetable.find((s) => s.s === boardingStop)?.key
+  if (!done && boardKey && currentTrail(game)?.step?.op === 'ride') {
+    done = () => {
+      const outcome = progressTrail(game, 'ride', VENUES[id], boardKey)
+      if (outcome) routeChanged(outcome)
+    }
+  }
   const start = boardingStop ?? world.boulevard.current(),
     end = railTimetable[i].s
   boardingStop = undefined
   if (calm() || Math.abs(end - start) < 2) {
     world.boulevard.station(end)
-    return jumpTo(id)
+    return jumpTo(id, done)
   }
   walking = {
     ride: true,
+    done,
     id,
     time: clock(),
     duration: clampXZ(Math.abs(end - start) / 9, 1.55, 9),

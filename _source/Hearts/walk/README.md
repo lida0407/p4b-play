@@ -2,10 +2,12 @@
 
 The painted map is the starting view. The optional 3D neighbourhood uses the same Warsaw story, activities, calendar, dictionary, Polish recordings and wallet. The 3D preference belongs to the selected character in the current profile.
 
+Tap the clock or open **Places → Warsaw today** for [city missions, plans and spoken conversations](../living/README.md). **Step inside** opens free practice. **Enter** starts a regular visit.
+
 ## A first walk
 
 1. Tap **3D** on the painted map. Tap the ground, drag the joystick or hold the arrow keys or WASD to walk. Drag the street to turn and tilt the camera, then pinch or scroll to zoom. The compass and **City view** show the Vistula, three bridges and 16 stops. Drag the overview on a phone or use **Places**. Choose **Go** to walk up to the nearest door. **Enter** or E opens the place using the usual visit rules. The map icon switches back to the painting.
-2. Tap a passerby or their name, or press F to talk to a nearby resident. Try a reply, listen to the response and try another question. Tap your own character to gesture. All 27 other residents have a place or a walking route. Who you meet changes each day. Outdoor chats are free practice and leave relationships unchanged. The encounter indoors can be someone else.
+2. Tap a passerby or their name, or press F to talk to a nearby resident. Try a reply, listen to the response and try another question. Tap your own character to gesture. All 27 other residents have a place or a walking route. The people you meet change with the day and time. A street chat is free. Residents remember your latest reply. Open **Plans** to meet again, make an introduction or walk together. A regular visit inside can still bring a surprise.
 3. Tap a tram, bird, shop or bicycle to hear its name in Polish. Tap the Polish word for the dictionary, use the slow speaker or save it to **My words**. Tap the magnifier or press I to pause the action and mark nearby objects, including the ground and water. Tap it again or press Escape to return to the street.
 4. Open the small **book with the count**. Choose **Find** beside one of the 48 words, such as *most* (bridge). Tap the gold map pin to walk closer, then tap the bright dot to earn a star. For a moving word such as *autobus* the magnifier holds the scene still while you approach. On the painted map use **shop sign → Street discoveries** for the same recordings and definitions.
 5. Tap the red tram or a stop marked **9** and select **Ride tram 9**. Choose one of seven destinations. You can skip the ride with the arrow. Reduced motion takes you straight there. Walking, riding, chatting and finding words spend no money or activities.
@@ -19,6 +21,7 @@ The small 3D figures use their City outfits. Wardrobe changes and illustrated ro
 
 ## Implementation
 
+- `life.js` draws seasonal decorations, lighting, local weather and walking companions. `../living/schedule.js` supplies the current timetable to both maps.
 - `play.js` loads graphics on demand and handles the shop, notebook, illustrated practice and register. `rules.js` runs without a browser. `rooms.js` supplies the controls for both renderers.
 - `paths.js` handles blocking scenery, pedestrian routing, roads and the tram line. `boulevard.js` moves the vehicles, birds and swans. `neighbours.js` assigns each resident a unique role and creates models only for the closest people. `wander.js` handles navigation and `inspect.js` handles picking objects, guiding a search and riding the tram.
 - `sights.json` lists Polish dictionary keys. A null value reuses a Heart entry and recording. The 24 new entries use word recordings from Polish4Beginners City, with labels in English, German, Turkish, Vietnamese and Chinese. `discover.js` renders the street book in both views.
@@ -47,7 +50,7 @@ node tests/city-rooms.cjs /path/to/heart/index.html
 
 The migration fixtures were made in clean browsers using releases `6b9805d` and `c0a454c`. The latter includes a pending delivery and a 3D room layout. Alex owns a teapot and tea. Róża is mid-shift at the florist. The tests use isolated storage and never contact an account.
 
-The cross-device test copies a synthetic save from Chromium to a fresh WebKit session. It checks the active profile, street position, discoveries, inventory, vocabulary, apartment layout, delivery and 3D preference. To include the website’s sync decisions, point the test to a local copy of its logic. The test still runs offline.
+The cross-device test copies a synthetic save from Chromium to a fresh WebKit session. It checks the active profile, street position, discoveries, inventory, vocabulary, apartment layout, delivery, 3D preference, time of day, unfinished mission, last street reply, promise and speaking bonus. To include the website’s sync decisions, point the test to a local copy of its logic. The test still runs offline.
 
 ```sh
 P4B_SYNC_LOGIC=/path/to/Polish4Beginners/docs/play-cloud-logic.js node tests/city-cloud.cjs /path/to/heart/index.html

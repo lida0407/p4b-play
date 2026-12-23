@@ -62,6 +62,18 @@ async function device(engine, restored) {
         selectProfile(1)
         if (!moveFurniture(game, 'pot', 3) || !chooseDelivery(game, 'postcard')) throw Error('Setup failed')
         markStreetWord(game, 'cafe', 'kawa', true)
+        const home = game.pos
+        if (!moveClock(game, 2) || !beginTrail(game, 'rolls')) throw Error('Missing clock or mission')
+        game.pos = VENUES.indexOf('bakery')
+        if (
+          !progressTrail(game, 'stop', 'bakery') ||
+          !completeScene(game, 'bakery') ||
+          paySentence(game, 'bakery', 0, 'strong') !== 2
+        )
+          throw Error('Missing bakery progress')
+        game.pos = home
+        if (!rememberStreet(game, 'bruno', CHATS.bruno[0].key, 1) || !answerCityInvite(game, 'bruno', true))
+          throw Error('Missing promise')
         redraw(false)
       })
       await page.locator('[data-do=city-on]').tap()
@@ -87,7 +99,18 @@ async function device(engine, restored) {
       roomOrder(game)[3],
       activeDelivery(game).item,
     ])
-    assert.deepEqual(state, [1, 'alex', 1, 8, 1, 'pot', 'postcard'])
+    assert.deepEqual(state, [1, 'alex', 1, 10, 1, 'pot', 'postcard'])
+    const newState = await page.evaluate(() => [
+      cityHour(game),
+      currentTrail(game).id,
+      currentTrail(game).i,
+      sceneCount(game),
+      phraseTotal(game),
+      cityPictures(game)[0].kind,
+      appointment(game).id,
+      lastStreet(game, 'bruno')?.line === CHATS.bruno[0].answers[1][0],
+    ])
+    assert.deepEqual(newState, [2, 'rolls', 2, 1, 2, 'promise', 'bruno', true])
     const storage = await page.evaluate(() => Object.fromEntries(Object.entries(localStorage)))
     assert.deepEqual(Object.keys(storage).sort(), restored ? [key] : [legacy, key])
     if (!restored) assert.equal(storage[legacy], fixture)
@@ -125,7 +148,7 @@ async function run() {
     'Chromium → WebKit',
     process.env.P4B_SYNC_LOGIC ? 'with site firstSync' : 'by local copy',
     value.length,
-    'characters. Exact save, active profile, street position, discoveries, notebook, furniture, bag and route restored.',
+    'characters. Exact save, active profile, street position, discoveries, notebook, furniture, bag, route, clock, conversation, mission, voice bonus and promise restored.',
   )
 }
 

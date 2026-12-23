@@ -422,6 +422,7 @@ function makeWorld(index) {
   ctx.fillRect(0, 0, 4, 128)
   scene.background = new T.CanvasTexture(skyCanvas)
   scene.background.colorSpace = T.SRGBColorSpace
+  const air = typeof makeCityAir === 'function' ? makeCityAir(scene, sun, index) : null
   const kit = () => new Kit({ snow: season.snow * 0.85 })
   const layers = [],
     floor = cityFloor(),
@@ -433,6 +434,7 @@ function makeWorld(index) {
   }
   const put = (k, cast = true, back) => {
     const first = group.children.length
+    air?.lights(k, group)
     for (const { m, always } of k.windows) {
       const keep = k.m
       k.m = m
@@ -578,6 +580,7 @@ function makeWorld(index) {
         )
       }
     }
+    if (air) seasonGarland(k, id, x, z - 1.48, index)
     const mesh = put(k, true, Z)
     mesh.userData.i = i
     // Horizontal paving extends in front of the player. It is not a wall.
@@ -725,6 +728,7 @@ function makeWorld(index) {
   sun.shadow.needsUpdate = true
   return {
     scene,
+    air,
     targets,
     boats,
     floor,
@@ -745,10 +749,11 @@ function makeWorld(index) {
         limit = all ? 0 : camera.position.distanceTo(ray.origin)
       for (const { box, children } of layers) {
         const blocked = !all && ray.intersectBox(box, point) && point.distanceTo(ray.origin) < limit
-        for (const node of children) node.visible = !blocked
+        for (const node of children) node.visible = !blocked && node.userData.lit !== false
       }
     },
     dispose() {
+      air?.dispose()
       boulevard.dispose()
       group.traverse((o) => {
         if (o.geometry) o.geometry.dispose()

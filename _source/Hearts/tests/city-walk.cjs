@@ -190,7 +190,9 @@ async function exercise(engine, disabled = false) {
         press('chat')
         press('reply-' + (i % 2))
         press('done')
-        const { cityWords, ...base } = game
+        const { cityWords, warsaw, ...base } = game
+        const local = citySchedule(game)[i].id
+        ensure(warsaw.met[local].reply === i % 2 && warsaw.met[local].visits === 1, 'street reply ' + venue)
         ensure(
           streetCount(game, venue) === complete && cityWords[venue].miss === 2 ** complete - 1,
           'word progress ' + venue,
@@ -205,10 +207,9 @@ async function exercise(engine, disabled = false) {
       for (let seed = 1; seed < 90 && guests.size < 28; seed++) {
         game = newGame(IDS[seed % 14], 0, seed)
         game.cityView = true
-        const ids = shuffle(
-          Object.keys(CITIZENS).filter((id) => id !== game.me && CHATS[id]?.length),
-          game.seed + game.day * 47,
-        )
+        if (seed % 4) moveClock(game, seed % 4)
+        const ids = citySchedule(game).map((r) => r.id)
+        ensure(ids.length === 27 && new Set(ids).size === 27 && !ids.includes(game.me), 'unique residents')
         for (let i = 0; i < 16; i++) {
           if (guests.has(ids[i])) continue
           game.pos = i

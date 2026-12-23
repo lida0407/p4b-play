@@ -142,6 +142,10 @@ function actor(id, temporary = false, extra = false) {
 function pose3(a, dt, t, turn, move = false) {
   const o = a.animal,
     m = clock() - a.start
+  if (a.holding) {
+    a.holding = false
+    o.prop.visible = true
+  }
   if (move && !calm()) {
     o.move(dt, t, 6.6, turn)
     o.group.rotation.y = turn
@@ -260,14 +264,15 @@ function setupMap() {
       { now: () => new Set(['']) },
     )
   }
-  if (activeDay !== g.day) {
-    const all = Object.keys(CITIZENS).filter((id) => id !== g.me && CHATS[id]?.length)
-    roster = shuffle(all, g.seed + g.day * 47)
-    locals = []
+  const key = cityNowKey(g)
+  world.air?.set(g)
+  if (activeDay !== key || !locals.length) {
+    const schedule = citySchedule(g)
+    roster = schedule.map((r) => r.id)
+    locals = neighbourhood(world.floor, roster, g.seed + g.day * 47 + cityHour(g), schedule)
     hunt = null
-    activeDay = g.day
+    activeDay = key
   }
-  if (!locals.length) locals = neighbourhood(world.floor, roster, g.seed + g.day * 47)
   rover = newRover(g)
   selected = locals[g.pos]
   passer = selected.id
@@ -305,11 +310,12 @@ function buildHud() {
     district = districtFor(g.pos)
   host.innerHTML = `<div class="cw-fade"></div><div class="cw-hud">
  <div class="cw-top"><div class="cw-profile">
-  <button data-city="switch" aria-label="${txt('swap')}" title="${txt('swap')}">${avatar(g.me)}<span><b>${n} ▾</b><small>${txt('daily')} ${g.day} · ${season(g)[2]}${dailySlots(g) === 2 ? (g.morning ? ' · PM 2/2' : ' · AM 1/2') : ''}</small></span></button>
+  <button data-city="switch" aria-label="${txt('swap')}" title="${txt('swap')}">${avatar(g.me)}<span><b>${n} ▾</b><small>${txt('daily')} ${g.day} · ${season(g)[2]}${slotCaption(g)}</small></span></button>
   <button data-do="city-guide" class="cw-balance ${activeDelivery(g) ? 'hasRoute' : ''}" title="${localText('Shops and errands')}" aria-label="${localText('Shops and errands')} · ${g.coins} zł">${icon('storefront')} ${g.coins} zł</button></div>
   <div class="cw-tools">${ctl('flat', icon('map') + '<span>' + txt('map2') + '</span>', txt('map2')) + act('inventory', 'pack', localText('Backpack')) + act('relationships', 'people', localText('Friends')) + act('journal', 'book', localText('Polish')) + ctl('sound', icon(prefs.muted ? 'muted' : 'sound'), localText(prefs.muted ? 'Sound on' : 'Mute sound')) + act('settings', 'gear', localText('Settings'))}</div>
  </div>
- <div class="cw-name"><small>WARSZAWA</small><b>${district}</b></div>
+ <div class="cw-name"><small>WARSZAWA</small><b>${district}</b>
+  <div class="cw-life">${streetDayControls(g.pos, cityDist(rover.p, xy(g.pos)) <= 2.72)}</div></div>
  <div class="cw-pins"></div><div class="cw-near"></div>
  <div class="cw-message" role="status"></div>
  <div class="cw-dock">
@@ -457,11 +463,11 @@ function draw() {
   subject.parent.position.set(foot[0], 0.104, foot[1])
   subject.parent.visible = !walking?.ride
   pose3(subject, dt, t, walking ? spin : topic || quiz ? 0.18 : rover.face, !!walking || rover.step)
-  population(dt, foot, !!walking)
+  population(dt, foot, !!walking, walking ? spin : rover.face)
   world.boulevard.update(
     dt,
     ...foot,
-    nearby.map((n) => n.p),
+    nearby.map((n) => n.placed),
     view,
     !motion || !!topic || !!quiz || !!inspection || !!view || scanning,
   )
@@ -514,6 +520,7 @@ function draw() {
   world.cut(view ? Infinity : z, x, cam)
   if (dirty || !view || walking) labels(x, z)
   paintStreet(t)
+  world.air?.update(t, foot, view)
   renderer.render(world.scene, cam)
   if (quiz) tray.paint(renderer, quiz, t)
   dirty = false
@@ -539,6 +546,8 @@ function arrive(id) {
   if (game !== session || game?.stage !== 'town') return
   game.pos = id
   if (game.citySpot) game.citySpot = null
+  rover = null
+  snapCityWalk(game)
   redraw(false)
   done?.()
 }
@@ -599,7 +608,7 @@ function directory3() {
     (id, i) => `<button data-city="stop-${i}" class="${game.pos === i ? 'current' : ''}">
   <img data-art="${seasonalArt(game, PLACES[id][2])}" alt=""><span><b lang="pl">${PLACES[id][1]}</b><small>${PLACES[id][0]}</small></span></button>`,
   ).join('')
-  modal(txt('map'), `<p>${txt('tap')}</p><div class="cw-places">${cards}</div>`)
+  modal(txt('map'), `${todayDirectory(game)}<p>${txt('tap')}</p><div class="cw-places">${cards}</div>`)
 }
 let gestureIndex = 0
 function gesture() {
@@ -638,7 +647,7 @@ function displayChat(i) {
   const who = CITIZENS[passer]
   const card = q('.cw-chat') || document.createElement('div')
   card.className = 'cw-chat'
-  card.innerHTML = `<div class="cw-who"><b>${who.name}</b> <span>${txt('practice')}</span>${ctl('done', icon('close'), txt('close'))}</div>
+  card.innerHTML = `<div class="cw-who"><b>${who.name}</b> <span>${txt('practice')}</span><button class="cw-plans" data-do="life-person" data-id="${passer}">${icon(cityDateReady(game, passer) ? 'heart' : 'calendar')}${localText('Plans')}</button>${ctl('done', icon('close'), txt('close'))}</div>
   <div class="cw-reply"><div><b lang="pl">${sentence(passer, line)}</b><small>${localText(en(line))}</small></div>${speakBtn(passer, line)}</div>
   ${!picked ? topic.answers.map(([ans], j) => choice(ans, j)).join('') : ``}`
   if (picked)
@@ -659,6 +668,7 @@ function endChat() {
 function respond(n) {
   if (!topic || !topic.answers[n]) return
   const reply = topic.answers[n][1]
+  if (rememberStreet(game, passer, topic.key, n)) storeGame()
   cast[0].anim = n ? 'wave' : 'bow'
   cast[0].start = clock()
   cast[1].anim = n ? 'laugh' : 'clap'
@@ -906,6 +916,15 @@ window.warsawWalk = {
   refresh,
   go,
   visible: () => !host.hidden,
+  talkingTo: () => (topic ? passer : null),
+  byDoor: (i) => !rover || (!walking && cityDist(rover.p, xy(i)) <= 2.72),
+  ride(from, to, done) {
+    const start = railTimetable.find((s) => s.key === from),
+      i = railTimetable.findIndex((s) => s.key === to)
+    if (!start || i < 0 || !inCity() || !byDoor(game, from)) return
+    boardingStop = start.s
+    boardLine(i, done)
+  },
   find() {
     if (!host.hidden && !walking && !quiz) beginFind()
   },

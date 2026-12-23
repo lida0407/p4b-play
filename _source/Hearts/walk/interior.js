@@ -49,7 +49,7 @@ function venueSet(a, scene, solid) {
     gold = '#e4a048',
     teal = '#387984'
   const floor = p === 'pool' ? '#9ddcdf' : outside ? '#e1c59c' : '#d18b5f'
-  const dusk = g.stage === 'evening'
+  const dusk = g.stage === 'evening' || cityHour(g) >= 2
   scene.background = new T.Color(dusk ? '#585f91' : ['#a1e2ec', '#8cdce9', '#ffc990', '#c8dcec'][s])
   const box = (...args) => k.box(...args)
   const plant = (x, z, r = 1) => {

@@ -26,7 +26,7 @@ const PolishMic=(()=>{
     node.onaudioprocess=e=>onSamples(e.inputBuffer.getChannelData(0));
     return node;
   }
-  function capture({onReady,onLevel,onFinish,onError}){
+  function capture({onReady,onLevel,onFinish,onError,seconds=3.5}){
     let ctx,stream,source,node,pcm,timer,used=0,ended=false;
     const stopTracks=s=>s?.getTracks().forEach(t=>t.stop());
     function dispose(){
@@ -78,9 +78,10 @@ const PolishMic=(()=>{
         if(ended)return;
         const input=await connect(ctx,receive);
         if(ended){input.port?.close();input.disconnect();return}
-        node=input;pcm=new Float32Array(Math.round(ctx.sampleRate*3.5));
+        const limit=Math.min(7,Math.max(1,seconds));
+        node=input;pcm=new Float32Array(Math.round(ctx.sampleRate*limit));
         source=ctx.createMediaStreamSource(stream);source.connect(node);node.connect(ctx.destination);
-        clearTimeout(timer);timer=setTimeout(stop,4000);onReady();
+        clearTimeout(timer);timer=setTimeout(stop,Math.round(limit*1000)+500);onReady();
       }catch(error){fail(error)}
     }
     queueMicrotask(()=>{if(!ended)start()});

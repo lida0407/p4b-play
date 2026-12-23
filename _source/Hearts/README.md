@@ -1,6 +1,6 @@
 # Hearts in Warsaw · A year together
 
-[Play Heart of Warsaw](https://polishforbeginners.com/play/#heart) on a phone or computer. For offline play, open **HeartsInWarsawYear.html** in a browser. Everything needed to play is inside the file, including 655 images, 7,355 Polish voice clips, two fonts and three pieces of original music. The game works offline. Sound begins after your first interaction. If you have the year edition open, reload that tab in the same browser profile. Your existing stories keep their place. The website and the downloaded file store progress separately. The file size depends on the illustration pack.
+[Play Heart of Warsaw](https://polishforbeginners.com/play/#heart) on a phone or computer. For offline play, open **HeartsInWarsawYear.html** in a browser. Everything needed to play is inside the file, including 655 images, 7,379 Polish voice clips, two fonts and three pieces of original music. The game works offline. Sound begins after your first interaction. If you have the year edition open, reload that tab in the same browser profile. Your existing stories keep their place. The website and the downloaded file store progress separately. The file size depends on the illustration pack.
 
 ## Exploring Warsaw in 3D
 
@@ -9,6 +9,14 @@ Choose **3D** on the painted map. Tap the ground to walk, use the joystick or ho
 On either map the **shop sign** opens shopping routes, the dictionary and 60 **Find it** objects. Compare shop labels with spoken orders. After work, practise giving change for a daily tip. Open **Home → 3D apartment** to arrange furniture or visit with a partner. After a date, **Walk together** opens 15 places and saves a Polish exchange from each one.
 
 [Open the player guide and technical notes](walk/README.md) for controls, rewards, illustrated alternatives and save compatibility.
+
+## Warsaw today
+
+Tap the **clock** on either map, or open **Places → Warsaw today**. Try **City missions → Breakfast before work**. Find the bakery, order in Polish, collect a roll and deliver it to the café. The first mission you finish each day pays 3 zł. Missions leave your activity slots open.
+
+Under **People in town**, find a neighbour, talk and make a plan. Come back at another time to see who is out. Under **Conversations**, each place has two Polish replies to practise. Tap your answer, or choose **Say a reply** and check the highlighted sentence before sending it. You can earn up to 6 zł a day for speaking.
+
+[See all ten missions, invitations, photo replies and speaking tips](living/README.md).
 
 ## Play on your phone
 

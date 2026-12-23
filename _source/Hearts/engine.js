@@ -145,9 +145,11 @@ function encounter(g){
   const i=visits%pool.length;
   return bag[i]===g.morning?.id?bag[(i+1)%bag.length]:bag[i];
 }
-function enter(g,key){
+function enter(g,key,invited=null){
   if(g.stage!=='town'||!VENUES.includes(key))return false;
-  const id=encounter(g), n=g.progress[key]||0, lines=CITY_LINES[key];
+  if(invited&&(typeof cityDateReady!=='function'||!cityDateReady(g,invited)||appointment(g)?.id!==invited||
+    appointment(g).at!==key||appointment(g).day!==g.day||appointment(g).state!=='kept'||!appointment(g).date))return false;
+  const id=invited||encounter(g), n=g.progress[key]||0, lines=CITY_LINES[key];
   const line=lines[shuffle([0,1,2,3,4,5],g.seed+VENUES.indexOf(key)*401+Math.floor(n/6))[n%6]];
   const mode=['read','reverse','listen','gap'][Math.floor(n/6)%4];
   const pal=NEIGHBOURS[id], turn=g.pals[id]?.n;
@@ -350,6 +352,7 @@ function chooseDate(g,i){
   s.step=1;s.choice=i;s.before=status(f);
   learn(g,g.me,line);
   f.last=g.day;f.dates++;g.coins+=4;
+  if(g.visit?.appointment&&typeof afterCityDate==='function')afterCityDate(g,s.id);
   f.history.push({day:g.day,title,line,reply:question,detail,...(echo?{echo}:{}),local:s.key,choice:i});
   return true;
 }

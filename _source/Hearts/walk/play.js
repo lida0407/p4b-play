@@ -87,6 +87,7 @@ const cityActionButton = (act, label, glyph, id = '', disabled = false, cls = 's
 function cityEntry(g) {
   return `<div class="cityLaunch">
     <button class="cw-status" data-do="city-on" title="Explore in 3D" aria-label="Explore in 3D">3D</button>
+    ${todayShortcut(g)}
     <button class="cw-shopping ${activeDelivery(g) ? 'hasRoute' : ''}" data-do="city-guide" title="Shops and errands" aria-label="Shops and errands">${icon('storefront')}</button>
   </div>`
 }
@@ -144,6 +145,7 @@ function cityGuide(all = false, bought = '') {
     <div class="cityRow"><div><b lang="pl">${sentence(COACH, PLACE_WORDS[g.pos])}</b>
       <small>${PLACES[here][0]} · ${streetCount(g, here)}/${CITY_WORDS[here].length} · ${streetTotal(g)}/60</small></div>
       ${speakBtn(COACH, PLACE_WORDS[g.pos])}${cityActionButton('practice', 'Find it', 'sparkle')}</div>
+    <div class="cityActions">${lifeButton('today', 'Warsaw today', 'sun')}${here !== 'home' && byDoor(g, here) ? lifeButton('venue', 'Step inside', 'storefront', here) : ''}</div>
     ${bought ? '<small role="status">' + GOODS[bought][0] + ' · ×' + g.bag[bought] + ' · ' + g.coins + ' zł</small>' : ''}
     ${streetTotal(g) ? cityActionButton('words', 'Street words · ' + streetTotal(g) + '/60', 'book') : ''}
     ${cityActionButton('book', streetFindLabel(g), 'pin')}
@@ -352,7 +354,7 @@ function cityAction(act, id, el) {
     case 'city-book':
     case 'city-inspect':
     case 'city-seek':
-      return sightAction(act,id)
+      return sightAction(act, id)
     case 'city-words':
       return streetNotebook()
     case 'city-list':

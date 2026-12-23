@@ -31,15 +31,31 @@ function localWalks(floor) {
   }
   return itineraries
 }
-function neighbourhood(floor, list, seed) {
+function neighbourhood(floor, list, seed, schedule = null) {
   const rng = seeded(seed)
   floor.walks ??= localWalks(floor)
   return list.map((id, i) => {
-    const path = floor.walks[i % floor.walks.length],
-      local = i < 16
-    const d = local || i === 16 ? 0 : Math.min(path.total * 0.95, (0.1 + 0.77 * rng()) * path.total)
+    let path = floor.walks[i % floor.walks.length]
+    const local = i < 16,
+      row = schedule?.[i]
+    if (row && !local) {
+      const from = xy(VENUES.indexOf(row.from)),
+        to = xy(VENUES.indexOf(row.k))
+      const [x, z] = to
+      const end = floor.snap([x - (i % 3) * 1.2, z + 1.38]) || to
+      const trip = floor.route(from, end)
+      if (trip) path = linePath(trip)
+    }
+    const d =
+      local || (!row && i === 16)
+        ? 0
+        : Math.min(path.total * 0.95, (row ? 0.74 + 0.17 * rng() : 0.1 + 0.77 * rng()) * path.total)
     return {
       id,
+      task: row?.task,
+      companion: row?.task === 'With you',
+      hand: row?.task === 'With you' && walkingBuddy(game)?.hand && canHoldPaws(game, id),
+      recognises: !!row && (metInTown(game, id) || row.task === 'Waiting for you' || i % 4 === 0),
       index: i,
       path,
       d,
@@ -59,11 +75,17 @@ let locals = [],
   nearby = [],
   selected = null,
   sceneClock = 0
-function population(dt, pos, running) {
+function population(dt, pos, running, turn = 0) {
   const moving = !calm() && !topic && !quiz && !view && !inspection && !scanning
   sceneClock += moving ? dt : 0
   for (const n of locals) {
+    if (n.companion) {
+      placeCompanion(n, pos, turn, running)
+      continue
+    }
+    n.distance = cityDist(n.p, pos)
     if (moving) {
+      if (!running && residentApproach(n, pos, dt)) continue
       n.wait -= dt
       if (n.wait <= 0) {
         const d = clampXZ(n.d + dt * n.dir * n.speed, 0, n.path.total)
@@ -97,6 +119,9 @@ function population(dt, pos, running) {
     0,
     innerWidth < 600 ? 6 : 8,
   )
+  const buddy = locals.find((n) => n.companion)
+  if (buddy && !nearby.includes(buddy)) nearby.push(buddy)
+  makeSpace(pos, buddy, dt)
   // Actors outside the camera radius have routes and schedules only.
   const visibleIds = new Set([game.me, ...nearby.map((n) => n.id)])
   for (const [id, a] of actors)
@@ -112,13 +137,14 @@ function population(dt, pos, running) {
     if (!a.parent.parent) world.scene.add(a.parent)
     n.actor = a
     cast.push(a)
-    let [x, z] = n.p
+    let [x, z] = n.placed
     if (topic && first) {
       x = pos[0] + 2.16
       z = pos[1] - 0.31
     }
     a.parent.position.set(x, 0.104, z)
-    a.parent.visible = !((topic || quiz) && !first) && (!running || n.distance > 1.02)
+    a.parent.visible =
+      !((topic || quiz) && !first) && (n.companion ? !walking?.ride : !running || n.distance > 1.02)
     if (!a.parent.visible) continue
     if (!topic && !quiz && n.distance < 3.05 && !n.greet && !n.moving) {
       a.start = clock() + (n.index % 3) * 0.13
@@ -129,7 +155,8 @@ function population(dt, pos, running) {
       a.start = clock() + 0.1
       a.anim = n.mood
     }
-    pose3(a, dt, sceneClock, first && topic ? -0.31 : n.face, n.moving && moving)
+    pose3(a, dt, n.companion ? clock() : sceneClock, first && topic ? -0.31 : n.face, n.moving && moving)
+    if (n.tandem && !topic && !quiz && !view) holdHands(cast[0], a, n.side)
   }
   return nearby
 }
@@ -154,13 +181,26 @@ function placePeople() {
     wide = H < 510 && W > H
   const occupied = [],
     touched = new Set()
+  const faces = [{ p: rover.p }, ...nearby.map((n) => ({ p: n.placed, n }))].map(({ p, n }) => ({
+    n,
+    xyz: screen(p[0], 1.36, p[1]),
+  }))
   let shown = 0
   const inFront = (n) => {
-    const [x, z] = n.p
+    const [x, z] = n.placed
     const [u, v, d] = screen(x, 2.38, z)
     if (d > 1 || d < 0 || u < 6 || u > W - 6 || v < 0 || v > H * 0.8) return null
-    const xx = clampXZ(u, 58, W - 58)
-    const yy = clampXZ(v, wide ? 108 : phone ? 157 : 128, H - (wide ? 90 : 154))
+    const half = n.approach ? Math.min(101, W * 0.29) : 58
+    const xx = clampXZ(u, half, W - half)
+    const yy = clampXZ(v, wide ? 108 : phone ? 182 : 128, H - (wide ? 90 : 154))
+    if (
+      n !== selected &&
+      faces.some(
+        ({ n: other, xyz: [a, b, d] }) =>
+          other !== n && d < 1 && Math.abs(a - xx) < half + 24 && Math.abs(b - yy) < 46,
+      )
+    )
+      return null
     if (occupied.some(([a, b]) => Math.abs(a - xx) < 112 && Math.abs(b - yy) < 53)) return null
     if (!shown || (!wide && (xx > 135 || yy > 222) && (xx < W - 100 || yy > 190))) return [xx, yy]
   }
@@ -172,10 +212,14 @@ function placePeople() {
     const main = n === selected
     const el = main ? box : extra.children[shown]
     if (!el) continue
-    const name = CITIZENS[n.id].name,
+    const request = n.approach && !n.approach.back
+    const name =
+        CITIZENS[n.id].name +
+        (request ? ' · ' + localText(cityDateReady(game, n.id) ? 'A date invitation' : 'Talk') : ''),
       label = txt('greet') + ' · ' + name
     const key = main ? 'chat' : 'talk-' + n.id
-    if (el.dataset.person !== n.id) {
+    if (el.dataset.person !== n.id || el.dataset.request !== String(!!request)) {
+      el.dataset.request = String(!!request)
       el.innerHTML = ctl(
         key,
         (game.friends[n.id]?.dating ? icon('heart') : icon('speak')) + '<span>' + name + '</span>',

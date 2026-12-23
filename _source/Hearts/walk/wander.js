@@ -35,6 +35,7 @@ function saveFeet() {
     Math.round(turnDelta(0, rover.face) * 100),
   ]
   if (spot.join('/') !== lastCheckpoint) {
+    snapCityWalk(game)
     game.citySpot = spot
     lastCheckpoint = spot.join('/')
     storeGame()
@@ -146,6 +147,7 @@ function ticket(pos, near) {
     '</small></div>' +
     speakBtn(COACH, line)
   q('.cw-name b').textContent = districtFor(pos)
+  q('.cw-life').innerHTML = streetDayControls(pos, near)
   const label = near ? txt('enter') : localText('Go')
   const entry = q('[data-city=enter]')
   entry.innerHTML = label + icon('arrow')
@@ -297,7 +299,7 @@ function guideRadar() {
     d.fillRect(X(u) - 5, Y(v - 3) - 4, 10, 8)
   }
   for (const n of locals) {
-    const [u, v] = n.p
+    const [u, v] = n.placed || n.p
     dot(X(u), Y(v), '#294863', 4.4)
     dot(X(u), Y(v), '#fff3be', 2.52)
   }

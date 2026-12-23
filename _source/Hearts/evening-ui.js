@@ -36,7 +36,7 @@ function phoneView(play=true){
   if(!t){
     modal('Messages',`<div class="noMail">${icon('phone')}<h3>A quiet moment</h3></div>
       <p>${Object.values({...g.friends,...g.pals}).some(f=>f.n)?'No new plans today. Enjoy a little time to yourself.':'Finish a chapter or meet a neighbour in town. Someone you know may text you about coming over.'}</p>
-      ${storyPack.stickers?.(g)||''}${scrapbookLink(g)}${button('close','Back','back','soft')}`);
+      ${cityLettersLink(g)}${storyPack.stickers?.(g)||''}${scrapbookLink(g)}${button('close','Back','back','soft')}`);
     return;
   }
   storeGame();
@@ -79,9 +79,9 @@ function phoneView(play=true){
   modal('Messages',`<div class="handset">
     <div class="contact">${avatar(id)}<div><h3>${c.name}</h3>
       <small>${g.pals[id]?'Friend only':status(g.friends[id])}</small></div>
-      <span>Day ${g.day}<br>${e?'Evening':g.morning?'Afternoon':g.stage==='town'?'Morning':'Daytime'}</span>
+      <span>Day ${g.day}<br>${e?'Evening':g.stage==='town'?CITY_HOURS[cityHour(g)][1]:g.morning?'Afternoon':'Daytime'}</span>
     </div><div class="bubbles">${rows}</div>
-    ${planTeaser(g,t)}${foot}${storyPack.stickers?.(g)||''}${scrapbookLink(g)}</div>`);
+    ${planTeaser(g,t)}${foot}${cityLettersLink(g)}${storyPack.stickers?.(g)||''}${scrapbookLink(g)}</div>`);
   if(play&&e?.plan)say(...planRows(g)[0],false,true);
   else if(play)say(id,e?.reply?acknowledgement(e.reply):lines[0],false,true);
 }

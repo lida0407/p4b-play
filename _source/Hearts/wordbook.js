@@ -6,6 +6,7 @@ function wordAudio(w,slow=false){
   return round('pronounce',(slow?'Hear slowly · ':'Hear word only · ')+w,slow?'slow':'sound','data-id="'+w+'"'+(slow?' data-slow="yes"':''));
 }
 function openWord(el){
+  stopSentence(true);
   if(document.activeElement?.matches('input.search'))document.activeElement.blur();
   const w=el.dataset.word;
   showDefinition(w,el.textContent.trim()||w,decodeURIComponent(el.dataset.line||''),el.dataset.id);

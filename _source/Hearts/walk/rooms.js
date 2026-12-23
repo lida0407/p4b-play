@@ -75,6 +75,7 @@ function roomIsCurrent(a) {
     !sheet.open
   )
     return false
+  if (a.publicVisit) return byDoor(game, a.place) && !!ROLE_SCENES[a.place]
   return a.home
     ? atHome(game) && (!a.id || visitingPartners(game).includes(a.id))
     : walkPartner(game) === a.id
@@ -174,12 +175,19 @@ function dateSearch(a) {
 function roomControls(a) {
   if (!roomIsCurrent(a)) return
   const side = a.root.querySelector('.cityAside')
-  side.innerHTML = a.chat ? cityConversation(a) : a.home ? furnitureMenu(a) : dateSearch(a)
+  side.innerHTML = a.publicVisit
+    ? venueControls(a)
+    : a.chat
+      ? cityConversation(a)
+      : a.home
+        ? furnitureMenu(a)
+        : dateSearch(a)
   hydrate(side)
   const pins = a.root.querySelector('.cityPins')
   pins.innerHTML = roomPins(a)
     .map(({ key, slot, placed, done, active }) => {
-      if ((a.home && !a.moving && !placed) || (!a.home && a.chat)) return ''
+      if ((a.home && !a.moving && !placed) || (!a.home && a.chat) || (a.publicVisit && a.mode !== 'item'))
+        return ''
       const label = a.home ? (placed ? en(FURNITURE[key][0]) : 'Place') : DICT[key][1]
       return `<button type="button" class="cityPin ${active ? 'highlight' : ''}" data-do="city-target" data-id="${slot}" aria-label="${slot + 1} · ${label}" ${done ? 'disabled' : ''}>
       <span>${done ? icon('check') : slot + 1}</span>${a.home && placed ? '<img data-art="decor-' + key + '" alt="">' : ''}</button>`
@@ -188,19 +196,30 @@ function roomControls(a) {
   hydrate(pins)
   a.scene?.update()
 }
-function mountCityRoom(place = 'home', id = null) {
+function mountCityRoom(place = 'home', id = null, mode = '') {
+  const publicVisit = ['item', 'scene'].includes(mode)
   const g = game,
     home = place === 'home'
-  if (home ? !atHome(g) : !Object.hasOwn(DATE_SPOTS, place) || !walkPartner(g)) return
-  if (home) {
+  if (publicVisit) {
+    if (!Object.hasOwn(ROLE_SCENES, place) || !byDoor(g, place)) return
+    id = roomHost(g, place)
+  } else if (home ? !atHome(g) : !Object.hasOwn(DATE_SPOTS, place) || !walkPartner(g)) return
+  else if (home) {
     const people = visitingPartners(g)
     if (id && !people.includes(id)) return
     id = id || ((g.stage === 'evening' || housemate(g)) && people[0]) || null
   } else id = walkPartner(g)
   const seed = drawSeed(g, 'stroll-' + g.day + '-' + place + '-' + id)
-  const items = home ? [] : streetDeck(g, place, seed).slice(0, 3)
+  const items = home ? [] : publicVisit ? venueItems(g, place, seed) : streetDeck(g, place, seed).slice(0, 3)
   const order = home ? [] : shuffle(items.slice(), seed + 103)
+  if (publicVisit) {
+    const q = currentTrail(g)?.step
+    if (q?.op === 'item' && q.k === place) order.sort((x, y) => Number(y === q.item) - Number(x === q.item))
+  }
   const a = {
+    publicVisit,
+    mode,
+    turn: 0,
     g,
     place,
     home,
@@ -215,8 +234,8 @@ function mountCityRoom(place = 'home', id = null) {
     selected: CITY_DECOR.includes(g.flat?.last) ? g.flat.last : 'pot',
   }
   modal(
-    home ? '3D apartment' : 'Walk together',
-    `<div class="cityInterior">
+    publicVisit ? routeName(place) : home ? '3D apartment' : 'Walk together',
+    `<div class="cityInterior${publicVisit ? ' lifeVenue' : ''}">
     <div class="cityWindow ${home ? 'inside' : ''}" tabindex="0" role="group" aria-label="Explore in 3D">${roomFallback(a)}
       <div class="cityPins"></div><small class="cityRenderState" role="status">${walkUnavailable ? 'Illustrated mode' : 'Opening 3D…'}</small>
     </div><div class="cityAside"></div></div>`,
@@ -224,7 +243,8 @@ function mountCityRoom(place = 'home', id = null) {
   cityRoom = a
   a.root = sheet.querySelector('.cityInterior')
   roomControls(a)
-  if (!home) say('word', a.target, false, true)
+  if (publicVisit && mode === 'scene') startLine(a)
+  else if (!home) say('word', a.target, false, true)
   const state = a.root.querySelector('.cityRenderState')
   if (!walkUnavailable)
     loadWalk()
@@ -247,6 +267,7 @@ function roomAction(act, id, el) {
   if (act === 'city-postcard') return walkPostcard(id)
   if (act === 'city-spot') return mountCityRoom(id)
   if (!roomIsCurrent(a) || !a.root.contains(el)) return
+  if (a.publicVisit) return act === 'city-target' ? venueObject(a, +id) : undefined
   let audio,
     save = false
   if (act === 'city-target') {

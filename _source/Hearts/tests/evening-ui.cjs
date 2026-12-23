@@ -59,7 +59,8 @@ const url=pathToFileURL(path.resolve(process.argv[2]||path.join(__dirname,'../..
     await p.locator('.textChoices .homeAnswer [data-word="wpadnij"]').tap();await shot('text-word');
     await click('word-close');assert.equal(await p.evaluate(()=>game.evening.reply),null);
     await click('phrase','[data-slow]');await p.waitForFunction(()=>speech.currentTime>0&&!speech.paused);
-    assert.ok(await p.evaluate(()=>speech.src===AUDIO['ola|Masz dziś czas?']&&speech.playbackRate===.7));
+    // Phone media uses a relative URL. The standalone game embeds a data URL.
+    assert.ok(await p.evaluate(()=>speech.src===new URL(AUDIO['ola|Masz dziś czas?'],document.baseURI).href&&speech.playbackRate===.7));
     await click('text-back',id('invite'));await shot('sent');
     await p.reload();assert.equal(await p.evaluate(()=>game.evening.guest),'ola');
     await click('phone');assert.equal(await p.locator('#sheet .outgoing').count(),1);
