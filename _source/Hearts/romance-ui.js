@@ -75,7 +75,7 @@ function momentPicture(m,thumb=false){
 function momentButton(g){
   const m=dateMoment(g);
   const extra=storyPack.offer?.(g)||'';
-  return halfwayInvite(g)+extra+(m?button('moment',m.kind==='home'?'Just us at home':MOMENT_LABELS[m.kind]+' moment','heart','soft momentInvite'):'');
+  return dateWalkLink(g)+halfwayInvite(g)+extra+(m?button('moment',m.kind==='home'?'Just us at home':MOMENT_LABELS[m.kind]+' moment','heart','soft momentInvite'):'');
 }
 function momentChoices(m,script){
   return script.choices.map(([line],i)=>`<div class="homeAnswer" data-selectable>

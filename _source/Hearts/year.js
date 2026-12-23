@@ -44,6 +44,7 @@ function town(g){
   return `${topbar(g)}
   <main class="district" data-season="${key}">
     <div class="mapFrame">
+      ${cityEntry(g)}
       <div class="atlasTitle"><strong>Warszawa</strong><small>${words(districtFor(g.pos))} · ${LABELS[g.pos]}</small></div>
       <div class="mapWindow">
         <div class="cityMap">

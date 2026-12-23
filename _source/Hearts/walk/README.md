@@ -1,0 +1,46 @@
+# A walk through Warsaw
+
+The painted map is the starting view. The optional 3D neighbourhood uses the same Warsaw story, activities, calendar, dictionary, Polish recordings and wallet. The 3D preference belongs to the selected character in the current profile.
+
+## A first walk
+
+1. Tap **3D** on the painted map. In street view, drag to turn, pinch or scroll to zoom, or use the arrow keys or WASD to walk. **City view** shows the Vistula, three bridges and 16 stops. Drag the overview on a phone or use **Places**. The map icon switches back to the painting.
+2. Tap a passerby’s name for a short conversation. Try a reply, listen to the response and try another question. Tap your own character to gesture. An outdoor chat is free practice. **Enter** uses the usual visit rules and the encounter indoors can be someone else.
+3. At the café, try **Find it**. Pick a matching object, or use 1, 2 and 3. Tap a Polish word to see its meaning. The speaker and slow buttons play recordings. Missed words come back first next time. Open the **shop sign → Street words** to compare *kawa* with *Przygotuj kawę.* and hear both.
+4. On either map, tap the **shop sign → All stops**. Pick a shop and buy something at the shelf price. Purchases go to the backpack. Walking and shopping take no activity. Pick **Take route** for an optional delivery. Go to the shop, buy the item if necessary, then take it to the indicated stop. **Deliver** opens two Polish questions. A completed delivery spends one item, returns the shelf price and pays 5 zł. The backpack and walking routes share a single daily payment.
+5. After a normal work shift, choose **Give change**. Listen to the order total, look at the cash and choose the change. Get the change right on your first try to earn a 2 zł tip. You can earn one tip per day. Mistakes can be retried for practice. Your base wage stays the same.
+6. Open **Home → 3D apartment**. Buy or select an item, then **Move** and choose a numbered spot. Moving, storing and placing owned furniture are free. The painted apartment shares ownership and display status. The six-position arrangement is specific to the 3D room. A daytime visitor must already be dating you and respect any exclusive relationship. A housemate or an existing evening guest takes precedence. A quick daytime visit leaves evening invitations available.
+7. After an eligible date, choose **Walk together**. Pick any of the 15 public venues. Tap the ground to move together, or use the arrow keys. Find all three items, select **Talk** and choose a reply. The first conversation at each place is kept under **shop sign → Walk memories**. Replay it with speech and the dictionary. A stroll adds no extra date, hearts, money or calendar activity.
+
+The small 3D figures use their City outfits. Wardrobe changes and illustrated romance scenes continue to use the original artwork. With WebGL unavailable, use the shop sign for the word exercise, travel and deliveries. The apartment and date challenges also have illustrated controls. The 3D switch, street gestures and camera movement need WebGL 2.
+
+## Implementation
+
+- `play.js` loads graphics on demand and handles the shop, notebook, illustrated practice and register. `rules.js` runs without a browser. `rooms.js` supplies the controls for both renderers.
+- `world.js` projects the existing Warsaw streets. `counter.js` and `interior.js` use the same WebGL renderer as `view.js`. An open room borrows the canvas and releases its scene on exit. The travel graph, venue indices, daily slots, date gates and all wages remain in the base game.
+- `objects.json` maps each permanent venue ID to recorded Polish words. Its array positions are saved as bits. **Only append to an existing list.** Keep earlier positions stable. `cityWords` stores the found and review masks. The notebook reads the normal dictionary and work orders.
+- The other optional fields are `cityView`, `delivery`, `shift.till`, `tillDay`, `flat.layout`, and `dateWalks`. A paid tip can also appear in a work log. Memory entries contain a day, question ID and reply index. Unknown or missing questions still leave a dated place card. All of these live with the story inside **p4b.hearts.1**. The graphics module has no storage or account code.
+- The phone and Pages builds serve a same-origin, content-addressed script with an integrity check over HTTP(S). Keep the matching file from `heart/media` with the HTML. The offline HTML contains a dormant copy. Ordinary builds need only the pinned local JavaScript, the game files, and Node.
+- The geometry kit is generated from Polish4Beginners City, revision `2c6dd635d4b32cac57d2126b8b14496333ce36a9`. It includes the City animal builders, architecture, a small selection of object recipes, the conversation selector and Three.js. See `NOTICE.txt`. To deliberately refresh this kit, check out that revision, make esbuild 0.28.2 available to Node and run `P4B_CITY=/path/to/Polish4Beginners/docs/app node tools/city-kit.cjs` from the Heart source directory. The generator reads City without editing it.
+
+## Verification
+
+Run the following from the Heart source directory. Use a phone or Pages build for the browser checks, with Playwright, Chromium and WebKit installed. Set `CHROME` to a local Chrome executable if needed.
+
+```sh
+node tests/city-routes.cjs
+node tests/city-rules.cjs
+node tests/cast-routes.cjs
+node tests/city-walk.cjs /path/to/heart/index.html
+node tests/city-upgrade.cjs /path/to/heart/index.html
+node tests/city-cloud.cjs /path/to/heart/index.html
+node tests/city-rooms.cjs /path/to/heart/index.html
+```
+
+The migration fixture was made in a clean browser using release `6b9805d`. Alex owns a teapot and tea. Róża is mid-shift at the florist. The tests use isolated storage and never contact an account.
+
+The cross-device test copies a synthetic save from Chromium to a fresh WebKit session. It checks the active profile, inventory, vocabulary, apartment layout, delivery and 3D preference. To include the website’s sync decisions, point the test to a local copy of its logic. The test still runs offline.
+
+```sh
+P4B_SYNC_LOGIC=/path/to/Polish4Beginners/docs/play-cloud-logic.js node tests/city-cloud.cjs /path/to/heart/index.html
+```

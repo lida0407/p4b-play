@@ -72,6 +72,7 @@ function paySlip(g){
       return `<div><span>${sentence(COACH,line)}<small>${en(line)}</small></span>${speakBtn(COACH,line)}<b>${t.clean?(s.water?'+3 zł':'+1 zł'):icon('check')}</b></div>`;
     }).join('')}</div>
     <p>${progress}</p>
+    ${changeLink(g)}
     ${promoted(g)&&!extra?button('special',(s.special?'Resume':'Special order')+' · '+SPECIAL[s.key][0]+' · +3 zł','sparkle','soft specialOrder'):''}
     <div class="actions"><strong>Balance · ${g.coins} zł</strong>${eveningButtons(g,'end-day',true)}</div>`;
 }

@@ -56,6 +56,11 @@ async function run(engine){
     // Cafe encounter captured on 9ecfc3f. Reading an old save must not rewrite it.
     const original=JSON.parse(released);
     await open(released);
+    // The first deliberate save adds profiles and the expanded cast. Compare every
+    // old field plus the known default contacts from the last release.
+    const defaults=require('./fixtures/released-6b9805d.json').slots.alex;
+    original.lastPlayed=original.active;original.selectedProfile=1;
+    for(const key of ['friends','pals'])original.slots.alex[key]={...defaults[key],...original.slots.alex[key]};
     const polish=()=>p.locator('main [data-word]').allTextContents();
     const lesson=await polish();
     assert(lesson.join(' ').includes('Na miejscu czy na wynos'));

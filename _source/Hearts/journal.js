@@ -2,6 +2,7 @@ let review=null;
 function modal(title,content){
   hush();
   const open=sheet.open;
+  if(open)window.warsawWalk?.leaveRoom();
   if(!open)focusBefore=document.activeElement;
   sheet.innerHTML=`<div class="modalTitle"><h2 id="modalHeading">${title}</h2>${round('close','Close','close')}</div><div class="modalBody">${content}</div>`;
   hydrate(sheet);
@@ -36,6 +37,7 @@ function settings(){
 function help(){
   modal('A year in Warsaw',`<h3>One round, one day</h3>
     <p>Pick any character. Tap a building to walk in, or use the arrow keys and Enter. The game decides who you meet. Monday to Friday you have one activity. On Saturday and Sunday, finish your first activity and tap Afternoon for a second. Choose work, a visit or a seasonal event. You can have one date per day.</p>
+    <h3>Shops and errands</h3><p>Choose 3D to walk around, or tap the shop sign on either map. Try Find it, open Street words to review an order, or take a delivery. After work, practise giving change. At home, move your furniture in 3D. After a date, choose Walk together.</p>
     <h3>Backpack</h3><p>Tap the backpack or press B. Order items anywhere for 1 zł delivery, or buy at the local shop for the shelf price. Keep a map for one free delivery per day. Use a book before answering a visit question, or drink water before your first work task.</p>
     <p>Once per day, choose Use with and pick someone you’ve met. Read the clue first. This spends one item and changes their hearts by +1 or −1. You can still give your visitor a gift. Neither action takes an activity slot.</p>
     <h3>Four seasons</h3><p>Each season lasts 13 weeks. Open the event card on the map for two free outings per season. Go solo, as friends or on a date with someone you’re already seeing. Your answers shape the photo. The extra challenge and all eight events are optional.</p>

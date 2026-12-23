@@ -161,8 +161,10 @@ function showErrand(k,miss=false){
   const g=game,t=errandTask(g,k);
   if(!t)return;
   const line=t.line;
+  const recipient=atRecipient(g,k)?activeDelivery(g):null;
   const choices=t.list.map((l,i)=>choiceWithWords('errand-answer',i,l,!!t.step,t.wrong.includes(i),COACH)).join('');
   modal('Paid errand · '+PLACES[t.place][0],`<div class="pack errand" data-item="${k}" data-day="${g.day}" data-step="${t.step}">
+    ${recipient?'<div class="cityRow">'+avatar(recipient.who)+'<b>'+CITIZENS[recipient.who].name+' · '+PLACES[recipient.to][0]+'</b></div>':''}
     <div class="errandTicket"><div class="packArt">${bagArt(k)}</div>
       <div><b>${ERRAND_TITLES[k]}</b><small>−1 × ${GOODS[k][0]} · +${errandPay(k)} zł</small><small>Only spent on delivery. Free retries.</small></div></div>
     <div><b>${t.step+1}/2 · ${t.step?'Choose the Polish translation':'What does this mean?'}</b>

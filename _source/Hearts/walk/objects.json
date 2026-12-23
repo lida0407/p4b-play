@@ -1,0 +1,18 @@
+{
+ "home":["fotel","klucz","budzik"],
+ "cafe":["kawa","herbata","woda","sok","mleko","kakao"],
+ "street":["aparat","mapa","zamek"],
+ "hall":["liść","nasiona","kwiat"],
+ "florist":["róże","tulipany","słonecznik","lilia","lawenda","stokrotki"],
+ "market":["jabłko","banan","marchewka","gruszka","pomidor","cytryna"],
+ "bakery":["chleb","bułka","pączek","rogalik","ciasto","ciastko"],
+ "library":["książka","słuchawki","list"],
+ "shop":["szalik","płaszcz","okulary"],
+ "park":["parasol","słońce","biedronka"],
+ "cinema":["popcorn","projektor","film"],
+ "bistro":["pierogi","zupa","łyżka"],
+ "gym":["butelka","buty","koszulka"],
+ "pool":["ręcznik","prysznic","basen"],
+ "tram":["tramwaj","bilet","pociąg"],
+ "river":["most","prom","rower"]
+}

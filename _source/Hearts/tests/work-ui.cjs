@@ -53,7 +53,7 @@ const url=pathToFileURL(path.resolve(process.argv[2]||path.join(__dirname,'../..
     await p.locator('.orderText .term').last().tap();await shot('one-word');
     const w=await p.locator('#wordTitle').innerText();
     await click('pronounce','[data-slow]');await p.waitForFunction(()=>speech.currentTime>0&&!speech.paused);
-    assert.ok(await p.evaluate(k=>speech.src===AUDIO['word|'+k]&&speech.playbackRate===.7,w));
+    assert.ok(await p.evaluate(k=>speech.src===new URL(AUDIO['word|'+k],location.href).href&&speech.playbackRate===.7,w));
     await click('save-term');await click('word-close');
     const wrong=await p.evaluate(()=>{const t=shiftTask(game);return t.options.find(k=>!t.targets.includes(k))});
     await click('work-pick','[data-n="'+wrong+'"]');

@@ -63,6 +63,7 @@ sheet.addEventListener('change',e=>{
 function handle(el){
   const {do:act,id,item,line,slow}=el.dataset,n=Number(el.dataset.n),g=game,s=g?.scene;
   unlock();
+  if(act.startsWith('city-'))return cityAction(act,id,el);
   if(act.startsWith('speak-'))return speakingAction(act,id,el);
   if(storyPack.handle?.(el)||storyPack.stickerAction?.(el)||storyPack.sportAction?.(el)||storyPack.groupAction?.(el)||storyPack.photoAction?.(el))return;
   switch(act){

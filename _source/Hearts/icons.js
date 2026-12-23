@@ -1,4 +1,5 @@
 const shapes={
+  storefront:'<path d="M4 10v11h16V10M2 9l2-6h16l2 6a2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1-5 0ZM7 9l1-6m4 6V3m5 6-1-6M9 21v-6h6v6"/>',
   speak:'<rect x="8" y="2" width="8" height="13" rx="4"/><path d="M5 10v1a7 7 0 0 0 14 0v-1M12 18v4m-4 0h8"/>',
   pack:'<path d="M9 5V3.5a3 2 0 0 1 6 0V5M4 19V10a8 6 0 0 1 16 0v9q0 3-3 3H7q-3 0-3-3ZM4 12h16M8 16h8v6H8zM10 8h4"/>',
   house:'<path d="M2.5 11 12 3l9.5 8M5 9.5V21h5v-6h4v6h5V9.5"/>',

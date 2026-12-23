@@ -230,6 +230,7 @@ function redraw(voice=true,{save=true}={}){
   soundtrack();
   app.innerHTML=!g?intro():g.stage==='evening'?eveningView(g):g.stage==='town'?town(g):g.stage==='festival'?festivalView(g):g.stage==='work'?workView(g):g.stage==='visit'?visitView(g):g.stage==='local'?dateView(g):g.stage==='ending'?ending(g):stage(g);
   hydrate(app);
+  cityRefresh();
   if(g?.stage==='town')centreMap(g.pos);
   if(save)storeGame();
   if(voice&&g&&['meeting','ball'].includes(g.stage))autoLine(g);

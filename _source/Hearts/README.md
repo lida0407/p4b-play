@@ -2,6 +2,12 @@
 
 [Play Heart of Warsaw](https://polishforbeginners.com/play/#heart) on a phone or computer. For offline play, open **HeartsInWarsawYear.html** in a browser. Everything needed to play is inside the file, including 655 images, 7,355 Polish voice clips, two fonts and three pieces of original music. The game works offline. Sound begins after your first interaction. If you have the year edition open, reload that tab in the same browser profile. Your existing stories keep their place. The website and the downloaded file store progress separately. The file size depends on the illustration pack.
 
+## Exploring Warsaw in 3D
+
+Choose **3D** on the painted map, or tap the **shop sign** on either map for free travel, shopping routes and Polish practice. Find 60 objects, talk with passersby and hear how shop labels change in spoken orders. After work, practise giving change for a daily tip. Open **Home → 3D apartment** to arrange furniture or visit with a partner. After a date, **Walk together** opens 15 places and saves a Polish exchange from each one.
+
+[Open the player guide and technical notes](walk/README.md) for controls, rewards, illustrated alternatives and save compatibility.
+
 ## Play on your phone
 
 If your mobile browser opens local HTML files with JavaScript, the single file includes the entire game. Some file preview apps show only the opening screen. The **Wi-Fi edition** offers a smaller first download for Safari and Chrome.

@@ -128,5 +128,5 @@ function nextDuty(g){
 }
 function workLog(g){
   const s=g.shift;
-  return {job:s.key,place:s.key,wage:s.wage,...(s.special?.paid?{special:s.special.paid}:{}),clean:s.report.filter(t=>t.clean).length};
+  return {job:s.key,place:s.key,wage:s.wage,...(s.till?.tip?{tip:s.till.tip}:{}),...(s.special?.paid?{special:s.special.paid}:{}),clean:s.report.filter(t=>t.clean).length};
 }

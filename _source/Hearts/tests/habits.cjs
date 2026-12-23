@@ -57,7 +57,12 @@ async function run(engine){
     assert.ok(await p.evaluate(()=>!haveExtra(game,'seconds')&&!haveExtra(game,'map')&&game.bag.map===1));
     await act('sleep');
     assert.deepEqual(await stats(),[1,2,0,0,0,5]);
-    assert.deepEqual(JSON.parse(await load()).slots.maja,JSON.parse(released).slots.maja);
+    // Older slots gain the later neighbours, with all earlier progress untouched.
+    const maja=JSON.parse(released).slots.maja,defaults=require('./fixtures/released-6b9805d.json').slots.alex;
+    for(const key of ['friends','pals'])for(const [id,entry]of Object.entries(defaults[key])){
+      if(id!==maja.me)maja[key][id]??=entry;
+    }
+    assert.deepEqual(JSON.parse(await load()).slots.maja,maja);
     assert.ok(await p.evaluate(()=>game.diary[3].evening.helping==='cake'&&game.diary[3].evening.dish==='bread'));
     // Play six evenings with a guest. Two sports visits on one Saturday
     // are still a single active day. Normal food is never an extra.
@@ -115,8 +120,8 @@ async function run(engine){
       }
       return Object.keys(CITIZENS).length;
     });
-    assert.equal(checks,12);assert.deepEqual(errors,[]);
-    console.log(engine.name(),'released dinner, profile, dictionary, 12 sketches, 14 days, guests, sports, night 364 and reload passed');
+    assert.equal(checks,28);assert.deepEqual(errors,[]);
+    console.log(engine.name(),'released dinner, profile, dictionary, 28 sketches, 14 days, guests, sports, night 364 and reload passed');
   }finally{await b.close()}
 }
 (async()=>{for(const engine of [chromium,webkit])await run(engine)})().catch(err=>{console.error(err);process.exitCode=1});

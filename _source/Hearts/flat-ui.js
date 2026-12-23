@@ -28,7 +28,7 @@ function flatView(tab='room',selected=''){
       <h3>${am?g.morning?'An afternoon at home':'A morning at home':'After sunset'}</h3>
       <p>${dailyRitual(g)|| (am?'Take your time. You can still go to work or visit the city.':e.guest?CITIZENS[e.guest].name+' is joining you tonight.':'Check your messages before cooking if you want to invite a friend.')}</p></div>
       <div class="flatLinks">
-      ${flatTool('furniture','Furniture','house')+flatTool('dresser','Wardrobe','coat')+flatTool('display','Display','camera')+flatTool('menu','Kitchen','cup')+flatTool('night-shop','Evening shop','moon')}
+      ${flatTool('city-room','3D apartment','house')+flatTool('furniture','Furniture','house')+flatTool('dresser','Wardrobe','coat')+flatTool('display','Display','camera')+flatTool('menu','Kitchen','cup')+flatTool('night-shop','Evening shop','moon')}
       </div>
       ${partner?flatTool('shared','Pick a print with '+CAST[partner].name,'heart'):''}
       ${am?button('start-evening','Start evening','moon','primary slim')+

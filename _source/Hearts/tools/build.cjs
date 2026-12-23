@@ -199,6 +199,7 @@ const bank=object=>phone?JSON.stringify(object):'mediaIndex('+pack(object)+')';
 const translations=JSON.parse(read('translations.json'));
 if(localArt)Object.assign(translations,JSON.parse(read('phase8/translations.json')));
 Object.assign(translations,JSON.parse(read('reactions/translations.json')),JSON.parse(read('expansion/translations.json')),JSON.parse(read('expansion/group-translations.json')),JSON.parse(read('halfway/translations.json')),JSON.parse(read('speaking/translations.json')));
+Object.assign(translations,JSON.parse(read('walk/translations.json')));
 const names=new Set([...Object.values(CAST),...Object.values(NEIGHBOURS)].map(c=>c.name));
 for(const [,gloss] of Object.values(dict))meanings.add(gloss);
 for(const key of meanings){
@@ -209,16 +210,32 @@ for(const [key,values] of Object.entries(translations)){
   if(!Array.isArray(values)||values.length!==4||values.some(x=>typeof x!=='string'||!x.trim()||
     /[<>|▁⁇�]/.test(x)||markers(x)!==markers(key)))throw Error('Invalid translations for '+key);
 }
+// Keep the heavy geometry separate from the illustrated phone and Pages start-up path.
+// The single-file edition retains the same implementation in a dormant function.
+const streets=JSON.parse(read('walk/objects.json'));
+const streetWords=Object.values(streets).flat();
+if(Object.keys(streets).length!==16 || new Set(streetWords).size!==60 || streetWords.some(w=>!dict[w]||(!dev&&!voices['word|'+w])))throw Error('Missing street object or recording');
+const install=['function installWarsawWalk(){','"use strict";',read('walk/kit.js'),
+  'const {T,Kit,seeded,facades,townhouse,bench,lampPost,awning,outer,tree,seasonOf,draw:drawShape,buildThing,friend,createChatter,CITY_STOCK}=WarsawKit;',
+  'const pools=CITY_WORDS;',...['world','counter','interior','view'].map(name=>read('walk/'+name+'.js')),'}'].join('\n');
+const optional='(function(){\n'+install+'\ninstallWarsawWalk()\n})()\n';
+new vm.Script(optional);
+if(/localStorage|indexedDB|sessionStorage|play-cloud|\/Users\/|p4b:|PRIVATE_STORIES/i.test(optional))throw Error('Check graphics-only bundle');
+const hash=crypto.createHash('sha256').update(optional).digest();
+const streetFile=phone?'media/'+hash.toString('hex').slice(0,24)+'.js':'';
+if(phone)fs.writeFileSync(path.join(phoneRoot,streetFile),optional);
 const code=['const TRANSLATIONS='+JSON.stringify(translations)+';','const DICT='+JSON.stringify(dict)+';',read('media.js'),
   'const ASSETS='+bank(art)+', AUDIO='+bank(voices)+', SCORE='+bank(score)+';',scripts,...['icons.js','audio.js','ui.js','localize.js','dialogue.js','journal.js','year.js','wordbook.js','work-ui.js','evening-ui.js','lessons-ui.js','plans-ui.js','flat-ui.js','career-ui.js','season-ui.js','practice-ui.js','yearbook-ui.js','phone.js','pastimes-ui.js','backpack.js','backpack-ui.js','habits.js','sketch.js','habits-ui.js','dawn.js','romance-ui.js'].map(read),
   ...(localArt?['const PRIVATE_STORIES='+JSON.stringify(extraScenes)+';',read('phase8/ui.js')]:[]),
   'const COMICS='+JSON.stringify(comics)+';',read('reactions/ui.js'),'const VOICE_REFS='+JSON.stringify(voiceRefs)+';',read('expansion/ui.js'),read('expansion/album-ui.js'),read('expansion/groups-ui.js'),
   'const HALFWAY='+JSON.stringify(halfway)+';',read('halfway/ui.js'),
   'const SOUND_TEMPLATES='+JSON.stringify(JSON.parse(read('speaking/bank.json')))+';',
-  read('speaking/match.js'),read('speaking/capture.js'),read('speaking/ui.js'),read('actions.js')].join('\n');
+  read('speaking/match.js'),read('speaking/capture.js'),read('speaking/ui.js'),
+  'const CITY_WORDS='+JSON.stringify(streets)+', WALK_FILE='+JSON.stringify(streetFile)+', WALK_INTEGRITY="sha256-'+hash.toString('base64')+'";',
+  phone?'':install,read('walk/rules.js'),read('walk/play.js'),read('walk/rooms.js'),read('actions.js')].join('\n');
 new vm.Script(code);
 html=html.replace('<!--MEDIA-->',()=>blocks.map((text,i)=>'<script id="media-'+i+'" type="application/octet-stream">'+text+'</script>').join('\n'));
-html=html.replace('/*CSS*/',()=>css).replace('/*JS*/',()=>code.replace(/<\/script/gi,'<\\/script'));
+html=html.replace('/*CSS*/',()=>css+'\n'+read('walk/walk.css')+'\n'+read('walk/menu.css')).replace('/*JS*/',()=>code.replace(/<\/script/gi,'<\\/script'));
 if(/\/Users\/|X-API-Key|localhost|100\.(?:6[4-9]|[7-9]\d|1[01]\d|12[0-7])\.\d{1,3}\.\d{1,3}/.test(html)) throw Error('private reference in build');
 fs.mkdirSync(out,{recursive:true});
 if(phone){

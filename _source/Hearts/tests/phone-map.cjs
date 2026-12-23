@@ -44,7 +44,7 @@ fs.mkdirSync(out,{recursive:true});
        const inset=side=>parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--safe-'+side))||0;
        if(document.documentElement.scrollWidth>innerWidth+1)faults.push('body width');
        if(checkMap&&document.documentElement.scrollHeight>innerHeight+2)faults.push('body height '+document.documentElement.scrollHeight+' / '+innerHeight);
-       const items=checkMap?'header button,.mapTools button,.mapScale,.purse button,.festivalLink,.mapWindow,.atlasStops button':'header button';
+       const items=checkMap?'header button,.mapTools button,.cityLaunch button,.mapScale,.purse button,.festivalLink,.mapWindow,.atlasStops button':'header button';
        let rects=[];
        for(const el of document.querySelectorAll(items)){
          if(el.offsetWidth===0)continue;

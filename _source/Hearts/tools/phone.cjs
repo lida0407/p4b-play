@@ -12,7 +12,7 @@ const host=local?'127.0.0.1':addr;
 if(!host){console.error('Join your home Wi-Fi and open the launcher again.');process.exit(1)}
 const prefix='/'+crypto.randomBytes(12).toString('base64url')+'/';
 const index=fs.readFileSync(path.join(root,'index.html')),zipped=zlib.gzipSync(index);
-const allowed=new Set(index.toString().match(/media\/[a-f0-9]{24}\.(?:webp|mp3)/g));
+const allowed=new Set(index.toString().match(/media\/[a-f0-9]{24}\.(?:webp|mp3|js)/g));
 const server=http.createServer((req,res)=>{
   const finish=status=>{res.writeHead(status);res.end()};
   if(!['GET','HEAD'].includes(req.method))return finish(405);
@@ -46,7 +46,7 @@ const server=http.createServer((req,res)=>{
       res.setHeader('Content-Range','bytes '+start+'-'+end+'/'+size);
     }
     res.writeHead(range?206:200,{'Accept-Ranges':'bytes','Content-Length':end-start+1,
-      'Content-Type':name.endsWith('.mp3')?'audio/mpeg':'image/webp','Cache-Control':'private, max-age=86400'});
+      'Content-Type':name.endsWith('.mp3')?'audio/mpeg':name.endsWith('.js')?'text/javascript; charset=utf-8':'image/webp','Cache-Control':'private, max-age=86400'});
     if(req.method==='HEAD')return res.end();
     const stream=fs.createReadStream(file,{start,end});
     stream.on('error',()=>res.destroy());res.on('close',()=>stream.destroy());stream.pipe(res);

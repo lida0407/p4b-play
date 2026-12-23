@@ -35,10 +35,19 @@ async function check(url,ios){
   await p.waitForFunction(()=>lookup.open&&speech.currentTime>0);
   assert.equal(await p.locator('#wordTitle').innerText(),'kawę');
   await p.reload();assert.equal(await p.evaluate(()=>game.me),'alex');
+  const script=await p.evaluate(()=>WALK_FILE);
+  assert.match(script,/^media\/[a-f0-9]{24}\.js$/);
+  assert.ok(!files.has(url+script),'3D is lazy until requested');
+  await action('city-on');
+  await p.waitForFunction(()=>window.warsawWalk?.visible());
+  assert.ok(files.has(url+script),'loaded hashed script with integrity and nosniff');
+  await p.locator('#cw [data-city=practice]').tap();
+  await p.locator('#cw [data-city=close-find]').tap();
+  await p.locator('#cw [data-city=flat]').tap();
   await action('rest');
   await p.waitForFunction(()=>currentTrack?.key==='home');
   assert.deepEqual(errors,[]);
-  console.log(ios?'WebKit':'Chromium','phone build · control, word, audio, home, reload, byte ranges OK · compressed KB',Math.ceil(stats.start/1024),'first screen KB',Math.ceil(stats.total/1024));
+  console.log(ios?'WebKit':'Chromium','phone build · lazy 3D, control, word, audio, home, reload, byte ranges OK · compressed KB',Math.ceil(stats.start/1024),'first screen KB',Math.ceil(stats.total/1024));
  }finally{await b.close()}
 }
 (async()=>{
@@ -46,7 +55,7 @@ async function check(url,ios){
     server.once('error',reject);server.once('exit',()=>reject(Error('Launcher closed')));
     server.stdout.on('data',data=>{const m=String(data).match(/http:\/\/127\.0\.0\.1:\d+\/[\w-]+\//);if(m)resolve(m[0])});
   });
-  for(const name of ['PlayOnPhone.command','README.md','media/not-in-manifest.mp3','../'])assert.equal((await fetch(new URL(name,url))).status,404);
+  for(const name of ['PlayOnPhone.command','README.md','media/not-in-manifest.mp3','media/000000000000000000000000.js','../'])assert.equal((await fetch(new URL(name,url))).status,404);
   assert.equal((await fetch(url,{method:'POST'})).status,405);
   await check(url,false);await check(url,true);
 })().catch(err=>{console.error(err);process.exitCode=1}).finally(()=>server.kill());
