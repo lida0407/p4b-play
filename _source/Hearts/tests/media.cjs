@@ -37,7 +37,7 @@ const url=pathToFileURL(path.resolve(process.argv[2]||path.join(__dirname,'../..
     else assert.deepEqual(stickers,[]);
     if(pack.length)assert.deepEqual(pack,require('node:fs').readdirSync(path.join(__dirname,'../art'))
       .filter(f=>/^romance-[a-z0-9-]+\.webp$/.test(f)).map(f=>f.slice(0,-5)).sort());
-    assert.equal(media.voices,arrivals?(pack.length?7383:7355):stickers.length?5738:5644);
+    assert.equal(media.voices,arrivals?(pack.length?7407:7379):stickers.length?5738:5644);
     await p.evaluate(()=>{
       prefs.motion=false;prefs.muted=true;
       if(Object.keys(DICT).length<1897)throw Error('Dictionary incomplete');

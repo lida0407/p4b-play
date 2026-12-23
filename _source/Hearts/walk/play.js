@@ -146,6 +146,7 @@ function cityGuide(all = false, bought = '') {
       ${speakBtn(COACH, PLACE_WORDS[g.pos])}${cityActionButton('practice', 'Find it', 'sparkle')}</div>
     ${bought ? '<small role="status">' + GOODS[bought][0] + ' · ×' + g.bag[bought] + ' · ' + g.coins + ' zł</small>' : ''}
     ${streetTotal(g) ? cityActionButton('words', 'Street words · ' + streetTotal(g) + '/60', 'book') : ''}
+    ${cityActionButton('book', streetFindLabel(g), 'pin')}
     ${stampedPairs(g).length ? cityActionButton('stamps', 'Walk memories', 'heart') : ''}
     ${d ? panel : ''}${cityShop(g, here)}
     <div class="cityActions">${cityActionButton('list', 'All stops', 'map')}${here === 'home' ? cityActionButton('room', '3D apartment', 'house') : ''}</div>
@@ -348,6 +349,10 @@ function cityAction(act, id, el) {
         cityGuide()
       }
       return
+    case 'city-book':
+    case 'city-inspect':
+    case 'city-seek':
+      return sightAction(act,id)
     case 'city-words':
       return streetNotebook()
     case 'city-list':

@@ -144,6 +144,41 @@ function shop(k, id, rng) {
       )
   }
 }
+// The opposite bank of the tram line looks onto the side entrance of the cinema.
+function cinemaMural(k) {
+  const gold = '#efb454',
+    red = '#c8203f',
+    navy = '#1b344c'
+  k.box(0, 3.32, -0.6, 4.84, 0.12, 2.24, gold)
+  k.box(0, 3.45, -0.6, 4.8, 0.06, 2.21, cream)
+  k.at(0, 0, -1.65, PI, () => {
+    k.box(0, 0.1, 0.036, 4.54, 0.18, 0.1, gold)
+    k.box(0, 2.08, 0.044, 4.45, 1.04, 0.12, navy)
+    k.box(0.59, 2.18, 0.138, 2.38, 0.8, 0.084, red)
+    k.sign('KINO', 0.59, 2.58, 0.2, 2.21, 0.67, cream, red)
+    for (const y of [2.12, 3.03])
+      for (let i = 0; i < 15; i++) k.box(i * 0.29 - 2.03, y, 0.12, 0.17, 0.073, 0.043, gold)
+    const disc = (x, y, r, d, color) => k.cyl(0, 0, 0, r, r, 0.06, color, { x, y, z: d, seg: 22, rx: PI / 2 })
+    disc(-1.32, 2.59, 0.66, 0.2, gold)
+    disc(-1.32, 2.59, 0.56, 0.27, cream)
+    disc(-1.32, 2.59, 0.098, 0.31, red)
+    for (let i = 0; i < 5; i++) {
+      const a = (2 * PI * i) / 5
+      disc(-1.32 + 0.34 * Math.sin(a), 2.59 + 0.34 * Math.cos(a), 0.141, 0.32, navy)
+    }
+    for (const x of [-1.57, -0.55, 0.55, 1.57]) {
+      k.pane(x, 1.05, 0.042, 0.76, 1.04, gold, { always: true })
+      k.box(x, 0.46, 0.08, 0.91, 0.08, 0.12, cream)
+    }
+  })
+  for (const side of [-1, 1])
+    k.at(side * 2.35, 0, -0.6, (side * PI) / 2, () => {
+      for (const x of [-0.78, 0, 0.78]) {
+        k.box(x, 0.16, 0.03, 0.13, 2.93, 0.085, cream)
+        k.box(x, 2.32, 0.08, 0.14, 0.56, 0.043, red)
+      }
+    })
+}
 function castle(k) {
   for (const x of [-3.6, -1.7, 1.7, 3.6]) {
     k.box(x, 0, 0, 1.96, 3, 2.5, '#dc7957')
@@ -171,23 +206,18 @@ function castle(k) {
   }
 }
 function tram(k) {
-  const cream2 = '#ffcf45',
-    cherry = '#c72b41'
-  for (const z of [-0.53, 0.53]) k.box(0, 0.01, z, 9, 0.035, 0.075, ink)
-  for (const x of [-2, 2]) k.cyl(x, 0.07, 0.63, 0.36, 0.36, 0.16, ink, { rx: PI / 2, seg: 16 })
-  k.box(0, 0.29, 0, 6, 1.88, 1.55, cherry)
-  k.box(0, 0.88, 0, 6.03, 1.14, 1.57, cream2)
-  for (let i = 0; i < 7; i++) k.pane((i - 3) * 0.8, 1.45, 0.81, 0.64, 0.8, null)
-  k.box(0, 2.16, 0, 6.12, 0.13, 1.64, cream)
-  for (const x of [-2.44, 2.44]) {
-    k.box(x, 0.36, 0.84, 0.83, 1.63, 0.045, ink)
-    k.pane(x, 1.4, 0.91, 0.58, 0.75, null, { always: true })
+  // Raised canopy and stop sign. The tram itself runs on the line behind the shelter.
+  for (const x of [-2.35, 2.35]) {
+    k.cyl(x, 0, 0, 0.065, 0.065, 2.38, ink)
+    k.box(x, 1.98, 0, 0.1, 0.18, 1.25, tile)
   }
-  k.sign('9  •  CENTRUM', 0, 2.18, 0.88, 2.4, 0.43, cream, ink)
-  for (const x of [-1, 1]) k.box(0.62 * x, 2.24, 0, 0.06, 1.12, 0.09, ink, { rz: x * 0.65 })
-  k.box(0, 3.25, 0, 1.42, 0.075, 0.08, ink)
-  bench(k, -2, 2.22, 0)
-  lampPost(k, 2.9, 2.1)
+  k.box(0, 2.29, 0, 5.25, 0.12, 1.5, tile)
+  k.box(0, 2.22, 0, 4.98, 0.08, 1.41, cream)
+  k.box(0.1, 1.73, 0.54, 3.9, 0.45, 0.07, ink)
+  k.sign('9   •   ŚRÓDMIEŚCIE', 0.1, 1.96, 0.6, 3.72, 0.39, cream, ink)
+  k.box(1.69, 0.55, 0.04, 0.77, 1.02, 0.08, cream)
+  for (let i = 0; i < 5; i++) k.box(1.69, 0.67 + 0.16 * i, 0.1, 0.59, 0.046, 0.032, i === 4 ? tile : jade)
+  bench(k, -0.55, 0, 0)
 }
 function waterFeature(k, id) {
   const pool = id === 'pool'
@@ -268,6 +298,7 @@ function landmark(k, id, season, rng) {
       shop: outer.galeria,
     }[id]
     b(k, season, rng)
+    if (id === 'cinema') cinemaMural(k)
     if (id === 'gym' || id === 'shop') k.signs.at(-1).text = id === 'gym' ? 'SIŁOWNIA' : 'BUTIK'
   }
 }
@@ -392,7 +423,14 @@ function makeWorld(index) {
   scene.background = new T.CanvasTexture(skyCanvas)
   scene.background.colorSpace = T.SRGBColorSpace
   const kit = () => new Kit({ snow: season.snow * 0.85 })
-  const layers = []
+  const layers = [],
+    floor = cityFloor(),
+    sights = []
+  function mark(word, x, y, z, r = 0.55, venue = -1) {
+    const spot = { word, x, y, z, r, venue }
+    sights.push(spot)
+    return spot
+  }
   const put = (k, cast = true, back) => {
     const first = group.children.length
     for (const { m, always } of k.windows) {
@@ -427,7 +465,11 @@ function makeWorld(index) {
     }
     const mesh = k.mesh(solid, { cast, receive: true })
     group.add(mesh)
-    if (back != null) layers.push({ back, children: group.children.slice(first) })
+    if (back != null) {
+      mesh.geometry.computeBoundingBox()
+      const box = mesh.geometry.boundingBox
+      layers.push({ back, children: group.children.slice(first), box })
+    }
     return mesh
   }
   // Embankment slabs and water are skewed consistently with the three crossings.
@@ -486,20 +528,42 @@ function makeWorld(index) {
   const empty = (x, z, r) =>
     Math.abs(x - mid(z)) > 5.38 + r &&
     !nearRoad(x, z, r + 1.24) &&
+    transitClear(x, z, r + 0.27) &&
     busy.every(([a, b, s]) => Math.hypot(x - a, z - b) > r + s)
   const targets = []
+  const names = [
+    'dom',
+    'kawiarnia',
+    'zamek',
+    'ogród',
+    'kwiaciarnia',
+    'targ',
+    'piekarnia',
+    'biblioteka',
+    'butik',
+    'park',
+    'kino',
+    'restauracja',
+    'siłownia',
+    'basen',
+    'przystanek',
+    'rzeka',
+  ]
   for (const [i, id] of VENUES.entries()) {
     const [x, z] = xy(i),
       s = weights[id] || 1,
-      dist = id === 'gym' ? 5.36 : id === 'home' ? 4.32 : 4.08,
+      dist = id === 'tram' ? 1.8 : id === 'gym' ? 5.36 : id === 'home' ? 4.32 : 4.08,
       Z = z - dist
     const k = kit()
     k.at(x, 0, Z, 0, () => landmark(k, id, season, rng), s)
+    const venueSpot = mark(names[i], x, id === 'tram' ? 2.3 : id === 'river' ? 2.8 : 2.95, Z + 1.23, 1.12, i)
     k.box(x, -0.03, z - 1.6, id === 'river' ? 5.9 : 8, 0.052, 6.4, '#ecd2ae')
     for (const dx of [-3.6, 3.6]) {
-      if (id === 'river') continue
+      if (id === 'river' || (id === 'tram' && dx < 0)) continue
       lampPost(k, x + dx, z - 1.48)
-      if (id !== 'gym' && id !== 'street')
+      mark('latarnia', x + dx, 1.88, z - 1.48, 0.5)
+      mark('kwiat', x + dx, 0.65, z - 0.46, 0.46)
+      if (id !== 'gym' && id !== 'street' && transitClear(x + dx * 1.35, z - 2.8, 0.22))
         k.at(x + dx * 1.35, 0, z - 2.8, 0, () => tree(k, 'linden', 1.38, season, rng))
       k.cyl(x + dx, 0, z - 0.46, 0.36, 0.48, 0.46, '#ae5c43')
       for (let j = 0; j < 7; j++) {
@@ -516,10 +580,24 @@ function makeWorld(index) {
     }
     const mesh = put(k, true, Z)
     mesh.userData.i = i
+    // Horizontal paving extends in front of the player. It is not a wall.
+    layers.at(-1).box = layers.at(-1).box.clone()
+    layers.at(-1).box.max.z = z - 1.09
+    venueSpot.target = mesh
     targets.push(mesh)
     busy.push([x, Z, id === 'gym' ? 6.32 : 5.1], [x, z + 1, 3.92])
     spans.push([x, z])
   }
+  mark('budynek', -32, 5, 1.7, 2.5)
+  mark('ławka', -40.36, 0.71, 20.55, 0.88)
+  mark('ławka', -1.44, 0.68, 7.36, 0.71)
+  mark('zegar', -17, 4.7, -16.2, 0.69)
+  mark('woda', 30, 0.46, 15.2, 1.1)
+  for (const [a, b, z] of crossings) {
+    for (let xx = a + 0.55; xx < b; xx += 3.2) mark('most', xx, 0.63, z + 1.12, 0.73)
+  }
+  for (let z = -34; z < 42; z += 3)
+    for (const dir of [-1, 1]) mark('rzeka', mid(z) + dir * 3.86, -0.38, z, 1.26)
   const chunk = kit()
   skyLine(chunk, rng)
   put(chunk, true, -1)
@@ -555,18 +633,28 @@ function makeWorld(index) {
           rng,
         ),
       )
+      floor.block(x, z, w / 2 + 0.24, 1.65)
+      mark('budynek', x, 2.15, z + 1.3, 1.25)
+      put(k, true, z)
+      k = kit()
       busy.push([x, z, 1.75])
     }
     if (k.p.length) put(k, true, z)
   }
   for (let row = 0; row < 9; row++) {
-    const k = kit()
+    let k = kit()
     for (let j = 0; j < 83; j++) {
       const x = -56 + Math.floor(rng() * 99),
         z = -37 + row * 9 + rng() * 9
       if (!empty(x, z, 0.67) || spans.some(([a, b]) => Math.abs(x - a) < 2.9 && z > b && z - b < 9)) continue
       const size = 0.6 + rng() * 0.69
       k.at(x, 0, z, 0, () => tree(k, pick(['fir', 'linden', 'birch', 'linden']), size, season, rng))
+      if (j % 3 === 0) {
+        put(k, true, z)
+        k = kit()
+      }
+      floor.block(x, z, 0.38)
+      mark('drzewo', x, size * 1.72, z, 0.78)
       busy.push([x, z, 1])
     }
     if (k.p.length) put(k, true, -33 + row * 9)
@@ -622,7 +710,9 @@ function makeWorld(index) {
     const boat = put(k)
     boat.position.set(mid(z) - 1.2, -0.44, z)
     boats.push(boat)
+    mark('łódź', boat.position.x, 0.48, z, 1.03).target = boat
   }
+  const boulevard = buildBoulevard({ scene, solid, kit, put, mark, floor, edges })
   // Only scenery is in the cached sun shadow. Actors have contact shadows and move independently.
   sun.castShadow = true
   sun.shadow.mapSize.set(2048, 2048)
@@ -637,11 +727,29 @@ function makeWorld(index) {
     scene,
     targets,
     boats,
-    cut(z) {
-      for (const { back, children } of layers)
-        for (const node of children) node.visible = z === Infinity || (back < z + 2.55 && back > z - 51)
+    floor,
+    sights,
+    edges,
+    boulevard,
+    cut(z, x, camera) {
+      // Remove only scenery between the subject and the camera, including on the far side after orbiting.
+      const all = z === Infinity
+      boulevard.sightlines(x, z, camera, all)
+      const ray = all
+        ? null
+        : new T.Raycaster(
+            new T.Vector3(x, 1.12, z),
+            new T.Vector3().subVectors(camera.position, new T.Vector3(x, 1.12, z)).normalize(),
+          ).ray
+      const point = new T.Vector3(),
+        limit = all ? 0 : camera.position.distanceTo(ray.origin)
+      for (const { box, children } of layers) {
+        const blocked = !all && ray.intersectBox(box, point) && point.distanceTo(ray.origin) < limit
+        for (const node of children) node.visible = !blocked
+      }
     },
     dispose() {
+      boulevard.dispose()
       group.traverse((o) => {
         if (o.geometry) o.geometry.dispose()
         if (o.material !== solid) {

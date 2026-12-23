@@ -17,6 +17,7 @@ export { facades as outer } from 'town/outer.js'
 export { tree, seasonOf } from 'town/land.js'
 export { draw, buildThing } from 'town/shapes.js'
 export { friend } from 'town/people.js'
+export { makeTram, makeBird, makeSwan } from 'town/folk.js'
 export { createChatter } from 'city-talk'
 export const CITY_STOCK = RECIPES
 `
@@ -48,6 +49,8 @@ async function run() {
   const flash = Object.values(stops).flat()
   for (const w of [
     ...flash,
+    'samochód', 'autobus', 'taksówka', 'ciężarówka', 'motocykl', 'skuter',
+    'fontanna', 'gazeta', 'śmietnik', 'bankomat', 'lody', 'ławka', 'latarnia', 'zegar',
     'fotel',
     'gramofon',
     'stolik kawowy',

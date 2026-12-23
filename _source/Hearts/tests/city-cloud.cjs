@@ -15,7 +15,10 @@ const fixture = fs.readFileSync(path.join(__dirname, 'fixtures/released-6b9805d.
 async function device(engine, restored) {
   const browser = await engine.launch(
     engine === chromium
-      ? { executablePath: process.env.CHROME || undefined, args: ['--enable-unsafe-swiftshader', '--mute-audio'] }
+      ? {
+          executablePath: process.env.CHROME || undefined,
+          args: ['--enable-unsafe-swiftshader', '--mute-audio'],
+        }
       : {},
   )
   try {
@@ -45,8 +48,7 @@ async function device(engine, restored) {
       window.AudioContext = window.webkitAudioContext = undefined
     })
     await page.goto(origin + 'clean')
-    if (!restored)
-      await page.evaluate(([k, value]) => localStorage.setItem(k, value), [legacy, fixture])
+    if (!restored) await page.evaluate(([k, value]) => localStorage.setItem(k, value), [legacy, fixture])
     await page.goto(origin + 'index.html')
     if (restored) {
       // The website can populate storage just after the first page load, then reload once.
@@ -65,9 +67,25 @@ async function device(engine, restored) {
       await page.locator('[data-do=city-on]').tap()
     }
     await page.waitForSelector('#cw:not([hidden])')
+    if (!restored) {
+      await page.locator('[data-city=book]').tap()
+      await page.locator('[data-do=city-seek][data-id=tramwaj]').tap()
+      await page.locator('.streetPin.focused:not(.lead)').tap()
+      await page.locator('[data-city=close-card]').tap()
+      await page.keyboard.down('s')
+      await page.waitForSelector('#cw.cw-treading')
+      await page.keyboard.up('s')
+    }
+    const progress = await page.evaluate(() => [game.citySeen?.tramwaj, game.citySpot?.slice(0, 2)])
+    assert.deepEqual(progress, [2, [1, 0]])
     const state = await page.evaluate(() => [
-      profileNumber, game.me, streetCount(game, 'cafe'), game.coins,
-      game.bag.tea, roomOrder(game)[3], activeDelivery(game).item,
+      profileNumber,
+      game.me,
+      streetCount(game, 'cafe'),
+      game.coins,
+      game.bag.tea,
+      roomOrder(game)[3],
+      activeDelivery(game).item,
     ])
     assert.deepEqual(state, [1, 'alex', 1, 8, 1, 'pot', 'postcard'])
     const storage = await page.evaluate(() => Object.fromEntries(Object.entries(localStorage)))
@@ -103,8 +121,12 @@ async function run() {
   assert.equal(value, from[key])
   const to = await device(webkit, value)
   assert.equal(to[key], from[key])
-  console.log('Chromium → WebKit', process.env.P4B_SYNC_LOGIC ? 'with site firstSync' : 'by local copy',
-    value.length, 'characters. Exact save, active profile, notebook, furniture, bag and route restored.')
+  console.log(
+    'Chromium → WebKit',
+    process.env.P4B_SYNC_LOGIC ? 'with site firstSync' : 'by local copy',
+    value.length,
+    'characters. Exact save, active profile, street position, discoveries, notebook, furniture, bag and route restored.',
+  )
 }
 
 run().catch((err) => {

@@ -4,7 +4,9 @@
 
 ## Exploring Warsaw in 3D
 
-Choose **3D** on the painted map, or tap the **shop sign** on either map for free travel, shopping routes and Polish practice. Find 60 objects, talk with passersby and hear how shop labels change in spoken orders. After work, practise giving change for a daily tip. Open **Home → 3D apartment** to arrange furniture or visit with a partner. After a date, **Walk together** opens 15 places and saves a Polish exchange from each one.
+Choose **3D** on the painted map. Tap the ground to walk, use the joystick or hold WASD. Cross the Vistula, meet residents on the street and ride tram 9 for free. Tap a character to practise a conversation. Tap an object to hear its Polish name, play it slowly or save it to **My words**. The street book has 48 words to find. Try *most* (bridge) or *łabędź* (swan).
+
+On either map the **shop sign** opens shopping routes, the dictionary and 60 **Find it** objects. Compare shop labels with spoken orders. After work, practise giving change for a daily tip. Open **Home → 3D apartment** to arrange furniture or visit with a partner. After a date, **Walk together** opens 15 places and saves a Polish exchange from each one.
 
 [Open the player guide and technical notes](walk/README.md) for controls, rewards, illustrated alternatives and save compatibility.
 

@@ -97,7 +97,9 @@ const out=path.resolve(process.env.HEARTS_BUILD_DIR||path.join(root,'../outputs'
 const phoneRoot=path.join(out,'HeartsInWarsawPhone');
 if(phone)fs.mkdirSync(path.join(phoneRoot,'media'),{recursive:true});
 const dict={};
-const words=read('words.txt').trim()+(localArt?'\n'+read('phase8/words.txt').trim():'')+'\n'+read('reactions/words.txt').trim()+'\n'+read('expansion/words.txt').trim()+'\n'+read('halfway/words.txt').trim();
+const sights=JSON.parse(read('walk/sights.json'));
+const extraWords=Object.entries(sights).filter(([,v])=>v).map(([key,[meaning]])=>key+' '+meaning).join('\n');
+const words=read('words.txt').trim()+(localArt?'\n'+read('phase8/words.txt').trim():'')+'\n'+read('reactions/words.txt').trim()+'\n'+read('expansion/words.txt').trim()+'\n'+read('halfway/words.txt').trim()+'\n'+extraWords;
 for(const entry of words.split(/\r?\n/)){
   const [,word,base,gloss]=entry.match(/^(\p{L}+)(?:\(([^)]+)\))? (.+)$/u)||[];
   if(!word||dict[word])throw Error('Invalid or duplicate definition '+entry);
@@ -200,6 +202,10 @@ const translations=JSON.parse(read('translations.json'));
 if(localArt)Object.assign(translations,JSON.parse(read('phase8/translations.json')));
 Object.assign(translations,JSON.parse(read('reactions/translations.json')),JSON.parse(read('expansion/translations.json')),JSON.parse(read('expansion/group-translations.json')),JSON.parse(read('halfway/translations.json')),JSON.parse(read('speaking/translations.json')));
 Object.assign(translations,JSON.parse(read('walk/translations.json')));
+for(const [w,row] of Object.entries(sights)){
+  if(!dict[w]||(!dev&&!voices['word|'+w]))throw Error('Missing sight or recording '+w);
+  if(row)translations[row[0]]??=row.slice(1);
+}
 const names=new Set([...Object.values(CAST),...Object.values(NEIGHBOURS)].map(c=>c.name));
 for(const [,gloss] of Object.values(dict))meanings.add(gloss);
 for(const key of meanings){
@@ -216,8 +222,8 @@ const streets=JSON.parse(read('walk/objects.json'));
 const streetWords=Object.values(streets).flat();
 if(Object.keys(streets).length!==16 || new Set(streetWords).size!==60 || streetWords.some(w=>!dict[w]||(!dev&&!voices['word|'+w])))throw Error('Missing street object or recording');
 const install=['function installWarsawWalk(){','"use strict";',read('walk/kit.js'),
-  'const {T,Kit,seeded,facades,townhouse,bench,lampPost,awning,outer,tree,seasonOf,draw:drawShape,buildThing,friend,createChatter,CITY_STOCK}=WarsawKit;',
-  'const pools=CITY_WORDS;',...['world','counter','interior','view'].map(name=>read('walk/'+name+'.js')),'}'].join('\n');
+  'const {T,Kit,seeded,facades,townhouse,bench,lampPost,awning,outer,tree,seasonOf,draw:drawShape,buildThing,friend,makeTram,makeSwan,makeBird,createChatter,CITY_STOCK}=WarsawKit;',
+  'const pools=CITY_WORDS;',...['world','paths','boulevard','neighbours','counter','interior','wander','inspect','view'].map(name=>read('walk/'+name+'.js')),'}'].join('\n');
 const optional='(function(){\n'+install+'\ninstallWarsawWalk()\n})()\n';
 new vm.Script(optional);
 if(/localStorage|indexedDB|sessionStorage|play-cloud|\/Users\/|p4b:|PRIVATE_STORIES/i.test(optional))throw Error('Check graphics-only bundle');
@@ -231,11 +237,11 @@ const code=['const TRANSLATIONS='+JSON.stringify(translations)+';','const DICT='
   'const HALFWAY='+JSON.stringify(halfway)+';',read('halfway/ui.js'),
   'const SOUND_TEMPLATES='+JSON.stringify(JSON.parse(read('speaking/bank.json')))+';',
   read('speaking/match.js'),read('speaking/capture.js'),read('speaking/ui.js'),
-  'const CITY_WORDS='+JSON.stringify(streets)+', WALK_FILE='+JSON.stringify(streetFile)+', WALK_INTEGRITY="sha256-'+hash.toString('base64')+'";',
-  phone?'':install,read('walk/rules.js'),read('walk/play.js'),read('walk/rooms.js'),read('actions.js')].join('\n');
+  'const CITY_WORDS='+JSON.stringify(streets)+', CITY_SIGHTS='+JSON.stringify(Object.keys(sights))+', WALK_FILE='+JSON.stringify(streetFile)+', WALK_INTEGRITY="sha256-'+hash.toString('base64')+'";',
+  phone?'':install,read('walk/rules.js'),read('walk/discover.js'),read('walk/play.js'),read('walk/rooms.js'),read('actions.js')].join('\n');
 new vm.Script(code);
 html=html.replace('<!--MEDIA-->',()=>blocks.map((text,i)=>'<script id="media-'+i+'" type="application/octet-stream">'+text+'</script>').join('\n'));
-html=html.replace('/*CSS*/',()=>css+'\n'+read('walk/walk.css')+'\n'+read('walk/menu.css')).replace('/*JS*/',()=>code.replace(/<\/script/gi,'<\\/script'));
+html=html.replace('/*CSS*/',()=>css+'\n'+read('walk/walk.css')+'\n'+read('walk/menu.css')+'\n'+read('walk/wander.css')).replace('/*JS*/',()=>code.replace(/<\/script/gi,'<\\/script'));
 if(/\/Users\/|X-API-Key|localhost|100\.(?:6[4-9]|[7-9]\d|1[01]\d|12[0-7])\.\d{1,3}\.\d{1,3}/.test(html)) throw Error('private reference in build');
 fs.mkdirSync(out,{recursive:true});
 if(phone){

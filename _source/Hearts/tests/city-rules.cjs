@@ -16,11 +16,28 @@ const code = [
   read('expansion/groups.js'),
   read('backpack.js'),
   'const CITY_WORDS=' + read('walk/objects.json') + ';',
+  'const CITY_SIGHTS=Object.keys(' + read('walk/sights.json') + ');',
+  read('walk/discover.js'),
   read('walk/rules.js'),
   '(' + test.toString() + ')()',
 ].join('\n')
 vm.runInNewContext(code, { assert, console }, { filename: 'city-test.js' })
 function test() {
+  let writes = 0
+  globalThis.storeGame = () => writes++
+  const prior = { citySeen: { futureWord: 1 }, oldValue: 3 }
+  assert.equal(sightCount(prior), 0)
+  noteSight(prior, 'missing')
+  for (const word of CITY_SIGHTS) {
+    noteSight(prior, word)
+    noteSight(prior, word, true)
+    noteSight(prior, word)
+    assert.equal(prior.citySeen[word], 2)
+  }
+  assert.equal(sightCount(prior), 48)
+  assert.equal(writes, 96)
+  assert.equal(prior.citySeen.futureWord, 1)
+  assert.equal(prior.oldValue, 3)
   const g = newGame('alex', 0, 10)
   assert.equal(streetTotal(g), 0)
   assert.equal(walkPartner(g), null)
@@ -192,7 +209,14 @@ function test() {
       g.scene = null
       pairs++
     }
-    accounts[me] = { cityWords, dateWalks: g.dateWalks, layout: CITY_DECOR, delivery: cityOffers(g)[0] }
+    accounts[me] = {
+      cityWords,
+      citySeen: prior.citySeen,
+      citySpot: [364, 15, -4393, 3122, -305],
+      dateWalks: g.dateWalks,
+      layout: CITY_DECOR,
+      delivery: cityOffers(g)[0],
+    }
     for (const id of PAL_IDS) {
       g.stage = 'local'
       g.scene = { step: 1, id }
@@ -204,7 +228,7 @@ function test() {
   const extra = JSON.stringify(accounts).length * 3
   assert.ok(extra < 300000)
   console.log(
-    '60 words, 16 goods, 9 routes, 72 till orders plus weekend shifts, 6 furniture slots,',
+    '60 shop objects, 48 street words, 16 goods, 9 routes, 72 till orders plus weekend shifts, 6 furniture slots,',
     pairs,
     'pair directions. Upper sample for new collections across 3 × 14 slots:',
     extra,

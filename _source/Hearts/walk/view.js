@@ -101,7 +101,7 @@ function releaseActor(a) {
   for (const geo of buffers) geo.dispose()
 }
 function resetCast() {
-  for (const a of cast) releaseActor(a)
+  for (const a of actors.values()) releaseActor(a)
   cast = []
   actors.clear()
 }
@@ -122,9 +122,9 @@ function shadowBlob() {
   )
 }
 let shadow
-function actor(id, temporary = false) {
+function actor(id, temporary = false, extra = false) {
   if (!temporary && actors.has(id)) return actors.get(id)
-  const animal = friend(id, innerWidth < 620 ? 0.55 : 0.74),
+  const animal = friend(id, extra ? 0.37 : innerWidth < 620 ? 0.55 : 0.74),
     parent = new T.Group(),
     body = new T.Group()
   body.scale.setScalar(0.79)
@@ -166,28 +166,11 @@ function init() {
     e.preventDefault()
     fallback('3D paused')
   })
-  surface.addEventListener('click', (e) => {
-    if (roomStage || !world || host.hidden || walking || topic || quiz || slide) return
-    const x = (e.clientX / innerWidth) * 2 - 1,
-      y = 1 - (e.clientY / innerHeight) * 2
-    ray.setFromCamera({ x, y }, cam)
-    if (ray.intersectObject(cast[1].parent, true).length) {
-      chatNow()
-      return
-    }
-    if (ray.intersectObject(cast[0].parent, true).length) {
-      gesture()
-      return
-    }
-    const hit = ray.intersectObjects(
-      world.targets.filter((target) => target.visible),
-      false,
-    )[0]
-    if (hit) go(hit.object.userData.i)
-  })
+  surface.addEventListener('click', worldTap)
   installGestures(surface)
 }
 let slide = false,
+  elevation = 0,
   startDrag = null,
   atlas = null
 function installGestures(surface) {
@@ -201,6 +184,7 @@ function installGestures(surface) {
       x: e.clientX,
       y: e.clientY,
       a: angle,
+      tilt: elevation,
       s: scale,
       gap: pts.size === 2 ? gap() : 0,
       mx: atlas?.x,
@@ -223,9 +207,16 @@ function installGestures(surface) {
     } else if (pts.size === 2 && startDrag.gap) {
       slide = true
       scale = T.MathUtils.clamp((startDrag.s * startDrag.gap) / Math.max(1, gap()), 0.72, 1.95)
-    } else if (pts.size === 1 && !startDrag.gap && Math.abs(e.clientX - startDrag.x) > 6 && !view) {
+    } else if (
+      pts.size === 1 &&
+      !startDrag.gap &&
+      Math.hypot(e.clientX - startDrag.x, e.clientY - startDrag.y) > 6 &&
+      !view
+    ) {
       slide = true
-      angle = T.MathUtils.clamp(startDrag.a + (startDrag.x - e.clientX) / 220, -0.87, 0.87)
+      angle = turnDelta(0, startDrag.a + (startDrag.x - e.clientX) / 163)
+      elevation = clampXZ(startDrag.tilt + (startDrag.y - e.clientY) / 390, -0.25, 0.62)
+      hideIntro()
     }
     wake()
   })
@@ -249,10 +240,14 @@ function setupMap() {
   if (!world || unit !== k) {
     resetCast()
     world?.dispose()
+    locals = []
+    hunt = null
     unit = k
     world = makeWorld(k)
   }
   if (session !== g) {
+    locals = []
+    hunt = null
     session = g
     activeDay = ''
     chatter = createChatter(
@@ -268,21 +263,21 @@ function setupMap() {
   if (activeDay !== g.day) {
     const all = Object.keys(CITIZENS).filter((id) => id !== g.me && CHATS[id]?.length)
     roster = shuffle(all, g.seed + g.day * 47)
+    locals = []
+    hunt = null
     activeDay = g.day
   }
-  for (const a of cast) a.parent.removeFromParent()
-  passer = roster[g.pos % roster.length]
+  if (!locals.length) locals = neighbourhood(world.floor, roster, g.seed + g.day * 47)
+  rover = newRover(g)
+  selected = locals[g.pos]
+  passer = selected.id
   cast = [actor(g.me), actor(passer)]
   for (const a of cast) {
-    world.scene.add(a.parent)
+    if (!a.parent.parent) world.scene.add(a.parent)
     a.start = clock()
     a.anim = 'wave'
   }
-  for (const [id, a] of actors)
-    if (!cast.includes(a)) {
-      releaseActor(a)
-      actors.delete(id)
-    }
+  elevation = 0
   look = [...xy(g.pos)]
   quiz = null
   topic = null
@@ -292,6 +287,7 @@ function setupMap() {
   angle = 0
   dirty = true
   buildHud()
+  streetControls()
   host.hidden = false
   host.tabIndex = -1
   app.inert = true
@@ -371,12 +367,7 @@ function putLabel(el, x, y) {
 function labels(x, z) {
   const W = innerWidth,
     H = innerHeight
-  const talk = q('.cw-near')
-  talk.hidden = !!(view || walking || topic || quiz)
-  if (!talk.hidden) {
-    const [u, v] = screen(x + 1.18, 2.67, z - 0.24)
-    putLabel(talk, Math.min(W - 64, Math.max(58, u)), Math.max(100, v))
-  }
+  placePeople()
   const pins = q('.cw-pins').children
   if (!view || walking || topic || quiz) {
     q('.cw-pins').hidden = true
@@ -407,6 +398,7 @@ function draw() {
     dt = Math.min(0.09, now - prev),
     motion = !calm()
   if (document.hidden || roomStage || sheet.open || lookup.open || voiceLab.open) {
+    stopFeet()
     prev = 0
     return
   }
@@ -417,16 +409,27 @@ function draw() {
       fallback(error)
     }
   }
-  if (!dirty && !walking && (!motion || view)) return
+  if (!dirty && !walking && !roaming() && (!motion || view || inspection || scanning)) return
   if (!dirty && dt < 1 / 32) {
     raf = requestAnimationFrame(frame)
     return
   }
   prev = now
-  let [x, z] = look,
+  footStep(dt)
+  let [x, z] = rover.moved ? rover.p : look,
     spin = 0.18,
     lift = 0
-  if (walking) {
+  if (walking?.ride) {
+    const r = walking,
+      f = clampXZ((now - r.time) / r.duration, 0, 1)
+    if (f >= 1 || !motion) {
+      finishRide()
+      return
+    }
+    r.rail = r.start + (r.end - r.start) * f * f * (3 - 2 * f)
+    ;[x, z] = rail3.at(r.rail)
+    lift = 0.55
+  } else if (walking) {
     const r = walking,
       f = Math.max(0, Math.min((now - r.time) / r.duration, 1))
     if (f >= 1 || !motion) {
@@ -445,13 +448,23 @@ function draw() {
     lift = Math.min(1, Math.sin(f * Math.PI) * 2) * Math.min(1, r.total / 24)
   }
   const t = motion ? now : 0,
-    subject = cast[0],
-    npc = cast[1]
-  subject.parent.position.set(x - (walking ? 0 : 1.04), 0.084, z + 0.15)
-  npc.parent.position.set(x + 1.18, 0.084, z - 0.24)
-  npc.parent.visible = !walking
-  pose3(subject, dt, t, spin, !!walking)
-  pose3(npc, dt, t, -0.31)
+    subject = cast[0]
+  const foot = walking ? [x, z] : rover.p
+  if (topic || quiz) {
+    x = rover.p[0] + 1.04
+    z = rover.p[1] - 0.15
+  }
+  subject.parent.position.set(foot[0], 0.104, foot[1])
+  subject.parent.visible = !walking?.ride
+  pose3(subject, dt, t, walking ? spin : topic || quiz ? 0.18 : rover.face, !!walking || rover.step)
+  population(dt, foot, !!walking)
+  world.boulevard.update(
+    dt,
+    ...foot,
+    nearby.map((n) => n.p),
+    view,
+    !motion || !!topic || !!quiz || !!inspection || !!view || scanning,
+  )
   for (const [i, obj] of world.boats.entries()) {
     obj.rotation.y = 0.56 + 0.07 * Math.sin(t + i)
     obj.rotation.z = 0.046 * Math.sin(t * 1.7 + i)
@@ -481,10 +494,10 @@ function draw() {
     atlas.y = T.MathUtils.clamp(atlas.y, 0, fh - H)
     cam.setViewOffset(fw, fh, atlas.x, atlas.y, W, H)
   } else {
-    const a = angle + 0.13,
-      dist = (topic ? 9.5 : 11.42) * fit * scale + lift * 11
-    const alpha = (topic ? 0.27 : 0.345) + lift * 0.47
-    const aimZ = z - (topic ? 0.25 : 1.35),
+    const a = topic || quiz ? 0.13 : angle + 0.13,
+      dist = (topic ? 9.5 : quiz ? 11.42 : 13.55) * fit * scale + lift * 11
+    const alpha = (topic ? 0.27 : quiz ? 0.345 : 0.565 + elevation) + lift * 0.4
+    const aimZ = z - (topic ? 0.25 : quiz ? 1.35 : 0.67 * Math.cos(a)),
       aimY = topic ? 0.62 : quiz ? 0.52 : 1.02
     const off = wide ? (W / H) * dist * (quiz ? 0.037 : 0.078) : 0
     cam.position.set(
@@ -498,12 +511,14 @@ function draw() {
   }
   cam.updateProjectionMatrix()
   cam.updateMatrixWorld()
-  world.cut(view ? Infinity : z)
-  if (dirty || walking) labels(x, z)
+  world.cut(view ? Infinity : z, x, cam)
+  if (dirty || !view || walking) labels(x, z)
+  paintStreet(t)
   renderer.render(world.scene, cam)
   if (quiz) tray.paint(renderer, quiz, t)
   dirty = false
-  if ((motion && !view) || walking) raf = requestAnimationFrame(frame)
+  if ((motion && !view && !inspection && !scanning) || walking || roaming())
+    raf = requestAnimationFrame(frame)
 }
 function wake() {
   if (!host.hidden) {
@@ -523,11 +538,16 @@ function arrive(id) {
   walking = null
   if (game !== session || game?.stage !== 'town') return
   game.pos = id
+  if (game.citySpot) game.citySpot = null
   redraw(false)
   done?.()
 }
 function overview() {
   if (walking) return
+  stopFeet()
+  searchMode(false)
+  hideIntro()
+  elevation = 0
   view = view ? 0 : 1
   atlas = null
   angle = 0
@@ -544,7 +564,10 @@ function overview() {
 function go(i, done) {
   if (!VENUES[i] || walking || host.hidden) return
   if (sheet.open) closeSheet()
-  if (i === game.pos) {
+  stopFeet()
+  searchMode(false)
+  hideIntro()
+  if (i === game.pos && !rover.moved) {
     if (view) overview()
     else gesture()
     done?.()
@@ -555,11 +578,13 @@ function go(i, done) {
     done?.()
     return
   }
-  const path = routePath(streetRoute(game.pos, i))
+  const path = world.floor.route(rover.p, xy(i))
+  if (!path) return notice(localText('No path here'))
   const pos = [0]
   for (let j = 1; j < path.length; j++)
     pos.push(pos[j - 1] + Math.hypot(path[j][0] - path[j - 1][0], path[j][1] - path[j - 1][1]))
   const total = pos.at(-1)
+  if (total < 0.06) return jumpTo(i, done)
   if (view) overview()
   if (topic) endChat()
   walking = { id: i, path, pos, total, done, time: clock(), duration: Math.min(3.65, 0.78 + total * 0.035) }
@@ -593,6 +618,9 @@ function chatNow() {
   if (view) overview()
   angle = 0
   scale = 1
+  stopFeet()
+  searchMode(false)
+  hideIntro()
   topic = chatter(passer).entry
   cast[1].anim = 'think'
   cast[1].start = clock()
@@ -675,6 +703,10 @@ function shiftImages() {
 }
 function hide() {
   cancelAnimationFrame(raf)
+  stopFeet(false)
+  rover = null
+  scanning = false
+  inspection = null
   host.hidden = true
   host.className = ''
   host.replaceChildren()
@@ -719,7 +751,14 @@ document.addEventListener('click', (e) => {
   if (e.target.closest('[data-do]') && !host.hidden) syncSound()
 })
 function action(cmd) {
+  if (cmd === 'ride-end') return finishRide()
   if (host.hidden || walking || !game || game.stage !== 'town') return
+  if (cmd.startsWith('lead-')) return leadTo(world.sights[+cmd.slice(5)])
+  if (
+    ['radar', 'scan', 'book', 'close-card', 'end-hunt', 'ride'].includes(cmd) ||
+    /^(ride|look|door|talk)-/.test(cmd)
+  )
+    return enterStreetSight(cmd)
   if (cmd.startsWith('stop-')) return go(Number(cmd.slice(5)))
   if (cmd.startsWith('find-')) return pickWord(Number(cmd.slice(5)))
   if (cmd.startsWith('reply-')) return respond(Number(cmd.slice(6)))
@@ -760,7 +799,7 @@ function action(cmd) {
       endChat()
       break
     case 'enter':
-      if (!host.hidden) walk(game.pos, true)
+      if (!host.hidden) travelFromFeet()
       break
   }
 }
@@ -810,6 +849,31 @@ document.addEventListener(
       if (!e.repeat) pickWord(+k - 1)
       return
     }
+    if (k === 'escape' && (inspection || scanning || rover?.walkTo || hunt) && !topic && !quiz && !view) {
+      e.preventDefault()
+      e.stopPropagation()
+      if (inspection) closeInspection()
+      else if (scanning) searchMode(false)
+      else if (rover.walkTo) {
+        stopFeet()
+        wake()
+      } else {
+        hunt = null
+        setQuest()
+        wake()
+      }
+      return
+    }
+    if (!e.repeat && !view && !topic && !quiz && !inspection && !walking && ['f', 'i'].includes(k)) {
+      e.preventDefault()
+      e.stopPropagation()
+      if (k === 'i') action('scan')
+      else {
+        const person = nearby.find((n) => n.distance <= 6.9)
+        if (person) talkTo(person)
+      }
+      return
+    }
     if (k === 'escape' && (view || topic || quiz)) {
       e.stopPropagation()
       e.preventDefault()
@@ -821,8 +885,9 @@ document.addEventListener(
     if (dirs[k] || k === 'e' || (k === 'enter' && !e.target.closest('button,[data-word]'))) {
       e.stopPropagation()
       e.preventDefault()
-      if (topic || quiz || walking || e.repeat) return
-      if (dirs[k]) go(directionFrom(game.pos, ...dirs[k]))
+      if (topic || quiz || walking || inspection || e.repeat) return
+      if (dirs[k] && view) go(directionFrom(game.pos, ...dirs[k]))
+      else if (dirs[k]) steerKey(k, dirs[k])
       else action('enter')
     }
   },
@@ -844,6 +909,7 @@ window.warsawWalk = {
   find() {
     if (!host.hidden && !walking && !quiz) beginFind()
   },
+  seek,
   room: mountRoom,
   leaveRoom: releaseRoom,
 }
@@ -851,6 +917,9 @@ window.warsawWalk = {
 function beginFind() {
   if (view) overview()
   if (topic) endChat()
+  stopFeet()
+  searchMode(false)
+  hideIntro()
   tray ??= counter()
   quiz = { deck: streetDeck(game, VENUES[game.pos], Math.floor(Math.random() * 1e8)), i: -1 }
   scale = 1
